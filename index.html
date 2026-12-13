@@ -1,56 +1,753 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TransSliven VTC | TruckersMP</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransSliven VTC | Българска виртуална транспортна компания (ETS2)</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
-    header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 80px 20px; text-align: center; border-bottom: 3px solid #f59e0b; }
-    h1 { font-size: 3rem; color: #f59e0b; letter-spacing: 2px; }
-    .tagline { font-size: 1.2rem; color: #cbd5e1; margin: 15px 0 30px; }
-    .btn { display: inline-block; background: #f59e0b; color: #0f172a; padding: 14px 32px; font-weight: bold; text-decoration: none; border-radius: 8px; margin: 8px; transition: 0.2s; }
-    .btn:hover { background: #fbbf24; transform: translateY(-2px); }
-    .btn-discord { background: #5865F2; color: #fff; }
-    .btn-discord:hover { background: #4752C4; }
-    .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
-    .card { background: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; }
-    .card h3 { color: #f59e0b; margin-bottom: 10px; }
-    footer { text-align: center; padding: 30px; color: #64748b; border-top: 1px solid #1e293b; margin-top: 60px; }
+    :root {
+      --bg-dark: #070b14;
+      --bg-surface: #0f172a;
+      --bg-card: #131c31;
+      --bg-card-hover: #192540;
+      --accent-gold: #f59e0b;
+      --accent-gold-hover: #d97706;
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --bg-green: #00966e;
+      --bg-red: #d62612;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flag-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #ffffff 33.3%, var(--bg-green) 33.3%, var(--bg-green) 66.6%, var(--bg-red) 66.6%);
+      width: 100%;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--accent-gold);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-tab.active {
+      color: #070b14;
+      background: var(--accent-gold);
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-gold);
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .page-view {
+      display: none;
+      flex: 1;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: radial-gradient(circle at top center, #1b2e52 0%, #070b14 75%);
+      text-align: center;
+      padding: 90px 20px 80px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-shadow: 0 4px 24px rgba(245, 158, 11, 0.28);
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-gold);
+      color: #070b14;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    .btn-discord {
+      background-color: var(--discord);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.3);
+    }
+
+    .btn-discord:hover {
+      background-color: var(--discord-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 65px 20px;
+    }
+
+    section {
+      margin-bottom: 75px;
+    }
+
+    .section-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      background: var(--bg-card-hover);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      color: #070b14;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 34px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+      color: var(--accent-gold);
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-channel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .contact-channel span {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .contact-channel a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .form-status {
+      display: none;
+      background: rgba(0, 150, 110, 0.16);
+      border: 1px solid var(--bg-green);
+      color: #6ee7b7;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+    }
+
+    .rules-header {
+      background: linear-gradient(180deg, #131c31 0%, #070b14 100%);
+      padding: 60px 20px 45px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rules-header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .rule-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .rule-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .rule-item ul {
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+
+    .rule-item li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #05080f;
+      font-size: 0.92rem;
+      margin-top: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>TRANSSLIVEN VTC</h1>
-    <p class="tagline">Reliable Transport Across Europe • Българска виртуална транспортна компания</p>
-    <a href="https://truckersmp.com/vtc" target="_blank" class="btn">Кандидатствай в TruckersMP</a>
-    <a href="https://discord.com" target="_blank" class="btn btn-discord">Влез в нашия Discord</a>
-  </header>
 
-  <div class="container">
-    <h2>За компанията</h2>
-    <p>TransSliven е българска виртуална транспортна компания в Euro Truck Simulator 2 (TruckersMP). Караме заедно в конвои, спазваме правилата на пътя и развиваме сплотен екип.</p>
+  <div class="flag-bar"></div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>🚛 Свободни маршрути</h3>
-        <p>Без задължителни DLC-та за влизане — всеки нов шофьор е добре дошъл.</p>
+  <nav>
+    <div class="logo" onclick="switchPage('home')">🚛 TRANS<span>SLIVEN</span> VTC</div>
+    <div class="nav-menu">
+      <button class="nav-tab active" id="tab-home" onclick="switchPage('home')">Home</button>
+      <button class="nav-tab" id="tab-rules" onclick="switchPage('rules')">Rules</button>
+      <a class="nav-link" onclick="goToContact()" data-bg="Контакт" data-en="Contact">Контакт</a>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </nav>
+
+  <!-- ==================== СТРАНИЦА 1: HOME ==================== -->
+  <main id="page-home" class="page-view active">
+    <div class="hero">
+      <div class="badge" data-bg="🇧🇬 Българска ETS2 Виртуална Компания" data-en="🇧🇬 Bulgarian ETS2 Virtual Trucking Company">
+        🇧🇬 Българска ETS2 Виртуална Компания
       </div>
-      <div class="card">
-        <h3>🛣️ Общи конвои</h3>
-        <p>Редовни групови курсове из Европа и Балканите с организирана комуникация.</p>
-      </div>
-      <div class="card">
-        <h3>📋 Основни правила</h3>
-        <p>Уважение към останалите играчи, спазване на правилата на TruckersMP и носене на тага <strong>TransSliven</strong>.</p>
+      <h1>TRANSSLIVEN VTC</h1>
+      <p class="tagline" data-bg="Reliable Transport Across Europe • Караме заедно в TruckersMP, организираме конвои и изграждаме сплотен екип от сериозни шофьори." data-en="Reliable Transport Across Europe • Driving together in TruckersMP, organizing convoys, and building a tight-knit team of dedicated drivers.">
+        Reliable Transport Across Europe • Караме заедно в TruckersMP, организираме конвои и изграждаме сплотен екип от сериозни шофьори.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="https://truckersmp.com/vtc/94035" target="_blank" class="btn btn-primary" data-bg="🚛 Кандидатствай в TruckersMP" data-en="🚛 Apply on TruckersMP">
+          🚛 Кандидатствай в TruckersMP
+        </a>
+        <a href="https://discord.gg/K4wudbD4yv" target="_blank" class="btn btn-discord" data-bg="💬 Влез в нашия Discord" data-en="💬 Join our Discord">
+          💬 Влез в нашия Discord
+        </a>
+        <button class="btn btn-outline" onclick="switchPage('rules')" data-bg="📜 Виж правилата (Rules)" data-en="📜 View Rules">
+          📜 Виж правилата (Rules)
+        </button>
       </div>
     </div>
-  </div>
+
+    <div class="container">
+      <section>
+        <h2 class="section-title" data-bg="За компанията" data-en="About the Company">За компанията</h2>
+        <p class="section-subtitle" data-bg="TransSliven е виртуална транспортна компания в Euro Truck Simulator 2 (TruckersMP), създадена за играчи, които ценят реализма, реда и добрата компания." data-en="TransSliven is a virtual trucking company in Euro Truck Simulator 2 (TruckersMP), created for players who value realism, order, and great company.">
+          TransSliven е виртуална транспортна компания в Euro Truck Simulator 2 (TruckersMP), създадена за играчи, които ценят реализма, реда и добрата компания.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3 data-bg="🛣️ Свободни маршрути" data-en="🛣️ Free Routes">🛣️ Свободни маршрути</h3>
+            <p data-bg="Без задължителни платени DLC-та за влизане — всеки нов шофьор може да започне веднага." data-en="No mandatory paid DLCs to join — every new driver can start right away.">
+              Без задължителни платени DLC-та за влизане — всеки нов шофьор може да започне веднага.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 data-bg="🚚 Редовни конвои" data-en="🚚 Regular Convoys">🚚 Редовни конвои</h3>
+            <p data-bg="Организираме групови курсове из Европа, вечерни карания и общи събития в TruckersMP." data-en="We organize group hauls across Europe, evening drives, and community events on TruckersMP.">
+              Организираме групови курсове из Европа, вечерни карания и общи събития в TruckersMP.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 data-bg="🎨 Фирмена визия" data-en="🎨 Company Livery">🎨 Фирмена визия</h3>
+            <p data-bg="При официални конвои караме с фирмените цветове на TransSliven и единен таг в играта." data-en="During official convoys, we drive with TransSliven company colors and unified in-game tags.">
+              При официални конвои караме с фирмените цветове на TransSliven и единен таг в играта.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Стъпки за кандидатстване (без разговори — само практически изпит по кормуване) -->
+      <section>
+        <h2 class="section-title" data-bg="Как да станеш част от TransSliven?" data-en="How to Join TransSliven?">Как да станеш част от TransSliven?</h2>
+        <p class="section-subtitle" data-bg="Без излишни разговори — приемането става чрез кратък практически изпит по кормуване в TruckersMP." data-en="No unnecessary voice interviews — admission is based on a short practical driving test in TruckersMP.">
+          Без излишни разговори — приемането става чрез кратък практически изпит по кормуване в TruckersMP.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3 data-bg="Заявка и Discord" data-en="Application & Discord">Заявка и Discord</h3>
+            <p data-bg="Подай заявка в TruckersMP и влез в нашия Discord (код: K4wudbD4yv), за да се уговорим в чата." data-en="Submit an application on TruckersMP and join our Discord (code: K4wudbD4yv) to arrange the test in chat.">
+              Подай заявка в TruckersMP и влез в нашия Discord (код: K4wudbD4yv), за да се уговорим в чата.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3 data-bg="Изпит по кормуване" data-en="Practical Driving Exam">Изпит по кормуване</h3>
+            <p data-bg="Караш кратък маршрут с ремарке в играта, като проверяваме спазването на дистанция, знаци, завои и паркиране." data-en="You drive a short route with a trailer in-game while we check distance, traffic signs, turns, and parking.">
+              Караш кратък маршрут с ремарке в играта, като проверяваме спазването на дистанция, знаци, завои и паркиране.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3 data-bg="Официално приемане" data-en="Official Approval">Официално приемане</h3>
+            <p data-bg="Ако минеш изпита успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven." data-en="If you pass the driving exam cleanly without violations, your TransSliven application is approved right away.">
+              Ако минеш изпита успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Секция за контакт -->
+      <section id="contact-section">
+        <h2 class="section-title" data-bg="Свържи се с нас" data-en="Contact Us">Свържи се с нас</h2>
+        <p class="section-subtitle" data-bg="Имаш въпрос, искаш час за изпит по кормуване или предлагаш партньорство? Пиши ни директно." data-en="Have a question, want to schedule a driving test, or propose a partnership? Write to us directly.">
+          Имаш въпрос, искаш час за изпит по кормуване или предлагаш партньорство? Пиши ни директно.
+        </p>
+
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h3 data-bg="Директни канали за връзка" data-en="Direct Contact Channels">Директни канали за връзка</h3>
+            <p data-bg="Пиши ни в чата на нашия Discord сървър в канал #transsliven — не е нужен микрофон." data-en="Message us in our Discord server chat in #transsliven — no microphone required.">
+              Пиши ни в чата на нашия Discord сървър в канал #transsliven — не е нужен микрофон.
+            </p>
+
+            <div class="contact-channel">
+              <span>💬 Discord сървър</span>
+              <a href="https://discord.gg/K4wudbD4yv" target="_blank">discord.gg/K4wudbD4yv →</a>
+            </div>
+
+            <div class="contact-channel">
+              <span>📱 TikTok профил</span>
+              <a href="https://www.tiktok.com/@transsliven" target="_blank">@transsliven →</a>
+            </div>
+
+            <div class="contact-channel">
+              <span>🚛 TruckersMP</span>
+              <a href="https://truckersmp.com/vtc/94035" target="_blank">TransSliven VTC →</a>
+            </div>
+          </div>
+
+          <form class="contact-form" onsubmit="sendToDiscord(event)">
+            <div class="form-group">
+              <label data-bg="Твоето име / Nickname в играта" data-en="Your Name / In-Game Nickname">Твоето име / Nickname в играта</label>
+              <input type="text" id="senderName" required placeholder="Напр. Ivan_BG" />
+            </div>
+
+            <div class="form-group">
+              <label data-bg="Твоят Discord таг" data-en="Your Discord Username">Твоят Discord таг</label>
+              <input type="text" id="senderDiscord" required placeholder="Напр. ivan123" />
+            </div>
+
+            <div class="form-group">
+              <label data-bg="Тема на съобщението" data-en="Subject">Тема на съобщението</label>
+              <select id="senderTopic">
+                <option value="Записване за изпит по кормуване">Записване за изпит по кормуване</option>
+                <option value="Въпрос относно компанията">Въпрос относно компанията</option>
+                <option value="Партньорство / Конвой">Партньорство / Конвой</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label data-bg="Съобщение" data-en="Message">Съобщение</label>
+              <textarea id="senderMsg" rows="3" required placeholder="Напиши кога си свободен за изпита или задай въпрос..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-bg="📩 Копирай и отвори Discord за изпращане" data-en="📩 Copy & Open Discord to Send">
+              📩 Копирай и отвори Discord за изпращане
+            </button>
+
+            <div class="form-status" id="formStatus">
+              ✅ Съобщението ти е копирано! Сега се отваря нашият Discord — просто го постави с Ctrl + V в канала.
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== СТРАНИЦА 2: RULES ==================== -->
+  <main id="page-rules" class="page-view">
+    <div class="rules-header">
+      <div class="badge">TRANSSLIVEN VTC • OFFICIAL HANDBOOK</div>
+      <h1 data-bg="Правилник на компанията (Rules)" data-en="Company Rules & Regulations">Правилник на компанията (Rules)</h1>
+      <p class="tagline" style="margin-bottom: 0;" data-bg="Всички шофьори и кандидати на TransSliven са длъжни да спазват следните правила." data-en="All drivers and applicants of TransSliven are required to follow these rules.">
+        Всички шофьори и кандидати на TransSliven са длъжни да спазват следните правила.
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="rule-item">
+        <h3 data-bg="1. Общи правила в TruckersMP" data-en="1. General TruckersMP Rules">1. Общи правила в TruckersMP</h3>
+        <ul>
+          <li data-bg="Стриктно спазване на официалните правила на TruckersMP по всяко време." data-en="Strict compliance with official TruckersMP rules at all times.">Стриктно спазване на официалните правила на TruckersMP по всяко време.</li>
+          <li data-bg="Забранено е умишленото блъскане, засичане, блокиране на пътища или агресивно шофиране." data-en="Intentional ramming, cutting off, road blocking, or reckless driving is strictly prohibited.">Забранено е умишленото блъскане, засичане, блокиране на пътища или агресивно шофиране.</li>
+          <li data-bg="Без обиди, провокации и токсично поведение в игралния чат или CB радиото." data-en="No insults, provocations, or toxic behavior in in-game chat or CB radio.">Без обиди, провокации и токсично поведение в игралния чат или CB радиото.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item">
+        <h3 data-bg="2. Правила по време на конвой" data-en="2. Convoy Rules">2. Правила по време на конвой</h3>
+        <ul>
+          <li data-bg="Поддържайте безопасна дистанция от 60 до 100 метра от камиона пред вас." data-en="Maintain a safe following distance of 60 to 100 meters from the truck ahead.">Поддържайте безопасна дистанция от 60 до 100 метра от камиона пред вас.</li>
+          <li data-bg="Изпреварването по време на фирмен конвой е забранено без изрично разрешение от водача на колоната." data-en="Overtaking during a company convoy is forbidden without explicit permission from the convoy leader.">Изпреварването по време на фирмен конвой е забранено без изрично разрешение от водача на колоната.</li>
+          <li data-bg="Използвайте фирмените цветове на TransSliven и официалния VTC таг при групови събития." data-en="Use TransSliven company colors and the official VTC tag during group events.">Използвайте фирмените цветове на TransSliven и официалния VTC таг при групови събития.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item">
+        <h3 data-bg="3. Поведение в Discord и екипа" data-en="3. Discord & Team Conduct">3. Поведение в Discord и екипа</h3>
+        <ul>
+          <li data-bg="Уважение към всички колеги и ръководството на компанията." data-en="Respect all fellow drivers and company management.">Уважение към всички колеги и ръководството на компанията.</li>
+          <li data-bg="Забранен е спамът, рекламата на други сървъри или неподходящо съдържание." data-en="Spamming, advertising other servers, or posting inappropriate content is forbidden.">Забранен е спамът, рекламата на други сървъри или неподходящо съдържание.</li>
+          <li data-bg="При отсъствие за по-дълъг период уведомете ръководството в Discord." data-en="Notify management on Discord if you will be inactive for an extended period.">При отсъствие за по-дълъг период уведомете ръководството в Discord.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item">
+        <h3 data-bg="4. Изисквания за изпита по кормуване" data-en="4. Driving Exam Requirements">4. Изисквания за изпита по кормуване</h3>
+        <ul>
+          <li data-bg="Възраст: минимум 14+ години и сериозно отношение към симулацията." data-en="Age: minimum 14+ years old and a serious attitude toward simulation.">Възраст: минимум 14+ години и сериозно отношение към симулацията.</li>
+          <li data-bg="Чиста история без активни сериозни нарушения в TruckersMP." data-en="Clean record without active severe bans on TruckersMP.">Чиста история без активни сериозни нарушения в TruckersMP.</li>
+          <li data-bg="Успешно преминаване на практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — не се изисква микрофон." data-en="Successfully passing the practical driving exam (trailer control, safe distance, traffic lights, and parking) — no microphone required.">Успешно преминаване на практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — не се изисква микрофон.</li>
+        </ul>
+      </div>
+
+      <div style="text-align: center; margin-top: 34px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="switchPage('home')" data-bg="← Обратно към Home" data-en="← Back to Home">
+          ← Обратно към Home
+        </button>
+        <a href="https://truckersmp.com/vtc/94035" target="_blank" class="btn btn-outline" data-bg="🚛 Кандидатствай в TruckersMP" data-en="🚛 Apply on TruckersMP">
+          🚛 Кандидатствай в TruckersMP
+        </a>
+        <a href="https://discord.gg/K4wudbD4yv" target="_blank" class="btn btn-discord" data-bg="💬 Влез в Discord" data-en="💬 Join Discord">
+          💬 Влез в Discord
+        </a>
+      </div>
+    </div>
+  </main>
 
   <footer>
-    &copy; 2026 TransSliven VTC • Euro Truck Simulator 2
+    <div class="footer-links">
+      <a href="https://truckersmp.com/vtc/94035" target="_blank">TruckersMP VTC</a>
+      <a href="https://discord.gg/K4wudbD4yv" target="_blank">Discord</a>
+      <a href="https://www.tiktok.com/@transsliven" target="_blank">TikTok (@transsliven)</a>
+    </div>
+    <p>© 2026 TransSliven VTC • Euro Truck Simulator 2</p>
   </footer>
+
+  <script>
+    let currentLang = 'bg';
+
+    function switchPage(page) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+      document.getElementById('page-' + page).classList.add('active');
+      document.getElementById('tab-' + page).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToContact() {
+      switchPage('home');
+      setTimeout(() => {
+        document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'bg' ? 'en' : 'bg';
+      document.getElementById('langBtn').textContent = currentLang === 'bg' ? 'EN' : 'BG';
+      document.querySelectorAll('[data-bg]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + currentLang);
+      });
+    }
+
+    function sendToDiscord(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const discord = document.getElementById('senderDiscord').value.trim();
+      const topic = document.getElementById('senderTopic').value;
+      const msg = document.getElementById('senderMsg').value.trim();
+
+      const formatted = `🚛 Запитване от сайта TransSliven VTC\n👤 Име: ${name}\n💬 Discord: ${discord}\n📌 Тема: ${topic}\n📝 Съобщение: ${msg}`;
+
+      navigator.clipboard.writeText(formatted);
+      document.getElementById('formStatus').style.display = 'block';
+
+      setTimeout(() => {
+        window.open('https://discord.gg/K4wudbD4yv', '_blank');
+      }, 800);
+    }
+  </script>
+
 </body>
 </html>
