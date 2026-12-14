@@ -1,65 +1,359 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8">
-  <title>TransSliven VTC | Кандидатура</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransSliven VTC | Кандидатстване и Тест</title>
   <style>
-    body { font-family: sans-serif; background: #0b0f17; color: #f3f6fc; margin: 0; padding: 20px; }
-    nav { display: flex; gap: 15px; margin-bottom: 30px; }
-    button { padding: 10px 20px; cursor: pointer; background: #172033; border: 1px solid #26334d; color: #fff; border-radius: 6px; }
-    button.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+    :root {
+      --bg-main: #0b0f17;
+      --bg-surface: #121826;
+      --bg-card: #172033;
+      --text-main: #f3f6fc;
+      --text-muted: #9fb0cc;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #26334d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--accent);
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 36px 20px; }
     .page { display: none; }
     .page.active { display: block; }
-    form { background: #172033; padding: 20px; border-radius: 8px; max-width: 500px; display: flex; flex-direction: column; gap: 15px; }
-    input, textarea { padding: 10px; border-radius: 4px; border: 1px solid #26334d; background: #121826; color: #fff; }
-    button[type="submit"] { background: #f59e0b; border: none; font-weight: bold; }
+
+    h2 { margin-bottom: 20px; color: var(--accent); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .field { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.92rem; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .questions-list { display: flex; flex-direction: column; gap: 24px; }
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .question-card p { font-weight: 600; margin-bottom: 12px; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .option-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: normal; }
+    .option-label input { width: auto; margin-top: 4px; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #111827;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover { background: var(--accent-hover); }
+
+    .status {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.95rem;
+    }
+
+    .status.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #bbf7d0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="nav">
+      <div class="brand">TRANSSLIVEN VTC</div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-page="home">Начало</button>
+        <button class="nav-btn" data-page="rules">Правила</button>
+        <button class="nav-btn active" data-page="apply">Кандидатстване</button>
+      </div>
+    </div>
+  </header>
 
-  <nav>
-    <button class="nav-btn active" data-target="home">Начало</button>
-    <button class="nav-btn" data-target="apply">Кандидатстване</button>
-  </nav>
+  <main class="container">
+    <section id="page-home" class="page">
+      <h2>Добре дошли в TransSliven VTC</h2>
+      <p>Организираме конвои и спазваме правилата. Избери „Кандидатстване“, за да започнеш.</p>
+    </section>
 
-  <div id="home" class="page active">
-    <h1>Добре дошли в TransSliven VTC</h1>
-    <p>Избери "Кандидатстване" от менюто, за да попълниш формуляра.</p>
-  </div>
+    <section id="page-rules" class="page">
+      <h2>Правила на компанията</h2>
+      <p>Изискваме спазване на дистанция, етикет и правилата на TruckersMP.</p>
+    </section>
 
-  <div id="apply" class="page">
-    <h2>Форма за кандидатстване</h2>
-    <form id="appForm">
-      <label>Име / Никнейм в играта:
-        <input type="text" id="ign" required>
-      </label>
-      <label>Discord таг:
-        <input type="text" id="discord" required>
-      </label>
-      <label>Опит с TruckersMP:
-        <textarea id="exp" rows="4" required></textarea>
-      </label>
-      <button type="submit">Изпрати</button>
-    </form>
-    <p id="msg" style="margin-top: 15px;"></p>
-  </div>
+    <section id="page-apply" class="page active">
+      <h2>Форма за кандидатстване и изпит</h2>
+      <form id="appForm">
+        
+        <div class="card">
+          <h3>Стъпка 1: Данни за шофьора</h3>
+          
+          <div class="field">
+            <label for="ign">Име / Прякор в играта *</label>
+            <input type="text" id="ign" required placeholder="Напр. Ivan_BG" />
+          </div>
+
+          <div class="field">
+            <label for="age">Възраст *</label>
+            <input type="number" id="age" required min="12" max="99" />
+          </div>
+
+          <div class="field">
+            <label for="discord">Discord потребителско име (таг) *</label>
+            <input type="text" id="discord" required placeholder="Напр. ivan123" />
+          </div>
+
+          <div class="field">
+            <label for="tmp">TruckersMP профил / ID *</label>
+            <input type="text" id="tmp" required placeholder="Напр. 1234567" />
+          </div>
+
+          <div class="field">
+            <label for="truck">Предпочитана марка камион *</label>
+            <input type="text" id="truck" required placeholder="Напр. Scania / Volvo" />
+          </div>
+
+          <div class="field">
+            <label for="trailer">Предпочитан тип ремарке *</label>
+            <input type="text" id="trailer" required placeholder="Напр. Хладилно / Бордово" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Стъпка 2: Теоретичен тест (12 въпроса)</h3>
+          
+          <div class="questions-list">
+
+            <div class="question-card">
+              <p>1. С каква скорост се кара камион в градски условия, ако няма друг знак?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q1" value="50 км/ч" required> а) 50 км/ч</label>
+                <label class="option-label"><input type="radio" name="q1" value="80 км/ч"> б) 80 км/ч</label>
+                <label class="option-label"><input type="radio" name="q1" value="100 км/ч"> в) 100 км/ч</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>2. С каква скорост се кара тежък камион / състав извън града по обикновен път?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q2" value="70 км/ч" required> а) 70 км/ч</label>
+                <label class="option-label"><input type="radio" name="q2" value="90 км/ч"> б) 90 км/ч</label>
+                <label class="option-label"><input type="radio" name="q2" value="110 км/ч"> в) 110 км/ч</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>3. С каква скорост се кара камион над 3,5 m / състав по магистрала?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="60 км/ч" required> а) 60 км/ч</label>
+                <label class="option-label"><input type="radio" name="q3" value="80 км/ч"> б) 80 км/ч</label>
+                <label class="option-label"><input type="radio" name="q3" value="90 км/ч"> в) 90 км/ч</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>4. Накъде се върти воланът при движение на заден ход с ремарке?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q4" value="Обратно на посоката на ремаркето" required> Наобратно на посоката, в която искаме да завие ремаркето</label>
+                <label class="option-label"><input type="radio" name="q4" value="По посока на ремаркето"> В същата посока</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>5. При кръстовище без знаци, ако две коли дойдат едновременно, кой е с предимство?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="Идващият от дясно" required> Този, който идва от дясно</label>
+                <label class="option-label"><input type="radio" name="q5" value="Движещият се направо"> Този, който се движи направо</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>6. Кога е разрешено изпреварването на магистрала с товарен автомобил?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q6" value="Когато е безопасно" required> Само когато е безопасно и не се пречи</label>
+                <label class="option-label"><input type="radio" name="q6" value="Никога"> Никога</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>7. Коя е най-важната част от проверката на камиона преди тръгване?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q7" value="Спирачки, светлини и гуми" required> Спирачната система, светлините и налягането в гумите</label>
+                <label class="option-label"><input type="radio" name="q7" value="Интериор"> Настройката на радиото</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>8. Какво се прави при навлизане в кръгово кръстовище?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q8" value="Пропускат се движещите се" required> Пропускат се автомобилите в кръга</label>
+                <label class="option-label"><input type="radio" name="q8" value="Влизане с предимство"> Влиза се директно с предимство</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>9. Каква е правилната дистанция при движение в конвой зад друг камион?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q9" value="60-80 метра" required> Поне 60-80 метра за безопасно спиране</label>
+                <label class="option-label"><input type="radio" name="q9" value="Плътно отзад"> Плътно зад бронята</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>10. При спускане с голям наклон, каква предавка се използва?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q10" value="По-ниска с ретардер/моторна" required> По-ниска предавка за моторна спирачка / ретардер</label>
+                <label class="option-label"><input type="radio" name="q10" value="Изключване от скорост"> Изключване от скорост</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>11. Какво се прави при авария на камиона по време на конвой?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q11" value="Отбива се безопасно" required> Отбива се безопасно и се уведомява екипът</label>
+                <label class="option-label"><input type="radio" name="q11" value="Продължава се"> Продължава се на всяка цена</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <p>12. Потвърждаваш ли, че практическият изпитпо кормуване в TruckersMP с МАНДАТОРЕН гласов разговор е задължителен?</p>
+              <div class="options">
+                <label class="option-label"><input type="radio" name="q12" value="Да, съгласен съм" required> Да, съгласен съм</label>
+                <label class="option-label"><input type="radio" name="q12" value="Не"> Не</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Изпрати кандидатурата</button>
+        <div id="formStatus" class="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    TransSliven VTC • Всички права запазени
+  </footer>
 
   <script>
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.target).classList.add('active');
+    // Навигация
+    const navButtons = document.querySelectorAll("[data-page]");
+    const pages = document.querySelectorAll(".page");
+
+    function showPage(pageName) {
+      pages.forEach((p) => p.classList.remove("active"));
+      const targetPage = document.getElementById("page-" + pageName);
+      if (targetPage) targetPage.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
       });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
     });
 
-    document.getElementById('appForm').addEventListener('submit', (e) => {
+    // Обработка на формата без уебхук
+    const contactForm = document.getElementById("appForm");
+    const statusBox = document.getElementById("formStatus");
+
+    function setStatus(type, message) {
+      statusBox.className = "status " + type;
+      statusBox.textContent = message;
+      statusBox.style.display = "block";
+    }
+
+    contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      document.getElementById('msg').textContent = "Кандидатурата е записана успешно!";
-      e.target.reset();
+      setStatus("ok", "Кандидатурата е получена! Ще се свържем с вас скоро.");
+      contactForm.reset();
     });
   </script>
-
 </body>
 </html>
