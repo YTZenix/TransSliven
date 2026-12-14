@@ -81,7 +81,7 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    h2 { margin-bottom: 20px; color: var(--accent5px; }
+    h2 { margin-bottom: 20px; color: var(--accent); }
 
     .card {
       background: var(--bg-card);
@@ -90,6 +90,24 @@
       padding: 24px;
       margin-bottom: 24px;
     }
+
+    .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-accent { background: var(--accent); color: #111827; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--bg-surface); color: var(--text-main); }
+    .btn-secondary:hover { background: var(--border); }
 
     .field { margin-bottom: 20px; }
     label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.92rem; }
@@ -118,20 +136,6 @@
     .option-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: normal; }
     .option-label input { width: auto; margin-top: 4px; }
 
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--accent);
-      color: #111827;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    .btn:hover { background: var(--accent-hover); }
-
     .status {
       margin-top: 16px;
       padding: 14px;
@@ -157,10 +161,10 @@
     <div class="nav">
       <div class="brand">TRANSSLIVEN VTC</div>
       <div class="nav-links">
-        <button class="nav-btn active" data-page="home">Home</button>
-        <button class="nav-btn" data-page="rules">Rules</button>
-        <button class="nav-btn" data-page="apply">Кандидатстване</button>
-        <button class="nav-btn" data-page="contact">Контакт</button>
+        <button class="nav-btn active" data-page="home" data-i18n="nav_home">Home</button>
+        <button class="nav-btn" data-page="rules" data-i18n="nav_rules">Rules</button>
+        <button class="nav-btn" data-page="apply" data-i18n="nav_apply">Кандидатстване</button>
+        <button class="nav-btn" data-page="contact" data-i18n="nav_contact">Контакт</button>
 
         <div class="lang-toggle">
           <button class="lang-btn active" onclick="setLang('bg')">BG</button>
@@ -174,57 +178,62 @@
     <!-- НАЧАЛО -->
     <section id="page-home" class="page active">
       <div class="card">
-        <h2>Добре дошли в TransSliven VTC</h2>
-        <p>Ние сме виртуална транспортна компания за водачи с интерес към реалистичното шофиране и общите събития.</p>
-        <p style="margin-top: 12px;">Избери „Кандидатстване“, за да преминеш към въпросника за прием.</p>
+        <h1 data-i18n="home_title">Добре дошли в TransSliven VTC</h1>
+        <p style="margin-top: 10px; color: var(--text-muted)" data-i18n="home_subtitle">Виртуална транспортна компания за водачи с интерес към реалистичното шофиране.</p>
+        
+        <div class="actions">
+          <button class="btn btn-accent" onclick="showPage('apply')" data-i18n="btn_apply">Кандидатстване</button>
+          <a href="#" class="btn btn-secondary" data-i18n="btn_discord">Влизане в Discord</a>
+        </div>
       </div>
     </section>
 
     <!-- ПРАВИЛА -->
     <section id="page-rules" class="page">
-      <h2>Правила на TransSliven VTC</h2>
+      <h2 data-i18n="rules_title">Правила на TransSliven VTC</h2>
       <div class="card">
-        <p>1. Изискваме коректно отношение, спазване на дистанция по време на общите карания и ясна комуникация.</p>
-        <p style="margin-top: 12px;">2. Всеки член е длъжен да познава правилника и да спазва инструкциите на организаторите.</p>
+        <p data-i18n="rule_1">1. Изискваме коректно отношение към останалите шофьори и спазване на правилата в движението.</p>
+        <p style="margin-top: 10px;" data-i18n="rule_2">2. Задължително спазване на дистанция по време на общите карания и инструкциите на организаторите.</p>
+        <p style="margin-top: 10px;" data-i18n="rule_3">3. Активност в Discord и посещаване на конвоите са силно препоръчителни.</p>
       </div>
     </section>
 
     <!-- КАНДИДАТСТВАНЕ -->
     <section id="page-apply" class="page">
-      <h2>Форма за кандидатстване</h2>
+      <h2 data-i18n="apply_title">Форма за кандидатстване</h2>
       <form id="appForm">
         
         <div class="card">
-          <h3>Данни за водача</h3>
+          <h3 data-i18n="form_driver_data">Данни за водача</h3>
           
           <div class="field">
-            <label for="ign">Име / Прякор в играта *</label>
+            <label for="ign" data-i18n="label_ign">Име / Прякор в играта *</label>
             <input type="text" id="ign" required placeholder="Напр. Ivan" />
           </div>
 
           <div class="field">
-            <label for="age">Възраст *</label>
+            <label for="age" data-i18n="label_age">Възраст *</label>
             <input type="number" id="age" required min="12" max="99" />
           </div>
 
           <div class="field">
-            <label for="discord">Discord потребителско име *</label>
+            <label for="discord" data-i18n="label_discord">Discord потребителско име *</label>
             <input type="text" id="discord" required placeholder="Напр. ivan123" />
           </div>
 
           <div class="field">
-            <label for="tmp">TruckersMP ID *</label>
+            <label for="tmp" data-i18n="label_tmp">TruckersMP ID *</label>
             <input type="text" id="tmp" required placeholder="Напр. 1234567" />
           </div>
 
           <div class="field">
-            <label for="truck">Любима марка камион *</label>
+            <label for="truck" data-i18n="label_truck">Любима марка камион *</label>
             <input type="text" id="truck" required placeholder="Напр. Scania / Volvo" />
           </div>
         </div>
 
         <div class="card">
-          <h3>Теоретичен тест</h3>
+          <h3 data-i18n="form_test_title">Теоретичен тест</h3>
           
           <div class="questions-list">
             <div class="question-card">
@@ -329,7 +338,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn">Изпрати кандидатурата</button>
+        <button type="submit" class="btn btn-accent" data-i18n="btn_submit">Изпрати кандидатурата</button>
         <div id="formStatus" class="status"></div>
       </form>
     </section>
@@ -337,9 +346,9 @@
     <!-- КОНТАКТ -->
     <section id="page-contact" class="page">
       <div class="card">
-        <h2>Информация за контакт</h2>
-        <p>Ако срещнете проблем или имате въпроси, свържете се с нас чрез официалния Discord сървър или имейл:</p>
-        <p style="margin-top: 15px; font-weight: bold; color: var(--accent);">твоят.имейл@example.com</p>
+        <h2 data-i18n="contact_title">Контакт с нас</h2>
+        <p data-i18n="contact_text">Ако срещнете проблем или имате въпроси, свържете се с ръководството чрез имейл:</p>
+        <p style="margin-top: 15px; font-weight: bold; color: var(--accent);">zivko.krasenov.totev@gmail.com</p>
       </div>
     </section>
   </main>
@@ -349,6 +358,59 @@
   </footer>
 
   <script>
+    const translations = {
+      bg: {
+        nav_home: "Home",
+        nav_rules: "Rules",
+        nav_apply: "Кандидатстване",
+        nav_contact: "Контакт",
+        home_title: "Добре дошли в TransSliven VTC",
+        home_subtitle: "Виртуална транспортна компания за водачи с интерес към реалистичното шофиране.",
+        btn_apply: "Кандидатстване",
+        btn_discord: "Влизане в Discord",
+        rules_title: "Правила на TransSliven VTC",
+        rule_1: "1. Изискваме коректно отношение към останалите шофьори и спазване на правилата в движението.",
+        rule_2: "2. Задължително спазване на дистанция по време на общите карания и инструкциите на организаторите.",
+        rule_3: "3. Активност в Discord и посещаване на конвоите са силно препоръчителни.",
+        apply_title: "Форма за кандидатстване",
+        form_driver_data: "Данни за водача",
+        label_ign: "Име / Прякор в играта *",
+        label_age: "Възраст *",
+        label_discord: "Discord потребителско име *",
+        label_tmp: "TruckersMP ID *",
+        label_truck: "Любима марка камион *",
+        form_test_title: "Теоретичен тест",
+        btn_submit: "Изпрати кандидатурата",
+        contact_title: "Контакт с нас",
+        contact_text: "Ако срещнете проблем или имате въпроси, свържете се с ръководството чрез имейл:"
+      },
+      en: {
+        nav_home: "Home",
+        nav_rules: "Rules",
+        nav_apply: "Apply",
+        nav_contact: "Contact",
+        home_title: "Welcome to TransSliven VTC",
+        home_subtitle: "Virtual trucking company for drivers interested in realistic driving.",
+        btn_apply: "Apply",
+        btn_discord: "Join Discord",
+        rules_title: "TransSliven VTC Rules",
+        rule_1: "1. We require respectful behavior towards other drivers and adherence to traffic rules.",
+        rule_2: "2. Mandatory distance keeping during convoys and following organizers' instructions.",
+        rule_3: "3. Activity in Discord and attending convoys are highly recommended.",
+        apply_title: "Application Form",
+        form_driver_data: "Driver Details",
+        label_ign: "In-game Name / Nickname *",
+        label_age: "Age *",
+        label_discord: "Discord Username *",
+        label_tmp: "TruckersMP ID *",
+        label_truck: "Favorite Truck Brand *",
+        form_test_title: "Theoretical Test",
+        btn_submit: "Submit Application",
+        contact_title: "Contact Us",
+        contact_text: "If you encounter problems or have questions, contact management via email:"
+      }
+    };
+
     const navButtons = document.querySelectorAll("[data-page]");
     const pages = document.querySelectorAll(".page");
 
@@ -371,17 +433,27 @@
     const contactForm = document.getElementById("appForm");
     const statusBox = document.getElementById("formStatus");
 
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      statusBox.className = "status ok";
-      statusBox.textContent = "Кандидатурата е записана успешно!";
-      statusBox.style.display = "block";
-      contactForm.reset();
-    });
+    if (contactForm) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        statusBox.className = "status ok";
+        statusBox.textContent = "Кандидатурата е записана успешно!";
+        statusBox.style.display = "block";
+        contactForm.reset();
+      });
+    }
 
     function setLang(lang) {
       document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+      const activeBtn = Array.from(document.querySelectorAll('.lang-btn')).find(b => b.textContent === lang.toUpperCase());
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          element.textContent = translations[lang][key];
+        }
+      });
     }
   </script>
 </body>
