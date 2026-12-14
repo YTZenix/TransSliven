@@ -188,6 +188,7 @@
     }
 
     .status.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #bbf7d0; }
+    .status.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fecaca; }
 
     .contact-email {
       margin-top: 12px;
@@ -199,7 +200,7 @@
 </head>
 <body>
   <div class="xmas-banner">🎄 ВЕСЕЛИ ПРАЗНИЦИ С TRANSSLIVEN VTC! УСПЕШНИ КУРСОВЕ ПРЕЗ ЗИМАТА! 🎄</div>
-  
+
   <header>
     <div class="nav">
       <div class="brand">TRANSSLIVEN VTC</div>
@@ -276,7 +277,7 @@
       <form id="appForm">
         <div class="card">
           <h3 data-i18n="form_driver_data">Данни за водача</h3>
-          
+
           <div class="field">
             <label for="ign" data-i18n="label_ign">Име / Прякор в играта *</label>
             <input type="text" id="ign" required placeholder="Напр. Ivan" />
@@ -305,7 +306,7 @@
 
         <div class="card">
           <h3 data-i18n="form_test_title">Теоретичен тест</h3>
-          
+
           <div class="questions-list">
             <div class="question-card">
               <p data-i18n="q1_text">1. С каква скорост се кара камион в градски условия, ако няма друг знак?</p>
@@ -409,7 +410,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-accent" data-i18n="btn_submit">Изпрати кандидатурата</button>
+        <button type="submit" id="submitBtn" class="btn btn-accent" data-i18n="btn_submit">Изпрати кандидатурата</button>
         <div id="formStatus" class="status"></div>
       </form>
     </section>
@@ -425,6 +426,9 @@
   </main>
 
   <script>
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1582040521256206467/3DXRMVPzqKjze6OoGmrPJ9-wzVF9Ctyyp6IpoLu-QUMYBluINXa_DkkwQpEz0oRClfsR";
+    const CONTACT_EMAIL = "jivkokrasenovtotev@gmail.com";
+
     const translations = {
       bg: {
         nav_home: "Home",
@@ -587,16 +591,71 @@
       btn.addEventListener("click", () => showPage(btn.dataset.page));
     });
 
-    const contactForm = document.getElementById("appForm");
+    const appForm = document.getElementById("appForm");
     const statusBox = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
 
-    if (contactForm) {
-      contactForm.addEventListener("submit", (e) => {
+    if (appForm) {
+      appForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+
+        const ign = document.getElementById("ign").value.trim();
+        const age = document.getElementById("age").value.trim();
+        const discord = document.getElementById("discord").value.trim();
+        const tmp = document.getElementById("tmp").value.trim();
+        const truck = document.getElementById("truck").value.trim();
+
+        const answers = [];
+        for (let i = 1; i <= 12; i++) {
+          const selected = document.querySelector(`input[name="q${i}"]:checked`);
+          answers.push(`**Въпрос ${i}:** ${selected ? selected.value : "Няма отговор"}`);
+        }
+
+        const payload = {
+          username: "TransSliven VTC Bot",
+          embeds: [
+            {
+              title: "🚚 Нова кандидатура за TransSliven VTC",
+              color: 16096779,
+              fields: [
+                { name: "Име / Прякор в играта", value: ign || "-", inline: true },
+                { name: "Възраст", value: age || "-", inline: true },
+                { name: "Discord", value: discord || "-", inline: true },
+                { name: "TruckersMP ID", value: tmp || "-", inline: true },
+                { name: "Любима марка камион", value: truck || "-", inline: true },
+                { name: "Имейл за контакт", value: CONTACT_EMAIL, inline: true },
+                { name: "📝 Отговори от теоретичния тест", value: answers.join("\n"), inline: false }
+              ],
+              timestamp: new Date().toISOString()
+            }
+          ]
+        };
+
+        submitBtn.disabled = true;
         statusBox.className = "status ok";
-        statusBox.textContent = "Кандидатурата е записана успешно!";
+        statusBox.textContent = "Изпращане на кандидатурата...";
         statusBox.style.display = "block";
-        contactForm.reset();
+
+        try {
+          const res = await fetch(DISCORD_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          statusBox.className = "status ok";
+          statusBox.textContent = "Кандидатурата е изпратена успешно в Discord!";
+          appForm.reset();
+        } catch (err) {
+          statusBox.className = "status err";
+          statusBox.textContent = "Възникна грешка при изпращането към Discord. Провери връзката или уебхука.";
+        } finally {
+          submitBtn.disabled = false;
+        }
       });
     }
 
