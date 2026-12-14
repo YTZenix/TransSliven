@@ -432,6 +432,21 @@
       border-color: rgba(250, 204, 21, 0.45);
     }
 
+    .btn-danger-sm {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-sm:hover {
+      background: rgba(239, 68, 68, 0.28);
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -545,6 +560,7 @@
     input[type="email"],
     input[type="password"],
     input[type="date"],
+    input[type="number"],
     select,
     textarea {
       width: 100%;
@@ -614,7 +630,7 @@
 
     .filters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
       align-items: end;
       background: var(--panel-2);
@@ -622,6 +638,14 @@
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 20px;
+    }
+
+    .owner-only-filter {
+      display: none;
+    }
+
+    .owner-only-filter.visible {
+      display: block;
     }
 
     .history-item {
@@ -633,6 +657,12 @@
       margin-bottom: 12px;
       font-size: 0.92rem;
       color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -649,6 +679,25 @@
     .history-meta {
       font-size: 0.82rem;
       color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(11, 15, 23, 0.55);
+    }
+
+    .review-tag.checked {
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.4);
     }
 
     .review-controls {
@@ -664,6 +713,19 @@
       padding: 7px 10px;
       font-size: 0.85rem;
       font-weight: 700;
+    }
+
+    .owner-note-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .owner-note-box input {
+      flex: 1 1 240px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
     }
 
     .status-pill {
@@ -972,6 +1034,21 @@
           <div>
             <label class="field-label" for="filterDate" id="labelFilterDate"></label>
             <input type="date" id="filterDate" onchange="renderMyApplications()" />
+          </div>
+
+          <div class="owner-only-filter" id="ownerMinScoreWrap">
+            <label class="field-label" for="filterMinScore" id="labelFilterMinScore"></label>
+            <input type="number" id="filterMinScore" min="0" max="16" value="0" oninput="renderMyApplications()" />
+          </div>
+
+          <div class="owner-only-filter" id="ownerSortWrap">
+            <label class="field-label" for="filterSort" id="labelFilterSort"></label>
+            <select id="filterSort" onchange="renderMyApplications()">
+              <option value="newest" id="optSortNewest"></option>
+              <option value="oldest" id="optSortOldest"></option>
+              <option value="scoreDesc" id="optSortScoreDesc"></option>
+              <option value="scoreAsc" id="optSortScoreAsc"></option>
+            </select>
           </div>
         </div>
 
@@ -1615,6 +1692,17 @@
         optStatusPending: "Чакаща",
         optStatusRejected: "Отказана",
         labelFilterDate: "Дата",
+        labelFilterMinScore: "Мин. верни точки",
+        labelFilterSort: "Подредба",
+        optSortNewest: "Най-нови първо",
+        optSortOldest: "Най-стари първо",
+        optSortScoreDesc: "Най-висок резултат",
+        optSortScoreAsc: "Най-нисък резултат",
+        ownerNotePlaceholder: "Бележка към оценката...",
+        saveNoteBtn: "Запази бележка",
+        deleteAppBtn: "Изтрий",
+        checkedTag: "Ръчно прегледана",
+        uncheckedTag: "Чака преглед",
         statusApproved: "Одобрена",
         statusPending: "Чакаща",
         statusRejected: "Отказана",
@@ -1738,6 +1826,17 @@
         optStatusPending: "Pending",
         optStatusRejected: "Rejected",
         labelFilterDate: "Date",
+        labelFilterMinScore: "Min. score",
+        labelFilterSort: "Sort by",
+        optSortNewest: "Newest first",
+        optSortOldest: "Oldest first",
+        optSortScoreDesc: "Highest score",
+        optSortScoreAsc: "Lowest score",
+        ownerNotePlaceholder: "Review note...",
+        saveNoteBtn: "Save Note",
+        deleteAppBtn: "Delete",
+        checkedTag: "Reviewed",
+        uncheckedTag: "Awaiting review",
         statusApproved: "Approved",
         statusPending: "Pending",
         statusRejected: "Rejected",
@@ -1810,13 +1909,13 @@
         const parsed = raw ? JSON.parse(raw) : [];
         if (!Array.isArray(parsed)) return [];
         return parsed.map((item, idx) => {
-          const normalizedStatus = item.manualReview
-            ? (item.status || "pending")
-            : "pending";
+          const reviewed = Boolean(item.manualReview);
           return {
             ...item,
             id: item.id || `${item.date || "app"}-${idx}`,
-            status: normalizedStatus,
+            status: reviewed ? (item.status || "pending") : "pending",
+            manualReview: reviewed,
+            reviewNote: typeof item.reviewNote === "string" ? item.reviewNote : "",
             isoDate: item.isoDate || toIsoDate(item.timestamp || item.date || Date.now())
           };
         });
@@ -1850,6 +1949,26 @@
       renderMyApplications();
     }
 
+    function saveApplicationNote(appId, noteText) {
+      if (!canReviewApplications()) return;
+      const all = loadAppHistory();
+      const updated = all.map((entry) =>
+        entry.id === appId
+          ? { ...entry, reviewNote: noteText.trim(), manualReview: true }
+          : entry
+      );
+      saveAppHistory(updated);
+      renderMyApplications();
+    }
+
+    function deleteApplicationEntry(appId) {
+      if (!canReviewApplications()) return;
+      const all = loadAppHistory();
+      const updated = all.filter((entry) => entry.id !== appId);
+      saveAppHistory(updated);
+      renderMyApplications();
+    }
+
     function renderMyApplications() {
       const listEl = document.getElementById("myAppsList");
       if (!listEl) return;
@@ -1857,6 +1976,9 @@
       const sess = loadSession();
       const all = loadAppHistory();
       const canReview = canReviewApplications();
+
+      document.getElementById("ownerMinScoreWrap")?.classList.toggle("visible", canReview);
+      document.getElementById("ownerSortWrap")?.classList.toggle("visible", canReview);
 
       const baseList = canReview
         ? all
@@ -1867,16 +1989,30 @@
       const nickFilter = (document.getElementById("filterNick")?.value || "").trim().toLowerCase();
       const statusFilter = document.getElementById("filterStatus")?.value || "all";
       const dateFilter = document.getElementById("filterDate")?.value || "";
+      const minScore = canReview ? Math.max(0, Number(document.getElementById("filterMinScore")?.value || 0)) : 0;
+      const sortMode = canReview ? (document.getElementById("filterSort")?.value || "newest") : "newest";
 
       const filtered = baseList.filter((entry) => {
         const nickMatch = !nickFilter || String(entry.nick || "").toLowerCase().includes(nickFilter);
         const statusMatch = statusFilter === "all" || entry.status === statusFilter;
         const dateMatch = !dateFilter || entry.isoDate === dateFilter;
-        return nickMatch && statusMatch && dateMatch;
+        const scoreMatch = Number(entry.score || 0) >= minScore;
+        return nickMatch && statusMatch && dateMatch && scoreMatch;
       });
 
+      const ordered = filtered.slice();
+      if (sortMode === "oldest") {
+        // Keep chronological insertion order
+      } else if (sortMode === "scoreDesc") {
+        ordered.sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+      } else if (sortMode === "scoreAsc") {
+        ordered.sort((a, b) => Number(a.score || 0) - Number(b.score || 0));
+      } else {
+        ordered.reverse();
+      }
+
       listEl.innerHTML = "";
-      if (filtered.length === 0) {
+      if (ordered.length === 0) {
         const p = document.createElement("p");
         p.style.margin = "0";
         p.textContent = I18N[currentLang].myAppsEmpty;
@@ -1886,9 +2022,12 @@
 
       const t = I18N[currentLang];
 
-      filtered.slice().reverse().forEach((entry) => {
+      ordered.forEach((entry) => {
         const row = document.createElement("div");
         row.className = "history-item";
+
+        const top = document.createElement("div");
+        top.className = "history-top";
 
         const main = document.createElement("div");
         main.className = "history-main";
@@ -1899,7 +2038,17 @@
 
         const meta = document.createElement("div");
         meta.className = "history-meta";
-        meta.textContent = entry.date;
+
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = entry.date;
+        meta.appendChild(dateSpan);
+
+        if (canReview) {
+          const tag = document.createElement("span");
+          tag.className = "review-tag" + (entry.manualReview ? " checked" : "");
+          tag.textContent = entry.manualReview ? t.checkedTag : t.uncheckedTag;
+          meta.appendChild(tag);
+        }
 
         main.appendChild(title);
         main.appendChild(meta);
@@ -1938,8 +2087,45 @@
         pill.textContent = getStatusLabel(st);
         controls.appendChild(pill);
 
-        row.appendChild(main);
-        row.appendChild(controls);
+        if (canReview) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger-sm";
+          delBtn.textContent = t.deleteAppBtn;
+          delBtn.addEventListener("click", () => {
+            deleteApplicationEntry(entry.id);
+          });
+          controls.appendChild(delBtn);
+        }
+
+        top.appendChild(main);
+        top.appendChild(controls);
+        row.appendChild(top);
+
+        if (canReview) {
+          const noteBox = document.createElement("div");
+          noteBox.className = "owner-note-box";
+
+          const noteInput = document.createElement("input");
+          noteInput.type = "text";
+          noteInput.value = entry.reviewNote || "";
+          noteInput.placeholder = t.ownerNotePlaceholder;
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "btn-muted";
+          saveBtn.style.padding = "7px 14px";
+          saveBtn.style.fontSize = "0.84rem";
+          saveBtn.textContent = t.saveNoteBtn;
+          saveBtn.addEventListener("click", () => {
+            saveApplicationNote(entry.id, noteInput.value);
+          });
+
+          noteBox.appendChild(noteInput);
+          noteBox.appendChild(saveBtn);
+          row.appendChild(noteBox);
+        }
+
         listEl.appendChild(row);
       });
     }
@@ -2415,6 +2601,12 @@
       document.getElementById("optStatusPending").textContent = t.optStatusPending;
       document.getElementById("optStatusRejected").textContent = t.optStatusRejected;
       document.getElementById("labelFilterDate").textContent = t.labelFilterDate;
+      document.getElementById("labelFilterMinScore").textContent = t.labelFilterMinScore;
+      document.getElementById("labelFilterSort").textContent = t.labelFilterSort;
+      document.getElementById("optSortNewest").textContent = t.optSortNewest;
+      document.getElementById("optSortOldest").textContent = t.optSortOldest;
+      document.getElementById("optSortScoreDesc").textContent = t.optSortScoreDesc;
+      document.getElementById("optSortScoreAsc").textContent = t.optSortScoreAsc;
 
       document.getElementById("chatTitle").textContent = t.chatTitle;
       document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
@@ -2531,7 +2723,8 @@
         score: scoreObj.score,
         total: scoreObj.total,
         status: "pending",
-        manualReview: false
+        manualReview: false,
+        reviewNote: ""
       });
       saveAppHistory(history);
       renderMyApplications();
