@@ -1,299 +1,65 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TransSliven VTC | Виртуална транспортна компания</title>
+  <meta charset="UTF-8">
+  <title>TransSliven VTC | Кандидатура</title>
   <style>
-    :root {
-      --bg-main: #0b0f17;
-      --bg-surface: #121826;
-      --bg-card: #172033;
-      --text-main: #f3f6fc;
-      --text-muted: #9fb0cc;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --border: #26334d;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .nav-btn {
-      background: transparent;
-      color: var(--text-main);
-      border: 1px solid transparent;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .nav-btn:hover, .nav-btn.active {
-      background: var(--bg-card);
-      border-color: var(--border);
-      color: var(--accent);
-    }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 36px 20px; }
+    body { font-family: sans-serif; background: #0b0f17; color: #f3f6fc; margin: 0; padding: 20px; }
+    nav { display: flex; gap: 15px; margin-bottom: 30px; }
+    button { padding: 10px 20px; cursor: pointer; background: #172033; border: 1px solid #26334d; color: #fff; border-radius: 6px; }
+    button.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
     .page { display: none; }
     .page.active { display: block; }
-
-    .hero {
-      background: linear-gradient(135deg, #121826, #1b2842);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 28px;
-      margin-bottom: 28px;
-    }
-
-    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; color: var(--accent); }
-    .hero p { color: var(--text-muted); max-width: 720px; margin-bottom: 22px; }
-
-    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .btn-primary { background: var(--accent); color: #111827; border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--bg-card); color: var(--text-main); }
-    .btn-secondary:hover { border-color: var(--accent); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .card h3 { margin-bottom: 8px; color: var(--accent); }
-    .card p { color: var(--text-muted); font-size: 0.95rem; }
-
-    form {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      max-width: 640px;
-    }
-
-    .field { margin-bottom: 16px; }
-    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.92rem; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-
-    .status {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 8px;
-      display: none;
-      font-size: 0.95rem;
-    }
-
-    .status.ok {
-      display: block;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid #22c55e;
-      color: #bbf7d0;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: 48px;
-      padding: 22px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    form { background: #172033; padding: 20px; border-radius: 8px; max-width: 500px; display: flex; flex-direction: column; gap: 15px; }
+    input, textarea { padding: 10px; border-radius: 4px; border: 1px solid #26334d; background: #121826; color: #fff; }
+    button[type="submit"] { background: #f59e0b; border: none; font-weight: bold; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <div class="brand">TRANSSLIVEN VTC</div>
-      <div class="nav-links">
-        <button class="nav-btn active" data-page="home">Начало</button>
-        <button class="nav-btn" data-page="rules">Правила</button>
-        <button class="nav-btn" data-page="contact">Контакт</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <!-- НАЧАЛО -->
-    <section id="page-home" class="page active">
-      <div class="hero">
-        <h1>TransSliven VTC</h1>
-        <p>Виртуална транспортна компания за Euro Truck Simulator 2 и TruckersMP. Организираме конвои, спазваме реални пътни правила и караме в сплотен екип.</p>
-        <div class="btn-group">
-          <button class="btn btn-primary" data-page="contact">Кандидатствай / Контакт</button>
-          <a class="btn btn-secondary" href="https://discord.gg/ТВОЯ_ДИСКОРД_ЛИНК" target="_blank" rel="noopener">Влез в нашия Discord</a>
-          <button class="btn btn-secondary" data-page="rules">Виж правилата</button>
-        </div>
-      </div>
+  <nav>
+    <button class="nav-btn active" data-target="home">Начало</button>
+    <button class="nav-btn" data-target="apply">Кандидатстване</button>
+  </nav>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Свободни маршрути</h3>
-          <p>Караш без излишен стрес по свои маршрути и график, спазвайки правилата на TruckersMP и VTC.</p>
-        </div>
-        <div class="card">
-          <h3>Редовни конвои</h3>
-          <p>Съвместни пътувания с камиони и товари с ясна организация и добра комуникация в Discord.</p>
-        </div>
-        <div class="card">
-          <h3>Коректна общност</h3>
-          <p>Залагаме на уважение, реализъм и взаимопомощ между всички водачи.</p>
-        </div>
-      </div>
-    </section>
+  <div id="home" class="page active">
+    <h1>Добре дошли в TransSliven VTC</h1>
+    <p>Избери "Кандидатстване" от менюто, за да попълниш формуляра.</p>
+  </div>
 
-    <!-- ПРАВИЛА -->
-    <section id="page-rules" class="page">
-      <h2>Правила на TransSliven VTC</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>1. Поведение и комуникация</h3>
-          <p>Уважение към всички играчи и членове на екипа. Без обиди, спам и токсично поведение.</p>
-        </div>
-        <div class="card">
-          <h3>2. Шофиране и конвои</h3>
-          <p>Спазване на правилата на TruckersMP, дистанция в конвоите и безопасно изпреварване.</p>
-        </div>
-        <div class="card">
-          <h3>3. Активност</h3>
-          <p>Поддържане на коректна връзка в Discord и участие при възможност в общи карания.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- КОНТАКТ / КАНДИДАТСТВАНЕ -->
-    <section id="page-contact" class="page">
-      <h2>Контакт / Кандидатстване</h2>
-      <form id="contactForm">
-        <div class="field">
-          <label for="senderName">Име / Никнейм в играта</label>
-          <input id="senderName" type="text" required placeholder="Напр. Krustew" />
-        </div>
-
-        <div class="field">
-          <label for="senderDiscord">Discord потребителско име</label>
-          <input id="senderDiscord" type="text" required placeholder="Напр. krustew" />
-        </div>
-
-        <div class="field">
-          <label for="topic">Тема</label>
-          <select id="topic">
-            <option value="Кандидатура за VTC">Кандидатура за VTC</option>
-            <option value="Въпрос за конвои">Въпрос за конвои</option>
-            <option value="Партньорство / Друго">Партньорство / Друго</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="senderMsg">Съобщение / Опит в TruckersMP</label>
-          <textarea id="senderMsg" rows="4" required placeholder="Напиши накратко за себе си..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Изпрати заявката</button>
-        <div id="formStatus" class="status"></div>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    TransSliven VTC • Всички права запазени
-  </footer>
+  <div id="apply" class="page">
+    <h2>Форма за кандидатстване</h2>
+    <form id="appForm">
+      <label>Име / Никнейм в играта:
+        <input type="text" id="ign" required>
+      </label>
+      <label>Discord таг:
+        <input type="text" id="discord" required>
+      </label>
+      <label>Опит с TruckersMP:
+        <textarea id="exp" rows="4" required></textarea>
+      </label>
+      <button type="submit">Изпрати</button>
+    </form>
+    <p id="msg" style="margin-top: 15px;"></p>
+  </div>
 
   <script>
-    const navButtons = document.querySelectorAll("[data-page]");
-    const pages = document.querySelectorAll(".page");
-
-    function showPage(pageName) {
-      pages.forEach((p) => p.classList.remove("active"));
-      const targetPage = document.getElementById("page-" + pageName);
-      if (targetPage) {
-        targetPage.classList.add("active");
-      }
-
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === pageName);
-      });
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    navButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        showPage(btn.dataset.page);
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
       });
     });
 
-    const contactForm = document.getElementById("contactForm");
-    const statusBox = document.getElementById("formStatus");
-
-    contactForm.addEventListener("submit", (e) => {
+    document.getElementById('appForm').addEventListener('submit', (e) => {
       e.preventDefault();
-
-      const senderName = document.getElementById("senderName").value.trim();
-      const senderDiscord = document.getElementById("senderDiscord").value.trim();
-      const topic = document.getElementById("topic").value.trim();
-
-      statusBox.className = "status ok";
-      statusBox.textContent =
-        `Заявката от ${senderName} (${senderDiscord}) по тема „${topic}“ е записана във формата.`;
-      statusBox.style.display = "block";
-      contactForm.reset();
+      document.getElementById('msg').textContent = "Кандидатурата е записана успешно!";
+      e.target.reset();
     });
   </script>
+
 </body>
 </html>
