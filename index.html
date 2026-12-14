@@ -1,89 +1,61 @@
 const { Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
 
-const TOKEN = 'YOUR_BOT_TOKEN'; // ЗАМЕНИ С ТВОЯ ТОКЕН
-const REVIEW_CHANNEL_ID = 'CHANNEL_ID'; // ЗАМЕНИ С ID НА КАНАЛА ЗА КАНДИДАТУРИ
+const TOKEN = 'MTU4MJA0OTM1MTIxODI0MTc2MA.GMxR7V.-zDUmQU_T7qlAHZKttWQDahGV7a3eBONDzJXio';
+const REVIEW_CHANNEL_ID = '1582040499102158949';
 
 const client = new Client({
-  intents: [
-    GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMembers,
-    GatewayIntentBits.DirectMessages
-  ]
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.MessageContent,
+    ],
 });
 
 client.once('ready', () => {
-  console.log(`Ботът е онлайн като ${client.user.tag}`);
+    console.log(`Bot is online as ${client.user.tag}`);
 });
 
-async function sendApplication(appData) {
-  const channel = await client.channels.fetch(REVIEW_CHANNEL_ID);
-  if (!channel) return;
+async function sendApplication(data) {
+    const channel = await client.channels.fetch(REVIEW_CHANNEL_ID);
+    if (!channel) return;
 
-  const embed = new EmbedBuilder()
-    .setTitle('🚚 Нова кандидатура за TransSliven VTC')
-    .setColor(0xf59e0b)
-    .addFields(
-      { name: 'Име / Прякор', value: appData.ign || '-', inline: true },
-      { name: 'Възраст', value: String(appData.age || '-'), inline: true },
-      { name: 'Discord', value: appData.discord || '-', inline: true },
-      { name: 'TruckersMP ID', value: appData.tmp || '-', inline: true },
-      { name: 'Камион', value: appData.truck || '-', inline: true },
-      { name: 'Статус', value: '⏳ Очаква решение', inline: false }
-    )
-    .setTimestamp();
-
-  const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder()
-      .setCustomId('approve_app')
-      .setLabel('Одобрен')
-      .setStyle(ButtonStyle.Success),
-    new ButtonBuilder()
-      .setCustomId('reject_app')
-      .setLabel('Не одобрен')
-      .setStyle(ButtonStyle.Danger)
-  );
-
-  await channel.send({ embeds: [embed], components: [row] });
-}
-
-client.on('interactionCreate', async interaction => {
-  if (!interaction.isButton()) return;
-
-  const isApprove = interaction.customId === 'approve_app';
-  const isReject = interaction.customId === 'reject_app';
-  if (!isApprove && !isReject) return;
-
-  const oldEmbed = interaction.message.embeds[0];
-  const discordField = oldEmbed?.fields?.find(f => f.name === 'Discord');
-  const applicantUsername = discordField?.value?.trim();
-
-  const updatedEmbed = EmbedBuilder.from(oldEmbed)
-    .setColor(isApprove ? 0x22c55e : 0xef4444)
-    .spliceFields(-1, 1, {
-      name: 'Решение',
-      value: isApprove ? '🟢 Одобрен' : '🔴 Не одобрен',
-      inline: false
-    });
-
-  await interaction.update({ embeds: [updatedEmbed], components: [] });
-
-  if (applicantUsername && interaction.guild) {
-    const members = await interaction.guild.members.fetch();
-    const targetMember = members.find(m =>
-      m.user.username.toLowerCase() === applicantUsername.toLowerCase() ||
-      m.user.tag.toLowerCase() === applicantUsername.toLowerCase()
-    );
-
-    if (targetMember) {
-      const candidateFeedbackEmbed = new EmbedBuilder()
-        .setTitle('TransSliven VTC — Обратна връзка')
-        .setColor(isApprove ? 0x22c55e : 0xef4444)
-        .setDescription(isApprove ? 'Честито, одобрен си!' : 'Съжалявам, не си одобрен, опитай по-късно.')
+    const embed = new EmbedBuilder()
+        .setTitle('Нова кандидатура за TransSliven VTC')
+        .setColor('#2b2d31')
+        .addFields(
+            { name: 'Име / Никнейм', value: data.name || '—', inline: true },
+            { name: 'Възраст', value: data.age || '—', inline: true },
+            { name: 'Discord ID', value: data.discord || '—', inline: true },
+            { name: 'TruckersMP профил', value: data.tmp || '—', inline: false },
+            { name: 'Часове в ETS2', value: data.hours || '—', inline: true },
+            { name: 'DLC-та', value: data.dlcs || '—', inline: true },
+            { name: 'Защо TransSliven?', value: data.reason || '—', inline: false }
+        )
         .setTimestamp();
 
-      await targetMember.send({ embeds: [candidateFeedbackEmbed] }).catch(() => {});
+    const row = new ActionRowBuilder().addComponents(
+        new ButtonBuilder()
+            .setCustomId('approve_app')
+            .setLabel('Одобри')
+            .setStyle(ButtonStyle.Success),
+        new ButtonBuilder()
+            .setCustomId('reject_app')
+            .setLabel('Откажи')
+            .setStyle(ButtonStyle.Danger)
+    );
+
+    await channel.send({ embeds: [embed], components: [row] });
+}
+
+client.on('interactionCreate', async (interaction) => {
+    if (!interaction.isButton()) return;
+
+    if (interaction.customId === 'approve_app') {
+        await interaction.reply({ content: `Кандидатурата беше одобрена от ${interaction.user.tag}.`, ephemeral: true });
+    } else if (interaction.customId === 'reject_app') {
+        await interaction.reply({ content: `Кандидатурата беше отказана от ${interaction.user.tag}.`, ephemeral: true });
     }
-  }
 });
 
 client.login(TOKEN);
