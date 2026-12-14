@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TransSliven VTC</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -784,9 +785,127 @@
       font-size: 0.98rem;
     }
 
+    .chat-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
     .chat-nick-row {
+      flex: 1 1 240px;
       max-width: 340px;
-      margin-bottom: 16px;
+      margin-bottom: 0;
+    }
+
+    .call-dial-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .call-dial-row input {
+      width: 190px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-call-green {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-call-green:hover {
+      background: #15803d;
+    }
+
+    .btn-call-red {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-call-red:hover {
+      background: #b91c1c;
+    }
+
+    .messenger-call-panel {
+      background: var(--panel-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid #38bdf8;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .incoming-call-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    .call-status-line {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .call-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .call-media-box {
+      background: #090d14;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .call-media-box video {
+      width: 100%;
+      max-height: 210px;
+      border-radius: 8px;
+      background: #05070c;
+      object-fit: cover;
+    }
+
+    .call-media-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .call-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .chat-feed {
@@ -794,7 +913,7 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 16px;
-      height: 360px;
+      height: 340px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -1064,15 +1183,50 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 5: ЧАТ -->
+    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ЗВУНЕНЕ) -->
     <section class="page-view" id="page-chat">
       <div class="card">
         <h1 id="chatTitle"></h1>
         <p id="chatSubtitle"></p>
 
-        <div class="chat-nick-row">
-          <label class="field-label" for="chatNick" id="labelChatNick"></label>
-          <input type="text" id="chatNick" maxlength="32" />
+        <div class="chat-top-bar">
+          <div class="chat-nick-row">
+            <label class="field-label" for="chatNick" id="labelChatNick"></label>
+            <input type="text" id="chatNick" maxlength="32" />
+          </div>
+
+          <div class="call-dial-row">
+            <input type="text" id="callTargetNick" />
+            <button type="button" class="btn-call-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, false)"></button>
+            <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 0.88rem;" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, true)"></button>
+          </div>
+        </div>
+
+        <div class="incoming-call-banner" id="incomingCallBanner" hidden>
+          <span id="incomingCallText"></span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-call-green" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
+            <button type="button" class="btn-call-red" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
+          </div>
+        </div>
+
+        <div class="messenger-call-panel" id="messengerCallPanel" hidden>
+          <div class="call-status-line" id="callStatusLine"></div>
+          <div class="call-media-grid">
+            <div class="call-media-box">
+              <video id="localMedia" autoplay muted playsinline></video>
+              <div class="call-media-label" id="localMediaLabel"></div>
+            </div>
+            <div class="call-media-box">
+              <video id="remoteMedia" autoplay playsinline></video>
+              <div class="call-media-label" id="remoteMediaLabel"></div>
+            </div>
+          </div>
+          <div class="call-controls-bar">
+            <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleMicBtn" onclick="toggleCallMic()"></button>
+            <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleCamBtn" onclick="toggleCallCam()"></button>
+            <button type="button" class="btn-call-red" id="hangupCallBtn" onclick="hangupMessengerCall()"></button>
+          </div>
         </div>
 
         <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
@@ -1181,6 +1335,13 @@
     const PASS_THRESHOLD = 11;
 
     const OWNER_REVIEW_EMAIL = "jivkokrasenovtotev@gmail.com";
+
+    const RTC_CONFIG = {
+      iceServers: [
+        { urls: "stun:stun.l.google.com:19302" },
+        { urls: "stun:stun1.l.google.com:19302" }
+      ]
+    };
 
     const BLOCKED_FAKE_EMAILS = new Set([
       "test@test.com",
@@ -1324,305 +1485,201 @@
       }
     }
 
-    const QUESTIONS = {
+    const QUESTION_BANK = {
       sheet1: [
         {
-          id: "q1",
+          id: "s1_1",
           correct: 1,
-          bg: {
-            q: "1. С каква максимална скорост се движат тежкотоварните автомобили (над 3.5 т) в населено място (град), освен ако пътен знак не указва друго?",
-            opts: ["А) 40 км/ч", "Б) 50 км/ч", "В) 60 км/ч"]
-          },
-          en: {
-            q: "1. What is the maximum speed limit for heavy trucks (over 3.5t) inside a town/city unless a road sign states otherwise?",
-            opts: ["A) 40 km/h", "B) 50 km/h", "C) 60 km/h"]
-          }
+          bg: { q: "С каква максимална скорост се движат тежкотоварните автомобили (над 3.5 т) в населено място (град), освен ако пътен знак не указва друго?", opts: ["40 км/ч", "50 км/ч", "60 км/ч"] },
+          en: { q: "What is the maximum speed limit for heavy trucks (over 3.5t) inside a town/city unless signed otherwise?", opts: ["40 km/h", "50 km/h", "60 km/h"] }
         },
         {
-          id: "q2",
+          id: "s1_2",
           correct: 1,
-          bg: {
-            q: "2. Каква е стандартната максимална скорост за тежкотоварни автомобили извън населено място (обикновен път)?",
-            opts: ["А) 70 км/ч", "Б) 80 км/ч", "В) 90 км/ч"]
-          },
-          en: {
-            q: "2. What is the standard maximum speed limit for heavy trucks outside built-up areas on regular roads?",
-            opts: ["A) 70 km/h", "B) 80 km/h", "C) 90 km/h"]
-          }
+          bg: { q: "Каква е стандартната максимална скорост за тежкотоварни автомобили извън населено място (обикновен път)?", opts: ["70 км/ч", "80 км/ч", "90 км/ч"] },
+          en: { q: "What is the standard maximum speed limit for heavy trucks outside built-up areas on regular roads?", opts: ["70 km/h", "80 km/h", "90 km/h"] }
         },
         {
-          id: "q3",
+          id: "s1_3",
           correct: 1,
-          bg: {
-            q: "3. Каква максимална скорост е разрешена за тежкотоварни автомобили по автомагистрала (освен при друго ограничение)?",
-            opts: ["А) 80 км/ч", "Б) 90 км/ч", "В) 100 км/ч"]
-          },
-          en: {
-            q: "3. What is the permitted maximum speed for heavy trucks on a motorway/highway (unless signed otherwise)?",
-            opts: ["A) 80 km/h", "B) 90 km/h", "C) 100 km/h"]
-          }
+          bg: { q: "Каква максимална скорост е разрешена за тежкотоварни автомобили по автомагистрала (освен при друго ограничение)?", opts: ["80 км/ч", "90 км/ч", "100 км/ч"] },
+          en: { q: "What is the permitted maximum speed for heavy trucks on a motorway/highway (unless signed otherwise)?", opts: ["80 km/h", "90 km/h", "100 km/h"] }
         },
         {
-          id: "q4",
+          id: "s1_4",
           correct: 1,
-          bg: {
-            q: "4. При движение в конвой на VTC каква дистанция трябва да се спазва между камионите?",
-            opts: [
-              "А) Много малка, за да не влизат други коли",
-              "Б) Безопасна дистанция спрямо скоростта, теглото и пътя",
-              "В) Без значение, важното е да е бързо"
-            ]
-          },
-          en: {
-            q: "4. When driving in a VTC convoy, what distance should be kept between trucks?",
-            opts: [
-              "A) Very tight so other vehicles cannot merge",
-              "B) A safe distance based on speed, weight, and road conditions",
-              "C) No distance needed as long as it is fast"
-            ]
-          }
+          bg: { q: "При движение в конвой на VTC каква дистанция трябва да се спазва между камионите?", opts: ["Много малка, за да не влизат други коли", "Безопасна дистанция спрямо скоростта, теглото и пътя", "Без значение, важното е да е бързо"] },
+          en: { q: "When driving in a VTC convoy, what distance should be kept between trucks?", opts: ["Very tight so other vehicles cannot merge", "A safe distance based on speed, weight, and road conditions", "No distance needed as long as it is fast"] }
         },
         {
-          id: "q5",
+          id: "s1_5",
           correct: 1,
-          bg: {
-            q: "5. Какво трябва да направи водачът на камион при навлизане в кръгово кръстовище?",
-            opts: [
-              "А) Да мине без спиране с клаксон",
-              "Б) Да пропусне движещите се в кръговото и да подаде мигач при излизане",
-              "В) Винаги има предимство пред всички"
-            ]
-          },
-          en: {
-            q: "5. What should a truck driver do when entering a roundabout?",
-            opts: [
-              "A) Drive through without stopping while honking",
-              "B) Yield to traffic already in the roundabout and signal when exiting",
-              "C) Always claim right-of-way over everyone"
-            ]
-          }
+          bg: { q: "Какво трябва да направи водачът на камион при навлизане в кръгово кръстовище?", opts: ["Да мине без спиране с клаксон", "Да пропусне движещите се в кръговото и да подаде мигач при излизане", "Винаги има предимство пред всички"] },
+          en: { q: "What should a truck driver do when entering a roundabout?", opts: ["Drive through without stopping while honking", "Yield to traffic already in the roundabout and signal when exiting", "Always claim right-of-way over everyone"] }
         },
         {
-          id: "q6",
+          id: "s1_6",
           correct: 1,
-          bg: {
-            q: "6. Кога се включва пътепоказател (мигач) при маневра с камион и ремарке?",
-            opts: [
-              "А) Само при наличие на камиони отпред",
-              "Б) Навреме преди завой, престрояване или излизане",
-              "В) Само през нощта"
-            ]
-          },
-          en: {
-            q: "6. When should turn signals be used when maneuvering a truck and trailer?",
-            opts: [
-              "A) Only when trucks are ahead",
-              "B) In advance before turning, changing lanes, or exiting",
-              "C) Only at night"
-            ]
-          }
+          bg: { q: "Кога се включва пътепоказател (мигач) при маневра с камион и ремарке?", opts: ["Само при наличие на камиони отпред", "Навреме преди завой, престрояване или излизане", "Само през нощта"] },
+          en: { q: "When should turn signals be used when maneuvering a truck and trailer?", opts: ["Only when trucks are ahead", "In advance before turning, changing lanes, or exiting", "Only at night"] }
         },
         {
-          id: "q7",
+          id: "s1_7",
           correct: 0,
-          bg: {
-            q: "7. Какво е особеното при десен завой с дълъг камион и полуремарке в града?",
-            opts: [
-              "А) Ремаркето може да заеме вътрешния ъгъл — следи се за пешеходци, велосипедисти и бордюри",
-              "Б) Ремаркето винаги върви точно по предните гуми",
-              "В) Не се гледат огледала при ниска скорост"
-            ]
-          },
-          en: {
-            q: "7. What is important during a right turn in a city with a long truck and semi-trailer?",
-            opts: [
-              "A) The trailer can cut the inner corner — watch for pedestrians, cyclists, and curbs",
-              "B) The trailer always follows the exact front wheel tracks",
-              "C) Mirrors are unnecessary at low speed"
-            ]
-          }
+          bg: { q: "Какво е особеното при десен завой с дълъг камион и полуремарке в града?", opts: ["Ремаркето може да заеме вътрешния ъгъл — следи се за пешеходци, велосипедисти и бордюри", "Ремаркето винаги върви точно по предните гуми", "Не се гледат огледала при ниска скорост"] },
+          en: { q: "What is important during a right turn in a city with a long truck and semi-trailer?", opts: ["The trailer can cut the inner corner — watch for pedestrians, cyclists, and curbs", "The trailer always follows the exact front wheel tracks", "Mirrors are unnecessary at low speed"] }
         },
         {
-          id: "q8",
+          id: "s1_8",
           correct: 0,
-          bg: {
-            q: "8. Какво се прави при гъста мъгла, силен дъжд или хлъзгав път с тежък товар?",
-            opts: [
-              "А) Намалява се скоростта, увеличава се дистанцията и се ползват подходящи светлини",
-              "Б) Включват се аварийни светлини и се кара на максимум",
-              "В) Кара се плътно до предния камион"
-            ]
-          },
-          en: {
-            q: "8. What should you do in dense fog, heavy rain, or slippery roads with a heavy load?",
-            opts: [
-              "A) Reduce speed, increase following distance, and use proper lights",
-              "B) Turn on hazards and drive at top speed",
-              "C) Tailgate the truck ahead"
-            ]
-          }
+          bg: { q: "Какво се прави при гъста мъгла, силен дъжд или хлъзгав път с тежък товар?", opts: ["Намалява се скоростта, увеличава се дистанцията и се ползват подходящи светлини", "Включват се аварийни светлини и се кара на максимум", "Кара се плътно до предния камион"] },
+          en: { q: "What should you do in dense fog, heavy rain, or slippery roads with a heavy load?", opts: ["Reduce speed, increase following distance, and use proper lights", "Turn on hazards and drive at top speed", "Tailgate the truck ahead"] }
+        },
+        {
+          id: "s1_9",
+          correct: 2,
+          bg: { q: "Кога е разрешено изпреварването с тежкотоварен камион на двупосочен път?", opts: ["Преди завой без видимост", "При непрекъсната осева линия", "Само при пълна видимост, разрешена маркировка и достатъчно време за прибиране"] },
+          en: { q: "When is overtaking allowed with a heavy truck on a two-way road?", opts: ["Before a blind curve", "Across a solid center line", "Only with clear visibility, legal road markings, and safe space to merge back"] }
+        },
+        {
+          id: "s1_10",
+          correct: 0,
+          bg: { q: "Какво означава пътен знак с червен кръг и изобразен камион вътре?", opts: ["Забранено влизането на товарни автомобили", "Препоръчителен маршрут за камиони", "Паркинг само за камиони"] },
+          en: { q: "What does a road sign with a red circle and a truck symbol inside mean?", opts: ["No entry for goods vehicles / trucks", "Recommended route for trucks", "Truck parking only"] }
+        },
+        {
+          id: "s1_11",
+          correct: 1,
+          bg: { q: "Къде се намират най-големите „мъртви точки“ (сляпа зона) около влекача с полуремарке?", opts: ["Само точно пред предното стъкло", "Непосредствено пред кабината, отдясно до вратата и плътно зад ремаркето", "Камионите нямат мъртви точки"] },
+          en: { q: "Where are the largest blind spots around a tractor-trailer?", opts: ["Only directly in front of the windshield", "Directly in front of the cab, along the passenger side, and close behind the trailer", "Trucks have no blind spots"] }
+        },
+        {
+          id: "s1_12",
+          correct: 2,
+          bg: { q: "Как се преминава през железопътен прелез с дълъг тежкотоварен състав?", opts: ["Спира се върху релсите, за да се огледаш", "Превключваш скорости по средата на прелеза", "Уверяваш се, че от другата страна има място за целия камион и ремарке, преди да навлезеш"] },
+          en: { q: "How should you cross a railway level crossing with a long heavy combination?", opts: ["Stop on the tracks to look around", "Shift gears halfway across the tracks", "Make sure there is enough space on the far side for the entire truck and trailer before entering"] }
+        },
+        {
+          id: "s1_13",
+          correct: 0,
+          bg: { q: "Какво трябва да направиш, ако в конвой настигнеш по-бавен играч извън групата?", opts: ["Изчакваш безопасен участък и изпреварваш плавно без да засичаш", "Избутваш го в аварийната лента", "Свириш непрекъснато с клаксона зад него"] },
+          en: { q: "What should you do if you catch up to a slower non-convoy player?", opts: ["Wait for a safe stretch and overtake smoothly without cutting them off", "Push them onto the shoulder", "Honk continuously behind them"] }
+        },
+        {
+          id: "s1_14",
+          correct: 1,
+          bg: { q: "При навлизане от ускорителна лента на автомагистрала с натоварен камион кой има предимство?", opts: ["Камионът от ускорителната лента винаги е с предимство", "Автомобилите, които вече се движат по магистралата", "Който натисне газта по-силно"] },
+          en: { q: "When merging from an acceleration lane onto a motorway with a loaded truck, who has right-of-way?", opts: ["The truck in the acceleration lane always has priority", "Traffic already traveling on the motorway", "Whoever accelerates harder"] }
+        },
+        {
+          id: "s1_15",
+          correct: 2,
+          bg: { q: "Защо не бива да се кара с включени задни светлини за мъгла при ясно време?", opts: ["Защото харчат твърде много гориво", "Защото камионът намалява скоростта си", "Защото заслепяват водачите отзад и прикриват стоп-светлините"] },
+          en: { q: "Why should rear fog lights not be used in clear weather?", opts: ["Because they consume too much fuel", "Because they slow the truck down", "Because they dazzle drivers behind and mask brake lights"] }
+        },
+        {
+          id: "s1_16",
+          correct: 0,
+          bg: { q: "Какво правиш при приближаване на стеснен участък или ремонт на пътя?", opts: ["Намаляваш навреме, следиш временните знаци и се престрояваш плавно", "Ускоряваш, за да минеш преди всички", "Спираш в средата на платното"] },
+          en: { q: "What should you do when approaching a roadwork bottleneck or lane closure?", opts: ["Slow down early, follow temporary signs, and merge smoothly", "Speed up to pass everyone at the last second", "Stop in the middle of the lane"] }
         }
       ],
       sheet2: [
         {
-          id: "q9",
+          id: "s2_1",
           correct: 0,
-          bg: {
-            q: "9. Защо спирачният път на натоварен камион е по-дълъг от този на лека кола?",
-            opts: [
-              "А) Заради по-голямата маса (инерция) и въздушната спирачна система",
-              "Б) Защото няма спирачни дискове",
-              "В) Защото гумите са по-тънки"
-            ]
-          },
-          en: {
-            q: "9. Why is the braking distance of a loaded truck longer than a passenger car?",
-            opts: [
-              "A) Due to greater mass/inertia and air-brake dynamics",
-              "B) Because trucks have no brakes",
-              "C) Because tires are narrower"
-            ]
-          }
+          bg: { q: "Защо спирачният път на натоварен камион е по-дълъг от този на лека кола?", opts: ["Заради по-голямата маса (инерция) и въздушната спирачна система", "Защото няма спирачни дискове", "Защото гумите са по-тънки"] },
+          en: { q: "Why is the braking distance of a loaded truck longer than a passenger car?", opts: ["Due to greater mass/inertia and air-brake dynamics", "Because trucks have no brakes", "Because tires are narrower"] }
         },
         {
-          id: "q10",
+          id: "s2_2",
           correct: 1,
-          bg: {
-            q: "10. Какво е правилно при спускане с тежък камион по дълъг наклон?",
-            opts: [
-              "А) Да се кара на свободна скорост",
-              "Б) Подходяща предавка и моторна спирачка/ретардер без прегряване на спирачките",
-              "В) Постоянно да се натиска газта"
-            ]
-          },
-          en: {
-            q: "10. What is proper practice when descending a long slope in a heavy truck?",
-            opts: [
-              "A) Coast in neutral",
-              "B) Use an appropriate gear and engine brake/retarder without overheating brakes",
-              "C) Keep pressing the throttle"
-            ]
-          }
+          bg: { q: "Какво е правилно при спускане с тежък камион по дълъг наклон?", opts: ["Да се кара на свободна скорост", "Подходяща предавка и моторна спирачка/ретардер без прегряване на спирачките", "Постоянно да се натиска газта"] },
+          en: { q: "What is proper practice when descending a long slope in a heavy truck?", opts: ["Coast in neutral", "Use an appropriate gear and engine brake/retarder without overheating brakes", "Keep pressing the throttle"] }
         },
         {
-          id: "q11",
+          id: "s2_3",
           correct: 1,
-          bg: {
-            q: "11. Какво се проверява преди тръгване на курс с камион и ремарке?",
-            opts: [
-              "А) Само радиото",
-              "Б) Светлини, спирачки/въздух, гуми, огледала, прикачване и товар",
-              "В) Само чистачките"
-            ]
-          },
-          en: {
-            q: "11. What is checked before starting a trip with a truck and trailer?",
-            opts: [
-              "A) Only the radio",
-              "B) Lights, brakes/air, tires, mirrors, coupling, and cargo",
-              "C) Only the wipers"
-            ]
-          }
+          bg: { q: "Какво се проверява преди тръгване на курс с камион и ремарке?", opts: ["Само радиото", "Светлини, спирачки/въздух, гуми, огледала, прикачване и товар", "Само чистачките"] },
+          en: { q: "What is checked before starting a trip with a truck and trailer?", opts: ["Only the radio", "Lights, brakes/air, tires, mirrors, coupling, and cargo", "Only the wipers"] }
         },
         {
-          id: "q12",
+          id: "s2_4",
           correct: 1,
-          bg: {
-            q: "12. Как се движи безопасно на заден ход с камион и ремарке?",
-            opts: [
-              "А) Без огледала и бързо",
-              "Б) Бавно, с огледите, контрол на ъгъла на ремаркето и помощ при нужда",
-              "В) Само на пълна газ"
-            ]
-          },
-          en: {
-            q: "12. How do you reverse safely with a truck and trailer?",
-            opts: [
-              "A) Quickly without using mirrors",
-              "B) Slowly using mirrors, controlling trailer angle, and getting assistance if needed",
-              "C) At full throttle"
-            ]
-          }
+          bg: { q: "Как се движи безопасно на заден ход с камион и ремарке?", opts: ["Без огледала и бързо", "Бавно, с огледалата, контрол на ъгъла на ремаркето и помощ при нужда", "Само на пълна газ"] },
+          en: { q: "How do you reverse safely with a truck and trailer?", opts: ["Quickly without using mirrors", "Slowly using mirrors, controlling trailer angle, and getting assistance if needed", "At full throttle"] }
         },
         {
-          id: "q13",
+          id: "s2_5",
           correct: 1,
-          bg: {
-            q: "13. Какво е правилото при повреда, инцидент или спиране край пътя?",
-            opts: [
-              "А) Спиране рязко в лентата без сигнализация",
-              "Б) Аварийни светлини, безопасно място и спазване на правилата за конвоя",
-              "В) Продължаване докато спре напълно"
-            ]
-          },
-          en: {
-            q: "13. What is the rule during a breakdown, incident, or roadside stop?",
-            opts: [
-              "A) Stop abruptly in the lane with no warning",
-              "B) Use hazard lights, move to a safe spot, and follow convoy rules",
-              "C) Keep driving until it dies completely"
-            ]
-          }
+          bg: { q: "Какво е правилото при повреда, инцидент или спиране край пътя?", opts: ["Спиране рязко в лентата без сигнализация", "Аварийни светлини, безопасно място и спазване на правилата за конвоя", "Продължаване докато спре напълно"] },
+          en: { q: "What is the rule during a breakdown, incident, or roadside stop?", opts: ["Stop abruptly in the lane with no warning", "Use hazard lights, move to a safe spot, and follow convoy rules", "Keep driving until it dies completely"] }
         },
         {
-          id: "q14",
+          id: "s2_6",
           correct: 1,
-          bg: {
-            q: "14. Какво е забранено по време на официален конвой на TransSliven?",
-            opts: [
-              "А) Спазване на реда в колоната",
-              "Б) Блъскане (ramming), блокиране на пътя, тролене и безразсъдно каране",
-              "В) Съобщаване за проблем на организатора"
-            ]
-          },
-          en: {
-            q: "14. What is prohibited during an official TransSliven convoy?",
-            opts: [
-              "A) Keeping order in the formation",
-              "B) Ramming, road blocking, trolling, and reckless driving",
-              "C) Reporting an issue to the convoy lead"
-            ]
-          }
+          bg: { q: "Какво е забранено по време на официален конвой на TransSliven?", opts: ["Спазване на реда в колоната", "Блъскане (ramming), блокиране на пътя, тролене и безразсъдно каране", "Съобщаване за проблем на организатора"] },
+          en: { q: "What is prohibited during an official TransSliven convoy?", opts: ["Keeping order in the formation", "Ramming, road blocking, trolling, and reckless driving", "Reporting an issue to the convoy lead"] }
         },
         {
-          id: "q15",
+          id: "s2_7",
           correct: 0,
-          bg: {
-            q: "15. Какво се изисква при попълване на кандидатура за TransSliven?",
-            opts: [
-              "А) Честни отговори, спазване на правилата и коректно отношение",
-              "Б) Произволни букви без четене",
-              "В) Неверни данни"
-            ]
-          },
-          en: {
-            q: "15. What is required when filling out an application for TransSliven?",
-            opts: [
-              "A) Honest answers, rule compliance, and respectful communication",
-              "B) Random letters without reading",
-              "C) False information"
-            ]
-          }
+          bg: { q: "Какво се изисква при попълване на кандидатура за TransSliven?", opts: ["Честни отговори, спазване на правилата и коректно отношение", "Произволни букви без четене", "Неверни данни"] },
+          en: { q: "What is required when filling out an application for TransSliven?", opts: ["Honest answers, rule compliance, and respectful communication", "Random letters without reading", "False information"] }
         },
         {
-          id: "q16",
+          id: "s2_8",
           correct: 1,
-          bg: {
-            q: "16. Как постъпваш при опасен играч или нарушение по време на курс/конвой?",
-            opts: [
-              "А) Отвръщаш с блъскане и обиди",
-              "Б) Запазваш спокойствие, пазиш дистанция и сигнализираш на екипа",
-              "В) Блокираш пътя срещу него"
-            ]
-          },
-          en: {
-            q: "16. How do you respond to a reckless player or rule violation during a job/convoy?",
-            opts: [
-              "A) Retaliate with ramming and insults",
-              "B) Stay calm, keep distance, and report properly to the team",
-              "C) Block the road against them"
-            ]
-          }
+          bg: { q: "Как постъпваш при опасен играч или нарушение по време на курс/конвой?", opts: ["Отвръщаш с блъскане и обиди", "Запазваш спокойствие, пазиш дистанция и сигнализираш на екипа", "Блокираш пътя срещу него"] },
+          en: { q: "How do you respond to a reckless player or rule violation during a job/convoy?", opts: ["Retaliate with ramming and insults", "Stay calm, keep distance, and report properly to the team", "Block the road against them"] }
+        },
+        {
+          id: "s2_9",
+          correct: 2,
+          bg: { q: "Какво се случва, ако влезеш в остър завой с висока скорост и висок център на тежестта?", opts: ["Камионът спира по-бързо", "Гумите се охлаждат", "Риск от преобръщане на ремаркето и влекача"] },
+          en: { q: "What happens if you enter a sharp corner at high speed with a high center of gravity?", opts: ["The truck brakes faster", "The tires cool down", "High risk of rolling over the trailer and tractor"] }
+        },
+        {
+          id: "s2_10",
+          correct: 0,
+          bg: { q: "За какво служи ретардерът при тежкотоварните камиони?", opts: ["За плавно поддържане и намаляване на скоростта без прегряване на работните спирачки", "За по-бързо ускорение при изкачване", "За заключване на диференциала"] },
+          en: { q: "What is the purpose of a retarder on heavy trucks?", opts: ["To smoothly control and reduce speed without overheating service brakes", "To accelerate faster uphill", "To lock the differential"] }
+        },
+        {
+          id: "s2_11",
+          correct: 1,
+          bg: { q: "Кога се използва блокажът на диференциала (Differential Lock)?", opts: ["При 90 км/ч на суха магистрала", "При ниска скорост върху кал, сняг, лед или хлъзгав наклон при пробуксуване", "При паркиране на асфалт"] },
+          en: { q: "When should the differential lock be used?", opts: ["At 90 km/h on a dry motorway", "At low speed on mud, snow, ice, or slippery inclines when wheels slip", "When parking on dry asphalt"] }
+        },
+        {
+          id: "s2_12",
+          correct: 0,
+          bg: { q: "Какво означава „jackknifing“ (сгъване на състава) при камион с полуремарке?", opts: ["Ремаркето избутва задната ос на влекача и двата елемента се сгъват под остър ъгъл", "Повдигане на предната ос при празен курс", "Нормално завиване на кръгово"] },
+          en: { q: "What does 'jackknifing' mean in an articulated truck?", opts: ["The trailer pushes the tractor's rear axle so cab and trailer fold at a sharp angle", "Lifting the front axle when empty", "Normal turning at a roundabout"] }
+        },
+        {
+          id: "s2_13",
+          correct: 2,
+          bg: { q: "Какво е правилото в конвой на TransSliven, ако изпуснеш отбивката или сбъркаш пътя?", opts: ["Даваш на заден ход по магистралата", "Правиш обратен завой през мантинелата", "Продължаваш напред до безопасно място и уведомяваш водещия на конвоя"] },
+          en: { q: "What is the rule in a TransSliven convoy if you miss an exit or take a wrong turn?", opts: ["Reverse on the motorway", "Make a U-turn across the divider", "Continue ahead to a safe spot and notify the convoy leader"] }
+        },
+        {
+          id: "s2_14",
+          correct: 1,
+          bg: { q: "Защо при закачане на ремарке (coupling) е важна проверката на лафета (fifth wheel)?", opts: ["За да свети по-силно таблото", "За да се гарантира, че царският болт е заключен и ремаркето няма да се откачи в движение", "Няма нужда от проверка"] },
+          en: { q: "Why is checking the fifth wheel important when coupling a trailer?", opts: ["To make the dashboard brighter", "To ensure the kingpin is locked so the trailer will not detach while driving", "No check is needed"] }
+        },
+        {
+          id: "s2_15",
+          correct: 0,
+          bg: { q: "Какво трябва да направиш, ако компютърът ти лагне (FPS drop) по време на конвой?", opts: ["Увеличаваш дистанцията и предупреждаваш колегите зад теб", "Караш плътно до предния камион", "Спираш рязко без предупреждение"] },
+          en: { q: "What should you do if your PC experiences lag/FPS drops during a convoy?", opts: ["Increase following distance and warn drivers behind you", "Drive bumper-to-bumper behind the truck ahead", "Stop suddenly without warning"] }
+        },
+        {
+          id: "s2_16",
+          correct: 1,
+          bg: { q: "Как се поддържа добър имидж на TransSliven в TruckersMP?", opts: ["Чрез агресивно изпреварване и спор в чата", "Чрез спазване на правилата, толерантност на пътя и коректно поведение", "Чрез блокиране на натоварени градове"] },
+          en: { q: "How do you maintain a good image for TransSliven in TruckersMP?", opts: ["Through aggressive overtaking and arguing in chat", "Through obeying rules, road courtesy, and respectful behavior", "By blocking busy cities"] }
         }
       ]
     };
@@ -1685,9 +1742,9 @@
         labelDiscord: "Discord потребител",
         labelEmail: "Твоят имейл",
         sheet1Title: "Лист 1 — Пътни правила, скорост и маневри с камион",
-        sheet1Desc: "Избери най-точния отговор за всеки въпрос.",
+        sheet1Desc: "Избери най-точния отговор за всеки въпрос (различни въпроси и отговори при всеки тест).",
         sheet2Title: "Лист 2 — Техника, спирачки, безопасност и правила на VTC",
-        sheet2Desc: "Избери най-точния отговор за всеки въпрос.",
+        sheet2Desc: "Избери най-точния отговор за всеки въпрос (различни въпроси и отговори при всеки тест).",
         labelNote: "Допълнителна информация (по желание)",
         submitAppBtn: "Предай кандидатурата",
         myAppsTitle: "Моите кандидатури",
@@ -1719,9 +1776,22 @@
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
         readyMsg: "Кандидатурата е предадена и записана в „Моите кандидатури“. За помощ: " + SUPPORT_EMAIL,
         chatTitle: "Чат в сайта",
-        chatSubtitle: "Пиши съобщения тук заедно с общността на TransSliven.",
+        chatSubtitle: "Пиши съобщения тук или звъни с аудио/видео като в Messenger.",
         labelChatNick: "Твоето име / никнейм",
         chatNickPlaceholder: "Например: Шофьор / TransSliven",
+        callTargetPlaceholder: "Ник на кого звъниш...",
+        audioCallBtn: "Звъни",
+        videoCallBtn: "Видео",
+        incomingCallText: "{from} ти звъни ({mode})...",
+        acceptCallBtn: "Приеми",
+        rejectCallBtn: "Откажи",
+        localMediaLabel: "Ти",
+        remoteMediaLabel: "Събеседник",
+        toggleMicBtnMute: "Изключи микрофона",
+        toggleMicBtnUnmute: "Включи микрофона",
+        toggleCamBtnOff: "Изключи камерата",
+        toggleCamBtnOn: "Включи камерата",
+        hangupCallBtn: "Затвори",
         chatInputPlaceholder: "Напиши съобщение...",
         chatSendBtn: "Изпрати",
         chatClearBtn: "Изчисти чата",
@@ -1819,9 +1889,9 @@
         labelDiscord: "Discord Username",
         labelEmail: "Your Email",
         sheet1Title: "Sheet 1 — Road Rules, Speed & Truck Maneuvers",
-        sheet1Desc: "Select the best answer for each question.",
+        sheet1Desc: "Select the best answer for each question (different questions and shuffled choices per test).",
         sheet2Title: "Sheet 2 — Mechanics, Braking, Safety & VTC Rules",
-        sheet2Desc: "Select the best answer for each question.",
+        sheet2Desc: "Select the best answer for each question (different questions and shuffled choices per test).",
         labelNote: "Additional Notes (optional)",
         submitAppBtn: "Submit Application",
         myAppsTitle: "My Applications",
@@ -1853,9 +1923,22 @@
         scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
         readyMsg: "Application submitted and saved to “My Applications”. For help: " + SUPPORT_EMAIL,
         chatTitle: "Site Chat",
-        chatSubtitle: "Write messages here with the TransSliven community.",
+        chatSubtitle: "Send messages or start Messenger-style audio/video calls.",
         labelChatNick: "Your name / nickname",
         chatNickPlaceholder: "e.g. Driver / TransSliven",
+        callTargetPlaceholder: "Target nickname...",
+        audioCallBtn: "Call",
+        videoCallBtn: "Video",
+        incomingCallText: "{from} is calling you ({mode})...",
+        acceptCallBtn: "Accept",
+        rejectCallBtn: "Decline",
+        localMediaLabel: "You",
+        remoteMediaLabel: "Caller",
+        toggleMicBtnMute: "Mute Mic",
+        toggleMicBtnUnmute: "Unmute Mic",
+        toggleCamBtnOff: "Turn Cam Off",
+        toggleCamBtnOn: "Turn Cam On",
+        hangupCallBtn: "Hang Up",
         chatInputPlaceholder: "Type a message...",
         chatSendBtn: "Send",
         chatClearBtn: "Clear Chat",
@@ -1901,6 +1984,360 @@
     let currentLang = "bg";
     let savedAnswers = {};
     let pendingApplyAfterAuth = false;
+    let activeTestSet = { sheet1: [], sheet2: [] };
+
+    let rtcPeer = null;
+    let localStream = null;
+    let callChannel = null;
+    let subscribedCallNick = "";
+    let pendingRemoteOffer = null;
+    let activePeerNick = "";
+    let micMuted = false;
+    let camDisabled = false;
+
+    function getCurrentChatNick() {
+      const sess = loadSession();
+      const inputVal = (document.getElementById("chatNick")?.value || "").trim();
+      return (sess?.nick || inputVal || (currentLang === "bg" ? "Гост" : "Guest")).trim();
+    }
+
+    function setCallStatus(text) {
+      const panel = document.getElementById("messengerCallPanel");
+      const line = document.getElementById("callStatusLine");
+      if (!panel || !line) return;
+      if (!text) {
+        panel.hidden = true;
+        line.textContent = "";
+        return;
+      }
+      panel.hidden = false;
+      line.textContent = text;
+    }
+
+    function showIncomingCallBanner(fromNick, withVideo) {
+      const banner = document.getElementById("incomingCallBanner");
+      const textEl = document.getElementById("incomingCallText");
+      if (!banner || !textEl) return;
+      const modeLabel = withVideo
+        ? (currentLang === "bg" ? "видео" : "video")
+        : (currentLang === "bg" ? "аудио" : "audio");
+      textEl.textContent = I18N[currentLang].incomingCallText
+        .replace("{from}", fromNick)
+        .replace("{mode}", modeLabel);
+      banner.hidden = false;
+    }
+
+    function hideIncomingCallBanner() {
+      const banner = document.getElementById("incomingCallBanner");
+      if (banner) banner.hidden = true;
+    }
+
+    function initCallSignaling() {
+      if (!window.supabase || !isSupabaseConfigured()) return;
+      const myNick = getCurrentChatNick();
+      if (callChannel && subscribedCallNick === myNick) return;
+
+      if (callChannel) {
+        callChannel.unsubscribe();
+        callChannel = null;
+      }
+
+      subscribedCallNick = myNick;
+      const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      callChannel = sbClient.channel("transsliven-messenger-calls", {
+        config: { broadcast: { self: false } }
+      });
+
+      callChannel
+        .on("broadcast", { event: "call_signal" }, async ({ payload }) => {
+          const currentNick = getCurrentChatNick().toLowerCase();
+          if (!payload || String(payload.to || "").toLowerCase() !== currentNick) return;
+
+          if (payload.type === "offer") {
+            pendingRemoteOffer = payload;
+            showIncomingCallBanner(payload.from, payload.withVideo);
+          } else if (payload.type === "answer" && rtcPeer) {
+            await rtcPeer.setRemoteDescription(new RTCSessionDescription(payload.sdp));
+            setCallStatus(
+              currentLang === "bg"
+                ? `Свързан разговор с ${payload.from}`
+                : `Connected with ${payload.from}`
+            );
+          } else if (payload.type === "ice" && rtcPeer && payload.candidate) {
+            try {
+              await rtcPeer.addIceCandidate(new RTCIceCandidate(payload.candidate));
+            } catch (e) {}
+          } else if (payload.type === "hangup" || payload.type === "reject") {
+            endCallCleanup(
+              payload.type === "reject"
+                ? (currentLang === "bg" ? "Обаждането беше отказано." : "Call declined.")
+                : (currentLang === "bg" ? "Разговорът приключи." : "Call ended.")
+            );
+          }
+        })
+        .subscribe();
+    }
+
+    function createPeerConnection(targetNick) {
+      const pc = new RTCPeerConnection(RTC_CONFIG);
+
+      if (localStream) {
+        localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
+      }
+
+      pc.onicecandidate = (event) => {
+        if (event.candidate && callChannel) {
+          callChannel.send({
+            type: "broadcast",
+            event: "call_signal",
+            payload: {
+              type: "ice",
+              from: getCurrentChatNick(),
+              to: targetNick,
+              candidate: event.candidate
+            }
+          });
+        }
+      };
+
+      pc.ontrack = (event) => {
+        const remoteEl = document.getElementById("remoteMedia");
+        if (remoteEl && event.streams[0]) {
+          remoteEl.srcObject = event.streams[0];
+        }
+      };
+
+      return pc;
+    }
+
+    async function startMessengerCall(targetNick, withVideo = false) {
+      const myNick = getCurrentChatNick();
+      const cleanTarget = (targetNick || "").trim();
+      if (!cleanTarget || cleanTarget.toLowerCase() === myNick.toLowerCase()) {
+        setCallStatus(
+          currentLang === "bg"
+            ? "Въведи никнейма на човека, на когото звъниш."
+            : "Enter the nickname of the person you want to call."
+        );
+        return;
+      }
+
+      if (!isSupabaseConfigured() || !window.supabase) {
+        setCallStatus(
+          currentLang === "bg"
+            ? "Сигнализацията за обаждания изисква активен Supabase."
+            : "Call signaling requires an active Supabase connection."
+        );
+        return;
+      }
+
+      initCallSignaling();
+      activePeerNick = cleanTarget;
+      micMuted = false;
+      camDisabled = false;
+      updateCallMediaButtons();
+
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: withVideo
+        });
+      } catch (err) {
+        setCallStatus(
+          currentLang === "bg"
+            ? "Няма достъп до микрофон/камера или е отказано разрешение."
+            : "Microphone/camera access denied or unavailable."
+        );
+        return;
+      }
+
+      const localEl = document.getElementById("localMedia");
+      if (localEl) localEl.srcObject = localStream;
+
+      rtcPeer = createPeerConnection(cleanTarget);
+      const offer = await rtcPeer.createOffer();
+      await rtcPeer.setLocalDescription(offer);
+
+      callChannel.send({
+        type: "broadcast",
+        event: "call_signal",
+        payload: {
+          type: "offer",
+          from: myNick,
+          to: cleanTarget,
+          withVideo,
+          sdp: offer
+        }
+      });
+
+      setCallStatus(
+        currentLang === "bg"
+          ? `Звъни на ${cleanTarget}...`
+          : `Calling ${cleanTarget}...`
+      );
+    }
+
+    async function acceptIncomingCall() {
+      if (!pendingRemoteOffer) return;
+      initCallSignaling();
+
+      const myNick = getCurrentChatNick();
+      const { from, withVideo, sdp } = pendingRemoteOffer;
+      activePeerNick = from;
+      micMuted = false;
+      camDisabled = false;
+      updateCallMediaButtons();
+      hideIncomingCallBanner();
+
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: Boolean(withVideo)
+        });
+      } catch (err) {
+        setCallStatus(
+          currentLang === "bg"
+            ? "Няма достъп до микрофон/камера."
+            : "Microphone/camera access denied."
+        );
+        return;
+      }
+
+      const localEl = document.getElementById("localMedia");
+      if (localEl) localEl.srcObject = localStream;
+
+      rtcPeer = createPeerConnection(from);
+      await rtcPeer.setRemoteDescription(new RTCSessionDescription(sdp));
+      const answer = await rtcPeer.createAnswer();
+      await rtcPeer.setLocalDescription(answer);
+
+      callChannel.send({
+        type: "broadcast",
+        event: "call_signal",
+        payload: {
+          type: "answer",
+          from: myNick,
+          to: from,
+          sdp: answer
+        }
+      });
+
+      setCallStatus(
+        currentLang === "bg"
+          ? `В разговор с ${from}`
+          : `On call with ${from}`
+      );
+      pendingRemoteOffer = null;
+    }
+
+    function rejectIncomingCall() {
+      if (pendingRemoteOffer && callChannel) {
+        callChannel.send({
+          type: "broadcast",
+          event: "call_signal",
+          payload: {
+            type: "reject",
+            from: getCurrentChatNick(),
+            to: pendingRemoteOffer.from
+          }
+        });
+      }
+      pendingRemoteOffer = null;
+      hideIncomingCallBanner();
+    }
+
+    function toggleCallMic() {
+      if (!localStream) return;
+      micMuted = !micMuted;
+      localStream.getAudioTracks().forEach((track) => {
+        track.enabled = !micMuted;
+      });
+      updateCallMediaButtons();
+    }
+
+    function toggleCallCam() {
+      if (!localStream) return;
+      camDisabled = !camDisabled;
+      localStream.getVideoTracks().forEach((track) => {
+        track.enabled = !camDisabled;
+      });
+      updateCallMediaButtons();
+    }
+
+    function updateCallMediaButtons() {
+      const t = I18N[currentLang];
+      const micBtn = document.getElementById("toggleMicBtn");
+      const camBtn = document.getElementById("toggleCamBtn");
+      if (micBtn) micBtn.textContent = micMuted ? t.toggleMicBtnUnmute : t.toggleMicBtnMute;
+      if (camBtn) camBtn.textContent = camDisabled ? t.toggleCamBtnOn : t.toggleCamBtnOff;
+    }
+
+    function hangupMessengerCall() {
+      if (callChannel && activePeerNick) {
+        callChannel.send({
+          type: "broadcast",
+          event: "call_signal",
+          payload: {
+            type: "hangup",
+            from: getCurrentChatNick(),
+            to: activePeerNick
+          }
+        });
+      }
+      endCallCleanup(currentLang === "bg" ? "Разговорът приключи." : "Call ended.");
+    }
+
+    function endCallCleanup(msgText) {
+      if (rtcPeer) {
+        rtcPeer.close();
+        rtcPeer = null;
+      }
+      if (localStream) {
+        localStream.getTracks().forEach((track) => track.stop());
+        localStream = null;
+      }
+      const localEl = document.getElementById("localMedia");
+      const remoteEl = document.getElementById("remoteMedia");
+      if (localEl) localEl.srcObject = null;
+      if (remoteEl) remoteEl.srcObject = null;
+      activePeerNick = "";
+      hideIncomingCallBanner();
+      setCallStatus(msgText || "");
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRandomizedQuestionItem(rawItem) {
+      const order = shuffleArray([0, 1, 2]);
+      const newCorrect = order.indexOf(rawItem.correct);
+      return {
+        id: rawItem.id,
+        correct: newCorrect,
+        bg: {
+          q: rawItem.bg.q,
+          opts: order.map((idx) => rawItem.bg.opts[idx])
+        },
+        en: {
+          q: rawItem.en.q,
+          opts: order.map((idx) => rawItem.en.opts[idx])
+        }
+      };
+    }
+
+    function generateNewTestSet() {
+      activeTestSet = {
+        sheet1: shuffleArray(QUESTION_BANK.sheet1).slice(0, 8).map(buildRandomizedQuestionItem),
+        sheet2: shuffleArray(QUESTION_BANK.sheet2).slice(0, 8).map(buildRandomizedQuestionItem)
+      };
+    }
 
     function toIsoDate(d) {
       const dateObj = d instanceof Date ? d : new Date(d);
@@ -1923,6 +2360,7 @@
             id: item.id || `${item.date || "app"}-${idx}`,
             note: typeof item.note === "string" ? item.note : "",
             answers: item.answers && typeof item.answers === "object" ? item.answers : {},
+            questions: Array.isArray(item.questions) ? item.questions : [],
             status: reviewed ? (item.status || "pending") : "pending",
             manualReview: reviewed,
             reviewNote: typeof item.reviewNote === "string" ? item.reviewNote : "",
@@ -1990,7 +2428,9 @@
       wrap.style.fontSize = "0.86rem";
 
       const ansMap = entry.answers || {};
-      const allQuestions = [...QUESTIONS.sheet1, ...QUESTIONS.sheet2];
+      const allQuestions = Array.isArray(entry.questions) && entry.questions.length > 0
+        ? entry.questions
+        : [...QUESTION_BANK.sheet1.slice(0, 8), ...QUESTION_BANK.sheet2.slice(0, 8)];
 
       if (Object.keys(ansMap).length === 0) {
         const empty = document.createElement("div");
@@ -2003,10 +2443,14 @@
         return wrap;
       }
 
-      allQuestions.forEach((qItem) => {
-        const qData = qItem[currentLang];
+      const lettersBg = ["А) ", "Б) ", "В) "];
+      const lettersEn = ["A) ", "B) ", "C) "];
+
+      allQuestions.forEach((qItem, idx) => {
+        const qData = qItem[currentLang] || qItem.bg || qItem.en;
         const pickedIdx = ansMap[qItem.id] !== undefined ? Number(ansMap[qItem.id]) : null;
         const isCorrect = pickedIdx !== null && pickedIdx === qItem.correct;
+        const prefixes = currentLang === "bg" ? lettersBg : lettersEn;
 
         const itemBox = document.createElement("div");
         itemBox.style.background = "rgba(9, 13, 20, 0.55)";
@@ -2019,12 +2463,12 @@
         qTitle.style.fontWeight = "600";
         qTitle.style.color = "#f3f6fb";
         qTitle.style.marginBottom = "4px";
-        qTitle.textContent = qData.q;
+        qTitle.textContent = `${idx + 1}. ${qData.q}`;
 
         const pickedLine = document.createElement("div");
         const pickedText =
           pickedIdx !== null && qData.opts[pickedIdx]
-            ? qData.opts[pickedIdx]
+            ? (prefixes[pickedIdx] || "") + qData.opts[pickedIdx]
             : currentLang === "bg"
               ? "Без отговор"
               : "No answer";
@@ -2043,6 +2487,7 @@
           rightLine.style.marginTop = "2px";
           rightLine.textContent =
             (currentLang === "bg" ? "Верен отговор: " : "Correct answer: ") +
+            (prefixes[qItem.correct] || "") +
             qData.opts[qItem.correct];
           itemBox.appendChild(rightLine);
         }
@@ -2225,7 +2670,8 @@
         let answersRendered = false;
         toggleAnswersBtn.addEventListener("click", () => {
           const nextHidden = !answersHolder.hidden;
-          if (!nextHidden && !answersRendered) {
+          if (!nextHidden) {
+            answersHolder.innerHTML = "";
             answersHolder.appendChild(renderApplicantAnswersList(entry));
             answersRendered = true;
           }
@@ -2318,6 +2764,7 @@
         }
       }
 
+      initCallSignaling();
       updateClearButtonVisibility();
       renderChatFeed();
       renderMyApplications();
@@ -2478,6 +2925,7 @@
 
     function logoutUser() {
       pendingApplyAfterAuth = false;
+      hangupMessengerCall();
       saveSession(null);
       document.getElementById("chatNick").readOnly = false;
       applySessionToUI();
@@ -2601,20 +3049,26 @@
     }
 
     function renderQuestions() {
+      if (!activeTestSet.sheet1.length || !activeTestSet.sheet2.length) {
+        generateNewTestSet();
+      }
       saveCurrentAnswers();
       const lang = currentLang;
+      const lettersBg = ["А) ", "Б) ", "В) "];
+      const lettersEn = ["A) ", "B) ", "C) "];
 
       ["sheet1", "sheet2"].forEach((sheetKey, idx) => {
         const container = document.getElementById(idx === 0 ? "sheet1Questions" : "sheet2Questions");
         container.innerHTML = "";
-        QUESTIONS[sheetKey].forEach((item) => {
+        activeTestSet[sheetKey].forEach((item, qIdx) => {
           const data = item[lang];
+          const qNumber = idx * 8 + qIdx + 1;
           const qDiv = document.createElement("div");
           qDiv.className = "question-item";
 
           const titleEl = document.createElement("div");
           titleEl.className = "q-title";
-          titleEl.textContent = data.q;
+          titleEl.textContent = `${qNumber}. ${data.q}`;
           qDiv.appendChild(titleEl);
 
           const optsEl = document.createElement("div");
@@ -2635,8 +3089,9 @@
               savedAnswers[item.id] = radio.value;
             });
 
+            const prefix = (lang === "bg" ? lettersBg : lettersEn)[optIndex] || "";
             const span = document.createElement("span");
-            span.textContent = optText;
+            span.textContent = prefix + optText;
 
             label.appendChild(radio);
             label.appendChild(span);
@@ -2650,7 +3105,7 @@
     }
 
     function calculateScore() {
-      const allQ = [...QUESTIONS.sheet1, ...QUESTIONS.sheet2];
+      const allQ = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
       let score = 0;
       allQ.forEach((q) => {
         if (savedAnswers[q.id] !== undefined && Number(savedAnswers[q.id]) === q.correct) {
@@ -2752,9 +3207,18 @@
       document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
       document.getElementById("labelChatNick").textContent = t.labelChatNick;
       document.getElementById("chatNick").placeholder = t.chatNickPlaceholder;
+      document.getElementById("callTargetNick").placeholder = t.callTargetPlaceholder;
+      document.getElementById("audioCallBtn").textContent = t.audioCallBtn;
+      document.getElementById("videoCallBtn").textContent = t.videoCallBtn;
+      document.getElementById("acceptCallBtn").textContent = t.acceptCallBtn;
+      document.getElementById("rejectCallBtn").textContent = t.rejectCallBtn;
+      document.getElementById("localMediaLabel").textContent = t.localMediaLabel;
+      document.getElementById("remoteMediaLabel").textContent = t.remoteMediaLabel;
+      document.getElementById("hangupCallBtn").textContent = t.hangupCallBtn;
       document.getElementById("chatInput").placeholder = t.chatInputPlaceholder;
       document.getElementById("chatSendBtn").textContent = t.chatSendBtn;
       document.getElementById("chatClearBtn").textContent = t.chatClearBtn;
+      updateCallMediaButtons();
 
       document.getElementById("authPageTitle").textContent = t.authPageTitle;
       document.getElementById("authPageDesc").textContent = t.authPageDesc;
@@ -2792,6 +3256,7 @@
         btn.classList.toggle("active", btn.dataset.page === pageName);
       });
       if (pageName === "chat") {
+        initCallSignaling();
         renderChatFeed();
       }
       if (pageName === "my-apps") {
@@ -2839,6 +3304,7 @@
       const candidateEmail = document.getElementById("driverEmail").value.trim() || sess.email;
       const candidateNote = (document.getElementById("driverNote")?.value || "").trim();
       const answersSnapshot = { ...savedAnswers };
+      const testSnapshot = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
 
       const scoreObj = calculateScore();
       const t = I18N[currentLang];
@@ -2864,6 +3330,7 @@
         email: candidateEmail,
         note: candidateNote,
         answers: answersSnapshot,
+        questions: testSnapshot,
         score: scoreObj.score,
         total: scoreObj.total,
         status: "pending",
@@ -2883,6 +3350,8 @@
       if (sess.email) {
         document.getElementById("driverEmail").value = sess.email;
       }
+
+      generateNewTestSet();
       renderQuestions();
     }
 
@@ -2893,8 +3362,12 @@
       }
     } catch (e) {}
 
-    document.getElementById("chatNick").addEventListener("input", renderChatFeed);
+    document.getElementById("chatNick").addEventListener("input", () => {
+      initCallSignaling();
+      renderChatFeed();
+    });
 
+    generateNewTestSet();
     createSnowflakes();
     setLang("bg");
   </script>
