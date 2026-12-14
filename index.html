@@ -1,61 +1,141 @@
-const { Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>TransSliven VTC</title>
+    <!-- Firebase SDKs -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: #0d1b2a; color: #fff; margin: 0; padding: 20px; }
+        .auth-container, .app-container { max-width: 600px; margin: 20px auto; padding: 20px; background: #1b263b; border-radius: 8px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; background: #0d1b2a; border: 1px solid #415a77; color: white; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #ffb703; border: none; color: #000; font-weight: bold; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #fb8500; }
+        .status { font-weight: bold; }
+        .status-pending { color: #ffb703; }
+        .status-approved { color: #38b000; }
+        .status-rejected { color: #e63946; }
+        .admin-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid #415a77; }
+    </style>
+</head>
+<body>
 
-const TOKEN = 'MTU4MJA0OTM1MTIxODI0MTc2MA.GMxR7V.-zDUmQU_T7qlAHZKttWQDahGV7a3eBONDzJXio';
-const REVIEW_CHANNEL_ID = '1582040499102158949';
+<div id="auth-section" class="auth-container">
+    <h2 id="auth-title">Вход в системата</h2>
+    <input type="email" id="email" placeholder="Имейл адрес">
+    <input type="password" id="password" placeholder="Парола">
+    <button onclick="handleAuth()">Влез</button>
+    <p id="auth-error" style="color: #e63946;"></p>
+</div>
 
-const client = new Client({
-    intents: [
-        GatewayIntentBits.Guilds,
-        GatewayIntentBits.GuildMembers,
-        GatewayIntentBits.GuildMessages,
-        GatewayIntentBits.MessageContent,
-    ],
-});
+<div id="app-section" class="app-container" style="display: none;">
+    <h2>Кандидатури</h2>
+    <div id="admin-panel" style="display: none; background: #0d1b2a; padding: 15px; margin-bottom: 20px; border-radius: 6px;">
+        <h3>Административен панел</h3>
+        <div id="admin-applications-list"></div>
+    </div>
+    <div id="user-applications-list"></div>
+</div>
 
-client.once('ready', () => {
-    console.log(`Bot is online as ${client.user.tag}`);
-});
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-async function sendApplication(data) {
-    const channel = await client.channels.fetch(REVIEW_CHANNEL_ID);
-    if (!channel) return;
+    // ПРИМЕРНА КОНФИГУРАЦИЯ - ЗАМЕНИ С ТВОИТЕ ДАННИ ОТ FIREBASE
+    const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_APP_ID"
+    };
 
-    const embed = new EmbedBuilder()
-        .setTitle('Нова кандидатура за TransSliven VTC')
-        .setColor('#2b2d31')
-        .addFields(
-            { name: 'Име / Никнейм', value: data.name || '—', inline: true },
-            { name: 'Възраст', value: data.age || '—', inline: true },
-            { name: 'Discord ID', value: data.discord || '—', inline: true },
-            { name: 'TruckersMP профил', value: data.tmp || '—', inline: false },
-            { name: 'Часове в ETS2', value: data.hours || '—', inline: true },
-            { name: 'DLC-та', value: data.dlcs || '—', inline: true },
-            { name: 'Защо TransSliven?', value: data.reason || '—', inline: false }
-        )
-        .setTimestamp();
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    const row = new ActionRowBuilder().addComponents(
-        new ButtonBuilder()
-            .setCustomId('approve_app')
-            .setLabel('Одобри')
-            .setStyle(ButtonStyle.Success),
-        new ButtonBuilder()
-            .setCustomId('reject_app')
-            .setLabel('Откажи')
-            .setStyle(ButtonStyle.Danger)
-    );
+    const ADMIN_EMAILS = ["jvkokrasenovtotev@gmail.com"];
+    let currentUser = null;
+    let isAdmin = false;
 
-    await channel.send({ embeds: [embed], components: [row] });
-}
+    window.handleAuth = async () => {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorElement = document.getElementById('auth-error');
+        errorElement.innerText = "";
+        
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+        } catch (error) {
+            errorElement.innerText = "Грешен имейл или парола.";
+        }
+    };
 
-client.on('interactionCreate', async (interaction) => {
-    if (!interaction.isButton()) return;
+    onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+            document.getElementById('auth-section').style.display = 'none';
+            document.getElementById('app-section').style.display = 'block';
+            isAdmin = ADMIN_EMAILS.includes(user.email);
+            if (isAdmin) {
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+            loadApplications();
+        } else {
+            document.getElementById('auth-section').style.display = 'block';
+            document.getElementById('app-section').style.display = 'none';
+        }
+    });
 
-    if (interaction.customId === 'approve_app') {
-        await interaction.reply({ content: `Кандидатурата беше одобрена от ${interaction.user.tag}.`, ephemeral: true });
-    } else if (interaction.customId === 'reject_app') {
-        await interaction.reply({ content: `Кандидатурата беше отказана от ${interaction.user.tag}.`, ephemeral: true });
+    function loadApplications() {
+        const appsRef = collection(db, "applications");
+        const q = isAdmin ? 
+            query(appsRef, orderBy("createdAt", "desc")) : 
+            query(appsRef, where("userId", "==", currentUser.uid), orderBy("createdAt", "desc"));
+
+        onSnapshot(q, (snapshot) => {
+            const userList = document.getElementById('user-applications-list');
+            const adminList = document.getElementById('admin-applications-list');
+            userList.innerHTML = '';
+            adminList.innerHTML = '';
+
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const statusClass = `status-${data.status.toLowerCase()}`;
+                
+                const cardHtml = `
+                    <div style="border-bottom: 1px solid #415a77; padding: 10px 0;">
+                        <p><strong>Водач:</strong> ${data.inGameName} | <strong>ID:</strong> ${data.truckersMpId}</p>
+                        <p><strong>Статус:</strong> <span class="status ${statusClass}">${data.status}</span></p>
+                    </div>
+                `;
+
+                if (isAdmin) {
+                    const adminActions = `
+                        <div class="admin-actions">
+                            <button onclick="updateStatus('${docSnap.id}', 'Approved')">Одобри</button>
+                            <button onclick="updateStatus('${docSnap.id}', 'Rejected')">Отхвърли</button>
+                        </div>
+                    `;
+                    adminList.innerHTML += cardHtml + adminActions;
+                } else {
+                    userList.innerHTML += cardHtml;
+                }
+            });
+        });
     }
-});
 
-client.login(TOKEN);
+    window.updateStatus = async (appId, newStatus) => {
+        if (!isAdmin) return;
+        await updateDoc(doc(db, "applications", appId), {
+            status: newStatus
+        });
+    };
+</script>
+
+</body>
+</html>
