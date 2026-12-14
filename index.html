@@ -1,4 +1,4 @@
-  <script>
+   <script>
     const SUPABASE_URL = "https://sezpbkxvirliblimiaxj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_a2x6Bhg2cYo3Uq6Fz1jozg_nTrL5bku";
     const VAPID_PUBLIC_KEY = "ТВОЯ_PUBLIC_VAPID_KEY";
@@ -97,7 +97,7 @@
         const permission = await Notification.requestPermission();
         if (permission !== "granted") return;
 
-        const reg = await navigator.serviceWorker.register("/sw.js");
+        const reg = await navigator.serviceWorker.register("./sw.js");
         let sub = await reg.pushManager.getSubscription();
         if (!sub) {
           sub = await reg.pushManager.subscribe({
@@ -1868,7 +1868,7 @@
       }
 
       if (isLoggedIn) {
-        chip.textContent = "👤 " + I18N[currentLang].chipLogged + sess.nick;
+        if (chip) chip.textContent = "👤 " + I18N[currentLang].chipLogged + sess.nick;
         if (sessionBox && sessionDetails) {
           sessionBox.hidden = false;
           sessionDetails.textContent = I18N[currentLang].sessionDetailsPrefix + `${sess.nick} (${sess.email})`;
@@ -1886,7 +1886,7 @@
         initPresenceAndCalls();
         registerPushForCalls(VAPID_PUBLIC_KEY);
       } else {
-        chip.textContent = "🔐 " + I18N[currentLang].chipGuest;
+        if (chip) chip.textContent = "🔐 " + I18N[currentLang].chipGuest;
         if (sessionBox) sessionBox.hidden = true;
         if (nickInput) {
           nickInput.readOnly = false;
@@ -1906,17 +1906,20 @@
 
     function switchAuthTab(mode) {
       const isLogin = mode === "login";
-      document.getElementById("tabLogin").classList.toggle("active", isLogin);
-      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
-      document.getElementById("loginForm").classList.toggle("active", isLogin);
-      document.getElementById("registerForm").classList.toggle("active", !isLogin);
+      document.getElementById("tabLogin")?.classList.toggle("active", isLogin);
+      document.getElementById("tabRegister")?.classList.toggle("active", !isLogin);
+      document.getElementById("loginForm")?.classList.toggle("active", isLogin);
+      document.getElementById("registerForm")?.classList.toggle("active", !isLogin);
       const fb = document.getElementById("authFeedback");
-      fb.textContent = "";
-      fb.className = "auth-feedback";
+      if (fb) {
+        fb.textContent = "";
+        fb.className = "auth-feedback";
+      }
     }
 
     function setAuthFeedback(msg, type) {
       const fb = document.getElementById("authFeedback");
+      if (!fb) return;
       fb.textContent = msg;
       fb.className = "auth-feedback " + (type || "");
     }
@@ -1947,11 +1950,11 @@
     async function handleRegister(event) {
       event.preventDefault();
       const t = I18N[currentLang];
-      const nick = document.getElementById("regNick").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const email2 = document.getElementById("regEmail2").value.trim().toLowerCase();
-      const pass = document.getElementById("regPassword").value;
-      const pass2 = document.getElementById("regPassword2").value;
+      const nick = (document.getElementById("regNick")?.value || "").trim();
+      const email = (document.getElementById("regEmail")?.value || "").trim().toLowerCase();
+      const email2 = (document.getElementById("regEmail2")?.value || "").trim().toLowerCase();
+      const pass = document.getElementById("regPassword")?.value || "";
+      const pass2 = document.getElementById("regPassword2")?.value || "";
 
       if (!isSupabaseConfigured()) {
         setAuthFeedback(t.errDbNotConfigured, "err");
@@ -2007,7 +2010,7 @@
           body: JSON.stringify([{ nick, email, pass_hash: passHash }])
         });
 
-        document.getElementById("registerForm").reset();
+        document.getElementById("registerForm")?.reset();
         completeAuthAndContinue(nick, email, passHash, t.regSuccess);
       } catch (err) {
         setAuthFeedback(String(err.message || err), "err");
@@ -2017,15 +2020,15 @@
     async function handleLogin(event) {
       event.preventDefault();
       const t = I18N[currentLang];
-      const idVal = document.getElementById("loginIdentifier").value.trim();
-      const pass = document.getElementById("loginPassword").value;
+      const idVal = (document.getElementById("loginIdentifier")?.value || "").trim();
+      const pass = document.getElementById("loginPassword")?.value || "";
       const targetHash = hashSecret(pass);
 
       if (
         idVal.toLowerCase() === OWNER_REVIEW_EMAIL.toLowerCase() &&
         targetHash === OWNER_REVIEW_PASS_HASH
       ) {
-        document.getElementById("loginForm").reset();
+        document.getElementById("loginForm")?.reset();
         completeAuthAndContinue(CHAT_OWNER_NICK, OWNER_REVIEW_EMAIL, targetHash, t.loginSuccess);
         return;
       }
@@ -2050,7 +2053,7 @@
           return;
         }
 
-        document.getElementById("loginForm").reset();
+        document.getElementById("loginForm")?.reset();
         completeAuthAndContinue(found.nick, found.email, targetHash, t.loginSuccess);
       } catch (err) {
         setAuthFeedback(String(err.message || err), "err");
@@ -2065,7 +2068,8 @@
         presenceChannel = null;
       }
       saveSession(null);
-      document.getElementById("chatNick").readOnly = false;
+      const nickInput = document.getElementById("chatNick");
+      if (nickInput) nickInput.readOnly = false;
       applySessionToUI();
       setAuthFeedback("", "");
     }
@@ -2137,12 +2141,12 @@
       event.preventDefault();
       const inputEl = document.getElementById("chatInput");
       const nickEl = document.getElementById("chatNick");
-      const text = (inputEl.value || "").trim();
+      const text = (inputEl?.value || "").trim();
       if (!text) return;
 
       const sess = loadSession();
       const nick =
-        (sess?.nick || nickEl.value || "").trim() ||
+        (sess?.nick || nickEl?.value || "").trim() ||
         (currentLang === "bg" ? "Гост" : "Guest");
 
       try {
@@ -2156,14 +2160,14 @@
       msgs.push({ nick, text, time });
       saveChatMessages(msgs);
 
-      inputEl.value = "";
+      if (inputEl) inputEl.value = "";
       renderChatFeed();
     }
 
     function handleChatKey(event) {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
-        document.getElementById("chatForm").requestSubmit();
+        document.getElementById("chatForm")?.requestSubmit();
       }
     }
 
@@ -2197,6 +2201,7 @@
 
       ["sheet1", "sheet2"].forEach((sheetKey, idx) => {
         const container = document.getElementById(idx === 0 ? "sheet1Questions" : "sheet2Questions");
+        if (!container) return;
         container.innerHTML = "";
         activeTestSet[sheetKey].forEach((item, qIdx) => {
           const data = item[lang];
@@ -2253,140 +2258,156 @@
       return { score, total: allQ.length };
     }
 
+    function setTextById(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
     function setLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
-      document.getElementById("btnBG").classList.toggle("active", lang === "bg");
-      document.getElementById("btnEN").classList.toggle("active", lang === "en");
+      document.getElementById("btnBG")?.classList.toggle("active", lang === "bg");
+      document.getElementById("btnEN")?.classList.toggle("active", lang === "en");
 
       const t = I18N[lang];
-      const tickerBadges = t.ticker
-        .map((msg) => `<span class="ticker-item"><span class="ticker-flake">❄</span><span>${msg}</span></span>`)
-        .join("");
-      document.getElementById("tickerTrack").innerHTML =
-        `<span>${tickerBadges}</span><span>${tickerBadges}</span>`;
+      const tickerTrack = document.getElementById("tickerTrack");
+      if (tickerTrack) {
+        const tickerBadges = t.ticker
+          .map((msg) => `<span class="ticker-item"><span class="ticker-flake">❄</span><span>${msg}</span></span>`)
+          .join("");
+        tickerTrack.innerHTML = `<span>${tickerBadges}</span><span>${tickerBadges}</span>`;
+      }
 
-      document.getElementById("xmasRibbon").textContent = t.xmasRibbon;
-      document.getElementById("navHome").textContent = t.navHome;
-      document.getElementById("navRules").textContent = t.navRules;
-      document.getElementById("navApply").textContent = t.navApply;
-      document.getElementById("navMyApps").textContent = t.navMyApps;
-      document.getElementById("navChat").textContent = t.navChat;
-      document.getElementById("navAuth").textContent = t.navAuth;
-      document.getElementById("navContact").textContent = t.navContact;
+      setTextById("xmasRibbon", t.xmasRibbon);
+      setTextById("navHome", t.navHome);
+      setTextById("navRules", t.navRules);
+      setTextById("navApply", t.navApply);
+      setTextById("navMyApps", t.navMyApps);
+      setTextById("navChat", t.navChat);
+      setTextById("navAuth", t.navAuth);
+      setTextById("navContact", t.navContact);
 
-      document.getElementById("homeTitle").textContent = t.homeTitle;
-      document.getElementById("homeLead").textContent = t.homeLead;
-      document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
-      document.getElementById("heroAuthBtn").textContent = t.heroAuthBtn;
-      document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
+      setTextById("homeTitle", t.homeTitle);
+      setTextById("homeLead", t.homeLead);
+      setTextById("heroApplyBtn", t.heroApplyBtn);
+      setTextById("heroAuthBtn", t.heroAuthBtn);
+      setTextById("heroDiscordBtn", t.heroDiscordBtn);
 
-      document.getElementById("stepsTitle").textContent = t.stepsTitle;
+      setTextById("stepsTitle", t.stepsTitle);
       const stepsOl = document.getElementById("stepsList");
-      stepsOl.innerHTML = "";
-      t.stepsList.forEach((step) => {
-        const li = document.createElement("li");
-        li.textContent = step;
-        stepsOl.appendChild(li);
-      });
+      if (stepsOl) {
+        stepsOl.innerHTML = "";
+        t.stepsList.forEach((step) => {
+          const li = document.createElement("li");
+          li.textContent = step;
+          stepsOl.appendChild(li);
+        });
+      }
 
-      document.getElementById("approvalTitle").textContent = t.approvalTitle;
-      document.getElementById("approvalText").textContent = t.approvalText;
+      setTextById("approvalTitle", t.approvalTitle);
+      setTextById("approvalText", t.approvalText);
       const approvalUl = document.getElementById("approvalList");
-      approvalUl.innerHTML = "";
-      t.approvalList.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        approvalUl.appendChild(li);
-      });
+      if (approvalUl) {
+        approvalUl.innerHTML = "";
+        t.approvalList.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          approvalUl.appendChild(li);
+        });
+      }
 
-      document.getElementById("rulesTitle").textContent = t.rulesTitle;
-      document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
+      setTextById("rulesTitle", t.rulesTitle);
+      setTextById("rulesSubtitle", t.rulesSubtitle);
       const rulesUl = document.getElementById("rulesList");
-      rulesUl.innerHTML = "";
-      t.rulesList.forEach((r) => {
-        const li = document.createElement("li");
-        li.textContent = r;
-        rulesUl.appendChild(li);
-      });
+      if (rulesUl) {
+        rulesUl.innerHTML = "";
+        t.rulesList.forEach((r) => {
+          const li = document.createElement("li");
+          li.textContent = r;
+          rulesUl.appendChild(li);
+        });
+      }
 
-      document.getElementById("applyEyebrow").textContent = t.applyEyebrow;
-      document.getElementById("applyMainHeading").textContent = t.applyMainHeading;
-      document.getElementById("applySubHeading").textContent = t.applySubHeading;
-      document.getElementById("candidateInfoHeading").textContent = t.candidateInfoHeading;
-      document.getElementById("labelName").textContent = t.labelName;
-      document.getElementById("labelDiscord").textContent = t.labelDiscord;
-      document.getElementById("labelEmail").textContent = t.labelEmail;
-      document.getElementById("sheet1Title").textContent = t.sheet1Title;
-      document.getElementById("sheet1Desc").textContent = t.sheet1Desc;
-      document.getElementById("sheet2Title").textContent = t.sheet2Title;
-      document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
-      document.getElementById("labelNote").textContent = t.labelNote;
-      document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
+      setTextById("applyEyebrow", t.applyEyebrow);
+      setTextById("applyMainHeading", t.applyMainHeading);
+      setTextById("applySubHeading", t.applySubHeading);
+      setTextById("candidateInfoHeading", t.candidateInfoHeading);
+      setTextById("labelName", t.labelName);
+      setTextById("labelDiscord", t.labelDiscord);
+      setTextById("labelEmail", t.labelEmail);
+      setTextById("sheet1Title", t.sheet1Title);
+      setTextById("sheet1Desc", t.sheet1Desc);
+      setTextById("sheet2Title", t.sheet2Title);
+      setTextById("sheet2Desc", t.sheet2Desc);
+      setTextById("labelNote", t.labelNote);
+      setTextById("submitAppBtn", t.submitAppBtn);
 
-      document.getElementById("myAppsTitle").textContent = t.myAppsTitle;
-      document.getElementById("myAppsSubtitle").textContent = t.myAppsSubtitle;
-      document.getElementById("labelFilterNick").textContent = t.labelFilterNick;
-      document.getElementById("filterNick").placeholder = t.filterNickPlaceholder;
-      document.getElementById("labelFilterStatus").textContent = t.labelFilterStatus;
-      document.getElementById("optStatusAll").textContent = t.optStatusAll;
-      document.getElementById("optStatusApproved").textContent = t.optStatusApproved;
-      document.getElementById("optStatusPending").textContent = t.optStatusPending;
-      document.getElementById("optStatusRejected").textContent = t.optStatusRejected;
-      document.getElementById("labelFilterDate").textContent = t.labelFilterDate;
-      document.getElementById("labelFilterMinScore").textContent = t.labelFilterMinScore;
-      document.getElementById("labelFilterSort").textContent = t.labelFilterSort;
-      document.getElementById("optSortNewest").textContent = t.optSortNewest;
-      document.getElementById("optSortOldest").textContent = t.optSortOldest;
-      document.getElementById("optSortScoreDesc").textContent = t.optSortScoreDesc;
-      document.getElementById("optSortScoreAsc").textContent = t.optSortScoreAsc;
+      setTextById("myAppsTitle", t.myAppsTitle);
+      setTextById("myAppsSubtitle", t.myAppsSubtitle);
+      setTextById("labelFilterNick", t.labelFilterNick);
+      const filterNickEl = document.getElementById("filterNick");
+      if (filterNickEl) filterNickEl.placeholder = t.filterNickPlaceholder;
+      setTextById("labelFilterStatus", t.labelFilterStatus);
+      setTextById("optStatusAll", t.optStatusAll);
+      setTextById("optStatusApproved", t.optStatusApproved);
+      setTextById("optStatusPending", t.optStatusPending);
+      setTextById("optStatusRejected", t.optStatusRejected);
+      setTextById("labelFilterDate", t.labelFilterDate);
+      setTextById("labelFilterMinScore", t.labelFilterMinScore);
+      setTextById("labelFilterSort", t.labelFilterSort);
+      setTextById("optSortNewest", t.optSortNewest);
+      setTextById("optSortOldest", t.optSortOldest);
+      setTextById("optSortScoreDesc", t.optSortScoreDesc);
+      setTextById("optSortScoreAsc", t.optSortScoreAsc);
 
-      document.getElementById("chatTitle").textContent = t.chatTitle;
-      document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
-      document.getElementById("labelChatNick").textContent = t.labelChatNick;
-      document.getElementById("chatNick").placeholder = t.chatNickPlaceholder;
-      document.getElementById("labelSelectUserToCall").textContent = t.labelSelectUserToCall;
-      document.getElementById("labelRingtoneSelect").textContent = t.labelRingtoneSelect;
-      document.getElementById("optRingClassic").textContent = t.optRingClassic;
-      document.getElementById("optRingXmas").textContent = t.optRingXmas;
-      document.getElementById("optRingMessenger").textContent = t.optRingMessenger;
-      document.getElementById("optRingCustom").textContent = t.optRingCustom;
-      document.getElementById("previewRingtoneBtn").textContent = t.previewRingtoneBtn;
-      document.getElementById("audioCallBtn").textContent = t.audioCallBtn;
-      document.getElementById("videoCallBtn").textContent = t.videoCallBtn;
-      document.getElementById("acceptCallBtn").textContent = t.acceptCallBtn;
-      document.getElementById("rejectCallBtn").textContent = t.rejectCallBtn;
-      document.getElementById("localMediaLabel").textContent = t.localMediaLabel;
-      document.getElementById("remoteMediaLabel").textContent = t.remoteMediaLabel;
-      document.getElementById("hangupCallBtn").textContent = t.hangupCallBtn;
-      document.getElementById("chatInput").placeholder = t.chatInputPlaceholder;
-      document.getElementById("chatSendBtn").textContent = t.chatSendBtn;
-      document.getElementById("chatClearBtn").textContent = t.chatClearBtn;
+      setTextById("chatTitle", t.chatTitle);
+      setTextById("chatSubtitle", t.chatSubtitle);
+      setTextById("labelChatNick", t.labelChatNick);
+      const chatNickEl = document.getElementById("chatNick");
+      if (chatNickEl) chatNickEl.placeholder = t.chatNickPlaceholder;
+      setTextById("labelSelectUserToCall", t.labelSelectUserToCall);
+      setTextById("labelRingtoneSelect", t.labelRingtoneSelect);
+      setTextById("optRingClassic", t.optRingClassic);
+      setTextById("optRingXmas", t.optRingXmas);
+      setTextById("optRingMessenger", t.optRingMessenger);
+      setTextById("optRingCustom", t.optRingCustom);
+      setTextById("previewRingtoneBtn", t.previewRingtoneBtn);
+      setTextById("audioCallBtn", t.audioCallBtn);
+      setTextById("videoCallBtn", t.videoCallBtn);
+      setTextById("acceptCallBtn", t.acceptCallBtn);
+      setTextById("rejectCallBtn", t.rejectCallBtn);
+      setTextById("localMediaLabel", t.localMediaLabel);
+      setTextById("remoteMediaLabel", t.remoteMediaLabel);
+      setTextById("hangupCallBtn", t.hangupCallBtn);
+      const chatInputEl = document.getElementById("chatInput");
+      if (chatInputEl) chatInputEl.placeholder = t.chatInputPlaceholder;
+      setTextById("chatSendBtn", t.chatSendBtn);
+      setTextById("chatClearBtn", t.chatClearBtn);
       updateCallMediaButtons();
 
-      document.getElementById("authPageTitle").textContent = t.authPageTitle;
-      document.getElementById("authPageDesc").textContent = t.authPageDesc;
-      document.getElementById("tabLogin").textContent = t.tabLogin;
-      document.getElementById("tabRegister").textContent = t.tabRegister;
-      document.getElementById("labelLoginId").textContent = t.labelLoginId;
-      document.getElementById("labelLoginPass").textContent = t.labelLoginPass;
-      document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
-      document.getElementById("labelRegNick").textContent = t.labelRegNick;
-      document.getElementById("labelRegEmail").textContent = t.labelRegEmail;
-      document.getElementById("labelRegEmail2").textContent = t.labelRegEmail2;
-      document.getElementById("labelRegPass").textContent = t.labelRegPass;
-      document.getElementById("labelRegPass2").textContent = t.labelRegPass2;
-      document.getElementById("registerSubmitBtn").textContent = t.registerSubmitBtn;
-      document.getElementById("sessionHeading").textContent = t.sessionHeading;
-      document.getElementById("sessionGoChatBtn").textContent = t.sessionGoChatBtn;
-      document.getElementById("logoutBtn").textContent = t.logoutBtn;
+      setTextById("authPageTitle", t.authPageTitle);
+      setTextById("authPageDesc", t.authPageDesc);
+      setTextById("tabLogin", t.tabLogin);
+      setTextById("tabRegister", t.tabRegister);
+      setTextById("labelLoginId", t.labelLoginId);
+      setTextById("labelLoginPass", t.labelLoginPass);
+      setTextById("loginSubmitBtn", t.loginSubmitBtn);
+      setTextById("labelRegNick", t.labelRegNick);
+      setTextById("labelRegEmail", t.labelRegEmail);
+      setTextById("labelRegEmail2", t.labelRegEmail2);
+      setTextById("labelRegPass", t.labelRegPass);
+      setTextById("labelRegPass2", t.labelRegPass2);
+      setTextById("registerSubmitBtn", t.registerSubmitBtn);
+      setTextById("sessionHeading", t.sessionHeading);
+      setTextById("sessionGoChatBtn", t.sessionGoChatBtn);
+      setTextById("logoutBtn", t.logoutBtn);
 
-      document.getElementById("contactTitle").textContent = t.contactTitle;
-      document.getElementById("contactText").textContent = t.contactText;
-      document.getElementById("supportHeading").textContent = t.supportHeading;
-      document.getElementById("supportDesc").textContent = t.supportDesc;
-      document.getElementById("contactDiscordBtn").textContent = t.contactDiscordBtn;
-      document.getElementById("contactMailBtn").textContent = t.contactMailBtn;
+      setTextById("contactTitle", t.contactTitle);
+      setTextById("contactText", t.contactText);
+      setTextById("supportHeading", t.supportHeading);
+      setTextById("supportDesc", t.supportDesc);
+      setTextById("contactDiscordBtn", t.contactDiscordBtn);
+      setTextById("contactMailBtn", t.contactMailBtn);
 
       renderQuestions();
       applySessionToUI();
@@ -2444,9 +2465,9 @@
         return;
       }
 
-      const candidateName = document.getElementById("driverName").value.trim() || sess.nick;
-      const candidateDiscord = document.getElementById("driverDiscord").value.trim();
-      const candidateEmail = document.getElementById("driverEmail").value.trim() || sess.email;
+      const candidateName = (document.getElementById("driverName")?.value || "").trim() || sess.nick;
+      const candidateDiscord = (document.getElementById("driverDiscord")?.value || "").trim();
+      const candidateEmail = (document.getElementById("driverEmail")?.value || "").trim() || sess.email;
       const candidateNote = (document.getElementById("driverNote")?.value || "").trim();
       const answersSnapshot = { ...savedAnswers };
       const testSnapshot = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
@@ -2455,14 +2476,16 @@
       const t = I18N[currentLang];
 
       const scoreEl = document.getElementById("scoreBanner");
-      const template = scoreObj.score >= PASS_THRESHOLD ? t.scorePass : t.scoreFail;
-      scoreEl.textContent = template
-        .replace("{score}", String(scoreObj.score))
-        .replace("{total}", String(scoreObj.total))
-        .replace("{threshold}", String(PASS_THRESHOLD));
-      scoreEl.hidden = false;
+      if (scoreEl) {
+        const template = scoreObj.score >= PASS_THRESHOLD ? t.scorePass : t.scoreFail;
+        scoreEl.textContent = template
+          .replace("{score}", String(scoreObj.score))
+          .replace("{total}", String(scoreObj.total))
+          .replace("{threshold}", String(PASS_THRESHOLD));
+        scoreEl.hidden = false;
+      }
 
-      document.getElementById("appStatus").textContent = t.readyMsg;
+      setTextById("appStatus", t.readyMsg);
 
       const now = new Date();
       const history = loadAppHistory();
@@ -2489,28 +2512,33 @@
       document.querySelectorAll('input[type="radio"]').forEach((radio) => {
         radio.checked = false;
       });
-      document.getElementById("driverDiscord").value = "";
-      document.getElementById("driverNote").value = "";
-      document.getElementById("driverName").value = sess.nick || "";
-      if (sess.email) {
-        document.getElementById("driverEmail").value = sess.email;
-      }
+      const discordEl = document.getElementById("driverDiscord");
+      const noteEl = document.getElementById("driverNote");
+      const nameEl = document.getElementById("driverName");
+      const emailEl = document.getElementById("driverEmail");
+      if (discordEl) discordEl.value = "";
+      if (noteEl) noteEl.value = "";
+      if (nameEl) nameEl.value = sess.nick || "";
+      if (emailEl && sess.email) emailEl.value = sess.email;
 
       generateNewTestSet();
       renderQuestions();
     }
 
-    try {
-      const savedNick = localStorage.getItem(CHAT_NICK_KEY);
-      if (savedNick) {
-        document.getElementById("chatNick").value = savedNick;
-      }
-    } catch (e) {}
+    const chatNickInput = document.getElementById("chatNick");
+    if (chatNickInput) {
+      try {
+        const savedNick = localStorage.getItem(CHAT_NICK_KEY);
+        if (savedNick) {
+          chatNickInput.value = savedNick;
+        }
+      } catch (e) {}
 
-    document.getElementById("chatNick").addEventListener("input", () => {
-      initPresenceAndCalls();
-      renderChatFeed();
-    });
+      chatNickInput.addEventListener("input", () => {
+        initPresenceAndCalls();
+        renderChatFeed();
+      });
+    }
 
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
