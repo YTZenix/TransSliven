@@ -438,6 +438,274 @@
       margin-bottom: 6px;
     }
 
+    /* ==================== ЛИСТОВКИ (БЯЛ ЛИСТ С 2 СТРАНИЦИ) ==================== */
+    .exam-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(4, 7, 15, 0.92);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 30px 16px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .exam-overlay.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .white-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      border-top: 8px solid #0f172a;
+      padding: 34px 36px;
+      overflow: hidden;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .white-sheet.shield-active {
+      filter: blur(22px) brightness(0.15);
+      pointer-events: none;
+    }
+
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.065;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0f172a;
+      transform: rotate(-24deg);
+      text-align: center;
+      line-height: 2.2;
+      z-index: 1;
+    }
+
+    .sheet-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-title-box h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .sheet-title-box p {
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .sheet-page-badge {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .close-sheet-btn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .close-sheet-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .driver-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .sheet-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+
+    .sheet-field input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .sheet-field input:focus {
+      outline: none;
+      border-color: #d97706;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+
+    .leaflet-page {
+      display: none;
+    }
+
+    .leaflet-page.active {
+      display: block;
+    }
+
+    .q-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .q-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: #1e293b;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .q-option:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .q-option input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #0f172a;
+      transform: scale(1.15);
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px solid #e2e8f0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sheet {
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-sheet-next {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-sheet-prev {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-sheet-submit {
+      background: #00966e;
+      color: #ffffff;
+    }
+
+    .shield-banner {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10001;
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid var(--accent-gold);
+      padding: 24px 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .exam-result-box {
+      display: none;
+      background: #ecfdf5;
+      border: 2px solid #00966e;
+      color: #065f46;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-weight: 700;
+    }
+
+    @media print {
+      body * {
+        display: none !important;
+      }
+    }
+
     footer {
       text-align: center;
       padding: 36px 20px;
@@ -489,9 +757,9 @@
       </p>
 
       <div class="hero-buttons">
-        <a href="https://truckersmp.com/vtc/94035" target="_blank" class="btn btn-primary" data-bg="🚛 Кандидатствай в TruckersMP" data-en="🚛 Apply on TruckersMP">
-          🚛 Кандидатствай в TruckersMP
-        </a>
+        <button onclick="openExamModal()" class="btn btn-primary" data-bg="🚛 Кандидатствай" data-en="🚛 Apply">
+          🚛 Кандидатствай
+        </button>
         <a href="https://discord.gg/K4wudbD4yv" target="_blank" class="btn btn-discord" data-bg="💬 Влез в нашия Discord" data-en="💬 Join our Discord">
           💬 Влез в нашия Discord
         </a>
@@ -532,52 +800,52 @@
         </div>
       </section>
 
-      <!-- Стъпки за кандидатстване (без разговори — само практически изпит по кормуване) -->
+      <!-- Стъпки за кандидатстване (задължителен гласов разговор + практически изпит по кормуване) -->
       <section>
         <h2 class="section-title" data-bg="Как да станеш част от TransSliven?" data-en="How to Join TransSliven?">Как да станеш част от TransSliven?</h2>
-        <p class="section-subtitle" data-bg="Без излишни разговори — приемането става чрез кратък практически изпит по кормуване в TruckersMP." data-en="No unnecessary voice interviews — admission is based on a short practical driving test in TruckersMP.">
-          Без излишни разговори — приемането става чрез кратък практически изпит по кормуване в TruckersMP.
+        <p class="section-subtitle" data-bg="Приемането става чрез кратки листовки и практически изпит по кормуване в TruckersMP със задължителен гласов разговор." data-en="Admission is based on short truck theory leaflets and a practical driving test in TruckersMP with mandatory voice chat.">
+          Приемането става чрез кратки листовки и практически изпит по кормуване в TruckersMP със задължителен гласов разговор.
         </p>
 
         <div class="grid">
           <div class="card">
             <div class="step-num">1</div>
-            <h3 data-bg="Заявка и Discord" data-en="Application & Discord">Заявка и Discord</h3>
-            <p data-bg="Подай заявка в TruckersMP и влез в нашия Discord (код: K4wudbD4yv), за да се уговорим в чата." data-en="Submit an application on TruckersMP and join our Discord (code: K4wudbD4yv) to arrange the test in chat.">
-              Подай заявка в TruckersMP и влез в нашия Discord (код: K4wudbD4yv), за да се уговорим в чата.
+            <h3 data-bg="Попълване на листовки" data-en="Theory Leaflets">Попълване на листовки</h3>
+            <p data-bg="Натисни „Кандидатствай“, попълни TruckersMP и Discord имената си и реши двете кратки листовки за камиони." data-en="Click 'Apply', enter your TruckersMP and Discord usernames, and complete the two short truck theory leaflets.">
+              Натисни „Кандидатствай“, попълни TruckersMP и Discord имената си и реши двете кратки листовки за камиони.
             </p>
           </div>
 
           <div class="card">
             <div class="step-num">2</div>
-            <h3 data-bg="Изпит по кормуване" data-en="Practical Driving Exam">Изпит по кормуване</h3>
-            <p data-bg="Караш кратък маршрут с ремарке в играта, като проверяваме спазването на дистанция, знаци, завои и паркиране." data-en="You drive a short route with a trailer in-game while we check distance, traffic signs, turns, and parking.">
-              Караш кратък маршрут с ремарке в играта, като проверяваме спазването на дистанция, знаци, завои и паркиране.
+            <h3 data-bg="Изпит с гласов разговор" data-en="Driving Exam with Voice">Изпит с гласов разговор</h3>
+            <p data-bg="Караш кратък маршрут с ремарке в играта със задължителен гласов разговор, като проверяваме дистанция, знаци, завои и паркиране." data-en="You drive a short route with a trailer in-game with mandatory voice chat while we check distance, traffic signs, turns, and parking.">
+              Караш кратък маршрут с ремарке в играта със задължителен гласов разговор, като проверяваме дистанция, знаци, завои и паркиране.
             </p>
           </div>
 
           <div class="card">
             <div class="step-num">3</div>
             <h3 data-bg="Официално приемане" data-en="Official Approval">Официално приемане</h3>
-            <p data-bg="Ако минеш изпита успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven." data-en="If you pass the driving exam cleanly without violations, your TransSliven application is approved right away.">
-              Ако минеш изпита успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven.
+            <p data-bg="Ако минеш листовките и кормуването успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven." data-en="If you pass the leaflets and driving exam cleanly without violations, your TransSliven application is approved right away.">
+              Ако минеш листовките и кормуването успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- Секция за контакт -->
+      <!-- Секция за контакт (САМО при проблем, въпрос или партньорство — не за кандидатстване) -->
       <section id="contact-section">
-        <h2 class="section-title" data-bg="Свържи се с нас" data-en="Contact Us">Свържи се с нас</h2>
-        <p class="section-subtitle" data-bg="Имаш въпрос, искаш час за изпит по кормуване или предлагаш партньорство? Пиши ни директно." data-en="Have a question, want to schedule a driving test, or propose a partnership? Write to us directly.">
-          Имаш въпрос, искаш час за изпит по кормуване или предлагаш партньорство? Пиши ни директно.
+        <h2 class="section-title" data-bg="Контакт при проблем или въпрос" data-en="Contact for Support or Issues">Контакт при проблем или въпрос</h2>
+        <p class="section-subtitle" data-bg="Тази форма е само за връзка с администратора при технически проблем, въпрос или конвой. За кандидатстване използвай бутона „Кандидатствай“." data-en="This form is strictly for contacting the admin regarding a technical issue, question, or convoy. To apply, use the 'Apply' button.">
+          Тази форма е само за връзка с администратора при технически проблем, въпрос или конвой. За кандидатстване използвай бутона „Кандидатствай“.
         </p>
 
         <div class="contact-wrapper">
           <div class="contact-info">
-            <h3 data-bg="Директни канали за връзка" data-en="Direct Contact Channels">Директни канали за връзка</h3>
-            <p data-bg="Пиши ни в чата на нашия Discord сървър в канал #transsliven — не е нужен микрофон." data-en="Message us in our Discord server chat in #transsliven — no microphone required.">
-              Пиши ни в чата на нашия Discord сървър в канал #transsliven — не е нужен микрофон.
+            <h3 data-bg="Връзка с администратор" data-en="Contact Administrator">Връзка с администратор</h3>
+            <p data-bg="Имаш проблем със сайта, с листовките или въпрос относно конвоите? Изпрати съобщение директно до мен." data-en="Having an issue with the site, the exam leaflets, or a question about convoys? Send a message directly to me.">
+              Имаш проблем със сайта, с листовките или въпрос относно конвоите? Изпрати съобщение директно до мен.
             </p>
 
             <div class="contact-channel">
@@ -596,9 +864,9 @@
             </div>
           </div>
 
-          <form class="contact-form" onsubmit="sendToDiscord(event)">
+          <form class="contact-form" onsubmit="sendSupportMessage(event)">
             <div class="form-group">
-              <label data-bg="Твоето име / Nickname в играта" data-en="Your Name / In-Game Nickname">Твоето име / Nickname в играта</label>
+              <label data-bg="Твоето име / Nickname" data-en="Your Name / Nickname">Твоето име / Nickname</label>
               <input type="text" id="senderName" required placeholder="Напр. Ivan_BG" />
             </div>
 
@@ -608,25 +876,25 @@
             </div>
 
             <div class="form-group">
-              <label data-bg="Тема на съобщението" data-en="Subject">Тема на съобщението</label>
+              <label data-bg="Причина за връзка" data-en="Reason for Contact">Причина за връзка</label>
               <select id="senderTopic">
-                <option value="Записване за изпит по кормуване">Записване за изпит по кормуване</option>
+                <option value="Проблем със сайта / формата">Проблем със сайта / формата</option>
                 <option value="Въпрос относно компанията">Въпрос относно компанията</option>
                 <option value="Партньорство / Конвой">Партньорство / Конвой</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label data-bg="Съобщение" data-en="Message">Съобщение</label>
-              <textarea id="senderMsg" rows="3" required placeholder="Напиши кога си свободен за изпита или задай въпрос..."></textarea>
+              <label data-bg="Опиши проблема или въпроса" data-en="Describe the Issue or Question">Опиши проблема или въпроса</label>
+              <textarea id="senderMsg" rows="3" required placeholder="Опиши накратко какъв е проблемът..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" data-bg="📩 Копирай и отвори Discord за изпращане" data-en="📩 Copy & Open Discord to Send">
-              📩 Копирай и отвори Discord за изпращане
+            <button type="submit" class="btn btn-primary" data-bg="📩 Изпрати до администратор" data-en="📩 Send to Administrator">
+              📩 Изпрати до администратор
             </button>
 
             <div class="form-status" id="formStatus">
-              ✅ Съобщението ти е копирано! Сега се отваря нашият Discord — просто го постави с Ctrl + V в канала.
+              ✅ Съобщението ти за поддръжка беше изпратено успешно до администратора!
             </div>
           </form>
         </div>
@@ -677,7 +945,7 @@
         <ul>
           <li data-bg="Възраст: минимум 14+ години и сериозно отношение към симулацията." data-en="Age: minimum 14+ years old and a serious attitude toward simulation.">Възраст: минимум 14+ години и сериозно отношение към симулацията.</li>
           <li data-bg="Чиста история без активни сериозни нарушения в TruckersMP." data-en="Clean record without active severe bans on TruckersMP.">Чиста история без активни сериозни нарушения в TruckersMP.</li>
-          <li data-bg="Успешно преминаване на практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — не се изисква микрофон." data-en="Successfully passing the practical driving exam (trailer control, safe distance, traffic lights, and parking) — no microphone required.">Успешно преминаване на практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — не се изисква микрофон.</li>
+          <li data-bg="Успешно преминаване на теоретични листовки и практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — ЗАДЪЛЖИТЕЛНО с гласов разговор." data-en="Successfully passing the theory leaflets and practical driving exam (trailer control, safe distance, traffic lights, and parking) — MANDATORY voice chat required.">Успешно преминаване на теоретични листовки и практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — ЗАДЪЛЖИТЕЛНО с гласов разговор.</li>
         </ul>
       </div>
 
@@ -685,15 +953,182 @@
         <button class="btn btn-primary" onclick="switchPage('home')" data-bg="← Обратно към Home" data-en="← Back to Home">
           ← Обратно към Home
         </button>
-        <a href="https://truckersmp.com/vtc/94035" target="_blank" class="btn btn-outline" data-bg="🚛 Кандидатствай в TruckersMP" data-en="🚛 Apply on TruckersMP">
-          🚛 Кандидатствай в TruckersMP
-        </a>
+        <button onclick="openExamModal()" class="btn btn-outline" data-bg="🚛 Кандидатствай" data-en="🚛 Apply">
+          🚛 Кандидатствай
+        </button>
         <a href="https://discord.gg/K4wudbD4yv" target="_blank" class="btn btn-discord" data-bg="💬 Влез в Discord" data-en="💬 Join Discord">
           💬 Влез в Discord
         </a>
       </div>
     </div>
   </main>
+
+  <!-- ==================== МОДАЛ: БЯЛ ЛИСТ / ЛИСТОВКИ (2 СТРАНИЦИ) ==================== -->
+  <div id="examOverlay" class="exam-overlay" oncontextmenu="return false;">
+    <div id="shieldBanner" class="shield-banner">
+      <h3>⚠️ Защитен изпитен лист</h3>
+      <p style="margin-top:8px; font-size:0.92rem; color:#cbd5e1;">
+        Копирането, скрийншотите и напускането на прозореца са забранени по време на решаване на листовките.
+      </p>
+      <button onclick="restoreSheet()" class="btn btn-primary" style="margin-top:14px; padding:10px 20px;">Продължи изпита</button>
+    </div>
+
+    <div id="whiteSheet" class="white-sheet">
+      <div id="watermarkLayer" class="watermark-layer"></div>
+
+      <div class="sheet-content">
+        <div class="sheet-header">
+          <div class="sheet-title-box">
+            <h2>🚛 ИЗПИТНА ЛИСТОВКА — КАТЕГОРИЯ C+E (КАМИОНИ)</h2>
+            <p>TransSliven VTC • Официален теоретичен тест за кандидати</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="pageIndicator" class="sheet-page-badge">Листовка 1 / 2</span>
+            <button type="button" class="close-sheet-btn" onclick="closeExamModal()">✕ Затвори</button>
+          </div>
+        </div>
+
+        <form id="examForm" onsubmit="submitExam(event)">
+          <!-- Данни на кандидата -->
+          <div class="driver-meta-grid">
+            <div class="sheet-field">
+              <label for="candTruckersMP">Име / Nickname в TruckersMP *</label>
+              <input type="text" id="candTruckersMP" required placeholder="Напр. Ivan_BG" />
+            </div>
+            <div class="sheet-field">
+              <label for="candDiscord">Име в Discord (за гласов изпит) *</label>
+              <input type="text" id="candDiscord" required placeholder="Напр. ivan123" />
+            </div>
+          </div>
+
+          <!-- СТРАНИЦА 1 ОТ 2 -->
+          <div id="leafletPage1" class="leaflet-page active">
+            <div class="q-block">
+              <div class="q-title">1. С каква скорост се кара камион в градски условия, ако няма друг знак?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q1" value="А) 50 км/ч" required /> А) 50 км/ч</label>
+                <label class="q-option"><input type="radio" name="q1" value="Б) 80 км/ч" /> Б) 80 км/ч</label>
+                <label class="q-option"><input type="radio" name="q1" value="В) 100 км/ч" /> В) 100 км/ч</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">2. С каква скорост се кара тежък камион / състав извън града по обикновен път?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q2" value="А) 50 км/ч" required /> А) 50 км/ч</label>
+                <label class="q-option"><input type="radio" name="q2" value="Б) 80 км/ч" /> Б) 80 км/ч</label>
+                <label class="q-option"><input type="radio" name="q2" value="В) 110 км/ч" /> В) 110 км/ч</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">3. С каква скорост се кара тежък камион над 3,5 т / състав по магистрала?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q3" value="А) 60 км/ч" required /> А) 60 км/ч</label>
+                <label class="q-option"><input type="radio" name="q3" value="Б) 80 км/ч" /> Б) 80 км/ч</label>
+                <label class="q-option"><input type="radio" name="q3" value="В) 100 км/ч" /> В) 100 км/ч</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">4. Каква дистанция трябва да държиш зад предния камион?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q4" value="А) Съвсем близо, да не те изпреварват" required /> А) Съвсем близо, да не те изпреварват</label>
+                <label class="q-option"><input type="radio" name="q4" value="Б) Достатъчна, за да спреш безопасно с тежък товар" /> Б) Достатъчна, за да спреш безопасно с тежък товар</label>
+                <label class="q-option"><input type="radio" name="q4" value="В) Няма значение" /> В) Няма значение</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">5. Какво правиш при влизане в кръгово, ако вътре вече има друг камион?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q5" value="А) Пропускаш движещите се в кръговото" required /> А) Пропускаш движещите се в кръговото</label>
+                <label class="q-option"><input type="radio" name="q5" value="Б) Засичаш го, за да минеш първи" /> Б) Засичаш го, за да минеш първи</label>
+                <label class="q-option"><input type="radio" name="q5" value="В) Спираш и чакаш да изгасне двигателят" /> В) Спираш и чакаш да изгасне двигателят</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">6. С натоварено ремарке спирачният път е:</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q6" value="А) По-дълъг" required /> А) По-дълъг</label>
+                <label class="q-option"><input type="radio" name="q6" value="Б) По-къс" /> Б) По-къс</label>
+                <label class="q-option"><input type="radio" name="q6" value="В) Същият като без ремарке" /> В) Същият като без ремарке</label>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <span style="font-size:0.85rem; color:#475569; font-weight:700;">Страница 1 от 2 • Попълни всички въпроси</span>
+              <button type="button" class="btn-sheet btn-sheet-next" onclick="goToLeafletPage(2)">Следваща страница (2/2) →</button>
+            </div>
+          </div>
+
+          <!-- СТРАНИЦА 2 ОТ 2 -->
+          <div id="leafletPage2" class="leaflet-page">
+            <div class="q-block">
+              <div class="q-title">7. Какво гледаш при завой надясно с ремарке в града?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q7" value="А) Само напред" required /> А) Само напред</label>
+                <label class="q-option"><input type="radio" name="q7" value="Б) Огледалата, задната част на ремаркето и хората/колелата отдясно" /> Б) Огледалата, задната част на ремаркето и хората/колелата отдясно</label>
+                <label class="q-option"><input type="radio" name="q7" value="В) Само таблото" /> В) Само таблото</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">8. При каране на заден ход с ремарке:</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q8" value="А) Гледаш огледалата и въртиш плавно, за да не пречупиш състава" required /> А) Гледаш огледалата и въртиш плавно, за да не пречупиш състава</label>
+                <label class="q-option"><input type="radio" name="q8" value="Б) Даваш пълна газ назад" /> Б) Даваш пълна газ назад</label>
+                <label class="q-option"><input type="radio" name="q8" value="В) Не гледаш огледалата" /> В) Не гледаш огледалата</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">9. На кръстовище без знаци, ако два камиона дойдат едновременно, кой има предимство?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q9" value="А) Този, който идва отдясно" required /> А) Този, който идва отдясно</label>
+                <label class="q-option"><input type="radio" name="q9" value="Б) По-шумният камион" /> Б) По-шумният камион</label>
+                <label class="q-option"><input type="radio" name="q9" value="В) Този, който е по-напред с 1 метър" /> В) Този, който е по-напред с 1 метър</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">10. При дълго спускане с тежък камион какво е най-правилно?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q10" value="А) По-ниска предавка и моторна спирачка / ретардер" required /> А) По-ниска предавка и моторна спирачка / ретардер</label>
+                <label class="q-option"><input type="radio" name="q10" value="Б) Само крачната спирачка през цялото време" /> Б) Само крачната спирачка през цялото време</label>
+                <label class="q-option"><input type="radio" name="q10" value="В) Изключваш двигателя по инерция" /> В) Изключваш двигателя по инерция</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">11. Кога се пуска мигач?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q11" value="А) Преди да започнеш маневрата / престрояването" required /> А) Преди да започнеш маневрата / престрояването</label>
+                <label class="q-option"><input type="radio" name="q11" value="Б) След като вече си завъртял волана" /> Б) След като вече си завъртял волана</label>
+                <label class="q-option"><input type="radio" name="q11" value="В) Само при изпреварване на магистрала" /> В) Само при изпреварване на магистрала</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">12. Потвърждаваш ли, че практическият изпит по кормуване в TruckersMP е ЗАДЪЛЖИТЕЛНО с гласов разговор и спазваш правилата на TransSliven VTC?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q12" value="А) Да, съгласен съм и съм готов с гласов разговор" required /> А) Да, съгласен съм и съм готов с гласов разговор</label>
+                <label class="q-option"><input type="radio" name="q12" value="Б) Не" /> Б) Не</label>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <button type="button" class="btn-sheet btn-sheet-prev" onclick="goToLeafletPage(1)">← Назад (1/2)</button>
+              <button type="submit" class="btn-sheet btn-sheet-submit">✅ Изпрати листовката автоматично</button>
+            </div>
+          </div>
+
+          <div id="examResultBox" class="exam-result-box"></div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="footer-links">
@@ -705,8 +1140,27 @@
   </footer>
 
   <script>
+    // Постави тук URL адреса на твоя частен Discord Webhook (видим само за теб в частния канал)
+    const PRIVATE_WEBHOOK_URL = "ПОСТАВИ_ТУК_ТВОЯ_DISCORD_WEBHOOK_URL";
+
     let currentLang = 'bg';
-https://discord.com/api/webhooks/1582014039079256124/6bncYrdRCxVvO4X52KjpYC9wxUtIM3MrWEbv5TxowpyqdHOdh3G3RLT66JUBnDeDqvrU
+    let examOpen = false;
+
+    const correctAnswers = {
+      q1: "А) 50 км/ч",
+      q2: "Б) 80 км/ч",
+      q3: "В) 100 км/ч",
+      q4: "Б) Достатъчна, за да спреш безопасно с тежък товар",
+      q5: "А) Пропускаш движещите се в кръговото",
+      q6: "А) По-дълъг",
+      q7: "Б) Огледалата, задната част на ремаркето и хората/колелата отдясно",
+      q8: "А) Гледаш огледалата и въртиш плавно, за да не пречупиш състава",
+      q9: "А) Този, който идва отдясно",
+      q10: "А) По-ниска предавка и моторна спирачка / ретардер",
+      q11: "А) Преди да започнеш маневрата / престрояването",
+      q12: "А) Да, съгласен съм и съм готов с гласов разговор"
+    };
+
     function switchPage(page) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -731,23 +1185,1509 @@ https://discord.com/api/webhooks/1582014039079256124/6bncYrdRCxVvO4X52KjpYC9wxUt
       });
     }
 
-    function sendToDiscord(e) {
+    // Отваряне и затваряне на листовките
+    function openExamModal() {
+      examOpen = true;
+      document.getElementById('examOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      updateWatermark();
+    }
+
+    function closeExamModal() {
+      examOpen = false;
+      document.getElementById('examOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      restoreSheet();
+    }
+
+    function goToLeafletPage(pageNum) {
+      if (pageNum === 2) {
+        const tmp = document.getElementById('candTruckersMP').value.trim();
+        const disc = document.getElementById('candDiscord').value.trim();
+        if (!tmp || !disc) {
+          alert("Моля, попълни първо името си в TruckersMP и Discord!");
+          return;
+        }
+        for (let i = 1; i <= 6; i++) {
+          if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+            alert(`Моля, отговори на въпрос ${i}, преди да преминеш на втората страница.`);
+            return;
+          }
+        }
+      }
+
+      document.getElementById('leafletPage1').classList.toggle('active', pageNum === 1);
+      document.getElementById('leafletPage2').classList.toggle('active', pageNum === 2);
+      document.getElementById('pageIndicator').textContent = `Листовка ${pageNum} / 2`;
+      document.getElementById('examOverlay').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateWatermark() {
+      const now = new Date().toLocaleString('bg-BG');
+      const stamp = `TRANSSLIVEN VTC • ЗАЩИТЕН ИЗПИТ • ${now}<br>ЗАБРАНЕНО КОПИРАНЕ И СНИМАНЕ`;
+      document.getElementById('watermarkLayer').innerHTML = Array(6).fill(stamp).join('<br>');
+    }
+
+    // Защити срещу копиране, скрийншот и напускане на прозореца
+    function triggerShield() {
+      if (!examOpen) return;
+      document.getElementById('whiteSheet').classList.add('shield-active');
+      document.getElementById('shieldBanner').style.display = 'block';
+    }
+
+    function restoreSheet() {
+      document.getElementById('whiteSheet').classList.remove('shield-active');
+      document.getElementById('shieldBanner').style.display = 'none';
+    }
+
+    window.addEventListener('blur', triggerShield);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) triggerShield();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!examOpen) return;
+      if (
+        e.key === 'PrintScreen' ||
+        (e.ctrlKey && ['c', 'u', 's', 'p', 'a'].includes(e.key.toLowerCase())) ||
+        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c', 's'].includes(e.key.toLowerCase())) ||
+        e.key === 'F12'
+      ) {
+        e.preventDefault();
+        if (navigator.clipboard) navigator.clipboard.writeText('');
+        triggerShield();
+      }
+    });
+
+    document.addEventListener('copy', (e) => {
+      if (examOpen) {
+        e.preventDefault();
+        triggerShield();
+      }
+    });
+
+    // Автоматично изпращане на листовката към частния канал
+    async function submitExam(e) {
+      e.preventDefault();
+      const tmpName = document.getElementById('candTruckersMP').value.trim();
+      const discordTag = document.getElementById('candDiscord').value.trim();
+
+      let score = 0;
+      let details = [];
+
+      for (let i = 1; i <= 12; i++) {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const val = chosen ? chosen.value : "Няма отговор";
+        const ok = val === correctAnswers[`q${i}`];
+        if (ok) score++;
+        details.push(`${i}. ${ok ? "✅" : "❌"} ${val}`);
+      }
+
+      const payload = {
+        username: "TransSliven Изпитна Система",
+        embeds: [{
+          title: "🚛 Нова попълнена листовка за TransSliven VTC",
+          color: score >= 10 ? 38910 : 15105570,
+          fields: [
+            { name: "TruckersMP Nick", value: tmpName, inline: true },
+            { name: "Discord", value: discordTag, inline: true },
+            { name: "Резултат от листовките", value: `${score} / 12 верни`, inline: true },
+            { name: "Отговори на кандидата", value: details.join("\n").slice(0, 1020) }
+          ],
+          footer: { text: "Задължителен гласов разговор при изпита по кормуване" },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      const resultBox = document.getElementById('examResultBox');
+      resultBox.style.display = 'block';
+
+      if (PRIVATE_WEBHOOK_URL && PRIVATE_WEBHOOK_URL.startsWith("http")) {
+        try {
+          await fetch(PRIVATE_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          resultBox.textContent = `✅ Листовката ти (${score}/12) беше изпратена автоматично! Очаквай връзка в Discord (${discordTag}) за практическия изпит с гласов разговор.`;
+        } catch (err) {
+          resultBox.textContent = `⚠️ Възникна грешка при автоматичното изпращане. Моля, свържи се през секция „Контакт“.`;
+        }
+      } else {
+        resultBox.textContent = `✅ Листовката е попълнена (${score}/12)! За да пристига автоматично при теб, добави твоя Discord Webhook URL в PRIVATE_WEBHOOK_URL в кода.`;
+      }
+    }
+
+    // Контакт форма при проблем (без препращане за кандидатстване)
+    async function sendSupportMessage(e) {
       e.preventDefault();
       const name = document.getElementById('senderName').value.trim();
       const discord = document.getElementById('senderDiscord').value.trim();
       const topic = document.getElementById('senderTopic').value;
       const msg = document.getElementById('senderMsg').value.trim();
 
-      const formatted = `🚛 Запитване от сайта TransSliven VTC\n👤 Име: ${name}\n💬 Discord: ${discord}\n📌 Тема: ${topic}\n📝 Съобщение: ${msg}`;
+      if (<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransSliven VTC | Българска виртуална транспортна компания (ETS2)</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-surface: #0f172a;
+      --bg-card: #131c31;
+      --bg-card-hover: #192540;
+      --accent-gold: #f59e0b;
+      --accent-gold-hover: #d97706;
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --bg-green: #00966e;
+      --bg-red: #d62612;
+    }
 
-      navigator.clipboard.writeText(formatted);
-      document.getElementById('formStatus').style.display = 'block';
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flag-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #ffffff 33.3%, var(--bg-green) 33.3%, var(--bg-green) 66.6%, var(--bg-red) 66.6%);
+      width: 100%;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--accent-gold);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-tab.active {
+      color: #070b14;
+      background: var(--accent-gold);
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-gold);
+    }
+
+    .lang-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .page-view {
+      display: none;
+      flex: 1;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: radial-gradient(circle at top center, #1b2e52 0%, #070b14 75%);
+      text-align: center;
+      padding: 90px 20px 80px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-shadow: 0 4px 24px rgba(245, 158, 11, 0.28);
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-gold);
+      color: #070b14;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    .btn-discord {
+      background-color: var(--discord);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.3);
+    }
+
+    .btn-discord:hover {
+      background-color: var(--discord-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 65px 20px;
+    }
+
+    section {
+      margin-bottom: 75px;
+    }
+
+    .section-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      background: var(--bg-card-hover);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      color: #070b14;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 34px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+      color: var(--accent-gold);
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-channel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .contact-channel span {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .contact-channel a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .form-status {
+      display: none;
+      background: rgba(0, 150, 110, 0.16);
+      border: 1px solid var(--bg-green);
+      color: #6ee7b7;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+    }
+
+    .rules-header {
+      background: linear-gradient(180deg, #131c31 0%, #070b14 100%);
+      padding: 60px 20px 45px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rules-header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .rule-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .rule-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .rule-item ul {
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+
+    .rule-item li {
+      margin-bottom: 6px;
+    }
+
+    /* ==================== ЛИСТОВКИ (БЯЛ ЛИСТ С 2 СТРАНИЦИ) ==================== */
+    .exam-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(4, 7, 15, 0.92);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 30px 16px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .exam-overlay.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .white-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      border-top: 8px solid #0f172a;
+      padding: 34px 36px;
+      overflow: hidden;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .white-sheet.shield-active {
+      filter: blur(22px) brightness(0.15);
+      pointer-events: none;
+    }
+
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.065;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0f172a;
+      transform: rotate(-24deg);
+      text-align: center;
+      line-height: 2.2;
+      z-index: 1;
+    }
+
+    .sheet-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-title-box h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .sheet-title-box p {
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .sheet-page-badge {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .close-sheet-btn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .close-sheet-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .driver-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .sheet-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+
+    .sheet-field input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .sheet-field input:focus {
+      outline: none;
+      border-color: #d97706;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+
+    .leaflet-page {
+      display: none;
+    }
+
+    .leaflet-page.active {
+      display: block;
+    }
+
+    .q-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .q-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: #1e293b;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .q-option:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .q-option input[type="radio"] {
+      margin-top: 3px;
+      accent-color: #0f172a;
+      transform: scale(1.15);
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px solid #e2e8f0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sheet {
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-sheet-next {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-sheet-prev {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-sheet-submit {
+      background: #00966e;
+      color: #ffffff;
+    }
+
+    .shield-banner {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10001;
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid var(--accent-gold);
+      padding: 24px 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .exam-result-box {
+      display: none;
+      background: #ecfdf5;
+      border: 2px solid #00966e;
+      color: #065f46;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-weight: 700;
+    }
+
+    @media print {
+      body * {
+        display: none !important;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #05080f;
+      font-size: 0.92rem;
+      margin-top: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flag-bar"></div>
+
+  <nav>
+    <div class="logo" onclick="switchPage('home')">🚛 TRANS<span>SLIVEN</span> VTC</div>
+    <div class="nav-menu">
+      <button class="nav-tab active" id="tab-home" onclick="switchPage('home')">Home</button>
+      <button class="nav-tab" id="tab-rules" onclick="switchPage('rules')">Rules</button>
+      <a class="nav-link" onclick="goToContact()" data-bg="Контакт" data-en="Contact">Контакт</a>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </nav>
+
+  <!-- ==================== СТРАНИЦА 1: HOME ==================== -->
+  <main id="page-home" class="page-view active">
+    <div class="hero">
+      <div class="badge" data-bg="🇧🇬 Българска ETS2 Виртуална Компания" data-en="🇧🇬 Bulgarian ETS2 Virtual Trucking Company">
+        🇧🇬 Българска ETS2 Виртуална Компания
+      </div>
+      <h1>TRANSSLIVEN VTC</h1>
+      <p class="tagline" data-bg="Reliable Transport Across Europe • Караме заедно в TruckersMP, организираме конвои и изграждаме сплотен екип от сериозни шофьори." data-en="Reliable Transport Across Europe • Driving together in TruckersMP, organizing convoys, and building a tight-knit team of dedicated drivers.">
+        Reliable Transport Across Europe • Караме заедно в TruckersMP, организираме конвои и изграждаме сплотен екип от сериозни шофьори.
+      </p>
+
+      <div class="hero-buttons">
+        <button onclick="openExamModal()" class="btn btn-primary" data-bg="🚛 Кандидатствай" data-en="🚛 Apply">
+          🚛 Кандидатствай
+        </button>
+        <a href="https://discord.gg/K4wudbD4yv" target="_blank" class="btn btn-discord" data-bg="💬 Влез в нашия Discord" data-en="💬 Join our Discord">
+          💬 Влез в нашия Discord
+        </a>
+        <button class="btn btn-outline" onclick="switchPage('rules')" data-bg="📜 Виж правилата (Rules)" data-en="📜 View Rules">
+          📜 Виж правилата (Rules)
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <section>
+        <h2 class="section-title" data-bg="За компанията" data-en="About the Company">За компанията</h2>
+        <p class="section-subtitle" data-bg="TransSliven е виртуална транспортна компания в Euro Truck Simulator 2 (TruckersMP), създадена за играчи, които ценят реализма, реда и добрата компания." data-en="TransSliven is a virtual trucking company in Euro Truck Simulator 2 (TruckersMP), created for players who value realism, order, and great company.">
+          TransSliven е виртуална транспортна компания в Euro Truck Simulator 2 (TruckersMP), създадена за играчи, които ценят реализма, реда и добрата компания.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3 data-bg="🛣️ Свободни маршрути" data-en="🛣️ Free Routes">🛣️ Свободни маршрути</h3>
+            <p data-bg="Без задължителни платени DLC-та за влизане — всеки нов шофьор може да започне веднага." data-en="No mandatory paid DLCs to join — every new driver can start right away.">
+              Без задължителни платени DLC-та за влизане — всеки нов шофьор може да започне веднага.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 data-bg="🚚 Редовни конвои" data-en="🚚 Regular Convoys">🚚 Редовни конвои</h3>
+            <p data-bg="Организираме групови курсове из Европа, вечерни карания и общи събития в TruckersMP." data-en="We organize group hauls across Europe, evening drives, and community events on TruckersMP.">
+              Организираме групови курсове из Европа, вечерни карания и общи събития в TruckersMP.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 data-bg="🎨 Фирмена визия" data-en="🎨 Company Livery">🎨 Фирмена визия</h3>
+            <p data-bg="При официални конвои караме с фирмените цветове на TransSliven и единен таг в играта." data-en="During official convoys, we drive with TransSliven company colors and unified in-game tags.">
+              При официални конвои караме с фирмените цветове на TransSliven и единен таг в играта.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Стъпки за кандидатстване (задължителен гласов разговор + практически изпит по кормуване) -->
+      <section>
+        <h2 class="section-title" data-bg="Как да станеш част от TransSliven?" data-en="How to Join TransSliven?">Как да станеш част от TransSliven?</h2>
+        <p class="section-subtitle" data-bg="Приемането става чрез кратки листовки и практически изпит по кормуване в TruckersMP със задължителен гласов разговор." data-en="Admission is based on short truck theory leaflets and a practical driving test in TruckersMP with mandatory voice chat.">
+          Приемането става чрез кратки листовки и практически изпит по кормуване в TruckersMP със задължителен гласов разговор.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3 data-bg="Попълване на листовки" data-en="Theory Leaflets">Попълване на листовки</h3>
+            <p data-bg="Натисни „Кандидатствай“, попълни TruckersMP и Discord имената си и реши двете кратки листовки за камиони." data-en="Click 'Apply', enter your TruckersMP and Discord usernames, and complete the two short truck theory leaflets.">
+              Натисни „Кандидатствай“, попълни TruckersMP и Discord имената си и реши двете кратки листовки за камиони.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3 data-bg="Изпит с гласов разговор" data-en="Driving Exam with Voice">Изпит с гласов разговор</h3>
+            <p data-bg="Караш кратък маршрут с ремарке в играта със задължителен гласов разговор, като проверяваме дистанция, знаци, завои и паркиране." data-en="You drive a short route with a trailer in-game with mandatory voice chat while we check distance, traffic signs, turns, and parking.">
+              Караш кратък маршрут с ремарке в играта със задължителен гласов разговор, като проверяваме дистанция, знаци, завои и паркиране.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3 data-bg="Официално приемане" data-en="Official Approval">Официално приемане</h3>
+            <p data-bg="Ако минеш листовките и кормуването успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven." data-en="If you pass the leaflets and driving exam cleanly without violations, your TransSliven application is approved right away.">
+              Ако минеш листовките и кормуването успешно без нарушения, веднага одобряваме кандидатурата ти в TransSliven.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Секция за контакт (САМО при проблем, въпрос или партньорство — не за кандидатстване) -->
+      <section id="contact-section">
+        <h2 class="section-title" data-bg="Контакт при проблем или въпрос" data-en="Contact for Support or Issues">Контакт при проблем или въпрос</h2>
+        <p class="section-subtitle" data-bg="Тази форма е само за връзка с администратора при технически проблем, въпрос или конвой. За кандидатстване използвай бутона „Кандидатствай“." data-en="This form is strictly for contacting the admin regarding a technical issue, question, or convoy. To apply, use the 'Apply' button.">
+          Тази форма е само за връзка с администратора при технически проблем, въпрос или конвой. За кандидатстване използвай бутона „Кандидатствай“.
+        </p>
+
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h3 data-bg="Връзка с администратор" data-en="Contact Administrator">Връзка с администратор</h3>
+            <p data-bg="Имаш проблем със сайта, с листовките или въпрос относно конвоите? Изпрати съобщение директно до мен." data-en="Having an issue with the site, the exam leaflets, or a question about convoys? Send a message directly to me.">
+              Имаш проблем със сайта, с листовките или въпрос относно конвоите? Изпрати съобщение директно до мен.
+            </p>
+
+            <div class="contact-channel">
+              <span>💬 Discord сървър</span>
+              <a href="https://discord.gg/K4wudbD4yv" target="_blank">discord.gg/K4wudbD4yv →</a>
+            </div>
+
+            <div class="contact-channel">
+              <span>📱 TikTok профил</span>
+              <a href="https://www.tiktok.com/@transsliven" target="_blank">@transsliven →</a>
+            </div>
+
+            <div class="contact-channel">
+              <span>🚛 TruckersMP</span>
+              <a href="https://truckersmp.com/vtc/94035" target="_blank">TransSliven VTC →</a>
+            </div>
+          </div>
+
+          <form class="contact-form" onsubmit="sendSupportMessage(event)">
+            <div class="form-group">
+              <label data-bg="Твоето име / Nickname" data-en="Your Name / Nickname">Твоето име / Nickname</label>
+              <input type="text" id="senderName" required placeholder="Напр. Ivan_BG" />
+            </div>
+
+            <div class="form-group">
+              <label data-bg="Твоят Discord таг" data-en="Your Discord Username">Твоят Discord таг</label>
+              <input type="text" id="senderDiscord" required placeholder="Напр. ivan123" />
+            </div>
+
+            <div class="form-group">
+              <label data-bg="Причина за връзка" data-en="Reason for Contact">Причина за връзка</label>
+              <select id="senderTopic">
+                <option value="Проблем със сайта / формата">Проблем със сайта / формата</option>
+                <option value="Въпрос относно компанията">Въпрос относно компанията</option>
+                <option value="Партньорство / Конвой">Партньорство / Конвой</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label data-bg="Опиши проблема или въпроса" data-en="Describe the Issue or Question">Опиши проблема или въпроса</label>
+              <textarea id="senderMsg" rows="3" required placeholder="Опиши накратко какъв е проблемът..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-bg="📩 Изпрати до администратор" data-en="📩 Send to Administrator">
+              📩 Изпрати до администратор
+            </button>
+
+            <div class="form-status" id="formStatus">
+              ✅ Съобщението ти за поддръжка беше изпратено успешно до администратора!
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== СТРАНИЦА 2: RULES ==================== -->
+  <main id="page-rules" class="page-view">
+    <div class="rules-header">
+      <div class="badge">TRANSSLIVEN VTC • OFFICIAL HANDBOOK</div>
+      <h1 data-bg="Правилник на компанията (Rules)" data-en="Company Rules & Regulations">Правилник на компанията (Rules)</h1>
+      <p class="tagline" style="margin-bottom: 0;" data-bg="Всички шофьори и кандидати на TransSliven са длъжни да спазват следните правила." data-en="All drivers and applicants of TransSliven are required to follow these rules.">
+        Всички шофьори и кандидати на TransSliven са длъжни да спазват следните правила.
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="rule-item">
+        <h3 data-bg="1. Общи правила в TruckersMP" data-en="1. General TruckersMP Rules">1. Общи правила в TruckersMP</h3>
+        <ul>
+          <li data-bg="Стриктно спазване на официалните правила на TruckersMP по всяко време." data-en="Strict compliance with official TruckersMP rules at all times.">Стриктно спазване на официалните правила на TruckersMP по всяко време.</li>
+          <li data-bg="Забранено е умишленото блъскане, засичане, блокиране на пътища или агресивно шофиране." data-en="Intentional ramming, cutting off, road blocking, or reckless driving is strictly prohibited.">Забранено е умишленото блъскане, засичане, блокиране на пътища или агресивно шофиране.</li>
+          <li data-bg="Без обиди, провокации и токсично поведение в игралния чат или CB радиото." data-en="No insults, provocations, or toxic behavior in in-game chat or CB radio.">Без обиди, провокации и токсично поведение в игралния чат или CB радиото.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item">
+        <h3 data-bg="2. Правила по време на конвой" data-en="2. Convoy Rules">2. Правила по време на конвой</h3>
+        <ul>
+          <li data-bg="Поддържайте безопасна дистанция от 60 до 100 метра от камиона пред вас." data-en="Maintain a safe following distance of 60 to 100 meters from the truck ahead.">Поддържайте безопасна дистанция от 60 до 100 метра от камиона пред вас.</li>
+          <li data-bg="Изпреварването по време на фирмен конвой е забранено без изрично разрешение от водача на колоната." data-en="Overtaking during a company convoy is forbidden without explicit permission from the convoy leader.">Изпреварването по време на фирмен конвой е забранено без изрично разрешение от водача на колоната.</li>
+          <li data-bg="Използвайте фирмените цветове на TransSliven и официалния VTC таг при групови събития." data-en="Use TransSliven company colors and the official VTC tag during group events.">Използвайте фирмените цветове на TransSliven и официалния VTC таг при групови събития.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item">
+        <h3 data-bg="3. Поведение в Discord и екипа" data-en="3. Discord & Team Conduct">3. Поведение в Discord и екипа</h3>
+        <ul>
+          <li data-bg="Уважение към всички колеги и ръководството на компанията." data-en="Respect all fellow drivers and company management.">Уважение към всички колеги и ръководството на компанията.</li>
+          <li data-bg="Забранен е спамът, рекламата на други сървъри или неподходящо съдържание." data-en="Spamming, advertising other servers, or posting inappropriate content is forbidden.">Забранен е спамът, рекламата на други сървъри или неподходящо съдържание.</li>
+          <li data-bg="При отсъствие за по-дълъг период уведомете ръководството в Discord." data-en="Notify management on Discord if you will be inactive for an extended period.">При отсъствие за по-дълъг период уведомете ръководството в Discord.</li>
+        </ul>
+      </div>
+
+      <div class="rule-item">
+        <h3 data-bg="4. Изисквания за изпита по кормуване" data-en="4. Driving Exam Requirements">4. Изисквания за изпита по кормуване</h3>
+        <ul>
+          <li data-bg="Възраст: минимум 14+ години и сериозно отношение към симулацията." data-en="Age: minimum 14+ years old and a serious attitude toward simulation.">Възраст: минимум 14+ години и сериозно отношение към симулацията.</li>
+          <li data-bg="Чиста история без активни сериозни нарушения в TruckersMP." data-en="Clean record without active severe bans on TruckersMP.">Чиста история без активни сериозни нарушения в TruckersMP.</li>
+          <li data-bg="Успешно преминаване на теоретични листовки и практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — ЗАДЪЛЖИТЕЛНО с гласов разговор." data-en="Successfully passing the theory leaflets and practical driving exam (trailer control, safe distance, traffic lights, and parking) — MANDATORY voice chat required.">Успешно преминаване на теоретични листовки и практически изпит по кормуване (контрол на камиона с ремарке, спазване на дистанция, светофари и паркиране) — ЗАДЪЛЖИТЕЛНО с гласов разговор.</li>
+        </ul>
+      </div>
+
+      <div style="text-align: center; margin-top: 34px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="switchPage('home')" data-bg="← Обратно към Home" data-en="← Back to Home">
+          ← Обратно към Home
+        </button>
+        <button onclick="openExamModal()" class="btn btn-outline" data-bg="🚛 Кандидатствай" data-en="🚛 Apply">
+          🚛 Кандидатствай
+        </button>
+        <a href="https://discord.gg/K4wudbD4yv" target="_blank" class="btn btn-discord" data-bg="💬 Влез в Discord" data-en="💬 Join Discord">
+          💬 Влез в Discord
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== МОДАЛ: БЯЛ ЛИСТ / ЛИСТОВКИ (2 СТРАНИЦИ) ==================== -->
+  <div id="examOverlay" class="exam-overlay" oncontextmenu="return false;">
+    <div id="shieldBanner" class="shield-banner">
+      <h3>⚠️ Защитен изпитен лист</h3>
+      <p style="margin-top:8px; font-size:0.92rem; color:#cbd5e1;">
+        Копирането, скрийншотите и напускането на прозореца са забранени по време на решаване на листовките.
+      </p>
+      <button onclick="restoreSheet()" class="btn btn-primary" style="margin-top:14px; padding:10px 20px;">Продължи изпита</button>
+    </div>
+
+    <div id="whiteSheet" class="white-sheet">
+      <div id="watermarkLayer" class="watermark-layer"></div>
+
+      <div class="sheet-content">
+        <div class="sheet-header">
+          <div class="sheet-title-box">
+            <h2>🚛 ИЗПИТНА ЛИСТОВКА — КАТЕГОРИЯ C+E (КАМИОНИ)</h2>
+            <p>TransSliven VTC • Официален теоретичен тест за кандидати</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="pageIndicator" class="sheet-page-badge">Листовка 1 / 2</span>
+            <button type="button" class="close-sheet-btn" onclick="closeExamModal()">✕ Затвори</button>
+          </div>
+        </div>
+
+        <form id="examForm" onsubmit="submitExam(event)">
+          <!-- Данни на кандидата -->
+          <div class="driver-meta-grid">
+            <div class="sheet-field">
+              <label for="candTruckersMP">Име / Nickname в TruckersMP *</label>
+              <input type="text" id="candTruckersMP" required placeholder="Напр. Ivan_BG" />
+            </div>
+            <div class="sheet-field">
+              <label for="candDiscord">Име в Discord (за гласов изпит) *</label>
+              <input type="text" id="candDiscord" required placeholder="Напр. ivan123" />
+            </div>
+          </div>
+
+          <!-- СТРАНИЦА 1 ОТ 2 -->
+          <div id="leafletPage1" class="leaflet-page active">
+            <div class="q-block">
+              <div class="q-title">1. С каква скорост се кара камион в градски условия, ако няма друг знак?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q1" value="А) 50 км/ч" required /> А) 50 км/ч</label>
+                <label class="q-option"><input type="radio" name="q1" value="Б) 80 км/ч" /> Б) 80 км/ч</label>
+                <label class="q-option"><input type="radio" name="q1" value="В) 100 км/ч" /> В) 100 км/ч</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">2. С каква скорост се кара тежък камион / състав извън града по обикновен път?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q2" value="А) 50 км/ч" required /> А) 50 км/ч</label>
+                <label class="q-option"><input type="radio" name="q2" value="Б) 80 км/ч" /> Б) 80 км/ч</label>
+                <label class="q-option"><input type="radio" name="q2" value="В) 110 км/ч" /> В) 110 км/ч</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">3. С каква скорост се кара тежък камион над 3,5 т / състав по магистрала?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q3" value="А) 60 км/ч" required /> А) 60 км/ч</label>
+                <label class="q-option"><input type="radio" name="q3" value="Б) 80 км/ч" /> Б) 80 км/ч</label>
+                <label class="q-option"><input type="radio" name="q3" value="В) 100 км/ч" /> В) 100 км/ч</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">4. Каква дистанция трябва да държиш зад предния камион?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q4" value="А) Съвсем близо, да не те изпреварват" required /> А) Съвсем близо, да не те изпреварват</label>
+                <label class="q-option"><input type="radio" name="q4" value="Б) Достатъчна, за да спреш безопасно с тежък товар" /> Б) Достатъчна, за да спреш безопасно с тежък товар</label>
+                <label class="q-option"><input type="radio" name="q4" value="В) Няма значение" /> В) Няма значение</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">5. Какво правиш при влизане в кръгово, ако вътре вече има друг камион?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q5" value="А) Пропускаш движещите се в кръговото" required /> А) Пропускаш движещите се в кръговото</label>
+                <label class="q-option"><input type="radio" name="q5" value="Б) Засичаш го, за да минеш първи" /> Б) Засичаш го, за да минеш първи</label>
+                <label class="q-option"><input type="radio" name="q5" value="В) Спираш и чакаш да изгасне двигателят" /> В) Спираш и чакаш да изгасне двигателят</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">6. С натоварено ремарке спирачният път е:</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q6" value="А) По-дълъг" required /> А) По-дълъг</label>
+                <label class="q-option"><input type="radio" name="q6" value="Б) По-къс" /> Б) По-къс</label>
+                <label class="q-option"><input type="radio" name="q6" value="В) Същият като без ремарке" /> В) Същият като без ремарке</label>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <span style="font-size:0.85rem; color:#475569; font-weight:700;">Страница 1 от 2 • Попълни всички въпроси</span>
+              <button type="button" class="btn-sheet btn-sheet-next" onclick="goToLeafletPage(2)">Следваща страница (2/2) →</button>
+            </div>
+          </div>
+
+          <!-- СТРАНИЦА 2 ОТ 2 -->
+          <div id="leafletPage2" class="leaflet-page">
+            <div class="q-block">
+              <div class="q-title">7. Какво гледаш при завой надясно с ремарке в града?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q7" value="А) Само напред" required /> А) Само напред</label>
+                <label class="q-option"><input type="radio" name="q7" value="Б) Огледалата, задната част на ремаркето и хората/колелата отдясно" /> Б) Огледалата, задната част на ремаркето и хората/колелата отдясно</label>
+                <label class="q-option"><input type="radio" name="q7" value="В) Само таблото" /> В) Само таблото</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">8. При каране на заден ход с ремарке:</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q8" value="А) Гледаш огледалата и въртиш плавно, за да не пречупиш състава" required /> А) Гледаш огледалата и въртиш плавно, за да не пречупиш състава</label>
+                <label class="q-option"><input type="radio" name="q8" value="Б) Даваш пълна газ назад" /> Б) Даваш пълна газ назад</label>
+                <label class="q-option"><input type="radio" name="q8" value="В) Не гледаш огледалата" /> В) Не гледаш огледалата</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">9. На кръстовище без знаци, ако два камиона дойдат едновременно, кой има предимство?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q9" value="А) Този, който идва отдясно" required /> А) Този, който идва отдясно</label>
+                <label class="q-option"><input type="radio" name="q9" value="Б) По-шумният камион" /> Б) По-шумният камион</label>
+                <label class="q-option"><input type="radio" name="q9" value="В) Този, който е по-напред с 1 метър" /> В) Този, който е по-напред с 1 метър</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">10. При дълго спускане с тежък камион какво е най-правилно?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q10" value="А) По-ниска предавка и моторна спирачка / ретардер" required /> А) По-ниска предавка и моторна спирачка / ретардер</label>
+                <label class="q-option"><input type="radio" name="q10" value="Б) Само крачната спирачка през цялото време" /> Б) Само крачната спирачка през цялото време</label>
+                <label class="q-option"><input type="radio" name="q10" value="В) Изключваш двигателя по инерция" /> В) Изключваш двигателя по инерция</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">11. Кога се пуска мигач?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q11" value="А) Преди да започнеш маневрата / престрояването" required /> А) Преди да започнеш маневрата / престрояването</label>
+                <label class="q-option"><input type="radio" name="q11" value="Б) След като вече си завъртял волана" /> Б) След като вече си завъртял волана</label>
+                <label class="q-option"><input type="radio" name="q11" value="В) Само при изпреварване на магистрала" /> В) Само при изпреварване на магистрала</label>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-title">12. Потвърждаваш ли, че практическият изпит по кормуване в TruckersMP е ЗАДЪЛЖИТЕЛНО с гласов разговор и спазваш правилата на TransSliven VTC?</div>
+              <div class="q-options">
+                <label class="q-option"><input type="radio" name="q12" value="А) Да, съгласен съм и съм готов с гласов разговор" required /> А) Да, съгласен съм и съм готов с гласов разговор</label>
+                <label class="q-option"><input type="radio" name="q12" value="Б) Не" /> Б) Не</label>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <button type="button" class="btn-sheet btn-sheet-prev" onclick="goToLeafletPage(1)">← Назад (1/2)</button>
+              <button type="submit" class="btn-sheet btn-sheet-submit">✅ Изпрати листовката автоматично</button>
+            </div>
+          </div>
+
+          <div id="examResultBox" class="exam-result-box"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://truckersmp.com/vtc/94035" target="_blank">TruckersMP VTC</a>
+      <a href="https://discord.gg/K4wudbD4yv" target="_blank">Discord</a>
+      <a href="https://www.tiktok.com/@transsliven" target="_blank">TikTok (@transsliven)</a>
+    </div>
+    <p>© 2026 TransSliven VTC • Euro Truck Simulator 2</p>
+  </footer>
+
+  <script>
+    // Постави тук URL адреса на твоя частен Discord Webhook (видим само за теб в частния канал)
+    const PRIVATE_WEBHOOK_URL = "ПОСТАВИ_ТУК_ТВОЯ_DISCORD_WEBHOOK_URL";
+
+    let currentLang = 'bg';
+    let examOpen = false;
+
+    const correctAnswers = {
+      q1: "А) 50 км/ч",
+      q2: "Б) 80 км/ч",
+      q3: "В) 100 км/ч",
+      q4: "Б) Достатъчна, за да спреш безопасно с тежък товар",
+      q5: "А) Пропускаш движещите се в кръговото",
+      q6: "А) По-дълъг",
+      q7: "Б) Огледалата, задната част на ремаркето и хората/колелата отдясно",
+      q8: "А) Гледаш огледалата и въртиш плавно, за да не пречупиш състава",
+      q9: "А) Този, който идва отдясно",
+      q10: "А) По-ниска предавка и моторна спирачка / ретардер",
+      q11: "А) Преди да започнеш маневрата / престрояването",
+      q12: "А) Да, съгласен съм и съм готов с гласов разговор"
+    };
+
+    function switchPage(page) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+      document.getElementById('page-' + page).classList.add('active');
+      document.getElementById('tab-' + page).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToContact() {
+      switchPage('home');
       setTimeout(() => {
-        window.open('https://discord.gg/K4wudbD4yv', '_blank');
-      }, 800);
+        document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'bg' ? 'en' : 'bg';
+      document.getElementById('langBtn').textContent = currentLang === 'bg' ? 'EN' : 'BG';
+      document.querySelectorAll('[data-bg]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + currentLang);
+      });
+    }
+
+    // Отваряне и затваряне на листовките
+    function openExamModal() {
+      examOpen = true;
+      document.getElementById('examOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      updateWatermark();
+    }
+
+    function closeExamModal() {
+      examOpen = false;
+      document.getElementById('examOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      restoreSheet();
+    }
+
+    function goToLeafletPage(pageNum) {
+      if (pageNum === 2) {
+        const tmp = document.getElementById('candTruckersMP').value.trim();
+        const disc = document.getElementById('candDiscord').value.trim();
+        if (!tmp || !disc) {
+          alert("Моля, попълни първо името си в TruckersMP и Discord!");
+          return;
+        }
+        for (let i = 1; i <= 6; i++) {
+          if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+            alert(`Моля, отговори на въпрос ${i}, преди да преминеш на втората страница.`);
+            return;
+          }
+        }
+      }
+
+      document.getElementById('leafletPage1').classList.toggle('active', pageNum === 1);
+      document.getElementById('leafletPage2').classList.toggle('active', pageNum === 2);
+      document.getElementById('pageIndicator').textContent = `Листовка ${pageNum} / 2`;
+      document.getElementById('examOverlay').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateWatermark() {
+      const now = new Date().toLocaleString('bg-BG');
+      const stamp = `TRANSSLIVEN VTC • ЗАЩИТЕН ИЗПИТ • ${now}<br>ЗАБРАНЕНО КОПИРАНЕ И СНИМАНЕ`;
+      document.getElementById('watermarkLayer').innerHTML = Array(6).fill(stamp).join('<br>');
+    }
+
+    // Защити срещу копиране, скрийншот и напускане на прозореца
+    function triggerShield() {
+      if (!examOpen) return;
+      document.getElementById('whiteSheet').classList.add('shield-active');
+      document.getElementById('shieldBanner').style.display = 'block';
+    }
+
+    function restoreSheet() {
+      document.getElementById('whiteSheet').classList.remove('shield-active');
+      document.getElementById('shieldBanner').style.display = 'none';
+    }
+
+    window.addEventListener('blur', triggerShield);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) triggerShield();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!examOpen) return;
+      if (
+        e.key === 'PrintScreen' ||
+        (e.ctrlKey && ['c', 'u', 's', 'p', 'a'].includes(e.key.toLowerCase())) ||
+        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c', 's'].includes(e.key.toLowerCase())) ||
+        e.key === 'F12'
+      ) {
+        e.preventDefault();
+        if (navigator.clipboard) navigator.clipboard.writeText('');
+        triggerShield();
+      }
+    });
+
+    document.addEventListener('copy', (e) => {
+      if (examOpen) {
+        e.preventDefault();
+        triggerShield();
+      }
+    });
+
+    // Автоматично изпращане на листовката към частния канал
+    async function submitExam(e) {
+      e.preventDefault();
+      const tmpName = document.getElementById('candTruckersMP').value.trim();
+      const discordTag = document.getElementById('candDiscord').value.trim();
+
+      let score = 0;
+      let details = [];
+
+      for (let i = 1; i <= 12; i++) {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const val = chosen ? chosen.value : "Няма отговор";
+        const ok = val === correctAnswers[`q${i}`];
+        if (ok) score++;
+        details.push(`${i}. ${ok ? "✅" : "❌"} ${val}`);
+      }
+
+      const payload = {
+        username: "TransSliven Изпитна Система",
+        embeds: [{
+          title: "🚛 Нова попълнена листовка за TransSliven VTC",
+          color: score >= 10 ? 38910 : 15105570,
+          fields: [
+            { name: "TruckersMP Nick", value: tmpName, inline: true },
+            { name: "Discord", value: discordTag, inline: true },
+            { name: "Резултат от листовките", value: `${score} / 12 верни`, inline: true },
+            { name: "Отговори на кандидата", value: details.join("\n").slice(0, 1020) }
+          ],
+          footer: { text: "Задължителен гласов разговор при изпита по кормуване" },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      const resultBox = document.getElementById('examResultBox');
+      resultBox.style.display = 'block';
+
+      if (PRIVATE_WEBHOOK_URL && PRIVATE_WEBHOOK_URL.startsWith("http")) {
+        try {
+          await fetch(PRIVATE_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          resultBox.textContent = `✅ Листовката ти (${score}/12) беше изпратена автоматично! Очаквай връзка в Discord (${discordTag}) за практическия изпит с гласов разговор.`;
+        } catch (err) {
+          resultBox.textContent = `⚠️ Възникна грешка при автоматичното изпращане. Моля, свържи се през секция „Контакт“.`;
+        }
+      } else {
+        resultBox.textContent = `✅ Листовката е попълнена (${score}/12)! За да пристига автоматично при теб, добави твоя Discord Webhook URL в PRIVATE_WEBHOOK_URL в кода.`;
+      }
+    }
+
+    // Контакт форма при проблем (без препращане за кандидатстване)
+    async function sendSupportMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const discord = document.getElementById('senderDiscord').value.trim();
+      const topic = document.getElementById('senderTopic').value;
+      const msg = document.getElementById('senderMsg').value.trim();
+
+      if (https://discord.com/api/webhooks/1582014039079256124/6bncYrdRCxVvO4X52KjpYC9wxUtIM3MrWEbv5TxowpyqdHOdh3G3RLT66JUBnDeDqvrU && PRIVATE_WEBHOOK_URL.startsWith("http")) {
+        await fetch(PRIVATE_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: "TransSliven Поддръжка",
+            content: `📩 **Съобщение от Контакт (Проблем/Въпрос)**\n👤 **Име:** ${name}\n💬 **Discord:** ${discord}\n📌 **Тема:** ${topic}\n📝 **Съобщение:** ${msg}`
+          })
+        });
+      }
+
+      document.getElementById('formStatus').style.display = 'block';
+      e.target.reset();
     }
   </script>
 
 </body>
 </html>
+ && PRIVATE_WEBHOOK_URL.startsWith("http")) {
+        await fetch(PRIVATE_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: "TransSliven Поддръжка",
+            content: `📩 **Съобщение от Контакт (Проблем/Въпрос)**\n👤 **Име:** ${name}\n💬 **Discord:** ${discord}\n📌 **Тема:** ${topic}\n📝 **Съобщение:** ${msg}`
+          })
+        });
+      }
+
+      document.getElementById('formStatus').style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
+
