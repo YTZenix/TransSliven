@@ -11,14 +11,13 @@
       --panel-2: #182134;
       --text: #f3f6fb;
       --muted: #9aa7bd;
-      --line: rgba(255, 255, 255, 0.1);
+      --line: rgba(255, 255, 255, 0.12);
       --orange: #f97316;
       --orange-hover: #ea580c;
       --blue: #2563eb;
       --blue-hover: #1d4ed8;
       --accent-soft: rgba(249, 115, 22, 0.14);
       --ok: #22c55e;
-      --gold: #facc15;
     }
 
     * {
@@ -50,8 +49,8 @@
     .snowflake {
       position: absolute;
       top: -24px;
-      color: rgba(224, 242, 254, 0.68);
-      text-shadow: 0 0 6px rgba(186, 230, 253, 0.5);
+      color: rgba(224, 242, 254, 0.65);
+      text-shadow: 0 0 6px rgba(186, 230, 253, 0.45);
       animation: snowFall linear infinite;
       user-select: none;
     }
@@ -61,7 +60,7 @@
         transform: translate3d(0, -24px, 0) rotate(0deg);
       }
       100% {
-        transform: translate3d(28px, 105vh, 0) rotate(360deg);
+        transform: translate3d(24px, 105vh, 0) rotate(360deg);
       }
     }
 
@@ -734,15 +733,15 @@
       const layer = document.getElementById("snowLayer");
       if (!layer) return;
       const flakes = ["❄", "❅", "✦"];
-      const count = 26;
+      const count = 24;
       for (let i = 0; i < count; i++) {
         const el = document.createElement("span");
         el.className = "snowflake";
         el.textContent = flakes[i % flakes.length];
-        el.style.left = ((i * 3.9) % 100) + "%";
+        el.style.left = ((i * 4.1) % 100) + "%";
         el.style.fontSize = (11 + (i % 5) * 3) + "px";
-        el.style.animationDuration = (9 + (i % 7) * 2.2) + "s";
-        el.style.animationDelay = (-((i * 1.7) % 12)) + "s";
+        el.style.animationDuration = (9 + (i % 7) * 2) + "s";
+        el.style.animationDelay = (-((i * 1.6) % 12)) + "s";
         layer.appendChild(el);
       }
     }
@@ -1092,10 +1091,303 @@
         labelNote: "Допълнителна информация (по желание)",
         submitAppBtn: "Подготви кандидатурата",
         gmailDirectBtn: "Отвори в Gmail (" + SUPPORT_EMAIL + ")",
-        readyMsg: "Отворено е прозорец за изпращане към " + SUPPORT_EMAIL + ". При нужда ползвай бутона „Отвори в Gmail“ или погледни резюмето по-долу.",
+        readyMsg: "Отворен е прозорец за изпращане към " + SUPPORT_EMAIL + ". При нужда ползвай бутона „Отвори в Gmail“ или погледни резюмето по-долу.",
         contactTitle: "Контакти",
         contactText: "Свържи се с екипа на TransSliven за въпроси, конвои или съдействие.",
         supportHeading: "Затруднение или грешка",
         supportDesc: "При затруднение при попълване, техническа грешка или въпрос по кандидатурата пиши на имейла за помощ:",
         contactDiscordBtn: "Отвори Discord",
-        contactMailBtn: "Пиши по имейл
+        contactMailBtn: "Пиши по имейл"
+      },
+      en: {
+        ticker: [
+          "🎄 Merry Christmas from TransSliven! ✨",
+          "❄️ Happy holidays, full tank, and safe miles ahead! 🚚",
+          "🎁 Holiday gift for new drivers — applications are open, click “Apply”! ⭐",
+          "🔔 Follow the rules, keep your distance, and keep the festive spirit on the road! 🕯️"
+        ],
+        xmasRibbon: "🎄 TransSliven Holiday Edition • Merry Christmas ❄️",
+        navHome: "Home",
+        navRules: "Rules",
+        navApply: "Apply",
+        navContact: "Contact",
+        homeTitle: "TransSliven — Virtual Trucking Company",
+        homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
+        heroApplyBtn: "Apply",
+        heroDiscordBtn: "Discord",
+        stepsTitle: "Application Steps",
+        stepsList: [
+          "Read the TransSliven rules on the “Rules” page.",
+          "Click “Apply” to go directly to “Fill out the application”.",
+          "Fill in your details and answer both sheets of truck questions.",
+          "Click “Prepare Application” and send it to " + SUPPORT_EMAIL + "."
+        ],
+        approvalTitle: "How to See If You Are Approved",
+        approvalText: "Once you submit your application, your status is confirmed by the TransSliven team:",
+        approvalList: [
+          "Watch the email address you entered in the application for a response.",
+          "If you have trouble or an error, email support at: jivkokrasenovtotev@gmail.com."
+        ],
+        rulesTitle: "TransSliven Rules",
+        rulesSubtitle: "Full rules for TransSliven drivers — following them is mandatory during jobs, convoys, and communication:",
+        rulesList: [
+          "Obey speed limits and road signs for heavy trucks in every zone.",
+          "Keep a safe following distance ahead of you, especially with heavy cargo, rain, fog, or slippery roads.",
+          "Intentional ramming, road blocking, stopping in a driving lane without reason, and trolling are prohibited.",
+          "Overtake only when completely safe, with clear visibility and without endangering other traffic.",
+          "Use turn signals early when turning, changing lanes, entering/exiting roundabouts, and merging back.",
+          "During convoys, stay in formation order, do not overtake without convoy lead permission, and follow staff instructions.",
+          "In case of a breakdown or incident, turn on hazard lights, pull safely aside, and notify the team.",
+          "Use proper lights (dip beams, high beams only when not blinding others, fog lights when needed) and avoid horn/beacon spam.",
+          "Keep communication respectful and constructive — no insults, discrimination, spam, or provocations.",
+          "Complete applications honestly without cheating or false details; for help email jivkokrasenovtotev@gmail.com."
+        ],
+        applyEyebrow: "Driver Application",
+        applyMainHeading: "Fill out the application",
+        applySubHeading: "Applications are directed to Gmail: " + SUPPORT_EMAIL,
+        candidateInfoHeading: "Candidate Details",
+        labelName: "Name / Nickname",
+        labelDiscord: "Discord Username",
+        labelEmail: "Your Email",
+        sheet1Title: "Sheet 1 — Road Rules, Speed & Truck Maneuvers",
+        sheet1Desc: "Select the best answer for each question.",
+        sheet2Title: "Sheet 2 — Mechanics, Braking, Safety & VTC Rules",
+        sheet2Desc: "Select the best answer for each question.",
+        labelNote: "Additional Notes (optional)",
+        submitAppBtn: "Prepare Application",
+        gmailDirectBtn: "Open in Gmail (" + SUPPORT_EMAIL + ")",
+        readyMsg: "A compose window has been prepared for " + SUPPORT_EMAIL + ". Use “Open in Gmail” or see the summary below.",
+        contactTitle: "Contact",
+        contactText: "Reach out to the TransSliven team for questions, convoys, or support.",
+        supportHeading: "Trouble or Error",
+        supportDesc: "If you experience any trouble or error during application, email support at:",
+        contactDiscordBtn: "Open Discord",
+        contactMailBtn: "Send Email"
+      }
+    };
+
+    let currentLang = "bg";
+    let savedAnswers = {};
+
+    function saveCurrentAnswers() {
+      document.querySelectorAll('input[type="radio"]:checked').forEach((el) => {
+        savedAnswers[el.name] = el.value;
+      });
+    }
+
+    function renderQuestions() {
+      saveCurrentAnswers();
+      const lang = currentLang;
+
+      ["sheet1", "sheet2"].forEach((sheetKey, idx) => {
+        const container = document.getElementById(idx === 0 ? "sheet1Questions" : "sheet2Questions");
+        container.innerHTML = "";
+        QUESTIONS[sheetKey].forEach((item) => {
+          const data = item[lang];
+          const qDiv = document.createElement("div");
+          qDiv.className = "question-item";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "q-title";
+          titleEl.textContent = data.q;
+          qDiv.appendChild(titleEl);
+
+          const optsEl = document.createElement("div");
+          optsEl.className = "options-list";
+
+          data.opts.forEach((optText, optIndex) => {
+            const label = document.createElement("label");
+            label.className = "option-row";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = item.id;
+            radio.value = String(optIndex);
+            if (savedAnswers[item.id] === String(optIndex)) {
+              radio.checked = true;
+            }
+            radio.addEventListener("change", () => {
+              savedAnswers[item.id] = radio.value;
+            });
+
+            const span = document.createElement("span");
+            span.textContent = optText;
+
+            label.appendChild(radio);
+            label.appendChild(span);
+            optsEl.appendChild(label);
+          });
+
+          qDiv.appendChild(optsEl);
+          container.appendChild(qDiv);
+        });
+      });
+
+      ["sheet1Box", "sheet2Box"].forEach((boxId) => {
+        const boxEl = document.getElementById(boxId);
+        if (boxEl) {
+          boxEl.oncopy = (e) => e.preventDefault();
+          boxEl.oncut = (e) => e.preventDefault();
+          boxEl.oncontextmenu = (e) => e.preventDefault();
+        }
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btnBG").classList.toggle("active", lang === "bg");
+      document.getElementById("btnEN").classList.toggle("active", lang === "en");
+
+      const t = I18N[lang];
+      const tickerBadges = t.ticker
+        .map((msg) => `<span class="ticker-item"><span class="ticker-flake">❄</span><span>${msg}</span></span>`)
+        .join("");
+      document.getElementById("tickerTrack").innerHTML =
+        `<span>${tickerBadges}</span><span>${tickerBadges}</span>`;
+
+      document.getElementById("xmasRibbon").textContent = t.xmasRibbon;
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navRules").textContent = t.navRules;
+      document.getElementById("navApply").textContent = t.navApply;
+      document.getElementById("navContact").textContent = t.navContact;
+
+      document.getElementById("homeTitle").textContent = t.homeTitle;
+      document.getElementById("homeLead").textContent = t.homeLead;
+      document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
+      document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
+
+      document.getElementById("stepsTitle").textContent = t.stepsTitle;
+      const stepsOl = document.getElementById("stepsList");
+      stepsOl.innerHTML = "";
+      t.stepsList.forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepsOl.appendChild(li);
+      });
+
+      document.getElementById("approvalTitle").textContent = t.approvalTitle;
+      document.getElementById("approvalText").textContent = t.approvalText;
+      const approvalUl = document.getElementById("approvalList");
+      approvalUl.innerHTML = "";
+      t.approvalList.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        approvalUl.appendChild(li);
+      });
+
+      document.getElementById("rulesTitle").textContent = t.rulesTitle;
+      document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
+      const rulesUl = document.getElementById("rulesList");
+      rulesUl.innerHTML = "";
+      t.rulesList.forEach((r) => {
+        const li = document.createElement("li");
+        li.textContent = r;
+        rulesUl.appendChild(li);
+      });
+
+      document.getElementById("applyEyebrow").textContent = t.applyEyebrow;
+      document.getElementById("applyMainHeading").textContent = t.applyMainHeading;
+      document.getElementById("applySubHeading").textContent = t.applySubHeading;
+      document.getElementById("candidateInfoHeading").textContent = t.candidateInfoHeading;
+      document.getElementById("labelName").textContent = t.labelName;
+      document.getElementById("labelDiscord").textContent = t.labelDiscord;
+      document.getElementById("labelEmail").textContent = t.labelEmail;
+      document.getElementById("sheet1Title").textContent = t.sheet1Title;
+      document.getElementById("sheet1Desc").textContent = t.sheet1Desc;
+      document.getElementById("sheet2Title").textContent = t.sheet2Title;
+      document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
+      document.getElementById("labelNote").textContent = t.labelNote;
+      document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
+      document.getElementById("gmailDirectBtn").textContent = t.gmailDirectBtn;
+
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("contactText").textContent = t.contactText;
+      document.getElementById("supportHeading").textContent = t.supportHeading;
+      document.getElementById("supportDesc").textContent = t.supportDesc;
+      document.getElementById("contactDiscordBtn").textContent = t.contactDiscordBtn;
+      document.getElementById("contactMailBtn").textContent = t.contactMailBtn;
+
+      renderQuestions();
+    }
+
+    function openPage(pageName) {
+      document.querySelectorAll(".page-view").forEach((view) => {
+        view.classList.toggle("active", view.id === "page-" + pageName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToApplication() {
+      openPage("apply");
+      setTimeout(() => {
+        const banner = document.getElementById("applyTopBanner");
+        if (banner) {
+          banner.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
+    }
+
+    function buildSummaryText() {
+      const lang = currentLang;
+      const name = document.getElementById("driverName").value.trim();
+      const discord = document.getElementById("driverDiscord").value.trim();
+      const email = document.getElementById("driverEmail").value.trim();
+      const note = document.getElementById("driverNote").value.trim();
+
+      const lines = [
+        "TransSliven VTC — " + (lang === "bg" ? "Попълни кандидатурата" : "Application"),
+        "Name / Име: " + name,
+        "Discord: " + discord,
+        "Email / Имейл: " + email,
+        "Target Gmail: " + SUPPORT_EMAIL,
+        "----------------------------------------"
+      ];
+
+      ["sheet1", "sheet2"].forEach((sKey, idx) => {
+        lines.push(idx === 0 ? "--- Sheet 1 / Лист 1 ---" : "--- Sheet 2 / Лист 2 ---");
+        QUESTIONS[sKey].forEach((item) => {
+          const val = savedAnswers[item.id];
+          const chosen = val !== undefined ? item[lang].opts[Number(val)] : "-";
+          lines.push(`${item[lang].q} -> ${chosen}`);
+        });
+      });
+
+      if (note) {
+        lines.push("----------------------------------------");
+        lines.push("Note / Бележка: " + note);
+      }
+
+      return lines.join("\n");
+    }
+
+    function handleApplicationSubmit(event) {
+      event.preventDefault();
+      saveCurrentAnswers();
+      const name = document.getElementById("driverName").value.trim();
+      const summary = buildSummaryText();
+
+      const box = document.getElementById("summaryBox");
+      box.textContent = summary;
+      box.hidden = false;
+      document.getElementById("appStatus").textContent = I18N[currentLang].readyMsg;
+
+      const subject = encodeURIComponent(`TransSliven VTC Application - ${name}`);
+      const body = encodeURIComponent(summary);
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}&su=${subject}&body=${body}`;
+
+      const gmailBtn = document.getElementById("gmailDirectBtn");
+      gmailBtn.href = gmailUrl;
+      gmailBtn.style.display = "inline-flex";
+
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
+
+    createSnowflakes();
+    setLang("bg");
+  </script>
+</body>
+</html>
