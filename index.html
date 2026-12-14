@@ -13,6 +13,8 @@
       --text-muted: #9fb0cc;
       --accent: #f59e0b;
       --accent-hover: #d97706;
+      --discord-blue: #5865f2;
+      --discord-blue-hover: #4752c4;
       --border: #26334d;
     }
 
@@ -130,8 +132,8 @@
 
     .btn-accent { background: var(--accent); color: #111827; }
     .btn-accent:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--bg-surface); color: var(--text-main); }
-    .btn-secondary:hover { background: var(--border); }
+    .btn-discord { background: var(--discord-blue); color: #ffffff; border-color: transparent; }
+    .btn-discord:hover { background: var(--discord-blue-hover); }
 
     .field { margin-bottom: 20px; }
     label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.92rem; }
@@ -160,16 +162,6 @@
     .option-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: normal; }
     .option-label input { width: auto; margin-top: 4px; }
 
-    .btn-submit {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
     .status {
       margin-top: 16px;
       padding: 14px;
@@ -195,7 +187,6 @@
       <div class="nav-links">
         <button class="nav-btn active" data-page="home" data-i18n="nav_home">Home</button>
         <button class="nav-btn" data-page="rules" data-i18n="nav_rules">Rules</button>
-        <button class="nav-btn" data-page="apply" data-i18n="nav_apply">Кандидатстване</button>
         <button class="nav-btn" data-page="contact" data-i18n="nav_contact">Контакт</button>
 
         <div class="lang-toggle">
@@ -215,7 +206,7 @@
 
         <div class="actions">
           <button class="btn btn-accent" onclick="showPage('apply')" data-i18n="btn_apply">Кандидатстване</button>
-          <a id="discordInviteBtn" href="https://discord.gg/Bm9dJzNA2k" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="btn_discord">Влизане в Discord</a>
+          <a data-i18n="btn_discord" id="discordInviteBtn" href="https://discord.gg/Bm9dJzNA2k" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Влизане в Discord</a>
         </div>
       </div>
 
@@ -235,8 +226,8 @@
       </div>
 
       <div class="card">
-        <h3 data-i18n="steps_title">Как да станеш част от екипа</h3>
-        <p style="color: var(--text-muted);" data-i18n="steps_desc">1. Прочети правилата в „Rules“. 2. Натисни жълтия бутон „Кандидатстване“ и отговори на 12-те въпроса. 3. Влез в Discord сървъра ни за потвърждение и гласов изпит.</p>
+        <h3 data-i18n="fleet_title">Нашият автопарк и поддръжка</h3>
+        <p style="color: var(--text-muted);" data-i18n="fleet_desc">Разполагаме с разнообразна гама от тежкотоварни влекачи, поддържани в отлично техническо състояние. Всеки шофьор има свободата да избере своя предпочитан камион за изпълнение на курсовете и участието в конвои.</p>
       </div>
     </section>
 
@@ -254,7 +245,6 @@
     <section id="page-apply" class="page">
       <h2 data-i18n="apply_title">Форма за кандидатстване</h2>
       <form id="appForm">
-        
         <div class="card">
           <h3 data-i18n="form_driver_data">Данни за водача</h3>
           
@@ -410,7 +400,6 @@
       bg: {
         nav_home: "Home",
         nav_rules: "Rules",
-        nav_apply: "Кандидатстване",
         nav_contact: "Контакт",
         home_title: "Добре дошли в TransSliven VTC",
         home_subtitle: "Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.",
@@ -422,8 +411,8 @@
         feat_2_desc: "Организираме регулярни групови карания с ясна координация и екипност.",
         feat_3_title: "Прием и гласов изпит",
         feat_3_desc: "Попълваш теоретичния тест и преминаваш кратък гласов изпит за кормуване преди прием.",
-        steps_title: "Как да станеш част от екипа",
-        steps_desc: "1. Прочети правилата в „Rules“. 2. Натисни жълтия бутон „Кандидатстване“ и отговори на 12-те въпроса. 3. Влез в Discord сървъра ни за потвърждение и гласов изпит.",
+        fleet_title: "Нашият автопарк и поддръжка",
+        fleet_desc: "Разполагаме с разнообразна гама от тежкотоварни влекачи, поддържани в отлично техническо състояние. Всеки шофьор има свободата да избере своя предпочитан камион за изпълнение на курсовете и участието в конвои.",
         rules_title: "Правила на TransSliven VTC",
         rule_1: "1. Изискваме коректно отношение към останалите шофьори и спазване на правилата в движението.",
         rule_2: "2. Задължително спазване на дистанция по време на общите карания и инструкциите на организаторите.",
@@ -473,7 +462,6 @@
       en: {
         nav_home: "Home",
         nav_rules: "Rules",
-        nav_apply: "Apply",
         nav_contact: "Contact",
         home_title: "Welcome to TransSliven VTC",
         home_subtitle: "Virtual trucking company for drivers interested in realistic driving, road discipline, and community events.",
@@ -485,8 +473,8 @@
         feat_2_desc: "We host regular group drives with clear coordination and teamwork.",
         feat_3_title: "Application & Voice Test",
         feat_3_desc: "Complete the theoretical test and pass a short driving voice check before joining.",
-        steps_title: "How to Join the Team",
-        steps_desc: "1. Read the guidelines under Rules. 2. Click the yellow Apply button and answer all 12 questions. 3. Join our Discord server for confirmation and voice check.",
+        fleet_title: "Our Fleet and Maintenance",
+        fleet_desc: "We have a diverse range of heavy-duty trucks maintained in excellent condition. Each driver is free to choose their preferred truck for completing jobs and participating in convoys.",
         rules_title: "TransSliven VTC Rules",
         rule_1: "1. We require respectful behavior towards other drivers and adherence to traffic rules.",
         rule_2: "2. Mandatory distance keeping during convoys and following organizers' instructions.",
