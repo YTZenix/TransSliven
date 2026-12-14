@@ -1,6 +1,644 @@
+  <!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransSliven — VTC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:," />
+  <meta name="theme-color" content="#070b12" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #131d31 0%, #070b12 68%);
+      color: #f4f7fb;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, .brand-font {
+      font-family: "Caveat", cursive;
+      letter-spacing: 0.4px;
+    }
+    #snowLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: rgba(226, 238, 255, 0.72);
+      animation: snowFall linear infinite;
+      user-select: none;
+    }
+    @keyframes snowFall {
+      to { transform: translateY(108vh) rotate(360deg); }
+    }
+    .bulbs-bar {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 10px 8px;
+      background: #090e17;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      animation: bulbBlink 1.8s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; animation-delay: 1.05s; }
+    @keyframes bulbBlink {
+      from { opacity: 0.45; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+    .ticker-wrap {
+      position: relative;
+      z-index: 4;
+      overflow: hidden;
+      background: linear-gradient(90deg, #7f1d1d 0%, #14532d 50%, #7f1d1d 100%);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.45);
+      padding: 8px 0;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: tickerScroll 30s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(10, 15, 25, 0.65);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .topbar {
+      position: relative;
+      z-index: 3;
+      background: rgba(11, 17, 29, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 14px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .vtc-badge {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(254, 202, 202, 0.45);
+    }
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+    .nav-group, .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta-row {
+      margin-top: 10px;
+    }
+    button, select, input, textarea {
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141e33;
+      color: #f4f7fb;
+      padding: 8px 13px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button.active, .btn-orange {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-color: #fb923c;
+      color: #fff;
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: #4ade80;
+      color: #fff;
+    }
+    .btn-muted {
+      background: #1b273f;
+      color: #e2e8f0;
+    }
+    .btn-danger-sm {
+      background: #991b1b;
+      border-color: #f87171;
+      color: #fff;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #131c2e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 20px auto;
+      padding: 0 14px 56px;
+    }
+    .card {
+      background: rgba(13, 20, 34, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .card-festive-gold {
+      background: linear-gradient(160deg, rgba(71, 63, 24, 0.88), rgba(20, 32, 26, 0.94));
+      border-color: rgba(234, 179, 8, 0.65);
+    }
+    .card-accent-red {
+      border-color: #ef4444;
+    }
+    .card-accent-green {
+      border-color: #22c55e;
+    }
+    .ribbon-pill {
+      display: inline-block;
+      background: rgba(127, 29, 29, 0.72);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde68a;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 2.35rem;
+      line-height: 1.1;
+      margin: 6px 0 12px;
+    }
+    .page-title {
+      font-size: 2.1rem;
+      line-height: 1.12;
+      margin: 0 0 8px;
+    }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .support-box {
+      background: rgba(20, 29, 48, 0.92);
+      border-left: 4px solid #eab308;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .question-item {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .question-item:last-child { border-bottom: none; }
+    .q-title { font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      line-height: 1.38;
+    }
+    .chat-feed {
+      min-height: 240px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      background: rgba(6, 10, 18, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+    .chat-empty-msg {
+      margin: auto;
+      text-align: center;
+      color: #cbd5e1;
+      padding: 24px 12px;
+    }
+    .chat-msg {
+      background: #1a2740;
+      padding: 9px 13px;
+      border-radius: 12px;
+      max-width: 82%;
+    }
+    .chat-msg.self {
+      background: #1d4ed8;
+      align-self: flex-end;
+    }
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      opacity: 0.82;
+      margin-bottom: 4px;
+    }
+    .auth-form { display: none; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .auth-form.active { display: flex; }
+    .auth-feedback.ok { color: #4ade80; margin-top: 10px; font-weight: 600; }
+    .auth-feedback.err { color: #f87171; margin-top: 10px; font-weight: 600; }
+    .history-item {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(17, 26, 44, 0.85);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .history-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #334155; }
+    .status-pill.approved { background: #166534; }
+    .status-pill.rejected { background: #991b1b; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-box {
+      background: #121b2e;
+      border: 2px solid #22c55e;
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 430px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+    video { width: 100%; background: #000; border-radius: 10px; max-height: 220px; }
+    .row-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-weight: 600; font-size: 0.94rem; }
+    .owner-only-filter { display: none; }
+    .owner-only-filter.visible { display: flex; }
+  </style>
+</head>
+<body>
+  <div id="snowLayer"></div>
+
+  <div class="bulbs-bar" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="ticker-wrap">
+    <div id="tickerTrack" class="ticker-track"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="vtc-badge">🎄 VTC</span>
+      <span class="brand-title brand-font">TransSliven</span>
+    </div>
+    <nav class="nav-group">
+      <button type="button" class="nav-btn active" data-page="home" id="navHome" onclick="openPage('home')">Начало</button>
+      <button type="button" class="nav-btn" data-page="rules" id="navRules" onclick="openPage('rules')">Правила</button>
+      <button type="button" class="nav-btn" data-page="apply" id="navApply" onclick="goToApplication()">Кандидатствай</button>
+      <button type="button" class="nav-btn" data-page="my-apps" id="navMyApps" onclick="openPage('my-apps')">Моите кандидатури</button>
+      <button type="button" class="nav-btn" data-page="chat" id="navChat" onclick="openPage('chat')">Чат</button>
+      <button type="button" class="nav-btn" data-page="auth" id="navAuth" onclick="openPage('auth')">Вход / Регистрация</button>
+      <button type="button" class="nav-btn" data-page="contact" id="navContact" onclick="openPage('contact')">Контакти</button>
+    </nav>
+    <div class="meta-row">
+      <span id="userChip" class="user-pill">👤 Профил</span>
+      <button type="button" id="btnBG" class="active" onclick="setLang('bg')">BG</button>
+      <button type="button" id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="page-home" class="page-view active">
+      <div class="card card-festive-gold">
+        <div id="xmasRibbon" class="ribbon-pill"></div>
+        <h1 id="homeTitle" class="hero-title"></h1>
+        <p id="homeLead"></p>
+        <div class="hero-actions">
+          <button type="button" class="btn-orange" id="heroApplyBtn" onclick="goToApplication()">Кандидатствай</button>
+          <button type="button" class="btn-blue" id="heroAuthBtn" onclick="openPage('auth')">Вход / Регистрация</button>
+          <a href="https://discord.com" target="_blank" rel="noopener noreferrer"><button type="button" class="btn-muted" id="heroDiscordBtn">Discord</button></a>
+        </div>
+      </div>
+
+      <div class="card card-accent-red">
+        <h2 id="stepsTitle" class="page-title"></h2>
+        <ol id="stepsList"></ol>
+      </div>
+
+      <div class="card card-accent-red">
+        <h2 id="approvalTitle" class="page-title"></h2>
+        <p id="approvalText"></p>
+        <ul id="approvalList"></ul>
+      </div>
+    </section>
+
+    <section id="page-rules" class="page-view">
+      <div class="card card-accent-red">
+        <h1 id="rulesTitle" class="page-title"></h1>
+        <p id="rulesSubtitle"></p>
+        <ul id="rulesList"></ul>
+      </div>
+    </section>
+
+    <section id="page-apply" class="page-view">
+      <form class="card card-festive-gold" onsubmit="handleApplicationSubmit(event)">
+        <div id="applyEyebrow" class="ribbon-pill"></div>
+        <h1 id="applyMainHeading" class="page-title"></h1>
+        <p id="applySubHeading"></p>
+      </form>
+
+      <form class="card card-accent-red" onsubmit="handleApplicationSubmit(event)">
+        <h2 id="candidateInfoHeading" class="page-title"></h2>
+        <div class="row-grid">
+          <div class="field">
+            <label id="labelName" for="driverName"></label>
+            <input id="driverName" type="text" required />
+          </div>
+          <div class="field">
+            <label id="labelDiscord" for="driverDiscord"></label>
+            <input id="driverDiscord" type="text" required />
+          </div>
+          <div class="field">
+            <label id="labelEmail" for="driverEmail"></label>
+            <input id="driverEmail" type="email" required />
+          </div>
+        </div>
+      </form>
+
+      <form class="card card-accent-green" onsubmit="handleApplicationSubmit(event)">
+        <h2 id="sheet1Title" class="page-title"></h2>
+        <p id="sheet1Desc"></p>
+        <div id="sheet1Questions"></div>
+
+        <h2 id="sheet2Title" class="page-title" style="margin-top: 22px;"></h2>
+        <p id="sheet2Desc"></p>
+        <div id="sheet2Questions"></div>
+
+        <div class="field" style="margin-top: 16px;">
+          <label id="labelNote" for="driverNote"></label>
+          <textarea id="driverNote" rows="3"></textarea>
+        </div>
+
+        <div id="scoreBanner" class="support-box" style="margin-top: 14px;" hidden></div>
+        <p id="appStatus"></p>
+        <button type="submit" class="btn-orange" id="submitAppBtn"></button>
+      </form>
+    </section>
+
+    <section id="page-my-apps" class="page-view">
+      <div class="card card-accent-red">
+        <h1 id="myAppsTitle" class="page-title"></h1>
+        <p id="myAppsSubtitle"></p>
+        <div class="row-grid">
+          <div class="field">
+            <label id="labelFilterNick" for="filterNick"></label>
+            <input id="filterNick" type="text" oninput="renderMyApplications()" />
+          </div>
+          <div class="field">
+            <label id="labelFilterStatus" for="filterStatus"></label>
+            <select id="filterStatus" onchange="renderMyApplications()">
+              <option value="all" id="optStatusAll"></option>
+              <option value="approved" id="optStatusApproved"></option>
+              <option value="pending" id="optStatusPending"></option>
+              <option value="rejected" id="optStatusRejected"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="labelFilterDate" for="filterDate"></label>
+            <input id="filterDate" type="date" onchange="renderMyApplications()" />
+          </div>
+          <div class="field owner-only-filter" id="ownerMinScoreWrap">
+            <label id="labelFilterMinScore" for="filterMinScore"></label>
+            <input id="filterMinScore" type="number" min="0" max="32" value="0" oninput="renderMyApplications()" />
+          </div>
+          <div class="field owner-only-filter" id="ownerSortWrap">
+            <label id="labelFilterSort" for="filterSort"></label>
+            <select id="filterSort" onchange="renderMyApplications()">
+              <option value="newest" id="optSortNewest"></option>
+              <option value="oldest" id="optSortOldest"></option>
+              <option value="scoreDesc" id="optSortScoreDesc"></option>
+              <option value="scoreAsc" id="optSortScoreAsc"></option>
+            </select>
+          </div>
+        </div>
+        <div id="myAppsList"></div>
+      </div>
+    </section>
+
+    <section id="page-chat" class="page-view">
+      <div class="card">
+        <h1 id="chatTitle" class="page-title"></h1>
+        <p id="chatSubtitle"></p>
+
+        <div class="card" style="margin-top: 12px;">
+          <div class="row-grid">
+            <div class="field">
+              <label id="labelChatNick" for="chatNick"></label>
+              <input id="chatNick" type="text" />
+            </div>
+            <div class="field">
+              <label id="labelSelectUserToCall" for="callUserSelect"></label>
+              <select id="callUserSelect"></select>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callUserSelect').value, false)"></button>
+            <button type="button" class="btn-blue" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callUserSelect').value, true)"></button>
+            <button type="button" class="btn-muted" onclick="refreshRegisteredUsersList()" aria-label="Refresh">↻</button>
+          </div>
+
+          <div class="field" style="margin-top: 14px;">
+            <label id="labelRingtoneSelect" for="ringtoneSelect"></label>
+            <div class="hero-actions" style="margin-top: 4px;">
+              <select id="ringtoneSelect" style="flex: 1;" onchange="handleRingtoneChange()">
+                <option value="classic" id="optRingClassic"></option>
+                <option value="xmas" id="optRingXmas"></option>
+                <option value="messenger" id="optRingMessenger"></option>
+                <option value="custom" id="optRingCustom"></option>
+              </select>
+              <button type="button" class="btn-muted" id="previewRingtoneBtn" onclick="previewSelectedRingtone()"></button>
+            </div>
+            <div class="hero-actions" style="margin-top: 6px;">
+              <input id="customRingtoneFile" type="file" accept="audio/*" onchange="handleCustomRingtoneUpload(event)" />
+            </div>
+          </div>
+        </div>
+
+        <div id="messengerCallPanel" class="card" hidden>
+          <div id="callStatusLine"></div>
+          <div class="media-grid">
+            <div>
+              <div id="localMediaLabel"></div>
+              <video id="localMedia" autoplay muted playsinline></video>
+            </div>
+            <div>
+              <div id="remoteMediaLabel"></div>
+              <video id="remoteMedia" autoplay playsinline></video>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-muted" id="toggleMicBtn" onclick="toggleCallMic()"></button>
+            <button type="button" class="btn-muted" id="toggleCamBtn" onclick="toggleCallCam()"></button>
+            <button type="button" class="btn-danger-sm" id="hangupCallBtn" onclick="hangupMessengerCall()"></button>
+          </div>
+        </div>
+
+        <div id="chatFeed" class="chat-feed"></div>
+
+        <form id="chatForm" onsubmit="handleChatSend(event)" class="row-grid">
+          <input id="chatInput" type="text" onkeydown="handleChatKey(event)" />
+          <div class="hero-actions" style="margin-top: 0;">
+            <button type="submit" class="btn-orange" id="chatSendBtn"></button>
+            <button type="button" class="btn-danger-sm" id="chatClearBtn" onclick="clearChatMessages()"></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-auth" class="page-view">
+      <div class="card">
+        <h1 id="authPageTitle" class="page-title"></h1>
+        <p id="authPageDesc"></p>
+
+        <div id="sessionBox" class="support-box" hidden>
+          <h2 id="sessionHeading" class="page-title"></h2>
+          <p id="sessionDetails"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn-blue" id="sessionGoChatBtn" onclick="openPage('chat')"></button>
+            <button type="button" class="btn-muted" id="logoutBtn" onclick="logoutUser()"></button>
+          </div>
+        </div>
+
+        <div id="authFormsWrap">
+          <div class="hero-actions">
+            <button type="button" id="tabLogin" class="active" onclick="switchAuthTab('login')"></button>
+            <button type="button" id="tabRegister" onclick="switchAuthTab('register')"></button>
+          </div>
+
+          <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+            <label id="labelLoginId" for="loginIdentifier"></label>
+            <input id="loginIdentifier" type="text" required />
+            <label id="labelLoginPass" for="loginPassword"></label>
+            <input id="loginPassword" type="password" required />
+            <button type="submit" class="btn-orange" id="loginSubmitBtn"></button>
+          </form>
+
+          <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+            <label id="labelRegNick" for="regNick"></label>
+            <input id="regNick" type="text" required />
+            <label id="labelRegEmail" for="regEmail"></label>
+            <input id="regEmail" type="email" required />
+            <label id="labelRegEmail2" for="regEmail2"></label>
+            <input id="regEmail2" type="email" required />
+            <label id="labelRegPass" for="regPassword"></label>
+            <input id="regPassword" type="password" required />
+            <label id="labelRegPass2" for="regPassword2"></label>
+            <input id="regPassword2" type="password" required />
+            <button type="submit" class="btn-orange" id="registerSubmitBtn"></button>
+          </form>
+        </div>
+
+        <div id="authFeedback" class="auth-feedback"></div>
+      </div>
+    </section>
+
+    <section id="page-contact" class="page-view">
+      <div class="card card-accent-red">
+        <h1 id="contactTitle" class="page-title"></h1>
+        <p id="contactText"></p>
+        <div class="support-box">
+          <h2 id="supportHeading" class="page-title" style="margin-bottom: 4px;"></h2>
+          <p id="supportDesc" style="margin: 6px 0;"></p>
+          <strong>jivkokrasenovtotev@gmail.com</strong>
+        </div>
+        <div class="hero-actions">
+          <a href="https://discord.com" target="_blank" rel="noopener noreferrer"><button type="button" class="btn-blue" id="contactDiscordBtn"></button></a>
+          <a href="mailto:jivkokrasenovtotev@gmail.com"><button type="button" class="btn-orange" id="contactMailBtn"></button></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="incomingCallModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <h2 id="incomingCallerTitle" class="page-title"></h2>
+      <p id="incomingCallerSub"></p>
+      <div class="hero-actions">
+        <button type="button" class="btn-green" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
+        <button type="button" class="btn-danger-sm" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = "https://sezpbkxvirliblimiaxj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_a2x6Bhg2cYo3Uq6Fz1jozg_nTrL5bku";
+    const VAPID_PUBLIC_KEY = "ТВОЯ_PUBLIC_VAPID_KEY";
 
     const SUPPORT_EMAIL = "jivkokrasenovtotev@gmail.com";
     const CHAT_STORAGE_KEY = "transsliven_chat_messages_v1";
@@ -11,8 +649,7 @@
     const APP_HISTORY_KEY = "transsliven_app_history_v1";
     const RINGTONE_CHOICE_KEY = "transsliven_ringtone_choice_v1";
     const RINGTONE_CUSTOM_KEY = "transsliven_ringtone_custom_v1";
-    const PASS_THRESHOLD = 11;
-
+    const PASS_THRESHOLD = 20;
     const OWNER_REVIEW_EMAIL = "jivkokrasenovtotev@gmail.com";
 
     const RTC_CONFIG = {
@@ -23,343 +660,52 @@
     };
 
     const BLOCKED_FAKE_EMAILS = new Set([
-      "test@test.com",
-      "test@test.bg",
-      "fake@fake.com",
-      "admin@test.com",
-      "user@example.com",
-      "abc@abc.com",
-      "123@123.com",
-      "123@abv.bg",
-      "none@none.com",
-      "no@no.com"
+      "test@test.com", "test@test.bg", "fake@fake.com", "admin@test.com",
+      "user@example.com", "abc@abc.com", "123@123.com", "123@abv.bg",
+      "none@none.com", "no@no.com"
     ]);
 
     const BLOCKED_DISPOSABLE_DOMAINS = new Set([
-      "mailinator.com",
-      "tempmail.com",
-      "10minutemail.com",
-      "guerrillamail.com",
-      "yopmail.com",
-      "trashmail.com",
-      "sharklasers.com",
-      "fakeinbox.com",
-      "getnada.com"
+      "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+      "yopmail.com", "trashmail.com", "sharklasers.com", "fakeinbox.com", "getnada.com"
     ]);
-
-    function isSupabaseConfigured() {
-      return (
-        SUPABASE_URL.startsWith("https://") &&
-        SUPABASE_ANON_KEY.trim().length > 10
-      );
-    }
-
-    async function sbRequest(path, options = {}) {
-      if (!isSupabaseConfigured()) {
-        throw new Error("NOT_CONFIGURED");
-      }
-      const url = `${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${path}`;
-      const headers = {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        "Content-Type": "application/json",
-        ...(options.headers || {})
-      };
-      const res = await fetch(url, { ...options, headers });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(errText || `HTTP ${res.status}`);
-      }
-      if (res.status === 204) return null;
-      return res.json();
-    }
-
-    function validateRealRegistrationEmail(email) {
-      const clean = (email || "").trim().toLowerCase();
-      const pattern = /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/;
-      if (!pattern.test(clean)) return false;
-      if (BLOCKED_FAKE_EMAILS.has(clean)) return false;
-
-      const [localPart, domain] = clean.split("@");
-      if (!localPart || !domain) return false;
-      if (BLOCKED_DISPOSABLE_DOMAINS.has(domain)) return false;
-
-      if (/^(test|fake|dummy|asdf|qwerty|1234+|temp|spam|noreply|no-reply)$/i.test(localPart)) {
-        return false;
-      }
-
-      const domainBase = domain.split(".")[0];
-      if (/^(test|fake|example|temp|invalid|abc|xyz)$/i.test(domainBase)) {
-        return false;
-      }
-
-      return true;
-    }
-
-    function hashSecret(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16);
-    }
-
-    const OWNER_REVIEW_PASS_HASH = hashSecret("TransSliven!20261");
-
-    function loadSession() {
-      try {
-        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function saveSession(session) {
-      try {
-        if (session) {
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
-        } else {
-          localStorage.removeItem(SESSION_STORAGE_KEY);
-        }
-      } catch (e) {}
-    }
-
-    function canReviewApplications() {
-      const sess = loadSession();
-      if (!sess || !sess.email) return false;
-      return (
-        String(sess.email).trim().toLowerCase() === OWNER_REVIEW_EMAIL.toLowerCase() &&
-        sess.passHash === OWNER_REVIEW_PASS_HASH
-      );
-    }
-
-    function isChatOwner() {
-      const sess = loadSession();
-      const activeNick = (sess?.nick || document.getElementById("chatNick")?.value || "").trim().toLowerCase();
-      return activeNick === CHAT_OWNER_NICK.toLowerCase();
-    }
-
-    function updateClearButtonVisibility() {
-      const clearBtn = document.getElementById("chatClearBtn");
-      if (!clearBtn) return;
-      clearBtn.style.display = isChatOwner() ? "inline-flex" : "none";
-    }
-
-    function createSnowflakes() {
-      const layer = document.getElementById("snowLayer");
-      if (!layer) return;
-      const flakes = ["❄", "❅", "✦"];
-      const count = 24;
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("span");
-        el.className = "snowflake";
-        el.textContent = flakes[i % flakes.length];
-        el.style.left = ((i * 4.1) % 100) + "%";
-        el.style.fontSize = (11 + (i % 5) * 3) + "px";
-        el.style.animationDuration = (9 + (i % 7) * 2) + "s";
-        el.style.animationDelay = (-((i * 1.6) % 12)) + "s";
-        layer.appendChild(el);
-      }
-    }
 
     const QUESTION_BANK = {
       sheet1: [
-        {
-          id: "s1_1",
-          correct: 1,
-          bg: { q: "С каква максимална скорост се движат тежкотоварните автомобили (над 3.5 т) в населено място (град), освен ако пътен знак не указва друго?", opts: ["40 км/ч", "50 км/ч", "60 км/ч"] },
-          en: { q: "What is the maximum speed limit for heavy trucks (over 3.5t) inside a town/city unless signed otherwise?", opts: ["40 km/h", "50 km/h", "60 km/h"] }
-        },
-        {
-          id: "s1_2",
-          correct: 1,
-          bg: { q: "Каква е стандартната максимална скорост за тежкотоварни автомобили извън населено място (обикновен път)?", opts: ["70 км/ч", "80 км/ч", "90 км/ч"] },
-          en: { q: "What is the standard maximum speed limit for heavy trucks outside built-up areas on regular roads?", opts: ["70 km/h", "80 km/h", "90 km/h"] }
-        },
-        {
-          id: "s1_3",
-          correct: 1,
-          bg: { q: "Каква максимална скорост е разрешена за тежкотоварни автомобили по автомагистрала (освен при друго ограничение)?", opts: ["80 км/ч", "90 км/ч", "100 км/ч"] },
-          en: { q: "What is the permitted maximum speed for heavy trucks on a motorway/highway (unless signed otherwise)?", opts: ["80 km/h", "90 km/h", "100 km/h"] }
-        },
-        {
-          id: "s1_4",
-          correct: 1,
-          bg: { q: "При движение в конвой на VTC каква дистанция трябва да се спазва между камионите?", opts: ["Много малка, за да не влизат други коли", "Безопасна дистанция спрямо скоростта, теглото и пътя", "Без значение, важното е да е бързо"] },
-          en: { q: "When driving in a VTC convoy, what distance should be kept between trucks?", opts: ["Very tight so other vehicles cannot merge", "A safe distance based on speed, weight, and road conditions", "No distance needed as long as it is fast"] }
-        },
-        {
-          id: "s1_5",
-          correct: 1,
-          bg: { q: "Какво трябва да направи водачът на камион при навлизане в кръгово кръстовище?", opts: ["Да мине без спиране с клаксон", "Да пропусне движещите се в кръговото и да подаде мигач при излизане", "Винаги има предимство пред всички"] },
-          en: { q: "What should a truck driver do when entering a roundabout?", opts: ["Drive through without stopping while honking", "Yield to traffic already in the roundabout and signal when exiting", "Always claim right-of-way over everyone"] }
-        },
-        {
-          id: "s1_6",
-          correct: 1,
-          bg: { q: "Кога се включва пътепоказател (мигач) при маневра с камион и ремарке?", opts: ["Само при наличие на камиони отпред", "Навреме преди завой, престрояване или излизане", "Само през нощта"] },
-          en: { q: "When should turn signals be used when maneuvering a truck and trailer?", opts: ["Only when trucks are ahead", "In advance before turning, changing lanes, or exiting", "Only at night"] }
-        },
-        {
-          id: "s1_7",
-          correct: 0,
-          bg: { q: "Какво е особеното при десен завой с дълъг камион и полуремарке в града?", opts: ["Ремаркето може да заеме вътрешния ъгъл — следи се за пешеходци, велосипедисти и бордюри", "Ремаркето винаги върви точно по предните гуми", "Не се гледат огледала при ниска скорост"] },
-          en: { q: "What is important during a right turn in a city with a long truck and semi-trailer?", opts: ["The trailer can cut the inner corner — watch for pedestrians, cyclists, and curbs", "The trailer always follows the exact front wheel tracks", "Mirrors are unnecessary at low speed"] }
-        },
-        {
-          id: "s1_8",
-          correct: 0,
-          bg: { q: "Какво се прави при гъста мъгла, силен дъжд или хлъзгав път с тежък товар?", opts: ["Намалява се скоростта, увеличава се дистанцията и се ползват подходящи светлини", "Включват се аварийни светлини и се кара на максимум", "Кара се плътно до предния камион"] },
-          en: { q: "What should you do in dense fog, heavy rain, or slippery roads with a heavy load?", opts: ["Reduce speed, increase following distance, and use proper lights", "Turn on hazards and drive at top speed", "Tailgate the truck ahead"] }
-        },
-        {
-          id: "s1_9",
-          correct: 2,
-          bg: { q: "Кога е разрешено изпреварването с тежкотоварен камион на двупосочен път?", opts: ["Преди завой без видимост", "При непрекъсната осева линия", "Само при пълна видимост, разрешена маркировка и достатъчно време за прибиране"] },
-          en: { q: "When is overtaking allowed with a heavy truck on a two-way road?", opts: ["Before a blind curve", "Across a solid center line", "Only with clear visibility, legal road markings, and safe space to merge back"] }
-        },
-        {
-          id: "s1_10",
-          correct: 0,
-          bg: { q: "Какво означава пътен знак с червен кръг и изобразен камион вътре?", opts: ["Забранено влизането на товарни автомобили", "Препоръчителен маршрут за камиони", "Паркинг само за камиони"] },
-          en: { q: "What does a road sign with a red circle and a truck symbol inside mean?", opts: ["No entry for goods vehicles / trucks", "Recommended route for trucks", "Truck parking only"] }
-        },
-        {
-          id: "s1_11",
-          correct: 1,
-          bg: { q: "Къде се намират най-големите „мъртви точки“ (сляпа зона) около влекача с полуремарке?", opts: ["Само точно пред предното стъкло", "Непосредствено пред кабината, отдясно до вратата и плътно зад ремаркето", "Камионите нямат мъртви точки"] },
-          en: { q: "Where are the largest blind spots around a tractor-trailer?", opts: ["Only directly in front of the windshield", "Directly in front of the cab, along the passenger side, and close behind the trailer", "Trucks have no blind spots"] }
-        },
-        {
-          id: "s1_12",
-          correct: 2,
-          bg: { q: "Как се преминава през железопътен прелез с дълъг тежкотоварен състав?", opts: ["Спира се върху релсите, за да се огледаш", "Превключваш скорости по средата на прелеза", "Уверяваш се, че от другата страна има място за целия камион и ремарке, преди да навлезеш"] },
-          en: { q: "How should you cross a railway level crossing with a long heavy combination?", opts: ["Stop on the tracks to look around", "Shift gears halfway across the tracks", "Make sure there is enough space on the far side for the entire truck and trailer before entering"] }
-        },
-        {
-          id: "s1_13",
-          correct: 0,
-          bg: { q: "Какво трябва да направиш, ако в конвой настигнеш по-бавен играч извън групата?", opts: ["Изчакваш безопасен участък и изпреварваш плавно без да засичаш", "Избутваш го в аварийната лента", "Свириш непрекъснато с клаксона зад него"] },
-          en: { q: "What should you do if you catch up to a slower non-convoy player?", opts: ["Wait for a safe stretch and overtake smoothly without cutting them off", "Push them onto the shoulder", "Honk continuously behind them"] }
-        },
-        {
-          id: "s1_14",
-          correct: 1,
-          bg: { q: "При навлизане от ускорителна лента на автомагистрала с натоварен камион кой има предимство?", opts: ["Камионът от ускорителната лента винаги е с предимство", "Автомобилите, които вече се движат по магистралата", "Който натисне газта по-силно"] },
-          en: { q: "When merging from an acceleration lane onto a motorway with a loaded truck, who has right-of-way?", opts: ["The truck in the acceleration lane always has priority", "Traffic already traveling on the motorway", "Whoever accelerates harder"] }
-        },
-        {
-          id: "s1_15",
-          correct: 2,
-          bg: { q: "Защо не бива да се кара с включени задни светлини за мъгла при ясно време?", opts: ["Защото харчат твърде много гориво", "Защото камионът намалява скоростта си", "Защото заслепяват водачите отзад и прикриват стоп-светлините"] },
-          en: { q: "Why should rear fog lights not be used in clear weather?", opts: ["Because they consume too much fuel", "Because they slow the truck down", "Because they dazzle drivers behind and mask brake lights"] }
-        },
-        {
-          id: "s1_16",
-          correct: 0,
-          bg: { q: "Какво правиш при приближаване на стеснен участък или ремонт на пътя?", opts: ["Намаляваш навреме, следиш временните знаци и се престрояваш плавно", "Ускоряваш, за да минеш преди всички", "Спираш в средата на платното"] },
-          en: { q: "What should you do when approaching a roadwork bottleneck or lane closure?", opts: ["Slow down early, follow temporary signs, and merge smoothly", "Speed up to pass everyone at the last second", "Stop in the middle of the lane"] }
-        }
+        { id: "s1_1", correct: 1, bg: { q: "С каква максимална скорост се движат тежкотоварните автомобили (над 3.5 т) в населено място (град), освен ако пътен знак не указва друго?", opts: ["40 км/ч", "50 км/ч", "60 км/ч"] }, en: { q: "What is the maximum speed limit for heavy trucks (over 3.5t) inside a town/city unless signed otherwise?", opts: ["40 km/h", "50 km/h", "60 km/h"] } },
+        { id: "s1_2", correct: 1, bg: { q: "Каква е стандартната максимална скорост за тежкотоварни автомобили извън населено място (обикновен път)?", opts: ["70 км/ч", "80 км/ч", "90 км/ч"] }, en: { q: "What is the standard maximum speed limit for heavy trucks outside built-up areas on regular roads?", opts: ["70 km/h", "80 km/h", "90 km/h"] } },
+        { id: "s1_3", correct: 1, bg: { q: "Каква максимална скорост е разрешена за тежкотоварни автомобили по автомагистрала (освен при друго ограничение)?", opts: ["80 км/ч", "90 км/ч", "100 км/ч"] }, en: { q: "What is the permitted maximum speed for heavy trucks on a motorway/highway (unless signed otherwise)?", opts: ["80 km/h", "90 km/h", "100 km/h"] } },
+        { id: "s1_4", correct: 1, bg: { q: "При движение в конвой на VTC каква дистанция трябва да се спазва между камионите?", opts: ["Много малка, за да не влизат други коли", "Безопасна дистанция спрямо скоростта, теглото и пътя", "Без значение, важното е да е бързо"] }, en: { q: "When driving in a VTC convoy, what distance should be kept between trucks?", opts: ["Very tight so other vehicles cannot merge", "A safe distance based on speed, weight, and road conditions", "No distance needed as long as it is fast"] } },
+        { id: "s1_5", correct: 1, bg: { q: "Какво трябва да направи водачът на камион при навлизане в кръгово кръстовище?", opts: ["Да мине без спиране с клаксон", "Да пропусне движещите се в кръговото и да подаде мигач при излизане", "Винаги има предимство пред всички"] }, en: { q: "What should a truck driver do when entering a roundabout?", opts: ["Drive through without stopping while honking", "Yield to traffic already in the roundabout and signal when exiting", "Always claim right-of-way over everyone"] } },
+        { id: "s1_6", correct: 1, bg: { q: "Кога се включва пътепоказател (мигач) при маневра с камион и ремарке?", opts: ["Само при наличие на камиони отпред", "Навреме преди завой, престрояване или излизане", "Само през нощта"] }, en: { q: "When should turn signals be used when maneuvering a truck and trailer?", opts: ["Only when trucks are ahead", "In advance before turning, changing lanes, or exiting", "Only at night"] } },
+        { id: "s1_7", correct: 0, bg: { q: "Какво е особеното при десен завой с дълъг камион и полуремарке в града?", opts: ["Ремаркето може да заеме вътрешния ъгъл — следи се за пешеходци, велосипедисти и бордюри", "Ремаркето винаги върви точно по предните гуми", "Не се гледат огледала при ниска скорост"] }, en: { q: "What is important during a right turn in a city with a long truck and semi-trailer?", opts: ["The trailer can cut the inner corner — watch for pedestrians, cyclists, and curbs", "The trailer always follows the exact front wheel tracks", "Mirrors are unnecessary at low speed"] } },
+        { id: "s1_8", correct: 0, bg: { q: "Какво се прави при гъста мъгла, силен дъжд или хлъзгав път с тежък товар?", opts: ["Намалява се скоростта, увеличава се дистанцията и се ползват подходящи светлини", "Включват се аварийни светлини и се кара на максимум", "Кара се плътно до предния камион"] }, en: { q: "What should you do in dense fog, heavy rain, or slippery roads with a heavy load?", opts: ["Reduce speed, increase following distance, and use proper lights", "Turn on hazards and drive at top speed", "Tailgate the truck ahead"] } },
+        { id: "s1_9", correct: 2, bg: { q: "Кога е разрешено изпреварването с тежкотоварен камион на двупосочен път?", opts: ["Преди завой без видимост", "При непрекъсната осева линия", "Само при пълна видимост, разрешена маркировка и достатъчно време за прибиране"] }, en: { q: "When is overtaking allowed with a heavy truck on a two-way road?", opts: ["Before a blind curve", "Across a solid center line", "Only with clear visibility, legal road markings, and safe space to merge back"] } },
+        { id: "s1_10", correct: 0, bg: { q: "Какво означава пътен знак с червен кръг и изобразен камион вътре?", opts: ["Забранено влизането на товарни автомобили", "Препоръчителен маршрут за камиони", "Паркинг само за камиони"] }, en: { q: "What does a road sign with a red circle and a truck symbol inside mean?", opts: ["No entry for goods vehicles / trucks", "Recommended route for trucks", "Truck parking only"] } },
+        { id: "s1_11", correct: 1, bg: { q: "Къде се намират най-големите „мъртви точки“ (сляпа зона) около влекача с полуремарке?", opts: ["Само точно пред предното стъкло", "Непосредствено пред кабината, отдясно до вратата и плътно зад ремаркето", "Камионите нямат мъртви точки"] }, en: { q: "Where are the largest blind spots around a tractor-trailer?", opts: ["Only directly in front of the windshield", "Directly in front of the cab, along the passenger side, and close behind the trailer", "Trucks have no blind spots"] } },
+        { id: "s1_12", correct: 2, bg: { q: "Как се преминава през железопътен прелез с дълъг тежкотоварен състав?", opts: ["Спира се върху релсите, за да се огледаш", "Превключваш скорости по средата на прелеза", "Уверяваш се, че от другата страна има място за целия камион и ремарке, преди да навлезеш"] }, en: { q: "How should you cross a railway level crossing with a long heavy combination?", opts: ["Stop on the tracks to look around", "Shift gears halfway across the tracks", "Make sure there is enough space on the far side for the entire truck and trailer before entering"] } },
+        { id: "s1_13", correct: 0, bg: { q: "Какво трябва да направиш, ако в конвой настигнеш по-бавен играч извън групата?", opts: ["Изчакваш безопасен участък и изпреварваш плавно без да засичаш", "Избутваш го в аварийната лента", "Свириш непрекъснато с клаксона зад него"] }, en: { q: "What should you do if you catch up to a slower non-convoy player?", opts: ["Wait for a safe stretch and overtake smoothly without cutting them off", "Push them onto the shoulder", "Honk continuously behind them"] } },
+        { id: "s1_14", correct: 1, bg: { q: "При навлизане от ускорителна лента на автомагистрала с натоварен камион кой има предимство?", opts: ["Камионът от ускорителната лента винаги е с предимство", "Автомобилите, които вече се движат по магистралата", "Който натисне газта по-силно"] }, en: { q: "When merging from an acceleration lane onto a motorway with a loaded truck, who has right-of-way?", opts: ["The truck in the acceleration lane always has priority", "Traffic already traveling on the motorway", "Whoever accelerates harder"] } },
+        { id: "s1_15", correct: 2, bg: { q: "Защо не бива да се кара с включени задни светлини за мъгла при ясно време?", opts: ["Защото харчат твърде много гориво", "Защото камионът намалява скоростта си", "Защото заслепяват водачите отзад и прикриват стоп-светлините"] }, en: { q: "Why should rear fog lights not be used in clear weather?", opts: ["Because they consume too much fuel", "Because they slow the truck down", "Because they dazzle drivers behind and mask brake lights"] } },
+        { id: "s1_16", correct: 0, bg: { q: "Какво правиш при приближаване на стеснен участък или ремонт на пътя?", opts: ["Намаляваш навреме, следиш временните знаци и се престрояваш плавно", "Ускоряваш, за да минеш преди всички", "Спираш в средата на платното"] }, en: { q: "What should you do when approaching a roadwork bottleneck or lane closure?", opts: ["Slow down early, follow temporary signs, and merge smoothly", "Speed up to pass everyone at the last second", "Stop in the middle of the lane"] } }
       ],
       sheet2: [
-        {
-          id: "s2_1",
-          correct: 0,
-          bg: { q: "Защо спирачният път на натоварен камион е по-дълъг от този на лека кола?", opts: ["Заради по-голямата маса (инерция) и въздушната спирачна система", "Защото няма спирачни дискове", "Защото гумите са по-тънки"] },
-          en: { q: "Why is the braking distance of a loaded truck longer than a passenger car?", opts: ["Due to greater mass/inertia and air-brake dynamics", "Because trucks have no brakes", "Because tires are narrower"] }
-        },
-        {
-          id: "s2_2",
-          correct: 1,
-          bg: { q: "Какво е правилно при спускане с тежък камион по дълъг наклон?", opts: ["Да се кара на свободна скорост", "Подходяща предавка и моторна спирачка/ретардер без прегряване на спирачките", "Постоянно да се натиска газта"] },
-          en: { q: "What is proper practice when descending a long slope in a heavy truck?", opts: ["Coast in neutral", "Use an appropriate gear and engine brake/retarder without overheating brakes", "Keep pressing the throttle"] }
-        },
-        {
-          id: "s2_3",
-          correct: 1,
-          bg: { q: "Какво се проверява преди тръгване на курс с камион и ремарке?", opts: ["Само радиото", "Светлини, спирачки/въздух, гуми, огледала, прикачване и товар", "Само чистачките"] },
-          en: { q: "What is checked before starting a trip with a truck and trailer?", opts: ["Only the radio", "Lights, brakes/air, tires, mirrors, coupling, and cargo", "Only the wipers"] }
-        },
-        {
-          id: "s2_4",
-          correct: 1,
-          bg: { q: "Как се движи безопасно на заден ход с камион и ремарке?", opts: ["Без огледала и бързо", "Бавно, с огледалата, контрол на ъгъла на ремаркето и помощ при нужда", "Само на пълна газ"] },
-          en: { q: "How do you reverse safely with a truck and trailer?", opts: ["Quickly without using mirrors", "Slowly using mirrors, controlling trailer angle, and getting assistance if needed", "At full throttle"] }
-        },
-        {
-          id: "s2_5",
-          correct: 1,
-          bg: { q: "Какво е правилото при повреда, инцидент или спиране край пътя?", opts: ["Спиране рязко в лентата без сигнализация", "Аварийни светлини, безопасно място и спазване на правилата за конвоя", "Продължаване докато спре напълно"] },
-          en: { q: "What is the rule during a breakdown, incident, or roadside stop?", opts: ["Stop abruptly in the lane with no warning", "Use hazard lights, move to a safe spot, and follow convoy rules", "Keep driving until it dies completely"] }
-        },
-        {
-          id: "s2_6",
-          correct: 1,
-          bg: { q: "Какво е забранено по време на официален конвой на TransSliven?", opts: ["Спазване на реда в колоната", "Блъскане (ramming), блокиране на пътя, тролене и безразсъдно каране", "Съобщаване за проблем на организатора"] },
-          en: { q: "What is prohibited during an official TransSliven convoy?", opts: ["Keeping order in the formation", "Ramming, road blocking, trolling, and reckless driving", "Reporting an issue to the convoy lead"] }
-        },
-        {
-          id: "s2_7",
-          correct: 0,
-          bg: { q: "Какво се изисква при попълване на кандидатура за TransSliven?", opts: ["Честни отговори, спазване на правилата и коректно отношение", "Произволни букви без четене", "Неверни данни"] },
-          en: { q: "What is required when filling out an application for TransSliven?", opts: ["Honest answers, rule compliance, and respectful communication", "Random letters without reading", "False information"] }
-        },
-        {
-          id: "s2_8",
-          correct: 1,
-          bg: { q: "Как постъпваш при опасен играч или нарушение по време на курс/конвой?", opts: ["Отвръщаш с блъскане и обиди", "Запазваш спокойствие, пазиш дистанция и сигнализираш на екипа", "Блокираш пътя срещу него"] },
-          en: { q: "How do you respond to a reckless player or rule violation during a job/convoy?", opts: ["Retaliate with ramming and insults", "Stay calm, keep distance, and report properly to the team", "Block the road against them"] }
-        },
-        {
-          id: "s2_9",
-          correct: 2,
-          bg: { q: "Какво се случва, ако влезеш в остър завой с висока скорост и висок център на тежестта?", opts: ["Камионът спира по-бързо", "Гумите се охлаждат", "Риск от преобръщане на ремаркето и влекача"] },
-          en: { q: "What happens if you enter a sharp corner at high speed with a high center of gravity?", opts: ["The truck brakes faster", "The tires cool down", "High risk of rolling over the trailer and tractor"] }
-        },
-        {
-          id: "s2_10",
-          correct: 0,
-          bg: { q: "За какво служи ретардерът при тежкотоварните камиони?", opts: ["За плавно поддържане и намаляване на скоростта без прегряване на работните спирачки", "За по-бързо ускорение при изкачване", "За заключване на диференциала"] },
-          en: { q: "What is the purpose of a retarder on heavy trucks?", opts: ["To smoothly control and reduce speed without overheating service brakes", "To accelerate faster uphill", "To lock the differential"] }
-        },
-        {
-          id: "s2_11",
-          correct: 1,
-          bg: { q: "Кога се използва блокажът на диференциала (Differential Lock)?", opts: ["При 90 км/ч на суха магистрала", "При ниска скорост върху кал, сняг, лед или хлъзгав наклон при пробуксуване", "При паркиране на асфалт"] },
-          en: { q: "When should the differential lock be used?", opts: ["At 90 km/h on a dry motorway", "At low speed on mud, snow, ice, or slippery inclines when wheels slip", "When parking on dry asphalt"] }
-        },
-        {
-          id: "s2_12",
-          correct: 0,
-          bg: { q: "Какво означава „jackknifing“ (сгъване на състава) при камион с полуремарке?", opts: ["Ремаркето избутва задната ос на влекача и двата елемента се сгъват под остър ъгъл", "Повдигане на предната ос при празен курс", "Нормално завиване на кръгово"] },
-          en: { q: "What does 'jackknifing' mean in an articulated truck?", opts: ["The trailer pushes the tractor's rear axle so cab and trailer fold at a sharp angle", "Lifting the front axle when empty", "Normal turning at a roundabout"] }
-        },
-        {
-          id: "s2_13",
-          correct: 2,
-          bg: { q: "Какво е правилото в конвой на TransSliven, ако изпуснеш отбивката или сбъркаш пътя?", opts: ["Даваш на заден ход по магистралата", "Правиш обратен завой през мантинелата", "Продължаваш напред до безопасно място и уведомяваш водещия на конвоя"] },
-          en: { q: "What is the rule in a TransSliven convoy if you miss an exit or take a wrong turn?", opts: ["Reverse on the motorway", "Make a U-turn across the divider", "Continue ahead to a safe spot and notify the convoy leader"] }
-        },
-        {
-          id: "s2_14",
-          correct: 1,
-          bg: { q: "Защо при закачане на ремарке (coupling) е важна проверката на лафета (fifth wheel)?", opts: ["За да свети по-силно таблото", "За да се гарантира, че царският болт е заключен и ремаркето няма да се откачи в движение", "Няма нужда от проверка"] },
-          en: { q: "Why is checking the fifth wheel important when coupling a trailer?", opts: ["To make the dashboard brighter", "To ensure the kingpin is locked so the trailer will not detach while driving", "No check is needed"] }
-        },
-        {
-          id: "s2_15",
-          correct: 0,
-          bg: { q: "Какво трябва да направиш, ако компютърът ти лагне (FPS drop) по време на конвой?", opts: ["Увеличаваш дистанцията и предупреждаваш колегите зад теб", "Караш плътно до предния камион", "Спираш рязко без предупреждение"] },
-          en: { q: "What should you do if your PC experiences lag/FPS drops during a convoy?", opts: ["Increase following distance and warn drivers behind you", "Drive bumper-to-bumper behind the truck ahead", "Stop suddenly without warning"] }
-        },
-        {
-          id: "s2_16",
-          correct: 1,
-          bg: { q: "Как се поддържа добър имидж на TransSliven в TruckersMP?", opts: ["Чрез агресивно изпреварване и спор в чата", "Чрез спазване на правилата, толерантност на пътя и коректно поведение", "Чрез блокиране на натоварени градове"] },
-          en: { q: "How do you maintain a good image for TransSliven in TruckersMP?", opts: ["Through aggressive overtaking and arguing in chat", "Through obeying rules, road courtesy, and respectful behavior", "By blocking busy cities"] }
-        }
+        { id: "s2_1", correct: 0, bg: { q: "Защо спирачният път на натоварен камион е по-дълъг от този на лека кола?", opts: ["Заради по-голямата маса (инерция) и въздушната спирачна система", "Защото няма спирачни дискове", "Защото гумите са по-тънки"] }, en: { q: "Why is the braking distance of a loaded truck longer than a passenger car?", opts: ["Due to greater mass/inertia and air-brake dynamics", "Because trucks have no brakes", "Because tires are narrower"] } },
+        { id: "s2_2", correct: 1, bg: { q: "Какво е правилно при спускане с тежък камион по дълъг наклон?", opts: ["Да се кара на свободна скорост", "Подходяща предавка и моторна спирачка/ретардер без прегряване на спирачките", "Постоянно да се натиска газта"] }, en: { q: "What is proper practice when descending a long slope in a heavy truck?", opts: ["Coast in neutral", "Use an appropriate gear and engine brake/retarder without overheating brakes", "Keep pressing the throttle"] } },
+        { id: "s2_3", correct: 1, bg: { q: "Какво се проверява преди тръгване на курс с камион и ремарке?", opts: ["Само радиото", "Светлини, спирачки/въздух, гуми, огледала, прикачване и товар", "Само чистачките"] }, en: { q: "What is checked before starting a trip with a truck and trailer?", opts: ["Only the radio", "Lights, brakes/air, tires, mirrors, coupling, and cargo", "Only the wipers"] } },
+        { id: "s2_4", correct: 1, bg: { q: "Как се движи безопасно на заден ход с камион и ремарке?", opts: ["Без огледала и бързо", "Бавно, с огледалата, контрол на ъгъла на ремаркето и помощ при нужда", "Само на пълна газ"] }, en: { q: "How do you reverse safely with a truck and trailer?", opts: ["Quickly without using mirrors", "Slowly using mirrors, controlling trailer angle, and getting assistance if needed", "At full throttle"] } },
+        { id: "s2_5", correct: 1, bg: { q: "Какво е правилото при повреда, инцидент или спиране край пътя?", opts: ["Спиране рязко в лентата без сигнализация", "Аварийни светлини, безопасно място и спазване на правилата за конвоя", "Продължаване докато спре напълно"] }, en: { q: "What is the rule during a breakdown, incident, or roadside stop?", opts: ["Stop abruptly in the lane with no warning", "Use hazard lights, move to a safe spot, and follow convoy rules", "Keep driving until it dies completely"] } },
+        { id: "s2_6", correct: 1, bg: { q: "Какво е забранено по време на официален конвой на TransSliven?", opts: ["Спазване на реда в колоната", "Блъскане (ramming), блокиране на пътя, тролене и безразсъдно каране", "Съобщаване за проблем на организатора"] }, en: { q: "What is prohibited during an official TransSliven convoy?", opts: ["Keeping order in the formation", "Ramming, road blocking, trolling, and reckless driving", "Reporting an issue to the convoy lead"] } },
+        { id: "s2_7", correct: 0, bg: { q: "Какво се изисква при попълване на кандидатура за TransSliven?", opts: ["Честни отговори, спазване на правилата и коректно отношение", "Произволни букви без четене", "Неверни данни"] }, en: { q: "What is required when filling out an application for TransSliven?", opts: ["Honest answers, rule compliance, and respectful communication", "Random letters without reading", "False information"] } },
+        { id: "s2_8", correct: 1, bg: { q: "Как постъпваш при опасен играч или нарушение по време на курс/конвой?", opts: ["Отвръщаш с блъскане и обиди", "Запазваш спокойствие, пазиш дистанция и сигнализираш на екипа", "Блокираш пътя срещу него"] }, en: { q: "How do you respond to a reckless player or rule violation during a job/convoy?", opts: ["Retaliate with ramming and insults", "Stay calm, keep distance, and report properly to the team", "Block the road against them"] } },
+        { id: "s2_9", correct: 2, bg: { q: "Какво се случва, ако влезеш в остър завой с висока скорост и висок център на тежестта?", opts: ["Камионът спира по-бързо", "Гумите се охлаждат", "Риск от преобръщане на ремаркето и влекача"] }, en: { q: "What happens if you enter a sharp corner at high speed with a high center of gravity?", opts: ["The truck brakes faster", "The tires cool down", "High risk of rolling over the trailer and tractor"] } },
+        { id: "s2_10", correct: 0, bg: { q: "За какво служи ретардерът при тежкотоварните камиони?", opts: ["За плавно поддържане и намаляване на скоростта без прегряване на работните спирачки", "За по-бързо ускорение при изкачване", "За заключване на диференциала"] }, en: { q: "What is the purpose of a retarder on heavy trucks?", opts: ["To smoothly control and reduce speed without overheating service brakes", "To accelerate faster uphill", "To lock the differential"] } },
+        { id: "s2_11", correct: 1, bg: { q: "Кога се използва блокажът на диференциала (Differential Lock)?", opts: ["При 90 км/ч на суха магистрала", "При ниска скорост върху кал, сняг, лед или хлъзгав наклон при пробуксуване", "При паркиране на асфалт"] }, en: { q: "When should the differential lock be used?", opts: ["At 90 km/h on a dry motorway", "At low speed on mud, snow, ice, or slippery inclines when wheels slip", "When parking on dry asphalt"] } },
+        { id: "s2_12", correct: 0, bg: { q: "Какво означава „jackknifing“ (сгъване на състава) при камион с полуремарке?", opts: ["Ремаркето избутва задната ос на влекача и двата елемента се сгъват под остър ъгъл", "Повдигане на предната ос при празен курс", "Нормално завиване на кръгово"] }, en: { q: "What does 'jackknifing' mean in an articulated truck?", opts: ["The trailer pushes the tractor's rear axle so cab and trailer fold at a sharp angle", "Lifting the front axle when empty", "Normal turning at a roundabout"] } },
+        { id: "s2_13", correct: 2, bg: { q: "Какво е правилото в конвой на TransSliven, ако изпуснеш отбивката или сбъркаш пътя?", opts: ["Даваш на заден ход по магистралата", "Правиш обратен завой през мантинелата", "Продължаваш напред до безопасно място и уведомяваш водещия на конвоя"] }, en: { q: "What is the rule in a TransSliven convoy if you miss an exit or take a wrong turn?", opts: ["Reverse on the motorway", "Make a U-turn across the divider", "Continue ahead to a safe spot and notify the convoy leader"] } },
+        { id: "s2_14", correct: 1, bg: { q: "Защо при закачане на ремарке (coupling) е важна проверката на лафета (fifth wheel)?", opts: ["За да свети по-силно таблото", "За да се гарантира, че царският болт е заключен и ремаркето няма да се откачи в движение", "Няма нужда от проверка"] }, en: { q: "Why is checking the fifth wheel important when coupling a trailer?", opts: ["To make the dashboard brighter", "To ensure the kingpin is locked so the trailer will not detach while driving", "No check is needed"] } },
+        { id: "s2_15", correct: 0, bg: { q: "Какво трябва да направиш, ако компютърът ти лагне (FPS drop) по време на конвой?", opts: ["Увеличаваш дистанцията и предупреждаваш колегите зад теб", "Караш плътно до предния камион", "Спираш рязко без предупреждение"] }, en: { q: "What should you do if your PC experiences lag/FPS drops during a convoy?", opts: ["Increase following distance and warn drivers behind you", "Drive bumper-to-bumper behind the truck ahead", "Stop suddenly without warning"] } },
+        { id: "s2_16", correct: 1, bg: { q: "Как се поддържа добър имидж на TransSliven в TruckersMP?", opts: ["Чрез агресивно изпреварване и спор в чата", "Чрез спазване на правилата, толерантност на пътя и коректно поведение", "Чрез блокиране на натоварени градове"] }, en: { q: "How do you maintain a good image for TransSliven in TruckersMP?", opts: ["Through aggressive overtaking and arguing in chat", "Through obeying rules, road courtesy, and respectful behavior", "By blocking busy cities"] } }
       ]
     };
 
@@ -372,20 +718,12 @@
           "🔔 Спазвайте правилата, дистанцията и празничния дух на пътя! 🕯️"
         ],
         xmasRibbon: "🎄 Празнично издание на TransSliven • Весела Коледа ❄️",
-        navHome: "Начало",
-        navRules: "Правила",
-        navApply: "Кандидатствай",
-        navMyApps: "Моите кандидатури",
-        navChat: "Чат",
-        navAuth: "Вход / Регистрация",
-        navContact: "Контакти",
-        chipGuest: "Гост • Влез",
-        chipLogged: "Профил: ",
+        navHome: "Начало", navRules: "Правила", navApply: "Кандидатствай", navMyApps: "Моите кандидатури",
+        navChat: "Чат", navAuth: "Вход / Регистрация", navContact: "Контакти",
+        chipGuest: "Гост • Влез", chipLogged: "Профил: ",
         homeTitle: "TransSliven — Виртуална транспортна компания",
         homeLead: "Реалистично каране на камиони, организирани курсове и конвои, ясни правила и коректна общност.",
-        heroApplyBtn: "Кандидатствай",
-        heroAuthBtn: "Вход / Регистрация",
-        heroDiscordBtn: "Discord",
+        heroApplyBtn: "Кандидатствай", heroAuthBtn: "Вход / Регистрация", heroDiscordBtn: "Discord",
         stepsTitle: "Стъпки за кандидатстване",
         stepsList: [
           "Прочети правилата на TransSliven в страница „Правила“.",
@@ -413,113 +751,55 @@
           "Дръж уважителен и коректен тон — без обиди, дискриминация, спам или провокации.",
           "Попълвай кандидатурите честно и без преписване или неверни данни; при проблем пиши на jivkokrasenovtotev@gmail.com."
         ],
-        applyEyebrow: "Кандидатура за шофьор",
-        applyMainHeading: "Попълни кандидатурата",
+        applyEyebrow: "КАНДИДАТУРА ЗА ШОФЬОР", applyMainHeading: "Попълни кандидатурата",
         applySubHeading: "Попълни данните си и отговори на двата листа с въпроси за камиони.",
-        candidateInfoHeading: "Данни на кандидата",
-        labelName: "Име / Никнейм",
-        labelDiscord: "Discord потребител",
-        labelEmail: "Твоят имейл",
+        candidateInfoHeading: "Данни на кандидата", labelName: "Име / Никнейм", labelDiscord: "Discord потребител", labelEmail: "Твоят имейл",
         sheet1Title: "Лист 1 — Пътни правила, скорост и маневри с камион",
         sheet1Desc: "Избери най-точния отговор за всеки въпрос (различни въпроси и отговори при всеки тест).",
         sheet2Title: "Лист 2 — Техника, спирачки, безопасност и правила на VTC",
         sheet2Desc: "Избери най-точния отговор за всеки въпрос (различни въпроси и отговори при всеки тест).",
-        labelNote: "Допълнителна информация (по желание)",
-        submitAppBtn: "Предай кандидатурата",
-        myAppsTitle: "Моите кандидатури",
-        myAppsSubtitle: "Търси по ник и филтрирай кандидатурите по статус или дата.",
-        labelFilterNick: "Търсене по ник",
-        filterNickPlaceholder: "Въведи никнейм...",
-        labelFilterStatus: "Статус",
-        optStatusAll: "Всички статуси",
-        optStatusApproved: "Одобрена",
-        optStatusPending: "Чакаща",
-        optStatusRejected: "Отказана",
-        labelFilterDate: "Дата",
-        labelFilterMinScore: "Мин. верни точки",
-        labelFilterSort: "Подредба",
-        optSortNewest: "Най-нови първо",
-        optSortOldest: "Най-стари първо",
-        optSortScoreDesc: "Най-висок резултат",
-        optSortScoreAsc: "Най-нисък резултат",
-        ownerNotePlaceholder: "Бележка към оценката...",
-        saveNoteBtn: "Запази бележка",
-        deleteAppBtn: "Изтрий",
-        checkedTag: "Ръчно прегледана",
-        uncheckedTag: "Чака преглед",
-        statusApproved: "Одобрена",
-        statusPending: "Чакаща",
-        statusRejected: "Отказана",
+        labelNote: "Допълнителна информация (по желание)", submitAppBtn: "Предай кандидатурата",
+        myAppsTitle: "Моите кандидатури", myAppsSubtitle: "Търси по ник и филтрирай кандидатурите по статус или дата.",
+        labelFilterNick: "Търсене по ник", filterNickPlaceholder: "Въведи никнейм...",
+        labelFilterStatus: "Статус", optStatusAll: "Всички статуси", optStatusApproved: "Одобрена", optStatusPending: "Чакаща", optStatusRejected: "Отказана",
+        labelFilterDate: "Дата", labelFilterMinScore: "Мин. верни точки", labelFilterSort: "Подредба",
+        optSortNewest: "Най-нови първо", optSortOldest: "Най-стари първо", optSortScoreDesc: "Най-висок резултат", optSortScoreAsc: "Най-нисък резултат",
+        saveNoteBtn: "Запази бележка", deleteAppBtn: "Изтрий", checkedTag: "Ръчно прегледана", uncheckedTag: "Чака преглед",
+        statusApproved: "Одобрена", statusPending: "Чакаща", statusRejected: "Отказана",
         myAppsEmpty: "Няма намерени кандидатури по избраните критерии.",
         scorePass: "Резултат: {score}/{total} верни — Покрива минималния праг ({threshold}/{total}).",
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
         readyMsg: "Кандидатурата е предадена и записана в „Моите кандидатури“. За помощ: " + SUPPORT_EMAIL,
         chatTitle: "Чат в сайта",
         chatSubtitle: "Пиши съобщения, избери регистриран потребител за обаждане (онлайн или офлайн) и избери своя мелодия.",
-        labelChatNick: "Твоето име / никнейм",
-        chatNickPlaceholder: "Например: Шофьор / TransSliven",
-        labelSelectUserToCall: "Избери потребител за обаждане",
-        selectUserEmpty: "Няма други регистрирани потребители",
-        userStatusOnline: "Онлайн",
-        userStatusOffline: "Офлайн",
-        labelRingtoneSelect: "Мелодия за звънене",
-        optRingClassic: "Класически разговор",
-        optRingXmas: "Коледна симфония",
-        optRingMessenger: "Нощен път",
-        optRingCustom: "Качена моя мелодия",
-        previewRingtoneBtn: "Чуй",
-        audioCallBtn: "Звъни",
-        videoCallBtn: "Видео",
-        incomingCallerTitle: "Звъни ти: {from}",
-        incomingCallerSub: "Входящо {mode} повикване от {from}",
-        acceptCallBtn: "Вдигни",
-        rejectCallBtn: "Откажи",
-        localMediaLabel: "Ти",
-        remoteMediaLabel: "Събеседник",
-        toggleMicBtnMute: "Изключи микрофона",
-        toggleMicBtnUnmute: "Включи микрофона",
-        toggleCamBtnOff: "Изключи камерата",
-        toggleCamBtnOn: "Включи камерата",
-        hangupCallBtn: "Затвори",
-        chatInputPlaceholder: "Напиши съобщение...",
-        chatSendBtn: "Изпрати",
-        chatClearBtn: "Изчисти чата",
+        labelChatNick: "Твоето име / никнейм", chatNickPlaceholder: "Например: Шофьор / TransSliven",
+        labelSelectUserToCall: "Избери потребител за обаждане", selectUserEmpty: "Няма други регистрирани потребители",
+        userStatusOnline: "Онлайн", userStatusOffline: "Офлайн",
+        labelRingtoneSelect: "Мелодия за звънене", optRingClassic: "Класически разговор", optRingXmas: "Коледна симфония",
+        optRingMessenger: "Нежен Messenger", optRingCustom: "Качена моя мелодия",
+        previewRingtoneBtn: "Чуй", audioCallBtn: "Звъни", videoCallBtn: "Видео",
+        incomingCallerTitle: "Звъни ти: {from}", incomingCallerSub: "Входящо {mode} повикване от {from}",
+        acceptCallBtn: "Вдигни", rejectCallBtn: "Откажи", localMediaLabel: "Ти", remoteMediaLabel: "Събеседник",
+        toggleMicBtnMute: "Изключи микрофона", toggleMicBtnUnmute: "Включи микрофона",
+        toggleCamBtnOff: "Изключи камерата", toggleCamBtnOn: "Включи камерата", hangupCallBtn: "Затвори",
+        chatInputPlaceholder: "Напиши съобщение...", chatSendBtn: "Изпрати", chatClearBtn: "Изчисти чата",
         chatEmpty: "Все още няма съобщения. Напиши първото съобщение по-долу!",
-        clearSecretPrompt: "Въведи тайния код за изчистване на чата:",
-        clearSecretWrong: "Грешен код за изчистване.",
-        authPageTitle: "Вход и регистрация",
-        authPageDesc: "Създай нов акаунт или влез в съществуващ профил, за да продължиш.",
+        clearSecretPrompt: "Въведи тайния код за изчистване на чата:", clearSecretWrong: "Грешен код за изчистване.",
+        authPageTitle: "Вход и регистрация", authPageDesc: "Създай нов акаунт или влез в съществуващ профил, за да продължиш.",
         authRequiredNotice: "Първо се регистрирай или влез в акаунта си, за да кандидатстваш или да предадеш анкетата.",
-        tabLogin: "Вход",
-        tabRegister: "Регистрация",
-        labelLoginId: "Никнейм или имейл",
-        labelLoginPass: "Парола",
-        loginSubmitBtn: "Вход",
-        labelRegNick: "Никнейм",
-        labelRegEmail: "Имейл",
-        labelRegEmail2: "Повтори имейла",
-        labelRegPass: "Парола (мин. 6 символа)",
-        labelRegPass2: "Повтори паролата",
-        registerSubmitBtn: "Създай акаунт",
-        sessionHeading: "Активен профил",
-        sessionDetailsPrefix: "Влязъл като ",
-        sessionGoChatBtn: "Към чата",
-        logoutBtn: "Изход",
-        errDbNotConfigured: "Липсва ключът на Supabase.",
-        errInvalidRegEmail: "Въведи реален имейл адрес (без фалшиви или временни адреси).",
-        errEmailMismatch: "Двата имейл адреса не съвпадат.",
-        errPassMismatch: "Паролите не съвпадат.",
-        errNickTaken: "Този никнейм вече е зает.",
-        errEmailTaken: "Този имейл вече е регистриран.",
-        regSuccess: "Регистрацията е успешна! Акаунтът е записан в базата данни.",
-        loginSuccess: "Успешен вход в профила.",
-        loginError: "Грешен никнейм/имейл или парола.",
-        contactTitle: "Контакти",
-        contactText: "Свържи се с екипа на TransSliven за въпроси, конвои или съдействие.",
+        tabLogin: "Вход", tabRegister: "Регистрация",
+        labelLoginId: "Никнейм или имейл", labelLoginPass: "Парола", loginSubmitBtn: "Вход",
+        labelRegNick: "Никнейм", labelRegEmail: "Имейл", labelRegEmail2: "Повтори имейла",
+        labelRegPass: "Парола (мин. 6 символа)", labelRegPass2: "Повтори паролата", registerSubmitBtn: "Създай акаунт",
+        sessionHeading: "Активен профил", sessionDetailsPrefix: "Влязъл като ", sessionGoChatBtn: "Към чата", logoutBtn: "Изход",
+        errDbNotConfigured: "Липсва ключът на Supabase.", errInvalidRegEmail: "Въведи реален имейл адрес.",
+        errEmailMismatch: "Двата имейл адреса не съвпадат.", errPassMismatch: "Паролите не съвпадат.",
+        errNickTaken: "Този никнейм вече е зает.", errEmailTaken: "Този имейл вече е регистриран.",
+        regSuccess: "Регистрацията е успешна!", loginSuccess: "Успешен вход в профила.", loginError: "Грешен никнейм/имейл или парола.",
+        contactTitle: "Контакти", contactText: "Свържи се с екипа на TransSliven за въпроси, конвои или съдействие.",
         supportHeading: "Затруднение или грешка",
         supportDesc: "При затруднение при попълване, техническа грешка или въпрос по кандидатурата пиши на имейла за помощ:",
-        contactDiscordBtn: "Отвори Discord",
-        contactMailBtn: "Пиши по имейл"
+        contactDiscordBtn: "Отвори Discord", contactMailBtn: "Пиши по имейл"
       },
       en: {
         ticker: [
@@ -529,1934 +809,87 @@
           "🔔 Follow the rules, keep your distance, and keep the festive spirit on the road! 🕯️"
         ],
         xmasRibbon: "🎄 TransSliven Holiday Edition • Merry Christmas ❄️",
-        navHome: "Home",
-        navRules: "Rules",
-        navApply: "Apply",
-        navMyApps: "My Applications",
-        navChat: "Chat",
-        navAuth: "Login / Register",
-        navContact: "Contact",
-        chipGuest: "Guest • Sign in",
-        chipLogged: "Account: ",
+        navHome: "Home", navRules: "Rules", navApply: "Apply", navMyApps: "My Applications",
+        navChat: "Chat", navAuth: "Login / Register", navContact: "Contact",
+        chipGuest: "Guest • Sign in", chipLogged: "Account: ",
         homeTitle: "TransSliven — Virtual Trucking Company",
         homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
-        heroApplyBtn: "Apply",
-        heroAuthBtn: "Login / Register",
-        heroDiscordBtn: "Discord",
+        heroApplyBtn: "Apply", heroAuthBtn: "Login / Register", heroDiscordBtn: "Discord",
         stepsTitle: "Application Steps",
         stepsList: [
           "Read the TransSliven rules on the “Rules” page.",
-          "Click “Apply” — if you don't have an account yet, registration or login opens first.",
-          "Fill in your details and answer both sheets of truck questions.",
-          "Click “Submit Application” and view your score and “My Applications”."
+          "Click “Apply” — if you do not have an account, registration or login opens first.",
+          "Fill in your details and answer both truck question sheets.",
+          "Click “Submit Application” and check your score and “My Applications”."
         ],
-        approvalTitle: "How to See If You Are Approved",
-        approvalText: "Once you submit your application, your status is confirmed after review:",
+        approvalTitle: "How to Check Approval",
+        approvalText: "After submitting your application, your status is confirmed after review:",
         approvalList: [
-          "Watch the email address you entered in the application for a response.",
-          "If you have trouble or an error, email support at: jivkokrasenovtotev@gmail.com."
+          "Check the email address you provided in your application for updates.",
+          "For delays, issues, or help, email: jivkokrasenovtotev@gmail.com."
         ],
         rulesTitle: "TransSliven Rules",
-        rulesSubtitle: "Full rules for TransSliven drivers — following them is mandatory during jobs, convoys, and communication:",
+        rulesSubtitle: "Full rules for TransSliven drivers — mandatory during jobs, convoys, and communication:",
         rulesList: [
-          "Obey speed limits and road signs for heavy trucks in every zone.",
-          "Keep a safe following distance ahead of you, especially with heavy cargo, rain, fog, or slippery roads.",
-          "Intentional ramming, road blocking, stopping in a driving lane without reason, and trolling are prohibited.",
-          "Overtake only when completely safe, with clear visibility and without endangering other traffic.",
-          "Use turn signals early when turning, changing lanes, entering/exiting roundabouts, and merging back.",
-          "During convoys, stay in formation order, do not overtake without convoy lead permission, and follow staff instructions.",
-          "In case of a breakdown or incident, turn on hazard lights, pull safely aside, and notify the team.",
-          "Use proper lights (dip beams, high beams only when not blinding others, fog lights when needed) and avoid horn/beacon spam.",
-          "Keep communication respectful and constructive — no insults, discrimination, spam, or provocations.",
-          "Complete applications honestly without cheating or false details; for help email jivkokrasenovtotev@gmail.com."
+          "Obey speed limits and heavy-vehicle road signs in every section.",
+          "Keep a safe distance from the truck ahead, especially with heavy loads, rain, fog, or slippery roads.",
+          "Intentional ramming, road blocking, stopping in a lane without reason, and trolling are prohibited.",
+          "Overtake only when completely safe, with clear visibility and no danger to other road users.",
+          "Signal in advance when turning, changing lanes, entering/exiting roundabouts, and merging back.",
+          "Keep strict convoy order, do not overtake without lead permission, and follow organizer instructions.",
+          "On breakdown or incident, turn on hazards, pull over safely, and notify the team.",
+          "Use proper lights (low beams, high beams only without dazzling, fog lights when needed) and avoid horn/siren abuse.",
+          "Keep a respectful tone — no insults, discrimination, spam, or provocations.",
+          "Fill applications honestly without false info; for help email jivkokrasenovtotev@gmail.com."
         ],
-        applyEyebrow: "Driver Application",
-        applyMainHeading: "Fill out the application",
-        applySubHeading: "Enter your details and answer both sheets of truck questions.",
-        candidateInfoHeading: "Candidate Details",
-        labelName: "Name / Nickname",
-        labelDiscord: "Discord Username",
-        labelEmail: "Your Email",
+        applyEyebrow: "DRIVER APPLICATION", applyMainHeading: "Fill out application",
+        applySubHeading: "Fill in your details and answer both truck question sheets.",
+        candidateInfoHeading: "Candidate Details", labelName: "Name / Nickname", labelDiscord: "Discord Username", labelEmail: "Your Email",
         sheet1Title: "Sheet 1 — Road Rules, Speed & Truck Maneuvers",
-        sheet1Desc: "Select the best answer for each question (different questions and shuffled choices per test).",
-        sheet2Title: "Sheet 2 — Mechanics, Braking, Safety & VTC Rules",
-        sheet2Desc: "Select the best answer for each question (different questions and shuffled choices per test).",
-        labelNote: "Additional Notes (optional)",
-        submitAppBtn: "Submit Application",
-        myAppsTitle: "My Applications",
-        myAppsSubtitle: "Search by nickname and filter applications by status or date.",
-        labelFilterNick: "Search by nickname",
-        filterNickPlaceholder: "Enter nickname...",
-        labelFilterStatus: "Status",
-        optStatusAll: "All statuses",
-        optStatusApproved: "Approved",
-        optStatusPending: "Pending",
-        optStatusRejected: "Rejected",
-        labelFilterDate: "Date",
-        labelFilterMinScore: "Min. score",
-        labelFilterSort: "Sort by",
-        optSortNewest: "Newest first",
-        optSortOldest: "Oldest first",
-        optSortScoreDesc: "Highest score",
-        optSortScoreAsc: "Lowest score",
-        ownerNotePlaceholder: "Review note...",
-        saveNoteBtn: "Save Note",
-        deleteAppBtn: "Delete",
-        checkedTag: "Reviewed",
-        uncheckedTag: "Awaiting review",
-        statusApproved: "Approved",
-        statusPending: "Pending",
-        statusRejected: "Rejected",
+        sheet1Desc: "Choose the most accurate answer for each question.",
+        sheet2Title: "Sheet 2 — Mechanics, Brakes, Safety & VTC Rules",
+        sheet2Desc: "Choose the most accurate answer for each question.",
+        labelNote: "Additional Information (optional)", submitAppBtn: "Submit Application",
+        myAppsTitle: "My Applications", myAppsSubtitle: "Search by nickname and filter applications by status or date.",
+        labelFilterNick: "Search nickname", filterNickPlaceholder: "Enter nickname...",
+        labelFilterStatus: "Status", optStatusAll: "All statuses", optStatusApproved: "Approved", optStatusPending: "Pending", optStatusRejected: "Rejected",
+        labelFilterDate: "Date", labelFilterMinScore: "Min score", labelFilterSort: "Sort",
+        optSortNewest: "Newest first", optSortOldest: "Oldest first", optSortScoreDesc: "Highest score", optSortScoreAsc: "Lowest score",
+        saveNoteBtn: "Save Note", deleteAppBtn: "Delete", checkedTag: "Reviewed", uncheckedTag: "Pending review",
+        statusApproved: "Approved", statusPending: "Pending", statusRejected: "Rejected",
         myAppsEmpty: "No applications match the selected filters.",
-        scorePass: "Score: {score}/{total} correct — Meets minimum threshold ({threshold}/{total}).",
-        scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
-        readyMsg: "Application submitted and saved to “My Applications”. For help: " + SUPPORT_EMAIL,
+        scorePass: "Score: {score}/{total} correct — Meets the minimum threshold ({threshold}/{total}).",
+        scoreFail: "Score: {score}/{total} correct — Below the minimum threshold ({threshold}/{total}).",
+        readyMsg: "Application submitted and saved in “My Applications”. Support: " + SUPPORT_EMAIL,
         chatTitle: "Site Chat",
-        chatSubtitle: "Send messages, choose any registered user to call (online or offline), and pick your ringtone.",
-        labelChatNick: "Your name / nickname",
-        chatNickPlaceholder: "e.g. Driver / TransSliven",
-        labelSelectUserToCall: "Select registered user to call",
-        selectUserEmpty: "No other registered users",
-        userStatusOnline: "Online",
-        userStatusOffline: "Offline",
-        labelRingtoneSelect: "Ringtone",
-        optRingClassic: "Classic Call",
-        optRingXmas: "Christmas Symphony",
-        optRingMessenger: "Night Road",
-        optRingCustom: "My Uploaded Audio",
-        previewRingtoneBtn: "Test",
-        audioCallBtn: "Call",
-        videoCallBtn: "Video",
-        incomingCallerTitle: "Incoming call: {from}",
-        incomingCallerSub: "{from} is calling you ({mode})",
-        acceptCallBtn: "Answer",
-        rejectCallBtn: "Decline",
-        localMediaLabel: "You",
-        remoteMediaLabel: "Caller",
-        toggleMicBtnMute: "Mute Mic",
-        toggleMicBtnUnmute: "Unmute Mic",
-        toggleCamBtnOff: "Turn Cam Off",
-        toggleCamBtnOn: "Turn Cam On",
-        hangupCallBtn: "Hang Up",
-        chatInputPlaceholder: "Type a message...",
-        chatSendBtn: "Send",
-        chatClearBtn: "Clear Chat",
+        chatSubtitle: "Send messages, pick a registered user to call (online or offline), and choose your ringtone.",
+        labelChatNick: "Your name / nickname", chatNickPlaceholder: "For example: Driver / TransSliven",
+        labelSelectUserToCall: "Select user to call", selectUserEmpty: "No other registered users",
+        userStatusOnline: "Online", userStatusOffline: "Offline",
+        labelRingtoneSelect: "Ringtone", optRingClassic: "Classic Call", optRingXmas: "Christmas Symphony",
+        optRingMessenger: "Gentle Messenger", optRingCustom: "Custom Uploaded Audio",
+        previewRingtoneBtn: "Test", audioCallBtn: "Call", videoCallBtn: "Video",
+        incomingCallerTitle: "Incoming call: {from}", incomingCallerSub: "Incoming {mode} call from {from}",
+        acceptCallBtn: "Answer", rejectCallBtn: "Decline", localMediaLabel: "You", remoteMediaLabel: "Peer",
+        toggleMicBtnMute: "Mute Mic", toggleMicBtnUnmute: "Unmute Mic",
+        toggleCamBtnOff: "Cam Off", toggleCamBtnOn: "Cam On", hangupCallBtn: "Hang Up",
+        chatInputPlaceholder: "Write a message...", chatSendBtn: "Send", chatClearBtn: "Clear Chat",
         chatEmpty: "No messages yet. Write the first message below!",
-        clearSecretPrompt: "Enter the secret code to clear the chat:",
-        clearSecretWrong: "Invalid clear code.",
-        authPageTitle: "Login & Register",
-        authPageDesc: "Create an account or log in to an existing profile to continue.",
-        authRequiredNotice: "Please register or log in first to apply or submit the application.",
-        tabLogin: "Login",
-        tabRegister: "Register",
-        labelLoginId: "Nickname or Email",
-        labelLoginPass: "Password",
-        loginSubmitBtn: "Log In",
-        labelRegNick: "Nickname",
-        labelRegEmail: "Email",
-        labelRegEmail2: "Confirm Email",
-        labelRegPass: "Password (min. 6 chars)",
-        labelRegPass2: "Confirm Password",
-        registerSubmitBtn: "Create Account",
-        sessionHeading: "Active Session",
-        sessionDetailsPrefix: "Signed in as ",
-        sessionGoChatBtn: "Go to Chat",
-        logoutBtn: "Log Out",
-        errDbNotConfigured: "Missing Supabase key.",
-        errInvalidRegEmail: "Enter a real email address (no fake or disposable addresses).",
-        errEmailMismatch: "Email addresses do not match.",
-        errPassMismatch: "Passwords do not match.",
-        errNickTaken: "This nickname is already taken.",
-        errEmailTaken: "This email is already registered.",
-        regSuccess: "Registration complete! Account saved to the database.",
-        loginSuccess: "Signed in successfully.",
-        loginError: "Invalid nickname/email or password.",
-        contactTitle: "Contact",
-        contactText: "Reach out to the TransSliven team for questions, convoys, or support.",
-        supportHeading: "Trouble or Error",
-        supportDesc: "If you experience any trouble or error during application, email support at:",
-        contactDiscordBtn: "Open Discord",
-        contactMailBtn: "Send Email"
+        clearSecretPrompt: "Enter secret code to clear chat:", clearSecretWrong: "Wrong clear code.",
+        authPageTitle: "Login & Register", authPageDesc: "Create a new account or sign in to an existing one to continue.",
+        authRequiredNotice: "Please register or sign in first to apply or submit the questionnaire.",
+        tabLogin: "Login", tabRegister: "Register",
+        labelLoginId: "Nickname or Email", labelLoginPass: "Password", loginSubmitBtn: "Login",
+        labelRegNick: "Nickname", labelRegEmail: "Email", labelRegEmail2: "Confirm Email",
+        labelRegPass: "Password (min. 6 chars)", labelRegPass2: "Confirm Password", registerSubmitBtn: "Create Account",
+        sessionHeading: "Active Profile", sessionDetailsPrefix: "Signed in as ", sessionGoChatBtn: "Go to Chat", logoutBtn: "Logout",
+        errDbNotConfigured: "Missing Supabase key.", errInvalidRegEmail: "Enter a valid email address.",
+        errEmailMismatch: "Email addresses do not match.", errPassMismatch: "Passwords do not match.",
+        errNickTaken: "This nickname is already taken.", errEmailTaken: "This email is already registered.",
+        regSuccess: "Registration successful!", loginSuccess: "Signed in successfully.", loginError: "Invalid nickname/email or password.",
+        contactTitle: "Contact", contactText: "Contact the TransSliven team for questions, convoys, or support.",
+        supportHeading: "Issue or Error",
+        supportDesc: "For help with filling out, technical issues, or application questions, email support:",
+        contactDiscordBtn: "Open Discord", contactMailBtn: "Send Email"
       }
     };
-
-    let currentLang = "bg";
-    let savedAnswers = {};
-    let pendingApplyAfterAuth = false;
-    let activeTestSet = { sheet1: [], sheet2: [] };
-
-    let rtcPeer = null;
-    let localStream = null;
-    let sbClientInstance = null;
-    let presenceChannel = null;
-    let callChannel = null;
-    let onlineNicksSet = new Set();
-    let activeCallRecord = null;
-    let activePeerNick = "";
-    let micMuted = false;
-    let camDisabled = false;
-    let callPollTimer = null;
-
-    let ringtoneInterval = null;
-    let customAudioEl = null;
-    let audioCtx = null;
-
-    function getSbClient() {
-      if (!window.supabase || !isSupabaseConfigured()) return null;
-      if (!sbClientInstance) {
-        sbClientInstance = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      }
-      return sbClientInstance;
-    }
-
-    function getSelectedRingtone() {
-      try {
-        const saved = localStorage.getItem(RINGTONE_CHOICE_KEY) || "classic";
-        return ["classic", "xmas", "messenger", "custom"].includes(saved) ? saved : "classic";
-      } catch (e) {
-        return "classic";
-      }
-    }
-
-    function playSingleTonePattern(kind) {
-      if (kind === "custom") {
-        try {
-          const dataUrl = localStorage.getItem(RINGTONE_CUSTOM_KEY);
-          if (dataUrl) {
-            if (!customAudioEl) {
-              customAudioEl = new Audio(dataUrl);
-              customAudioEl.loop = true;
-            }
-            customAudioEl.play().catch(() => {});
-            return 8000;
-          }
-        } catch (e) {}
-      }
-
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return 7600;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-
-      const now = audioCtx.currentTime;
-
-      const compositions = {
-        classic: {
-          loopMs: 7600,
-          type: "triangle",
-          notes: [
-            { f: 392.00, d: 0.34, t: 0.00, v: 0.14 },
-            { f: 493.88, d: 0.34, t: 0.00, v: 0.10 },
-            { f: 587.33, d: 0.38, t: 0.38, v: 0.15 },
-            { f: 493.88, d: 0.34, t: 0.80, v: 0.13 },
-            { f: 392.00, d: 0.45, t: 1.20, v: 0.14 },
-            { f: 440.00, d: 0.36, t: 1.78, v: 0.14 },
-            { f: 523.25, d: 0.38, t: 2.20, v: 0.15 },
-            { f: 659.25, d: 0.52, t: 2.64, v: 0.16 },
-            { f: 587.33, d: 0.42, t: 3.25, v: 0.14 },
-            { f: 493.88, d: 0.42, t: 3.74, v: 0.13 },
-            { f: 392.00, d: 0.55, t: 4.24, v: 0.15 },
-            { f: 440.00, d: 0.36, t: 4.95, v: 0.14 },
-            { f: 587.33, d: 0.44, t: 5.38, v: 0.15 },
-            { f: 783.99, d: 0.72, t: 5.88, v: 0.16 }
-          ]
-        },
-        xmas: {
-          loopMs: 8200,
-          type: "sine",
-          notes: [
-            { f: 659.25, d: 0.32, t: 0.00, v: 0.15 },
-            { f: 659.25, d: 0.32, t: 0.36, v: 0.15 },
-            { f: 659.25, d: 0.62, t: 0.72, v: 0.16 },
-            { f: 659.25, d: 0.32, t: 1.50, v: 0.15 },
-            { f: 659.25, d: 0.32, t: 1.86, v: 0.15 },
-            { f: 659.25, d: 0.62, t: 2.22, v: 0.16 },
-            { f: 659.25, d: 0.32, t: 3.00, v: 0.15 },
-            { f: 783.99, d: 0.34, t: 3.38, v: 0.16 },
-            { f: 523.25, d: 0.38, t: 3.78, v: 0.15 },
-            { f: 587.33, d: 0.36, t: 4.22, v: 0.15 },
-            { f: 659.25, d: 0.85, t: 4.64, v: 0.17 },
-            { f: 698.46, d: 0.34, t: 5.65, v: 0.15 },
-            { f: 659.25, d: 0.36, t: 6.06, v: 0.15 },
-            { f: 587.33, d: 0.45, t: 6.48, v: 0.14 },
-            { f: 523.25, d: 0.78, t: 6.98, v: 0.16 }
-          ]
-        },
-        messenger: {
-          loopMs: 8000,
-          type: "sine",
-          notes: [
-            { f: 261.63, d: 0.55, t: 0.00, v: 0.12 },
-            { f: 329.63, d: 0.45, t: 0.42, v: 0.13 },
-            { f: 392.00, d: 0.45, t: 0.84, v: 0.14 },
-            { f: 493.88, d: 0.65, t: 1.28, v: 0.15 },
-            { f: 440.00, d: 0.45, t: 2.05, v: 0.14 },
-            { f: 392.00, d: 0.45, t: 2.52, v: 0.13 },
-            { f: 329.63, d: 0.65, t: 3.00, v: 0.14 },
-            { f: 293.66, d: 0.50, t: 3.85, v: 0.13 },
-            { f: 349.23, d: 0.45, t: 4.30, v: 0.14 },
-            { f: 440.00, d: 0.45, t: 4.74, v: 0.15 },
-            { f: 523.25, d: 0.65, t: 5.18, v: 0.16 },
-            { f: 493.88, d: 0.45, t: 5.95, v: 0.14 },
-            { f: 392.00, d: 0.55, t: 6.42, v: 0.14 },
-            { f: 329.63, d: 0.85, t: 6.98, v: 0.15 }
-          ]
-        }
-      };
-
-      const song = compositions[kind] || compositions.classic;
-      song.notes.forEach((n) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = song.type;
-        osc.frequency.setValueAtTime(n.f, now + n.t);
-        gain.gain.setValueAtTime(0.0008, now + n.t);
-        gain.gain.exponentialRampToValueAtTime(n.v || 0.14, now + n.t + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + n.t + n.d);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + n.t);
-        osc.stop(now + n.t + n.d + 0.04);
-      });
-      return song.loopMs;
-    }
-
-    function triggerPhoneVibration() {
-      try {
-        if (navigator.vibrate) {
-          navigator.vibrate([500, 250, 500, 250, 700]);
-        }
-      } catch (e) {}
-    }
-
-    function startRingtoneLoop() {
-      stopRingtoneLoop();
-      triggerPhoneVibration();
-      const choice = getSelectedRingtone();
-      if (choice === "custom") {
-        try {
-          const dataUrl = localStorage.getItem(RINGTONE_CUSTOM_KEY);
-          if (dataUrl) {
-            customAudioEl = new Audio(dataUrl);
-            customAudioEl.loop = true;
-            customAudioEl.play().catch(() => {});
-            return;
-          }
-        } catch (e) {}
-      }
-      const loopMs = playSingleTonePattern(choice) || 7600;
-      ringtoneInterval = setInterval(() => {
-        triggerPhoneVibration();
-        playSingleTonePattern(getSelectedRingtone());
-      }, loopMs);
-    }
-
-    function stopRingtoneLoop() {
-      if (ringtoneInterval) {
-        clearInterval(ringtoneInterval);
-        ringtoneInterval = null;
-      }
-      if (customAudioEl) {
-        customAudioEl.pause();
-        customAudioEl.currentTime = 0;
-      }
-      try {
-        if (navigator.vibrate) navigator.vibrate(0);
-      } catch (e) {}
-    }
-
-    function handleRingtoneChange() {
-      const sel = document.getElementById("ringtoneSelect");
-      if (!sel) return;
-      try {
-        localStorage.setItem(RINGTONE_CHOICE_KEY, sel.value);
-      } catch (e) {}
-    }
-
-    function previewSelectedRingtone() {
-      const choice = getSelectedRingtone();
-      if (choice === "custom") {
-        try {
-          const dataUrl = localStorage.getItem(RINGTONE_CUSTOM_KEY);
-          if (dataUrl) {
-            const temp = new Audio(dataUrl);
-            temp.play().catch(() => {});
-            setTimeout(() => temp.pause(), 4500);
-            return;
-          }
-        } catch (e) {}
-      }
-      playSingleTonePattern(choice);
-    }
-
-    function handleCustomRingtoneUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem(RINGTONE_CUSTOM_KEY, String(reader.result || ""));
-          localStorage.setItem(RINGTONE_CHOICE_KEY, "custom");
-          const sel = document.getElementById("ringtoneSelect");
-          if (sel) sel.value = "custom";
-          customAudioEl = null;
-          previewSelectedRingtone();
-        } catch (e) {}
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function getCurrentChatNick() {
-      const sess = loadSession();
-      const inputVal = (document.getElementById("chatNick")?.value || "").trim();
-      return (sess?.nick || inputVal || "").trim();
-    }
-
-    async function refreshRegisteredUsersList() {
-      const selectEl = document.getElementById("callUserSelect");
-      if (!selectEl) return;
-
-      const myNick = getCurrentChatNick().toLowerCase();
-      const usersMap = new Map();
-      usersMap.set(CHAT_OWNER_NICK.toLowerCase(), CHAT_OWNER_NICK);
-
-      try {
-        if (isSupabaseConfigured()) {
-          const rows = await sbRequest("vtc_users?select=nick&order=nick.asc");
-          if (Array.isArray(rows)) {
-            rows.forEach((r) => {
-              if (r && r.nick) {
-                usersMap.set(String(r.nick).trim().toLowerCase(), String(r.nick).trim());
-              }
-            });
-          }
-        }
-      } catch (e) {}
-
-      const previousValue = selectEl.value;
-      selectEl.innerHTML = "";
-
-      const candidates = Array.from(usersMap.values()).filter(
-        (nick) => nick.toLowerCase() !== myNick
-      );
-
-      if (candidates.length === 0) {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = I18N[currentLang].selectUserEmpty;
-        selectEl.appendChild(opt);
-        return;
-      }
-
-      candidates.forEach((nick) => {
-        const isOnline = onlineNicksSet.has(nick.toLowerCase());
-        const statusWord = isOnline
-          ? `🟢 ${I18N[currentLang].userStatusOnline}`
-          : `⚪ ${I18N[currentLang].userStatusOffline}`;
-        const opt = document.createElement("option");
-        opt.value = nick;
-        opt.textContent = `${nick} (${statusWord})`;
-        if (previousValue && previousValue.toLowerCase() === nick.toLowerCase()) {
-          opt.selected = true;
-        }
-        selectEl.appendChild(opt);
-      });
-    }
-
-    function setCallStatus(text) {
-      const panel = document.getElementById("messengerCallPanel");
-      const line = document.getElementById("callStatusLine");
-      if (!panel || !line) return;
-      if (!text) {
-        panel.hidden = true;
-        line.textContent = "";
-        return;
-      }
-      panel.hidden = false;
-      line.textContent = text;
-    }
-
-    function showIncomingCallModal(callRow) {
-      const modal = document.getElementById("incomingCallModal");
-      const titleEl = document.getElementById("incomingCallerTitle");
-      const subEl = document.getElementById("incomingCallerSub");
-      if (!modal || !titleEl || !subEl) return;
-
-      const modeLabel = callRow.with_video
-        ? (currentLang === "bg" ? "видео" : "video")
-        : (currentLang === "bg" ? "аудио" : "audio");
-
-      titleEl.textContent = I18N[currentLang].incomingCallerTitle.replace("{from}", callRow.caller_nick);
-      subEl.textContent = I18N[currentLang].incomingCallerSub
-        .replace("{from}", callRow.caller_nick)
-        .replace("{mode}", modeLabel);
-
-      modal.hidden = false;
-      startRingtoneLoop();
-    }
-
-    function hideIncomingCallModal() {
-      const modal = document.getElementById("incomingCallModal");
-      if (modal) modal.hidden = true;
-      stopRingtoneLoop();
-    }
-
-    function initPresenceAndCalls() {
-      const client = getSbClient();
-      const myNick = getCurrentChatNick();
-      if (!client || !myNick) return;
-
-      if (!presenceChannel) {
-        presenceChannel = client.channel("transsliven-online-presence", {
-          config: { presence: { key: myNick.toLowerCase() } }
-        });
-
-        presenceChannel
-          .on("presence", { event: "sync" }, () => {
-            const state = presenceChannel.presenceState();
-            onlineNicksSet = new Set(Object.keys(state).map((k) => k.toLowerCase()));
-            refreshRegisteredUsersList();
-          })
-          .subscribe(async (status) => {
-            if (status === "SUBSCRIBED") {
-              await presenceChannel.track({ nick: myNick, online_at: new Date().toISOString() });
-            }
-          });
-      }
-
-      if (!callChannel) {
-        callChannel = client
-          .channel("transsliven-vtc-calls-db")
-          .on(
-            "postgres_changes",
-            { event: "*", schema: "public", table: "vtc_calls" },
-            (payload) => {
-              const row = payload.new;
-              if (!row) return;
-              handleCallRecordUpdate(row);
-            }
-          )
-          .subscribe();
-      }
-
-      if (!callPollTimer) {
-        callPollTimer = setInterval(checkPendingCallsForMe, 2500);
-      }
-      checkPendingCallsForMe();
-    }
-
-    async function checkPendingCallsForMe() {
-      const myNick = getCurrentChatNick();
-      if (!myNick || !isSupabaseConfigured()) return;
-
-      try {
-        const rows = await sbRequest(
-          `vtc_calls?callee_nick=ilike.${encodeURIComponent(myNick)}&status=eq.ringing&order=created_at.desc&limit=1`
-        );
-        if (Array.isArray(rows) && rows.length > 0) {
-          const incoming = rows[0];
-          if (!activeCallRecord || activeCallRecord.id !== incoming.id) {
-            activeCallRecord = incoming;
-            showIncomingCallModal(incoming);
-          } else if (document.getElementById("incomingCallModal")?.hidden) {
-            showIncomingCallModal(incoming);
-          }
-        } else if (activeCallRecord && String(activeCallRecord.callee_nick || "").toLowerCase() === myNick.toLowerCase()) {
-          const checkCurrent = await sbRequest(
-            `vtc_calls?id=eq.${encodeURIComponent(activeCallRecord.id)}&limit=1`
-          );
-          const latest = Array.isArray(checkCurrent) ? checkCurrent[0] : null;
-          if (!latest || (latest.status !== "ringing" && latest.status !== "accepted")) {
-            endCallCleanup("");
-          }
-        }
-      } catch (e) {}
-    }
-
-    async function handleCallRecordUpdate(row) {
-      const myNick = getCurrentChatNick().toLowerCase();
-      if (!myNick) return;
-
-      const isCallee = String(row.callee_nick || "").toLowerCase() === myNick;
-      const isCaller = String(row.caller_nick || "").toLowerCase() === myNick;
-
-      if (isCallee && row.status === "ringing") {
-        activeCallRecord = row;
-        showIncomingCallModal(row);
-        return;
-      }
-
-      if (!activeCallRecord || activeCallRecord.id !== row.id) return;
-      activeCallRecord = row;
-
-      if (isCaller && row.status === "accepted" && row.answer_sdp && rtcPeer) {
-        stopRingtoneLoop();
-        if (!rtcPeer.currentRemoteDescription) {
-          await rtcPeer.setRemoteDescription(new RTCSessionDescription(row.answer_sdp));
-        }
-        if (Array.isArray(row.callee_ice)) {
-          for (const cand of row.callee_ice) {
-            try {
-              await rtcPeer.addIceCandidate(new RTCIceCandidate(cand));
-            } catch (e) {}
-          }
-        }
-        setCallStatus(
-          currentLang === "bg"
-            ? `В разговор с ${row.callee_nick}`
-            : `Connected with ${row.callee_nick}`
-        );
-      }
-
-      if (isCallee && row.status === "accepted" && rtcPeer && Array.isArray(row.caller_ice)) {
-        for (const cand of row.caller_ice) {
-          try {
-            await rtcPeer.addIceCandidate(new RTCIceCandidate(cand));
-          } catch (e) {}
-        }
-      }
-
-      if (row.status === "rejected" || row.status === "ended") {
-        endCallCleanup(
-          row.status === "rejected"
-            ? (currentLang === "bg" ? "Обаждането беше отказано." : "Call declined.")
-            : (currentLang === "bg" ? "Разговорът приключи." : "Call ended.")
-        );
-      }
-    }
-
-    function createPeerConnection(callId, role) {
-      const pc = new RTCPeerConnection(RTC_CONFIG);
-
-      if (localStream) {
-        localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
-      }
-
-      const collectedIce = [];
-      pc.onicecandidate = async (event) => {
-        if (event.candidate && callId && isSupabaseConfigured()) {
-          collectedIce.push(event.candidate.toJSON());
-          const field = role === "caller" ? "caller_ice" : "callee_ice";
-          try {
-            await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(callId)}`, {
-              method: "PATCH",
-              body: JSON.stringify({ [field]: collectedIce })
-            });
-          } catch (e) {}
-        }
-      };
-
-      pc.ontrack = (event) => {
-        const remoteEl = document.getElementById("remoteMedia");
-        if (remoteEl && event.streams[0]) {
-          remoteEl.srcObject = event.streams[0];
-        }
-      };
-
-      return pc;
-    }
-
-    async function startMessengerCall(targetNick, withVideo = false) {
-      const myNick = getCurrentChatNick();
-      if (!myNick) {
-        openPage("auth");
-        return;
-      }
-
-      const cleanTarget = (targetNick || "").trim();
-      if (!cleanTarget || cleanTarget.toLowerCase() === myNick.toLowerCase()) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Избери регистриран потребител от списъка."
-            : "Select a registered user from the list."
-        );
-        return;
-      }
-
-      if (!isSupabaseConfigured()) {
-        setCallStatus(I18N[currentLang].errDbNotConfigured);
-        return;
-      }
-
-      activePeerNick = cleanTarget;
-      micMuted = false;
-      camDisabled = false;
-      updateCallMediaButtons();
-
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: withVideo
-        });
-      } catch (err) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Няма достъп до микрофон/камера."
-            : "Microphone/camera access denied."
-        );
-        return;
-      }
-
-      const localEl = document.getElementById("localMedia");
-      if (localEl) localEl.srcObject = localStream;
-
-      const tempPc = new RTCPeerConnection(RTC_CONFIG);
-      localStream.getTracks().forEach((track) => tempPc.addTrack(track, localStream));
-      const offer = await tempPc.createOffer();
-      await tempPc.setLocalDescription(offer);
-      tempPc.close();
-
-      try {
-        const created = await sbRequest("vtc_calls", {
-          method: "POST",
-          headers: { Prefer: "return=representation" },
-          body: JSON.stringify([
-            {
-              caller_nick: myNick,
-              callee_nick: cleanTarget,
-              with_video: withVideo,
-              status: "ringing",
-              offer_sdp: offer
-            }
-          ])
-        });
-
-        const row = Array.isArray(created) ? created[0] : null;
-        if (!row) return;
-
-        activeCallRecord = row;
-        rtcPeer = createPeerConnection(row.id, "caller");
-        await rtcPeer.setLocalDescription(offer);
-
-        const isOnline = onlineNicksSet.has(cleanTarget.toLowerCase());
-        const offlineNote = isOnline
-          ? ""
-          : currentLang === "bg"
-            ? " (потребителят е офлайн — повикването ще му звъни и ще излезе веднага щом отвори сайта)"
-            : " (user is offline — the call stays ringing and will alert them as soon as they open the site)";
-
-        setCallStatus(
-          (currentLang === "bg" ? `Звъни на ${cleanTarget}...` : `Calling ${cleanTarget}...`) +
-            offlineNote
-        );
-        startRingtoneLoop();
-      } catch (err) {
-        setCallStatus(String(err.message || err));
-      }
-    }
-
-    async function acceptIncomingCall() {
-      if (!activeCallRecord) return;
-      const callRow = activeCallRecord;
-      activePeerNick = callRow.caller_nick;
-      micMuted = false;
-      camDisabled = false;
-      updateCallMediaButtons();
-      hideIncomingCallModal();
-
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: Boolean(callRow.with_video)
-        });
-      } catch (err) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Няма достъп до микрофон/камера."
-            : "Microphone/camera access denied."
-        );
-        return;
-      }
-
-      const localEl = document.getElementById("localMedia");
-      if (localEl) localEl.srcObject = localStream;
-
-      rtcPeer = createPeerConnection(callRow.id, "callee");
-      await rtcPeer.setRemoteDescription(new RTCSessionDescription(callRow.offer_sdp));
-      const answer = await rtcPeer.createAnswer();
-      await rtcPeer.setLocalDescription(answer);
-
-      try {
-        await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(callRow.id)}`, {
-          method: "PATCH",
-          body: JSON.stringify({
-            status: "accepted",
-            answer_sdp: answer
-          })
-        });
-      } catch (e) {}
-
-      if (Array.isArray(callRow.caller_ice)) {
-        for (const cand of callRow.caller_ice) {
-          try {
-            await rtcPeer.addIceCandidate(new RTCIceCandidate(cand));
-          } catch (e) {}
-        }
-      }
-
-      setCallStatus(
-        currentLang === "bg"
-          ? `В разговор с ${callRow.caller_nick}`
-          : `On call with ${callRow.caller_nick}`
-      );
-    }
-
-    async function rejectIncomingCall() {
-      if (activeCallRecord && isSupabaseConfigured()) {
-        try {
-          await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(activeCallRecord.id)}`, {
-            method: "PATCH",
-            body: JSON.stringify({ status: "rejected" })
-          });
-        } catch (e) {}
-      }
-      activeCallRecord = null;
-      hideIncomingCallModal();
-    }
-
-    function toggleCallMic() {
-      if (!localStream) return;
-      micMuted = !micMuted;
-      localStream.getAudioTracks().forEach((track) => {
-        track.enabled = !micMuted;
-      });
-      updateCallMediaButtons();
-    }
-
-    function toggleCallCam() {
-      if (!localStream) return;
-      camDisabled = !camDisabled;
-      localStream.getVideoTracks().forEach((track) => {
-        track.enabled = !camDisabled;
-      });
-      updateCallMediaButtons();
-    }
-
-    function updateCallMediaButtons() {
-      const t = I18N[currentLang];
-      const micBtn = document.getElementById("toggleMicBtn");
-      const camBtn = document.getElementById("toggleCamBtn");
-      if (micBtn) micBtn.textContent = micMuted ? t.toggleMicBtnUnmute : t.toggleMicBtnMute;
-      if (camBtn) camBtn.textContent = camDisabled ? t.toggleCamBtnOn : t.toggleCamBtnOff;
-    }
-
-    async function hangupMessengerCall() {
-      if (activeCallRecord && isSupabaseConfigured()) {
-        try {
-          await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(activeCallRecord.id)}`, {
-            method: "PATCH",
-            body: JSON.stringify({ status: "ended" })
-          });
-        } catch (e) {}
-      }
-      endCallCleanup(currentLang === "bg" ? "Разговорът приключи." : "Call ended.");
-    }
-
-    function endCallCleanup(msgText) {
-      stopRingtoneLoop();
-      if (rtcPeer) {
-        rtcPeer.close();
-        rtcPeer = null;
-      }
-      if (localStream) {
-        localStream.getTracks().forEach((track) => track.stop());
-        localStream = null;
-      }
-      const localEl = document.getElementById("localMedia");
-      const remoteEl = document.getElementById("remoteMedia");
-      if (localEl) localEl.srcObject = null;
-      if (remoteEl) remoteEl.srcObject = null;
-      activePeerNick = "";
-      activeCallRecord = null;
-      hideIncomingCallModal();
-      setCallStatus(msgText || "");
-    }
-
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function buildRandomizedQuestionItem(rawItem) {
-      const order = shuffleArray([0, 1, 2]);
-      const newCorrect = order.indexOf(rawItem.correct);
-      return {
-        id: rawItem.id,
-        correct: newCorrect,
-        bg: {
-          q: rawItem.bg.q,
-          opts: order.map((idx) => rawItem.bg.opts[idx])
-        },
-        en: {
-          q: rawItem.en.q,
-          opts: order.map((idx) => rawItem.en.opts[idx])
-        }
-      };
-    }
-
-    function generateNewTestSet() {
-      activeTestSet = {
-        sheet1: shuffleArray(QUESTION_BANK.sheet1).slice(0, 8).map(buildRandomizedQuestionItem),
-        sheet2: shuffleArray(QUESTION_BANK.sheet2).slice(0, 8).map(buildRandomizedQuestionItem)
-      };
-    }
-
-    function toIsoDate(d) {
-      const dateObj = d instanceof Date ? d : new Date(d);
-      if (Number.isNaN(dateObj.getTime())) return "";
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const day = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function loadAppHistory() {
-      try {
-        const raw = localStorage.getItem(APP_HISTORY_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(parsed)) return [];
-        return parsed.map((item, idx) => {
-          const reviewed = Boolean(item.manualReview);
-          return {
-            ...item,
-            id: item.id || `${item.date || "app"}-${idx}`,
-            note: typeof item.note === "string" ? item.note : "",
-            answers: item.answers && typeof item.answers === "object" ? item.answers : {},
-            questions: Array.isArray(item.questions) ? item.questions : [],
-            status: reviewed ? (item.status || "pending") : "pending",
-            manualReview: reviewed,
-            reviewNote: typeof item.reviewNote === "string" ? item.reviewNote : "",
-            isoDate: item.isoDate || toIsoDate(item.timestamp || item.date || Date.now())
-          };
-        });
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveAppHistory(items) {
-      try {
-        localStorage.setItem(APP_HISTORY_KEY, JSON.stringify(items));
-      } catch (e) {}
-    }
-
-    function getStatusLabel(statusKey) {
-      const t = I18N[currentLang];
-      if (statusKey === "approved") return t.statusApproved;
-      if (statusKey === "rejected") return t.statusRejected;
-      return t.statusPending;
-    }
-
-    function updateApplicationStatus(appId, newStatus) {
-      if (!canReviewApplications()) return;
-      const all = loadAppHistory();
-      const updated = all.map((entry) =>
-        entry.id === appId
-          ? { ...entry, status: newStatus, manualReview: true }
-          : entry
-      );
-      saveAppHistory(updated);
-      renderMyApplications();
-    }
-
-    function saveApplicationNote(appId, noteText) {
-      if (!canReviewApplications()) return;
-      const all = loadAppHistory();
-      const updated = all.map((entry) =>
-        entry.id === appId
-          ? { ...entry, reviewNote: noteText.trim(), manualReview: true }
-          : entry
-      );
-      saveAppHistory(updated);
-      renderMyApplications();
-    }
-
-    function deleteApplicationEntry(appId) {
-      if (!canReviewApplications()) return;
-      const all = loadAppHistory();
-      const updated = all.filter((entry) => entry.id !== appId);
-      saveAppHistory(updated);
-      renderMyApplications();
-    }
-
-    function renderApplicantAnswersList(entry) {
-      const wrap = document.createElement("div");
-      wrap.style.marginTop = "10px";
-      wrap.style.paddingTop = "10px";
-      wrap.style.borderTop = "1px solid rgba(255, 255, 255, 0.08)";
-      wrap.style.display = "flex";
-      wrap.style.flexDirection = "column";
-      wrap.style.gap = "8px";
-      wrap.style.fontSize = "0.86rem";
-
-      const ansMap = entry.answers || {};
-      const allQuestions = Array.isArray(entry.questions) && entry.questions.length > 0
-        ? entry.questions
-        : [...QUESTION_BANK.sheet1.slice(0, 8), ...QUESTION_BANK.sheet2.slice(0, 8)];
-
-      if (Object.keys(ansMap).length === 0) {
-        const empty = document.createElement("div");
-        empty.style.color = "#9aa7bd";
-        empty.textContent =
-          currentLang === "bg"
-            ? "Няма запазени отговори за този запис."
-            : "No saved answers for this entry.";
-        wrap.appendChild(empty);
-        return wrap;
-      }
-
-      const lettersBg = ["А) ", "Б) ", "В) "];
-      const lettersEn = ["A) ", "B) ", "C) "];
-
-      allQuestions.forEach((qItem, idx) => {
-        const qData = qItem[currentLang] || qItem.bg || qItem.en;
-        const pickedIdx = ansMap[qItem.id] !== undefined ? Number(ansMap[qItem.id]) : null;
-        const isCorrect = pickedIdx !== null && pickedIdx === qItem.correct;
-        const prefixes = currentLang === "bg" ? lettersBg : lettersEn;
-
-        const itemBox = document.createElement("div");
-        itemBox.style.background = "rgba(9, 13, 20, 0.55)";
-        itemBox.style.border = "1px solid rgba(255, 255, 255, 0.07)";
-        itemBox.style.borderLeft = `3px solid ${isCorrect ? "#22c55e" : "#ef4444"}`;
-        itemBox.style.borderRadius = "8px";
-        itemBox.style.padding = "8px 10px";
-
-        const qTitle = document.createElement("div");
-        qTitle.style.fontWeight = "600";
-        qTitle.style.color = "#f3f6fb";
-        qTitle.style.marginBottom = "4px";
-        qTitle.textContent = `${idx + 1}. ${qData.q}`;
-
-        const pickedLine = document.createElement("div");
-        const pickedText =
-          pickedIdx !== null && qData.opts[pickedIdx]
-            ? (prefixes[pickedIdx] || "") + qData.opts[pickedIdx]
-            : currentLang === "bg"
-              ? "Без отговор"
-              : "No answer";
-        pickedLine.style.color = isCorrect ? "#4ade80" : "#f87171";
-        pickedLine.textContent =
-          (currentLang === "bg" ? "Избран отговор: " : "Selected answer: ") +
-          pickedText +
-          (isCorrect ? " ✓" : " ✗");
-
-        itemBox.appendChild(qTitle);
-        itemBox.appendChild(pickedLine);
-
-        if (!isCorrect && qData.opts[qItem.correct]) {
-          const rightLine = document.createElement("div");
-          rightLine.style.color = "#9aa7bd";
-          rightLine.style.marginTop = "2px";
-          rightLine.textContent =
-            (currentLang === "bg" ? "Верен отговор: " : "Correct answer: ") +
-            (prefixes[qItem.correct] || "") +
-            qData.opts[qItem.correct];
-          itemBox.appendChild(rightLine);
-        }
-
-        wrap.appendChild(itemBox);
-      });
-
-      return wrap;
-    }
-
-    function renderMyApplications() {
-      const listEl = document.getElementById("myAppsList");
-      if (!listEl) return;
-
-      const sess = loadSession();
-      const all = loadAppHistory();
-      const canReview = canReviewApplications();
-
-      document.getElementById("ownerMinScoreWrap")?.classList.toggle("visible", canReview);
-      document.getElementById("ownerSortWrap")?.classList.toggle("visible", canReview);
-
-      const baseList = canReview
-        ? all
-        : sess?.email
-          ? all.filter((item) => item.email === sess.email || item.nick === sess.nick)
-          : all;
-
-      const nickFilter = (document.getElementById("filterNick")?.value || "").trim().toLowerCase();
-      const statusFilter = document.getElementById("filterStatus")?.value || "all";
-      const dateFilter = document.getElementById("filterDate")?.value || "";
-      const minScore = canReview ? Math.max(0, Number(document.getElementById("filterMinScore")?.value || 0)) : 0;
-      const sortMode = canReview ? (document.getElementById("filterSort")?.value || "newest") : "newest";
-
-      const filtered = baseList.filter((entry) => {
-        const nickMatch = !nickFilter || String(entry.nick || "").toLowerCase().includes(nickFilter);
-        const statusMatch = statusFilter === "all" || entry.status === statusFilter;
-        const dateMatch = !dateFilter || entry.isoDate === dateFilter;
-        const scoreMatch = Number(entry.score || 0) >= minScore;
-        return nickMatch && statusMatch && dateMatch && scoreMatch;
-      });
-
-      const ordered = filtered.slice();
-      if (sortMode === "oldest") {
-        // Chronological order
-      } else if (sortMode === "scoreDesc") {
-        ordered.sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
-      } else if (sortMode === "scoreAsc") {
-        ordered.sort((a, b) => Number(a.score || 0) - Number(b.score || 0));
-      } else {
-        ordered.reverse();
-      }
-
-      listEl.innerHTML = "";
-      if (ordered.length === 0) {
-        const p = document.createElement("p");
-        p.style.margin = "0";
-        p.textContent = I18N[currentLang].myAppsEmpty;
-        listEl.appendChild(p);
-        return;
-      }
-
-      const t = I18N[currentLang];
-
-      ordered.forEach((entry) => {
-        const row = document.createElement("div");
-        row.className = "history-item";
-
-        const top = document.createElement("div");
-        top.className = "history-top";
-
-        const main = document.createElement("div");
-        main.className = "history-main";
-
-        const title = document.createElement("div");
-        title.textContent = `${entry.nick} (${entry.discord}) — ${entry.score}/${entry.total}`;
-        title.style.fontWeight = "700";
-
-        const meta = document.createElement("div");
-        meta.className = "history-meta";
-
-        const dateSpan = document.createElement("span");
-        dateSpan.textContent = entry.date;
-        meta.appendChild(dateSpan);
-
-        if (canReview) {
-          const tag = document.createElement("span");
-          tag.className = "review-tag" + (entry.manualReview ? " checked" : "");
-          tag.textContent = entry.manualReview ? t.checkedTag : t.uncheckedTag;
-          meta.appendChild(tag);
-        }
-
-        main.appendChild(title);
-        main.appendChild(meta);
-
-        const controls = document.createElement("div");
-        controls.className = "review-controls";
-
-        const st = entry.status || "pending";
-
-        if (canReview) {
-          const select = document.createElement("select");
-          select.className = "review-select";
-          select.setAttribute("aria-label", t.labelFilterStatus);
-
-          [
-            { val: "pending", label: t.statusPending },
-            { val: "approved", label: t.statusApproved },
-            { val: "rejected", label: t.statusRejected }
-          ].forEach((opt) => {
-            const optionEl = document.createElement("option");
-            optionEl.value = opt.val;
-            optionEl.textContent = opt.label;
-            if (st === opt.val) optionEl.selected = true;
-            select.appendChild(optionEl);
-          });
-
-          select.addEventListener("change", () => {
-            updateApplicationStatus(entry.id, select.value);
-          });
-
-          controls.appendChild(select);
-        }
-
-        const pill = document.createElement("span");
-        pill.className = `status-pill ${st}`;
-        pill.textContent = getStatusLabel(st);
-        controls.appendChild(pill);
-
-        if (canReview) {
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-danger-sm";
-          delBtn.textContent = t.deleteAppBtn;
-          delBtn.addEventListener("click", () => {
-            deleteApplicationEntry(entry.id);
-          });
-          controls.appendChild(delBtn);
-        }
-
-        top.appendChild(main);
-        top.appendChild(controls);
-        row.appendChild(top);
-
-        const applicantBox = document.createElement("div");
-        applicantBox.className = "applicant-written-box";
-
-        const emailLine = document.createElement("div");
-        emailLine.style.color = "#9aa7bd";
-        emailLine.style.marginBottom = "4px";
-        emailLine.textContent =
-          (currentLang === "bg" ? "Имейл: " : "Email: ") + (entry.email || "—");
-
-        const noteLine = document.createElement("div");
-        noteLine.style.color = "#f3f6fb";
-        noteLine.style.whiteSpace = "pre-wrap";
-        noteLine.textContent =
-          (currentLang === "bg" ? "Написано от кандидата: " : "Written by applicant: ") +
-          (entry.note && entry.note.trim()
-            ? entry.note.trim()
-            : currentLang === "bg"
-              ? "Няма допълнителна бележка."
-              : "No additional note.");
-
-        applicantBox.appendChild(emailLine);
-        applicantBox.appendChild(noteLine);
-        row.appendChild(applicantBox);
-
-        const answersHolder = document.createElement("div");
-        answersHolder.hidden = true;
-
-        const toggleAnswersBtn = document.createElement("button");
-        toggleAnswersBtn.type = "button";
-        toggleAnswersBtn.className = "btn-muted";
-        toggleAnswersBtn.style.padding = "6px 12px";
-        toggleAnswersBtn.style.fontSize = "0.82rem";
-        toggleAnswersBtn.style.alignSelf = "flex-start";
-        toggleAnswersBtn.textContent =
-          currentLang === "bg" ? "Виж отговорите" : "View Answers";
-
-        toggleAnswersBtn.addEventListener("click", () => {
-          const nextHidden = !answersHolder.hidden;
-          if (!nextHidden) {
-            answersHolder.innerHTML = "";
-            answersHolder.appendChild(renderApplicantAnswersList(entry));
-          }
-          answersHolder.hidden = nextHidden;
-          toggleAnswersBtn.textContent = !nextHidden
-            ? currentLang === "bg"
-              ? "Скрий отговорите"
-              : "Hide Answers"
-            : currentLang === "bg"
-              ? "Виж отговорите"
-              : "View Answers";
-        });
-
-        row.appendChild(toggleAnswersBtn);
-        row.appendChild(answersHolder);
-
-        if (canReview) {
-          const noteBox = document.createElement("div");
-          noteBox.className = "owner-note-box";
-
-          const noteInput = document.createElement("input");
-          noteInput.type = "text";
-          noteInput.value = entry.reviewNote || "";
-          noteInput.placeholder = t.ownerNotePlaceholder;
-
-          const saveBtn = document.createElement("button");
-          saveBtn.type = "button";
-          saveBtn.className = "btn-muted";
-          saveBtn.style.padding = "7px 14px";
-          saveBtn.style.fontSize = "0.84rem";
-          saveBtn.textContent = t.saveNoteBtn;
-          saveBtn.addEventListener("click", () => {
-            saveApplicationNote(entry.id, noteInput.value);
-          });
-
-          noteBox.appendChild(noteInput);
-          noteBox.appendChild(saveBtn);
-          row.appendChild(noteBox);
-        }
-
-        listEl.appendChild(row);
-      });
-    }
-
-    function applySessionToUI() {
-      const sess = loadSession();
-      const chip = document.getElementById("userChip");
-      const sessionBox = document.getElementById("sessionBox");
-      const sessionDetails = document.getElementById("sessionDetails");
-      const authFormsWrap = document.getElementById("authFormsWrap");
-      const navAuthBtn = document.getElementById("navAuth");
-      const heroAuthBtn = document.getElementById("heroAuthBtn");
-      const nickInput = document.getElementById("chatNick");
-      const driverNameInput = document.getElementById("driverName");
-      const driverEmailInput = document.getElementById("driverEmail");
-
-      const isLoggedIn = Boolean(sess && sess.nick);
-
-      if (navAuthBtn) {
-        navAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
-      }
-      if (heroAuthBtn) {
-        heroAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
-      }
-      if (authFormsWrap) {
-        authFormsWrap.style.display = isLoggedIn ? "none" : "block";
-      }
-
-      if (isLoggedIn) {
-        chip.textContent = "👤 " + I18N[currentLang].chipLogged + sess.nick;
-        if (sessionBox && sessionDetails) {
-          sessionBox.hidden = false;
-          sessionDetails.textContent = I18N[currentLang].sessionDetailsPrefix + `${sess.nick} (${sess.email})`;
-        }
-        if (nickInput) {
-          nickInput.value = sess.nick;
-          nickInput.readOnly = true;
-        }
-        if (driverNameInput && !driverNameInput.value) {
-          driverNameInput.value = sess.nick;
-        }
-        if (driverEmailInput && !driverEmailInput.value && sess.email) {
-          driverEmailInput.value = sess.email;
-        }
-        initPresenceAndCalls();
-      } else {
-        chip.textContent = "🔐 " + I18N[currentLang].chipGuest;
-        if (sessionBox) sessionBox.hidden = true;
-        if (nickInput) {
-          nickInput.readOnly = false;
-        }
-      }
-
-      const ringSel = document.getElementById("ringtoneSelect");
-      if (ringSel) {
-        ringSel.value = getSelectedRingtone();
-      }
-
-      refreshRegisteredUsersList();
-      updateClearButtonVisibility();
-      renderChatFeed();
-      renderMyApplications();
-    }
-
-    function switchAuthTab(mode) {
-      const isLogin = mode === "login";
-      document.getElementById("tabLogin").classList.toggle("active", isLogin);
-      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
-      document.getElementById("loginForm").classList.toggle("active", isLogin);
-      document.getElementById("registerForm").classList.toggle("active", !isLogin);
-      const fb = document.getElementById("authFeedback");
-      fb.textContent = "";
-      fb.className = "auth-feedback";
-    }
-
-    function setAuthFeedback(msg, type) {
-      const fb = document.getElementById("authFeedback");
-      fb.textContent = msg;
-      fb.className = "auth-feedback " + (type || "");
-    }
-
-    function completeAuthAndContinue(nick, email, passHash, successText) {
-      saveSession({ nick, email, passHash });
-      try {
-        localStorage.setItem(CHAT_NICK_KEY, nick);
-      } catch (e) {}
-
-      applySessionToUI();
-
-      if (pendingApplyAfterAuth) {
-        pendingApplyAfterAuth = false;
-        openPage("apply");
-        setTimeout(() => {
-          const banner = document.getElementById("applyTopBanner");
-          if (banner) {
-            banner.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }, 60);
-        return;
-      }
-
-      setAuthFeedback(successText, "ok");
-    }
-
-    async function handleRegister(event) {
-      event.preventDefault();
-      const t = I18N[currentLang];
-      const nick = document.getElementById("regNick").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const email2 = document.getElementById("regEmail2").value.trim().toLowerCase();
-      const pass = document.getElementById("regPassword").value;
-      const pass2 = document.getElementById("regPassword2").value;
-
-      if (!isSupabaseConfigured()) {
-        setAuthFeedback(t.errDbNotConfigured, "err");
-        return;
-      }
-
-      if (!nick || !email || !pass) {
-        setAuthFeedback(t.errInvalidRegEmail, "err");
-        return;
-      }
-
-      if (!validateRealRegistrationEmail(email)) {
-        setAuthFeedback(t.errInvalidRegEmail, "err");
-        return;
-      }
-
-      if (email !== email2) {
-        setAuthFeedback(t.errEmailMismatch, "err");
-        return;
-      }
-
-      if (pass.length < 6) {
-        setAuthFeedback(t.errPassMismatch, "err");
-        return;
-      }
-
-      if (pass !== pass2) {
-        setAuthFeedback(t.errPassMismatch, "err");
-        return;
-      }
-
-      try {
-        const existingNick = await sbRequest(
-          `vtc_users?select=id&nick=ilike.${encodeURIComponent(nick)}`
-        );
-        if (Array.isArray(existingNick) && existingNick.length > 0) {
-          setAuthFeedback(t.errNickTaken, "err");
-          return;
-        }
-
-        const existingEmail = await sbRequest(
-          `vtc_users?select=id&email=eq.${encodeURIComponent(email)}`
-        );
-        if (Array.isArray(existingEmail) && existingEmail.length > 0) {
-          setAuthFeedback(t.errEmailTaken, "err");
-          return;
-        }
-
-        const passHash = hashSecret(pass);
-        await sbRequest("vtc_users", {
-          method: "POST",
-          headers: { Prefer: "return=representation" },
-          body: JSON.stringify([{ nick, email, pass_hash: passHash }])
-        });
-
-        document.getElementById("registerForm").reset();
-        completeAuthAndContinue(nick, email, passHash, t.regSuccess);
-      } catch (err) {
-        setAuthFeedback(String(err.message || err), "err");
-      }
-    }
-
-    async function handleLogin(event) {
-      event.preventDefault();
-      const t = I18N[currentLang];
-      const idVal = document.getElementById("loginIdentifier").value.trim();
-      const pass = document.getElementById("loginPassword").value;
-      const targetHash = hashSecret(pass);
-
-      if (
-        idVal.toLowerCase() === OWNER_REVIEW_EMAIL.toLowerCase() &&
-        targetHash === OWNER_REVIEW_PASS_HASH
-      ) {
-        document.getElementById("loginForm").reset();
-        completeAuthAndContinue(CHAT_OWNER_NICK, OWNER_REVIEW_EMAIL, targetHash, t.loginSuccess);
-        return;
-      }
-
-      if (!isSupabaseConfigured()) {
-        setAuthFeedback(t.errDbNotConfigured, "err");
-        return;
-      }
-
-      try {
-        const queryField = idVal.includes("@")
-          ? `email=eq.${encodeURIComponent(idVal.toLowerCase())}`
-          : `nick=ilike.${encodeURIComponent(idVal)}`;
-
-        const rows = await sbRequest(
-          `vtc_users?select=nick,email,pass_hash&${queryField}&limit=1`
-        );
-
-        const found = Array.isArray(rows) ? rows[0] : null;
-        if (!found || found.pass_hash !== targetHash) {
-          setAuthFeedback(t.loginError, "err");
-          return;
-        }
-
-        document.getElementById("loginForm").reset();
-        completeAuthAndContinue(found.nick, found.email, targetHash, t.loginSuccess);
-      } catch (err) {
-        setAuthFeedback(String(err.message || err), "err");
-      }
-    }
-
-    function logoutUser() {
-      pendingApplyAfterAuth = false;
-      hangupMessengerCall();
-      if (presenceChannel) {
-        presenceChannel.unsubscribe();
-        presenceChannel = null;
-      }
-      saveSession(null);
-      document.getElementById("chatNick").readOnly = false;
-      applySessionToUI();
-      setAuthFeedback("", "");
-    }
-
-    function loadChatMessages() {
-      try {
-        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveChatMessages(msgs) {
-      try {
-        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(msgs));
-      } catch (e) {}
-    }
-
-    function renderChatFeed() {
-      updateClearButtonVisibility();
-      const feed = document.getElementById("chatFeed");
-      if (!feed) return;
-      const msgs = loadChatMessages();
-      feed.innerHTML = "";
-
-      if (msgs.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "chat-empty";
-        empty.textContent = I18N[currentLang].chatEmpty;
-        feed.appendChild(empty);
-        return;
-      }
-
-      const activeNick = (document.getElementById("chatNick")?.value || "").trim().toLowerCase();
-
-      msgs.forEach((m) => {
-        const item = document.createElement("div");
-        const isSelf = activeNick && m.nick.toLowerCase() === activeNick;
-        item.className = "chat-msg" + (isSelf ? " self" : "");
-
-        const meta = document.createElement("div");
-        meta.className = "chat-meta";
-
-        const authorEl = document.createElement("span");
-        authorEl.textContent = m.nick;
-
-        const timeEl = document.createElement("span");
-        timeEl.className = "chat-time";
-        timeEl.textContent = m.time;
-
-        meta.appendChild(authorEl);
-        meta.appendChild(timeEl);
-
-        const bodyEl = document.createElement("div");
-        bodyEl.className = "chat-body";
-        bodyEl.textContent = m.text;
-
-        item.appendChild(meta);
-        item.appendChild(bodyEl);
-        feed.appendChild(item);
-      });
-
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    function handleChatSend(event) {
-      event.preventDefault();
-      const inputEl = document.getElementById("chatInput");
-      const nickEl = document.getElementById("chatNick");
-      const text = (inputEl.value || "").trim();
-      if (!text) return;
-
-      const sess = loadSession();
-      const nick =
-        (sess?.nick || nickEl.value || "").trim() ||
-        (currentLang === "bg" ? "Гост" : "Guest");
-
-      try {
-        localStorage.setItem(CHAT_NICK_KEY, nick);
-      } catch (e) {}
-
-      const now = new Date();
-      const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-      const msgs = loadChatMessages();
-      msgs.push({ nick, text, time });
-      saveChatMessages(msgs);
-
-      inputEl.value = "";
-      renderChatFeed();
-    }
-
-    function handleChatKey(event) {
-      if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        document.getElementById("chatForm").requestSubmit();
-      }
-    }
-
-    function clearChatMessages() {
-      if (!isChatOwner()) return;
-      const t = I18N[currentLang];
-      const entered = window.prompt(t.clearSecretPrompt);
-      if (entered === null) return;
-      if (entered.trim() !== CLEAR_CHAT_SECRET) {
-        window.alert(t.clearSecretWrong);
-        return;
-      }
-      saveChatMessages([]);
-      renderChatFeed();
-    }
-
-    function saveCurrentAnswers() {
-      document.querySelectorAll('input[type="radio"]:checked').forEach((el) => {
-        savedAnswers[el.name] = el.value;
-      });
-    }
-
-    function renderQuestions() {
-      if (!activeTestSet.sheet1.length || !activeTestSet.sheet2.length) {
-        generateNewTestSet();
-      }
-      saveCurrentAnswers();
-      const lang = currentLang;
-      const lettersBg = ["А) ", "Б) ", "В) "];
-      const lettersEn = ["A) ", "B) ", "C) "];
-
-      ["sheet1", "sheet2"].forEach((sheetKey, idx) => {
-        const container = document.getElementById(idx === 0 ? "sheet1Questions" : "sheet2Questions");
-        container.innerHTML = "";
-        activeTestSet[sheetKey].forEach((item, qIdx) => {
-          const data = item[lang];
-          const qNumber = idx * 8 + qIdx + 1;
-          const qDiv = document.createElement("div");
-          qDiv.className = "question-item";
-
-          const titleEl = document.createElement("div");
-          titleEl.className = "q-title";
-          titleEl.textContent = `${qNumber}. ${data.q}`;
-          qDiv.appendChild(titleEl);
-
-          const optsEl = document.createElement("div");
-          optsEl.className = "options-list";
-
-          data.opts.forEach((optText, optIndex) => {
-            const label = document.createElement("label");
-            label.className = "option-row";
-
-            const radio = document.createElement("input");
-            radio.type = "radio";
-            radio.name = item.id;
-            radio.value = String(optIndex);
-            if (savedAnswers[item.id] === String(optIndex)) {
-              radio.checked = true;
-            }
-            radio.addEventListener("change", () => {
-              savedAnswers[item.id] = radio.value;
-            });
-
-            const prefix = (lang === "bg" ? lettersBg : lettersEn)[optIndex] || "";
-            const span = document.createElement("span");
-            span.textContent = prefix + optText;
-
-            label.appendChild(radio);
-            label.appendChild(span);
-            optsEl.appendChild(label);
-          });
-
-          qDiv.appendChild(optsEl);
-          container.appendChild(qDiv);
-        });
-      });
-    }
-
-    function calculateScore() {
-      const allQ = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
-      let score = 0;
-      allQ.forEach((q) => {
-        if (savedAnswers[q.id] !== undefined && Number(savedAnswers[q.id]) === q.correct) {
-          score += 1;
-        }
-      });
-      return { score, total: allQ.length };
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById("btnBG").classList.toggle("active", lang === "bg");
-      document.getElementById("btnEN").classList.toggle("active", lang === "en");
-
-      const t = I18N[lang];
-      const tickerBadges = t.ticker
-        .map((msg) => `<span class="ticker-item"><span class="ticker-flake">❄</span><span>${msg}</span></span>`)
-        .join("");
-      document.getElementById("tickerTrack").innerHTML =
-        `<span>${tickerBadges}</span><span>${tickerBadges}</span>`;
-
-      document.getElementById("xmasRibbon").textContent = t.xmasRibbon;
-      document.getElementById("navHome").textContent = t.navHome;
-      document.getElementById("navRules").textContent = t.navRules;
-      document.getElementById("navApply").textContent = t.navApply;
-      document.getElementById("navMyApps").textContent = t.navMyApps;
-      document.getElementById("navChat").textContent = t.navChat;
-      document.getElementById("navAuth").textContent = t.navAuth;
-      document.getElementById("navContact").textContent = t.navContact;
-
-      document.getElementById("homeTitle").textContent = t.homeTitle;
-      document.getElementById("homeLead").textContent = t.homeLead;
-      document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
-      document.getElementById("heroAuthBtn").textContent = t.heroAuthBtn;
-      document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
-
-      document.getElementById("stepsTitle").textContent = t.stepsTitle;
-      const stepsOl = document.getElementById("stepsList");
-      stepsOl.innerHTML = "";
-      t.stepsList.forEach((step) => {
-        const li = document.createElement("li");
-        li.textContent = step;
-        stepsOl.appendChild(li);
-      });
-
-      document.getElementById("approvalTitle").textContent = t.approvalTitle;
-      document.getElementById("approvalText").textContent = t.approvalText;
-      const approvalUl = document.getElementById("approvalList");
-      approvalUl.innerHTML = "";
-      t.approvalList.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        approvalUl.appendChild(li);
-      });
-
-      document.getElementById("rulesTitle").textContent = t.rulesTitle;
-      document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
-      const rulesUl = document.getElementById("rulesList");
-      rulesUl.innerHTML = "";
-      t.rulesList.forEach((r) => {
-        const li = document.createElement("li");
-        li.textContent = r;
-        rulesUl.appendChild(li);
-      });
-
-      document.getElementById("applyEyebrow").textContent = t.applyEyebrow;
-      document.getElementById("applyMainHeading").textContent = t.applyMainHeading;
-      document.getElementById("applySubHeading").textContent = t.applySubHeading;
-      document.getElementById("candidateInfoHeading").textContent = t.candidateInfoHeading;
-      document.getElementById("labelName").textContent = t.labelName;
-      document.getElementById("labelDiscord").textContent = t.labelDiscord;
-      document.getElementById("labelEmail").textContent = t.labelEmail;
-      document.getElementById("sheet1Title").textContent = t.sheet1Title;
-      document.getElementById("sheet1Desc").textContent = t.sheet1Desc;
-      document.getElementById("sheet2Title").textContent = t.sheet2Title;
-      document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
-      document.getElementById("labelNote").textContent = t.labelNote;
-      document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
-
-      document.getElementById("myAppsTitle").textContent = t.myAppsTitle;
-      document.getElementById("myAppsSubtitle").textContent = t.myAppsSubtitle;
-      document.getElementById("labelFilterNick").textContent = t.labelFilterNick;
-      document.getElementById("filterNick").placeholder = t.filterNickPlaceholder;
-      document.getElementById("labelFilterStatus").textContent = t.labelFilterStatus;
-      document.getElementById("optStatusAll").textContent = t.optStatusAll;
-      document.getElementById("optStatusApproved").textContent = t.optStatusApproved;
-      document.getElementById("optStatusPending").textContent = t.optStatusPending;
-      document.getElementById("optStatusRejected").textContent = t.optStatusRejected;
-      document.getElementById("labelFilterDate").textContent = t.labelFilterDate;
-      document.getElementById("labelFilterMinScore").textContent = t.labelFilterMinScore;
-      document.getElementById("labelFilterSort").textContent = t.labelFilterSort;
-      document.getElementById("optSortNewest").textContent = t.optSortNewest;
-      document.getElementById("optSortOldest").textContent = t.optSortOldest;
-      document.getElementById("optSortScoreDesc").textContent = t.optSortScoreDesc;
-      document.getElementById("optSortScoreAsc").textContent = t.optSortScoreAsc;
-
-      document.getElementById("chatTitle").textContent = t.chatTitle;
-      document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
-      document.getElementById("labelChatNick").textContent = t.labelChatNick;
-      document.getElementById("chatNick").placeholder = t.chatNickPlaceholder;
-      document.getElementById("labelSelectUserToCall").textContent = t.labelSelectUserToCall;
-      document.getElementById("labelRingtoneSelect").textContent = t.labelRingtoneSelect;
-      document.getElementById("optRingClassic").textContent = t.optRingClassic;
-      document.getElementById("optRingXmas").textContent = t.optRingXmas;
-      document.getElementById("optRingMessenger").textContent = t.optRingMessenger;
-      document.getElementById("optRingCustom").textContent = t.optRingCustom;
-      document.getElementById("previewRingtoneBtn").textContent = t.previewRingtoneBtn;
-      document.getElementById("audioCallBtn").textContent = t.audioCallBtn;
-      document.getElementById("videoCallBtn").textContent = t.videoCallBtn;
-      document.getElementById("acceptCallBtn").textContent = t.acceptCallBtn;
-      document.getElementById("rejectCallBtn").textContent = t.rejectCallBtn;
-      document.getElementById("localMediaLabel").textContent = t.localMediaLabel;
-      document.getElementById("remoteMediaLabel").textContent = t.remoteMediaLabel;
-      document.getElementById("hangupCallBtn").textContent = t.hangupCallBtn;
-      document.getElementById("chatInput").placeholder = t.chatInputPlaceholder;
-      document.getElementById("chatSendBtn").textContent = t.chatSendBtn;
-      document.getElementById("chatClearBtn").textContent = t.chatClearBtn;
-      updateCallMediaButtons();
-
-      document.getElementById("authPageTitle").textContent = t.authPageTitle;
-      document.getElementById("authPageDesc").textContent = t.authPageDesc;
-      document.getElementById("tabLogin").textContent = t.tabLogin;
-      document.getElementById("tabRegister").textContent = t.tabRegister;
-      document.getElementById("labelLoginId").textContent = t.labelLoginId;
-      document.getElementById("labelLoginPass").textContent = t.labelLoginPass;
-      document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
-      document.getElementById("labelRegNick").textContent = t.labelRegNick;
-      document.getElementById("labelRegEmail").textContent = t.labelRegEmail;
-      document.getElementById("labelRegEmail2").textContent = t.labelRegEmail2;
-      document.getElementById("labelRegPass").textContent = t.labelRegPass;
-      document.getElementById("labelRegPass2").textContent = t.labelRegPass2;
-      document.getElementById("registerSubmitBtn").textContent = t.registerSubmitBtn;
-      document.getElementById("sessionHeading").textContent = t.sessionHeading;
-      document.getElementById("sessionGoChatBtn").textContent = t.sessionGoChatBtn;
-      document.getElementById("logoutBtn").textContent = t.logoutBtn;
-
-      document.getElementById("contactTitle").textContent = t.contactTitle;
-      document.getElementById("contactText").textContent = t.contactText;
-      document.getElementById("supportHeading").textContent = t.supportHeading;
-      document.getElementById("supportDesc").textContent = t.supportDesc;
-      document.getElementById("contactDiscordBtn").textContent = t.contactDiscordBtn;
-      document.getElementById("contactMailBtn").textContent = t.contactMailBtn;
-
-      renderQuestions();
-      applySessionToUI();
-    }
-
-    function openPage(pageName) {
-      document.querySelectorAll(".page-view").forEach((view) => {
-        view.classList.toggle("active", view.id === "page-" + pageName);
-      });
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === pageName);
-      });
-      if (pageName === "chat") {
-        refreshRegisteredUsersList();
-        renderChatFeed();
-      }
-      if (pageName === "my-apps") {
-        renderMyApplications();
-      }
-      checkPendingCallsForMe();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function promptAuthForApply() {
-      pendingApplyAfterAuth = true;
-      openPage("auth");
-      switchAuthTab("register");
-      setAuthFeedback(I18N[currentLang].authRequiredNotice, "err");
-    }
-
-    function goToApplication() {
-      const sess = loadSession();
-      if (!sess || !sess.nick) {
-        promptAuthForApply();
-        return;
-      }
-
-      pendingApplyAfterAuth = false;
-      openPage("apply");
-      setTimeout(() => {
-        const banner = document.getElementById("applyTopBanner");
-        if (banner) {
-          banner.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 60);
-    }
-
-    function handleApplicationSubmit(event) {
-      event.preventDefault();
-      saveCurrentAnswers();
-
-      const sess = loadSession();
-      if (!sess || !sess.nick) {
-        promptAuthForApply();
-        return;
-      }
-
-      const candidateName = document.getElementById("driverName").value.trim() || sess.nick;
-      const candidateDiscord = document.getElementById("driverDiscord").value.trim();
-      const candidateEmail = document.getElementById("driverEmail").value.trim() || sess.email;
-      const candidateNote = (document.getElementById("driverNote")?.value || "").trim();
-      const answersSnapshot = { ...savedAnswers };
-      const testSnapshot = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
-
-      const scoreObj = calculateScore();
-      const t = I18N[currentLang];
-
-      const scoreEl = document.getElementById("scoreBanner");
-      const template = scoreObj.score >= PASS_THRESHOLD ? t.scorePass : t.scoreFail;
-      scoreEl.textContent = template
-        .replace("{score}", String(scoreObj.score))
-        .replace("{total}", String(scoreObj.total))
-        .replace("{threshold}", String(PASS_THRESHOLD));
-      scoreEl.hidden = false;
-
-      document.getElementById("appStatus").textContent = t.readyMsg;
-
-      const now = new Date();
-      const history = loadAppHistory();
-      history.push({
-        id: `${now.getTime()}-${Math.random().toString(36).slice(2, 7)}`,
-        date: now.toLocaleString(),
-        isoDate: toIsoDate(now),
-        nick: candidateName,
-        discord: candidateDiscord,
-        email: candidateEmail,
-        note: candidateNote,
-        answers: answersSnapshot,
-        questions: testSnapshot,
-        score: scoreObj.score,
-        total: scoreObj.total,
-        status: "pending",
-        manualReview: false,
-        reviewNote: ""
-      });
-      saveAppHistory(history);
-      renderMyApplications();
-
-      savedAnswers = {};
-      document.querySelectorAll('input[type="radio"]').forEach((radio) => {
-        radio.checked = false;
-      });
-      document.getElementById("driverDiscord").value = "";
-      document.getElementById("driverNote").value = "";
-      document.getElementById("driverName").value = sess.nick || "";
-      if (sess.email) {
-        document.getElementById("driverEmail").value = sess.email;
-      }
-
-      generateNewTestSet();
-      renderQuestions();
-    }
-
-    try {
-      const savedNick = localStorage.getItem(CHAT_NICK_KEY);
-      if (savedNick) {
-        document.getElementById("chatNick").value = savedNick;
-      }
-    } catch (e) {}
-
-    document.getElementById("chatNick").addEventListener("input", () => {
-      initPresenceAndCalls();
-      renderChatFeed();
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
-        checkPendingCallsForMe();
-      }
-    });
-
-    generateNewTestSet();
-    createSnowflakes();
-    setLang("bg");
-  </script>
