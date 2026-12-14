@@ -287,7 +287,7 @@
     main.page-shell {
       position: relative;
       z-index: 10;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 32px 20px 64px;
     }
@@ -610,18 +610,6 @@
       color: #fef08a;
     }
 
-    .summary-output {
-      background: #090d14;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px;
-      color: #dbeafe;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-      white-space: pre-wrap;
-      margin-top: 14px;
-    }
-
     .history-box {
       margin-top: 24px;
       padding-top: 18px;
@@ -630,11 +618,13 @@
 
     .history-item {
       background: var(--panel-2);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(250, 204, 21, 0.18);
+      border-left: 3px solid var(--orange);
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 10px;
       font-size: 0.9rem;
+      color: var(--text);
     }
 
     .status-note {
@@ -656,6 +646,23 @@
       color: #fde047;
       font-weight: 700;
       font-size: 0.98rem;
+    }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .chat-side-card {
+      margin-bottom: 0;
+    }
+
+    .chat-side-list {
+      max-height: 515px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     .chat-nick-row {
@@ -733,6 +740,16 @@
       min-height: 46px;
       max-height: 120px;
       resize: vertical;
+    }
+
+    @media (max-width: 880px) {
+      .chat-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-side-list {
+        max-height: 320px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -887,7 +904,6 @@
 
         <div class="score-banner" id="scoreBanner" hidden></div>
         <div class="status-note" id="appStatus"></div>
-        <div class="summary-output" id="summaryBox" hidden></div>
 
         <div class="history-box">
           <h3 id="historyTitle"></h3>
@@ -896,24 +912,32 @@
       </form>
     </section>
 
-    <!-- СТРАНИЦА 4: ЧАТ / МЕСИНДЖЪР -->
+    <!-- СТРАНИЦА 4: ЧАТ + ИСТОРИЯ НА КАНДИДАТУРИТЕ ДО НЕГО -->
     <section class="page-view" id="page-chat">
-      <div class="card">
-        <h1 id="chatTitle"></h1>
-        <p id="chatSubtitle"></p>
+      <div class="chat-layout">
+        <div class="card" style="margin-bottom: 0;">
+          <h1 id="chatTitle"></h1>
+          <p id="chatSubtitle"></p>
 
-        <div class="chat-nick-row">
-          <label class="field-label" for="chatNick" id="labelChatNick"></label>
-          <input type="text" id="chatNick" maxlength="32" />
+          <div class="chat-nick-row">
+            <label class="field-label" for="chatNick" id="labelChatNick"></label>
+            <input type="text" id="chatNick" maxlength="32" />
+          </div>
+
+          <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+          <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
+            <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
+            <button type="submit" class="btn-orange" id="chatSendBtn"></button>
+            <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
+          </form>
         </div>
 
-        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
-
-        <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
-          <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
-          <button type="submit" class="btn-orange" id="chatSendBtn"></button>
-          <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
-        </form>
+        <aside class="card chat-side-card" aria-label="Application history next to chat">
+          <h2 id="chatHistoryTitle"></h2>
+          <p id="chatHistorySubtitle"></p>
+          <div class="chat-side-list" id="chatHistoryList"></div>
+        </aside>
       </div>
     </section>
 
@@ -1507,6 +1531,8 @@
         labelNote: "Допълнителна информация (по желание)",
         submitAppBtn: "Предай кандидатурата",
         historyTitle: "История на моите кандидатури",
+        chatHistoryTitle: "История на кандидатурите",
+        chatHistorySubtitle: "Последни подадени кандидатури и резултати.",
         historyEmpty: "Все още нямаш подадени кандидатури.",
         scorePass: "Резултат: {score}/{total} верни — Покрива минималния праг ({threshold}/{total}).",
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
@@ -1617,6 +1643,8 @@
         labelNote: "Additional Notes (optional)",
         submitAppBtn: "Submit Application",
         historyTitle: "My Application History",
+        chatHistoryTitle: "Application History",
+        chatHistorySubtitle: "Recent submitted applications and scores.",
         historyEmpty: "No submitted applications yet.",
         scorePass: "Score: {score}/{total} correct — Meets minimum threshold ({threshold}/{total}).",
         scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
@@ -1687,21 +1715,20 @@
       } catch (e) {}
     }
 
-    function renderAppHistory() {
-      const listEl = document.getElementById("historyList");
-      if (!listEl) return;
+    function renderHistoryIntoContainer(container) {
+      if (!container) return;
       const sess = loadSession();
       const all = loadAppHistory();
       const filtered = sess?.email
         ? all.filter((item) => item.email === sess.email || item.nick === sess.nick)
         : all;
 
-      listEl.innerHTML = "";
+      container.innerHTML = "";
       if (filtered.length === 0) {
         const p = document.createElement("p");
         p.style.margin = "0";
         p.textContent = I18N[currentLang].historyEmpty;
-        listEl.appendChild(p);
+        container.appendChild(p);
         return;
       }
 
@@ -1709,8 +1736,13 @@
         const div = document.createElement("div");
         div.className = "history-item";
         div.textContent = `${entry.date} • ${entry.nick} (${entry.discord}) — ${entry.score}/${entry.total}`;
-        listEl.appendChild(div);
+        container.appendChild(div);
       });
+    }
+
+    function renderAppHistory() {
+      renderHistoryIntoContainer(document.getElementById("historyList"));
+      renderHistoryIntoContainer(document.getElementById("chatHistoryList"));
     }
 
     function applySessionToUI() {
@@ -2149,6 +2181,8 @@
       document.getElementById("labelNote").textContent = t.labelNote;
       document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
       document.getElementById("historyTitle").textContent = t.historyTitle;
+      document.getElementById("chatHistoryTitle").textContent = t.chatHistoryTitle;
+      document.getElementById("chatHistorySubtitle").textContent = t.chatHistorySubtitle;
 
       document.getElementById("chatTitle").textContent = t.chatTitle;
       document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
@@ -2195,6 +2229,7 @@
       });
       if (pageName === "chat") {
         renderChatFeed();
+        renderAppHistory();
       }
       if (pageName === "apply") {
         renderAppHistory();
@@ -2226,39 +2261,6 @@
       }, 60);
     }
 
-    function buildSummaryText(scoreObj) {
-      const lang = currentLang;
-      const name = document.getElementById("driverName").value.trim();
-      const discord = document.getElementById("driverDiscord").value.trim();
-      const email = document.getElementById("driverEmail").value.trim();
-      const note = document.getElementById("driverNote").value.trim();
-
-      const lines = [
-        "TransSliven VTC — " + (lang === "bg" ? "Попълнена кандидатура" : "Application"),
-        "Name / Име: " + name,
-        "Discord: " + discord,
-        "Email / Имейл: " + email,
-        "Score / Резултат: " + `${scoreObj.score}/${scoreObj.total}`,
-        "----------------------------------------"
-      ];
-
-      ["sheet1", "sheet2"].forEach((sKey, idx) => {
-        lines.push(idx === 0 ? "--- Sheet 1 / Лист 1 ---" : "--- Sheet 2 / Лист 2 ---");
-        QUESTIONS[sKey].forEach((item) => {
-          const val = savedAnswers[item.id];
-          const chosen = val !== undefined ? item[lang].opts[Number(val)] : "-";
-          lines.push(`${item[lang].q} -> ${chosen}`);
-        });
-      });
-
-      if (note) {
-        lines.push("----------------------------------------");
-        lines.push("Note / Бележка: " + note);
-      }
-
-      return lines.join("\n");
-    }
-
     function handleApplicationSubmit(event) {
       event.preventDefault();
       saveCurrentAnswers();
@@ -2269,8 +2271,11 @@
         return;
       }
 
+      const candidateName = document.getElementById("driverName").value.trim() || sess.nick;
+      const candidateDiscord = document.getElementById("driverDiscord").value.trim();
+      const candidateEmail = document.getElementById("driverEmail").value.trim() || sess.email;
+
       const scoreObj = calculateScore();
-      const summary = buildSummaryText(scoreObj);
       const t = I18N[currentLang];
 
       const scoreEl = document.getElementById("scoreBanner");
@@ -2281,23 +2286,32 @@
         .replace("{threshold}", String(PASS_THRESHOLD));
       scoreEl.hidden = false;
 
-      const box = document.getElementById("summaryBox");
-      box.textContent = summary;
-      box.hidden = false;
-
       document.getElementById("appStatus").textContent = t.readyMsg;
 
       const history = loadAppHistory();
       history.push({
         date: new Date().toLocaleString(),
-        nick: document.getElementById("driverName").value.trim() || sess.nick,
-        discord: document.getElementById("driverDiscord").value.trim(),
-        email: document.getElementById("driverEmail").value.trim() || sess.email,
+        nick: candidateName,
+        discord: candidateDiscord,
+        email: candidateEmail,
         score: scoreObj.score,
         total: scoreObj.total
       });
       saveAppHistory(history);
       renderAppHistory();
+
+      // Нулиране на избраните отговори и полета след предаване
+      savedAnswers = {};
+      document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.checked = false;
+      });
+      document.getElementById("driverDiscord").value = "";
+      document.getElementById("driverNote").value = "";
+      document.getElementById("driverName").value = sess.nick || "";
+      if (sess.email) {
+        document.getElementById("driverEmail").value = sess.email;
+      }
+      renderQuestions();
     }
 
     try {
