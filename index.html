@@ -47,7 +47,7 @@
     }
 
     .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .nav-btn {
       background: transparent;
@@ -65,11 +65,23 @@
       color: var(--accent);
     }
 
+    .lang-toggle { display: flex; gap: 4px; border-left: 1px solid var(--border); padding-left: 10px; }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .lang-btn.active { border-color: var(--accent); color: var(--accent); }
+
     .container { max-width: 900px; margin: 0 auto; padding: 36px 20px; }
     .page { display: none; }
     .page.active { display: block; }
 
-    h2 { margin-bottom: 20px; color: var(--accent); }
+    h2 { margin-bottom: 20px; color: var(--accent5px; }
 
     .card {
       background: var(--bg-card);
@@ -145,10 +157,15 @@
     <div class="nav">
       <div class="brand">TRANSSLIVEN VTC</div>
       <div class="nav-links">
-        <button class="nav-btn active" data-page="home">Начало</button>
-        <button class="nav-btn" data-page="rules">Правила</button>
+        <button class="nav-btn active" data-page="home">Home</button>
+        <button class="nav-btn" data-page="rules">Rules</button>
         <button class="nav-btn" data-page="apply">Кандидатстване</button>
         <button class="nav-btn" data-page="contact">Контакт</button>
+
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('bg')">BG</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
       </div>
     </div>
   </header>
@@ -158,23 +175,17 @@
     <section id="page-home" class="page active">
       <div class="card">
         <h2>Добре дошли в TransSliven VTC</h2>
-        <p>Ние сме виртуална транспортна компания, обединяваща водачи с интерес към реалистичното шофиране, конвоите и спазването на правилата за движение.</p>
-        <p style="margin-top: 12px;">Избери „Кандидатстване“ от менюто, за да попълниш формуляра за прием.</p>
+        <p>Ние сме виртуална транспортна компания за водачи с интерес към реалистичното шофиране и общите събития.</p>
+        <p style="margin-top: 12px;">Избери „Кандидатстване“, за да преминеш към въпросника за прием.</p>
       </div>
     </section>
 
     <!-- ПРАВИЛА -->
     <section id="page-rules" class="page">
       <h2>Правила на TransSliven VTC</h2>
-      <div class="questions-list">
-        <div class="question-card">
-          <p>1. Общи изисквания и поведение</p>
-          <p style="font-weight: normal; color: var(--text-muted);">Изискваме уважение към всички членове, спазване на правилата в движението и добра комуникация.</p>
-        </div>
-        <div class="question-card">
-          <p>2. Участие в конвои</p>
-          <p style="font-weight: normal; color: var(--text-muted);">Спазване на дистанция, скоростни ограничения и инструкциите на водача на конвоя.</p>
-        </div>
+      <div class="card">
+        <p>1. Изискваме коректно отношение, спазване на дистанция по време на общите карания и ясна комуникация.</p>
+        <p style="margin-top: 12px;">2. Всеки член е длъжен да познава правилника и да спазва инструкциите на организаторите.</p>
       </div>
     </section>
 
@@ -184,7 +195,7 @@
       <form id="appForm">
         
         <div class="card">
-          <h3>Стъпка 1: Данни за шофьора</h3>
+          <h3>Данни за водача</h3>
           
           <div class="field">
             <label for="ign">Име / Прякор в играта *</label>
@@ -202,16 +213,20 @@
           </div>
 
           <div class="field">
-            <label for="truck">Предпочитана марка камион *</label>
+            <label for="tmp">TruckersMP ID *</label>
+            <input type="text" id="tmp" required placeholder="Напр. 1234567" />
+          </div>
+
+          <div class="field">
+            <label for="truck">Любима марка камион *</label>
             <input type="text" id="truck" required placeholder="Напр. Scania / Volvo" />
           </div>
         </div>
 
         <div class="card">
-          <h3>Стъпка 2: Теоретичен тест</h3>
+          <h3>Теоретичен тест</h3>
           
           <div class="questions-list">
-
             <div class="question-card">
               <p>1. С каква скорост се кара камион в градски условия, ако няма друг знак?</p>
               <div class="options">
@@ -314,7 +329,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn">Изпрати заявката</button>
+        <button type="submit" class="btn">Изпрати кандидатурата</button>
         <div id="formStatus" class="status"></div>
       </form>
     </section>
@@ -322,8 +337,8 @@
     <!-- КОНТАКТ -->
     <section id="page-contact" class="page">
       <div class="card">
-        <h2>Контакт с нас</h2>
-        <p>Ако имате въпроси или нужда от съдействие, можете да се свържете с ръководството на компанията директно чрез имейл:</p>
+        <h2>Информация за контакт</h2>
+        <p>Ако срещнете проблем или имате въпроси, свържете се с нас чрез официалния Discord сървър или имейл:</p>
         <p style="margin-top: 15px; font-weight: bold; color: var(--accent);">твоят.имейл@example.com</p>
       </div>
     </section>
@@ -356,17 +371,18 @@
     const contactForm = document.getElementById("appForm");
     const statusBox = document.getElementById("formStatus");
 
-    function setStatus(type, message) {
-      statusBox.className = "status " + type;
-      statusBox.textContent = message;
-      statusBox.style.display = "block";
-    }
-
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      setStatus("ok", "Кандидатурата е приета успешно! Ще се свържем с вас скоро.");
+      statusBox.className = "status ok";
+      statusBox.textContent = "Кандидатурата е записана успешно!";
+      statusBox.style.display = "block";
       contactForm.reset();
     });
+
+    function setLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
   </script>
 </body>
 </html>
