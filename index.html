@@ -1,199 +1,1129 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TransSliven VTC</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #121212;
-            color: #ffffff;
-            text-align: center;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TransSliven VTC</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182134;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --line: rgba(255, 255, 255, 0.1);
+      --orange: #f97316;
+      --orange-hover: #ea580c;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --ok: #22c55e;
+    }
 
-        marquee {
-            background-color: #0056b3;
-            color: #fff;
-            padding: 10px 0;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        header {
-            padding: 20px 0;
-            border-bottom: 1px solid #333;
-        }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
 
-        nav a {
-            margin: 0 15px;
-            color: #ccc;
-            text-decoration: none;
-            font-weight: bold;
-        }
+    /* Горна движеща се лента */
+    .ticker-wrap {
+      background: linear-gradient(90deg, #7c2d12, #9a3412, #1e3a8a, #7c2d12);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
 
-        nav a:hover {
-            color: #fff;
-        }
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      padding-left: 100%;
+      animation: tickerMove 24s linear infinite;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
 
-        .hero {
-            padding: 50px 20px;
-        }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
 
-        .btn {
-            display: inline-block;
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 5px;
-            margin: 10px;
-            cursor: pointer;
-            border: none;
-        }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
 
-        .apply-btn {
-            background-color: #ff9800;
-            color: #000000;
-        }
+    /* Навигация между страниците */
+    header.topbar {
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
 
-        .discord-btn {
-            background-color: #5865F2;
-            color: #ffffff;
-        }
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
 
-        section {
-            padding: 40px 20px;
-            max-width: 700px;
-            margin: 20px auto;
-            background-color: #1e1e1e;
-            border-radius: 8px;
-            text-align: left;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
 
-        h2 {
-            color: #ff9800;
-            border-bottom: 1px solid #333;
-            padding-bottom: 10px;
-        }
+    .brand-badge {
+      background: var(--orange);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
+    nav.page-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-            color: #ddd;
-        }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
 
-        input[type="text"], input[type="number"], input[type="email"], textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #444;
-            border-radius: 5px;
-            background-color: #121212;
-            color: #fff;
-            box-sizing: border-box;
-        }
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--panel);
+    }
 
-        .submit-btn {
-            background-color: #ff9800;
-            color: #000;
-            padding: 12px 25px;
-            font-size: 1rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100%;
-        }
+    .nav-btn.active {
+      color: #fff;
+      background: var(--panel-2);
+      border-color: var(--line);
+    }
 
-        .submit-btn:hover {
-            background-color: #e68900;
-        }
-    </style>
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .lang-btn.active {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    /* Основен контейнер за изгледите */
+    main.page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.18), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.18), transparent 55%),
+                  var(--panel);
+      padding: 36px 28px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: #fb923c;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    p.lead {
+      color: var(--text);
+      font-size: 1.05rem;
+      max-width: 720px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s ease;
+    }
+
+    .btn-orange:hover {
+      background: var(--orange-hover);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s ease;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    ul.clean-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Форма и листовки */
+    .top-apply-banner {
+      background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+    }
+
+    .top-apply-banner .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fb923c;
+      margin-bottom: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .sheet-box {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .question-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .question-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .option-row input {
+      margin-top: 3px;
+      accent-color: var(--orange);
+    }
+
+    .summary-output {
+      background: #090d14;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      color: #dbeafe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      margin-top: 14px;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ok);
+      min-height: 20px;
+    }
+
+    .support-box {
+      border-left: 4px solid var(--orange);
+      background: var(--panel-2);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    code.mail-code {
+      color: #fdba74;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+  </style>
 </head>
 <body>
+  <!-- Движеща се горна лента -->
+  <div class="ticker-wrap" aria-live="polite">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
 
-    <marquee scrollamount="6">Весели празници от TransSliven VTC! 🎄🚛</marquee>
+  <!-- Навигация между страниците -->
+  <header class="topbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge">VTC</span>
+        <span>TransSliven</span>
+      </div>
 
-    <header>
-        <h1>TransSliven VTC</h1>
-        <nav>
-            <a href="#kandidaturi">Кандидатури</a>
-            <a href="#pravila">Правила</a>
-            <a href="#kontakt">Контакт</a>
-        </nav>
-    </header>
+      <nav class="page-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-page="home" onclick="openPage('home')" id="navHome"></button>
+        <button class="nav-btn" data-page="rules" onclick="openPage('rules')" id="navRules"></button>
+        <button class="nav-btn" data-page="apply" onclick="openPage('apply')" id="navApply"></button>
+        <button class="nav-btn" data-page="contact" onclick="openPage('contact')" id="navContact"></button>
+      </nav>
 
-    <div class="hero">
-        <button class="btn apply-btn" onclick="document.getElementById('kandidaturi').scrollIntoView({behavior: 'smooth'})">Кандидатствай</button>
-        <a href="https://discord.gg/ТВОЯТ-ЛИНК" class="btn discord-btn" target="_blank">Влез в нашия Discord</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btnBG" onclick="setLang('bg')">BG</button>
+        <button class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+      </div>
     </div>
+  </header>
 
-    <!-- Секция с въпросите за кандидатстване -->
-    <section id="kandidaturi">
-        <h2>Кандидатствай за шофьор</h2>
-        <form action="mailto:твоят-имейл@gmail.com" method="post" enctype="text/plain">
-            <div class="form-group">
-                <label for="name">1. Как се казваш и на колко години си?</label>
-                <input type="text" id="name" name="Име и години" required>
-            </div>
+  <main class="page-shell">
+    <!-- СТРАНИЦА 1: НАЧАЛО / HOME -->
+    <section class="page-view active" id="page-home">
+      <div class="card hero-card">
+        <h1 id="homeTitle"></h1>
+        <p class="lead" id="homeLead"></p>
 
-            <div class="form-group">
-                <label for="discord">2. Твоят Discord таг (напр. Ivan#1234 или ivan_bg):</label>
-                <input type="text" id="discord" name="Discord" required>
-            </div>
+        <div class="cta-row">
+          <button class="btn-orange" onclick="goToApplication()" id="heroApplyBtn"></button>
+          <a class="btn-blue" href="https://discord.gg/z7xeKXkBv7" target="_blank" rel="noopener noreferrer" id="heroDiscordBtn"></a>
+        </div>
+      </div>
 
-            <div class="form-group">
-                <label for="email">3. Твоят Gmail адрес (за да се свържем с теб):</label>
-                <input type="email" id="email" name="Gmail" required>
-            </div>
-
-            <div class="form-group">
-                <label for="truckersmp">4. Линк към твоя TruckersMP профил:</label>
-                <input type="text" id="truckersmp" name="TruckersMP" required>
-            </div>
-
-            <div class="form-group">
-                <label for="hours">5. Колко часа имаш в Euro Truck Simulator 2 и имаш ли DLC-та?</label>
-                <input type="text" id="hours" name="Часове и DLC" required>
-            </div>
-
-            <div class="form-group">
-                <label for="bans">6. Имаш ли активни банове в TruckersMP?</label>
-                <input type="text" id="bans" name="Банове" required>
-            </div>
-
-            <div class="form-group">
-                <label for="reason">7. Защо искаш да се присъединиш към TransSliven VTC?</label>
-                <textarea id="reason" name="Причина" rows="3" required></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn">Изпрати кандидатурата</button>
-        </form>
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="homeCard1Title"></h2>
+          <p id="homeCard1Text"></p>
+        </div>
+        <div class="card">
+          <h2 id="homeCard2Title"></h2>
+          <p id="homeCard2Text"></p>
+        </div>
+      </div>
     </section>
 
-    <section id="pravila">
-        <h2>Правила (Rules)</h2>
-        <ul>
-            <li>Спазвайте правилата на TruckersMP и Закона за движение по пътищата.</li>
-            <li>Уважавайте всички колеги в компанията и останалите играчи на пътя.</li>
-            <li>Задължително е използването на фирмената боя и таг по време на конвои.</li>
-            <li>При отсъствие от конвой уведомявайте ръководството предварително в Discord.</li>
-        </ul>
+    <!-- СТРАНИЦА 2: ПРАВИЛА / RULES -->
+    <section class="page-view" id="page-rules">
+      <div class="card">
+        <h1 id="rulesTitle"></h1>
+        <p id="rulesSubtitle"></p>
+        <ul class="clean-list" id="rulesList"></ul>
+      </div>
     </section>
 
-    <section id="kontakt">
-        <h2>Контакт</h2>
-        <p>За въпроси и връзка с ръководството на TransSliven VTC:</p>
-        <p><strong>Имейл:</strong> твоят-имейл@gmail.com</p>
-        <p><strong>Discord:</strong> Влезте в нашия сървър чрез бутона по-горе.</p>
+    <!-- СТРАНИЦА 3: КАНДИДАТСТВАНЕ / APPLY -->
+    <section class="page-view" id="page-apply">
+      <div class="top-apply-banner" id="applyTopBanner">
+        <div class="eyebrow" id="applyEyebrow"></div>
+        <h1 id="applyMainHeading" style="margin-bottom: 6px;"></h1>
+        <p id="applySubHeading" style="margin-bottom: 0;"></p>
+      </div>
+
+      <form class="card" id="applicationForm" onsubmit="handleApplicationSubmit(event)">
+        <h2 id="candidateInfoHeading"></h2>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="driverName" id="labelName"></label>
+            <input type="text" id="driverName" required />
+          </div>
+          <div>
+            <label class="field-label" for="driverDiscord" id="labelDiscord"></label>
+            <input type="text" id="driverDiscord" required />
+          </div>
+          <div>
+            <label class="field-label" for="driverEmail" id="labelEmail"></label>
+            <input type="email" id="driverEmail" required />
+          </div>
+        </div>
+
+        <!-- ЛИСТ 1 -->
+        <div class="sheet-box">
+          <h3 id="sheet1Title"></h3>
+          <p id="sheet1Desc"></p>
+          <div id="sheet1Questions"></div>
+        </div>
+
+        <!-- ЛИСТ 2 -->
+        <div class="sheet-box">
+          <h3 id="sheet2Title"></h3>
+          <p id="sheet2Desc"></p>
+          <div id="sheet2Questions"></div>
+        </div>
+
+        <div>
+          <label class="field-label" for="driverNote" id="labelNote"></label>
+          <textarea id="driverNote" rows="3"></textarea>
+        </div>
+
+        <div class="cta-row">
+          <button type="submit" class="btn-orange" id="submitAppBtn"></button>
+          <button type="button" class="btn-blue" onclick="copySummary()" id="copyAppBtn"></button>
+        </div>
+
+        <div class="status-note" id="appStatus"></div>
+        <div class="summary-output" id="summaryBox" hidden></div>
+      </form>
     </section>
 
+    <!-- СТРАНИЦА 4: КОНТАКТИ / CONTACT -->
+    <section class="page-view" id="page-contact">
+      <div class="card">
+        <h1 id="contactTitle"></h1>
+        <p id="contactText"></p>
+
+        <div class="support-box">
+          <strong id="supportHeading"></strong>
+          <p id="supportDesc" style="margin-top: 6px; margin-bottom: 4px;"></p>
+          <code class="mail-code">jivkokrasenovtotev@gmail.com</code>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-blue" href="https://discord.gg/z7xeKXkBv7" target="_blank" rel="noopener noreferrer" id="contactDiscordBtn"></a>
+          <a class="btn-orange" href="mailto:jivkokrasenovtotev@gmail.com" id="contactMailBtn"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SUPPORT_EMAIL = "jivkokrasenovtotev@gmail.com";
+
+    const QUESTIONS = {
+      sheet1: [
+        {
+          id: "q1",
+          bg: {
+            q: "1. С каква максимална скорост се движат тежкотоварните автомобили (над 3.5 т) в населено място (град), освен ако пътен знак не указва друго?",
+            opts: ["А) 40 км/ч", "Б) 50 км/ч", "В) 60 км/ч"]
+          },
+          en: {
+            q: "1. What is the maximum speed limit for heavy trucks (over 3.5t) inside a town/city unless a road sign states otherwise?",
+            opts: ["A) 40 km/h", "B) 50 km/h", "C) 60 km/h"]
+          }
+        },
+        {
+          id: "q2",
+          bg: {
+            q: "2. Каква е стандартната максимална скорост за тежкотоварни автомобили извън населено място (обикновен път)?",
+            opts: ["А) 70 км/ч", "Б) 80 км/ч", "В) 90 км/ч"]
+          },
+          en: {
+            q: "2. What is the standard maximum speed limit for heavy trucks outside built-up areas on regular roads?",
+            opts: ["A) 70 km/h", "B) 80 km/h", "C) 90 km/h"]
+          }
+        },
+        {
+          id: "q3",
+          bg: {
+            q: "3. Каква максимална скорост е разрешена за тежкотоварни автомобили по автомагистрала (освен при друго ограничение)?",
+            opts: ["А) 80 км/ч", "Б) 90 км/ч", "В) 100 км/ч"]
+          },
+          en: {
+            q: "3. What is the permitted maximum speed for heavy trucks on a motorway/highway (unless signed otherwise)?",
+            opts: ["A) 80 km/h", "B) 90 km/h", "C) 100 km/h"]
+          }
+        },
+        {
+          id: "q4",
+          bg: {
+            q: "4. При движение в конвой на VTC каква дистанция трябва да се спазва между камионите?",
+            opts: [
+              "А) Много малка, за да не влизат други коли",
+              "Б) Безопасна дистанция спрямо скоростта, теглото и пътя",
+              "В) Без значение, важното е да е бързо"
+            ]
+          },
+          en: {
+            q: "4. When driving in a VTC convoy, what distance should be kept between trucks?",
+            opts: [
+              "A) Very tight so other vehicles cannot merge",
+              "B) A safe distance based on speed, weight, and road conditions",
+              "C) No distance needed as long as it is fast"
+            ]
+          }
+        },
+        {
+          id: "q5",
+          bg: {
+            q: "5. Какво трябва да направи водачът на камион при навлизане в кръгово кръстовище?",
+            opts: [
+              "А) Да мине без спиране с клаксон",
+              "Б) Да пропусне движещите се в кръговото и да подаде мигач при излизане",
+              "В) Винаги има предимство пред всички"
+            ]
+          },
+          en: {
+            q: "5. What should a truck driver do when entering a roundabout?",
+            opts: [
+              "A) Drive through without stopping while honking",
+              "B) Yield to traffic already in the roundabout and signal when exiting",
+              "C) Always claim right-of-way over everyone"
+            ]
+          }
+        },
+        {
+          id: "q6",
+          bg: {
+            q: "6. Кога се включва пътепоказател (мигач) при маневра с камион и ремарке?",
+            opts: [
+              "А) Само при наличие на камиони отпред",
+              "Б) Навреме преди завой, престрояване или излизане",
+              "В) Само през нощта"
+            ]
+          },
+          en: {
+            q: "6. When should turn signals be used when maneuvering a truck and trailer?",
+            opts: [
+              "A) Only when trucks are ahead",
+              "B) In advance before turning, changing lanes, or exiting",
+              "C) Only at night"
+            ]
+          }
+        },
+        {
+          id: "q7",
+          bg: {
+            q: "7. Какво е особеното при десен завой с дълъг камион и полуремарке в града?",
+            opts: [
+              "А) Ремаркето може да заеме вътрешния ъгъл — следи се за пешеходци, велосипедисти и бордюри",
+              "Б) Ремаркето винаги върви точно по предните гуми",
+              "В) Не се гледат огледала при ниска скорост"
+            ]
+          },
+          en: {
+            q: "7. What is important during a right turn in a city with a long truck and semi-trailer?",
+            opts: [
+              "A) The trailer can cut the inner corner — watch for pedestrians, cyclists, and curbs",
+              "B) The trailer always follows the exact front wheel tracks",
+              "C) Mirrors are unnecessary at low speed"
+            ]
+          }
+        },
+        {
+          id: "q8",
+          bg: {
+            q: "8. Какво се прави при гъста мъгла, силен дъжд или хлъзгав път с тежък товар?",
+            opts: [
+              "А) Намалява се скоростта, увеличава се дистанцията и се ползват подходящи светлини",
+              "Б) Включват се аварийни светлини и се кара на максимум",
+              "В) Кара се плътно до предния камион"
+            ]
+          },
+          en: {
+            q: "8. What should you do in dense fog, heavy rain, or slippery roads with a heavy load?",
+            opts: [
+              "A) Reduce speed, increase following distance, and use proper lights",
+              "B) Turn on hazards and drive at top speed",
+              "C) Tailgate the truck ahead"
+            ]
+          }
+        }
+      ],
+      sheet2: [
+        {
+          id: "q9",
+          bg: {
+            q: "9. Защо спирачният път на натоварен камион е по-дълъг от този на лека кола?",
+            opts: [
+              "А) Заради по-голямата маса (инерция) и въздушната спирачна система",
+              "Б) Защото няма спирачни дискове",
+              "В) Защото гумите са по-тънки"
+            ]
+          },
+          en: {
+            q: "9. Why is the braking distance of a loaded truck longer than a passenger car?",
+            opts: [
+              "A) Due to greater mass/inertia and air-brake dynamics",
+              "B) Because trucks have no brakes",
+              "C) Because tires are narrower"
+            ]
+          }
+        },
+        {
+          id: "q10",
+          bg: {
+            q: "10. Какво е правилно при спускане с тежък камион по дълъг наклон?",
+            opts: [
+              "А) Да се кара на свободна скорост",
+              "Б) Подходяща предавка и моторна спирачка/ретардер без прегряване на спирачките",
+              "В) Постоянно да се натиска газта"
+            ]
+          },
+          en: {
+            q: "10. What is proper practice when descending a long slope in a heavy truck?",
+            opts: [
+              "A) Coast in neutral",
+              "B) Use an appropriate gear and engine brake/retarder without overheating brakes",
+              "C) Keep pressing the throttle"
+            ]
+          }
+        },
+        {
+          id: "q11",
+          bg: {
+            q: "11. Какво се проверява преди тръгване на курс с камион и ремарке?",
+            opts: [
+              "А) Само радиото",
+              "Б) Светлини, спирачки/въздух, гуми, огледала, прикачване и товар",
+              "В) Само чистачките"
+            ]
+          },
+          en: {
+            q: "11. What is checked before starting a trip with a truck and trailer?",
+            opts: [
+              "A) Only the radio",
+              "B) Lights, brakes/air, tires, mirrors, coupling, and cargo",
+              "C) Only the wipers"
+            ]
+          }
+        },
+        {
+          id: "q12",
+          bg: {
+            q: "12. Как се движи безопасно на заден ход с камион и ремарке?",
+            opts: [
+              "А) Без огледала и бързо",
+              "Б) Бавно, с огледите, контрол на ъгъла на ремаркето и помощ при нужда",
+              "В) Само на пълна газ"
+            ]
+          },
+          en: {
+            q: "12. How do you reverse safely with a truck and trailer?",
+            opts: [
+              "A) Quickly without using mirrors",
+              "B) Slowly using mirrors, controlling trailer angle, and getting assistance if needed",
+              "C) At full throttle"
+            ]
+          }
+        },
+        {
+          id: "q13",
+          bg: {
+            q: "13. Какво е правилото при повреда, инцидент или спиране край пътя?",
+            opts: [
+              "А) Спиране рязко в лентата без сигнализация",
+              "Б) Аварийни светлини, безопасно място и спазване на правилата за конвоя",
+              "В) Продължаване докато спре напълно"
+            ]
+          },
+          en: {
+            q: "13. What is the rule during a breakdown, incident, or roadside stop?",
+            opts: [
+              "A) Stop abruptly in the lane with no warning",
+              "B) Use hazard lights, move to a safe spot, and follow convoy rules",
+              "C) Keep driving until it dies completely"
+            ]
+          }
+        },
+        {
+          id: "q14",
+          bg: {
+            q: "14. Какво е забранено по време на официален конвой на TransSliven?",
+            opts: [
+              "А) Спазване на реда в колоната",
+              "Б) Блъскане (ramming), блокиране на пътя, тролене и безразсъдно каране",
+              "В) Съобщаване за проблем на организатора"
+            ]
+          },
+          en: {
+            q: "14. What is prohibited during an official TransSliven convoy?",
+            opts: [
+              "A) Keeping order in the formation",
+              "B) Ramming, road blocking, trolling, and reckless driving",
+              "C) Reporting an issue to the convoy lead"
+            ]
+          }
+        },
+        {
+          id: "q15",
+          bg: {
+            q: "15. Какво се изисква при попълване на кандидатура за TransSliven?",
+            opts: [
+              "А) Честни отговори, спазване на правилата и коректно отношение",
+              "Б) Произволни букви без четене",
+              "В) Неверни данни"
+            ]
+          },
+          en: {
+            q: "15. What is required when filling out an application for TransSliven?",
+            opts: [
+              "A) Honest answers, rule compliance, and respectful communication",
+              "B) Random letters without reading",
+              "C) False information"
+            ]
+          }
+        },
+        {
+          id: "q16",
+          bg: {
+            q: "16. Как постъпваш при опасен играч или нарушение по време на курс/конвой?",
+            opts: [
+              "А) Отвръщаш с блъскане и обиди",
+              "Б) Запазваш спокойствие, пазиш дистанция и сигнализираш на екипа",
+              "В) Блокираш пътя срещу него"
+            ]
+          },
+          en: {
+            q: "16. How do you respond to a reckless player or rule violation during a job/convoy?",
+            opts: [
+              "A) Retaliate with ramming and insults",
+              "B) Stay calm, keep distance, and report properly to the team",
+              "C) Block the road against them"
+            ]
+          }
+        }
+      ]
+    };
+
+    const I18N = {
+      bg: {
+        ticker: [
+          "Весела Коледа от TransSliven!",
+          "Отворени кандидатури за нови шофьори на камиони — натисни „Кандидатствай“.",
+          "Спазвайте дистанция, скорост и добрия тон по пътищата."
+        ],
+        navHome: "Начало",
+        navRules: "Правила",
+        navApply: "Кандидатствай",
+        navContact: "Контакти",
+        homeTitle: "TransSliven — Виртуална транспортна компания",
+        homeLead: "Реалистично каране на камиони, организирани курсове и конвои, ясни правила и коректна общност.",
+        heroApplyBtn: "Кандидатствай",
+        heroDiscordBtn: "Discord",
+        homeCard1Title: "Кандидатстване с листовки",
+        homeCard1Text: "Натисни бутона „Кандидатствай“, за да отидеш директно към секцията „Попълни кандидатурата“ с два листа въпроси за камиони.",
+        homeCard2Title: "Отделни страници без излишно повтаряне",
+        homeCard2Text: "Начало, Правила, Кандидатстване и Контакти са на свои отделни страници, без да се дублират една под друга.",
+        rulesTitle: "Правила на TransSliven",
+        rulesSubtitle: "Основни изисквания за всеки шофьор в компанията:",
+        rulesList: [
+          "Спазвай ограниченията на скоростта и пътните знаци за тежкотоварни автомобили.",
+          "Забранени са умишлено блъскане, блокиране на пътя, тролене и обиди.",
+          "По време на конвои спазвай дистанция и инструкциите на водещия.",
+          "Попълвай кандидатурите честно и без измама."
+        ],
+        applyEyebrow: "Кандидатура за шофьор",
+        applyMainHeading: "Попълни кандидатурата",
+        applySubHeading: "Попълни данните си и отговори на двата листа с въпроси за камиони.",
+        candidateInfoHeading: "Данни на кандидата",
+        labelName: "Име / Никнейм",
+        labelDiscord: "Discord потребител",
+        labelEmail: "Твоят имейл",
+        sheet1Title: "Лист 1 — Пътни правила, скорост и маневри с камион",
+        sheet1Desc: "Избери най-точния отговор за всеки въпрос.",
+        sheet2Title: "Лист 2 — Техника, спирачки, безопасност и правила на VTC",
+        sheet2Desc: "Избери най-точния отговор за всеки въпрос.",
+        labelNote: "Допълнителна информация (по желание)",
+        submitAppBtn: "Подготви кандидатурата",
+        copyAppBtn: "Копирай отговорите",
+        copiedMsg: "Кандидатурата е копирана в клипборда.",
+        readyMsg: "Кандидатурата е готова по-долу. При нужда от помощ пиши на " + SUPPORT_EMAIL,
+        contactTitle: "Контакти",
+        contactText: "Свържи се с екипа на TransSliven за въпроси, конвои или съдействие.",
+        supportHeading: "Затруднение или грешка",
+        supportDesc: "При затруднение при попълване, техническа грешка или въпрос по кандидатурата пиши на имейла за помощ:",
+        contactDiscordBtn: "Отвори Discord",
+        contactMailBtn: "Пиши по имейл"
+      },
+      en: {
+        ticker: [
+          "Merry Christmas from TransSliven!",
+          "Applications are open for new truck drivers — click “Apply”.",
+          "Keep safe distance, respect speed limits, and drive cleanly."
+        ],
+        navHome: "Home",
+        navRules: "Rules",
+        navApply: "Apply",
+        navContact: "Contact",
+        homeTitle: "TransSliven — Virtual Trucking Company",
+        homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
+        heroApplyBtn: "Apply",
+        heroDiscordBtn: "Discord",
+        homeCard1Title: "Truck Questionnaire Sheets",
+        homeCard1Text: "Click “Apply” to go directly to “Fill out the application” with two sheets of truck driving questions.",
+        homeCard2Title: "Separate Pages Without Duplication",
+        homeCard2Text: "Home, Rules, Apply, and Contact live on their own separate views without stacking everything on one scroll.",
+        rulesTitle: "TransSliven Rules",
+        rulesSubtitle: "Core standards for every driver in the company:",
+        rulesList: [
+          "Follow speed limits and road signs applicable to heavy trucks.",
+          "Ramming, road blocking, trolling, and toxic behavior are strictly prohibited.",
+          "Maintain safe distance and follow convoy lead instructions during events.",
+          "Complete applications honestly and accurately."
+        ],
+        applyEyebrow: "Driver Application",
+        applyMainHeading: "Fill out the application",
+        applySubHeading: "Enter your details and answer both sheets of truck questions.",
+        candidateInfoHeading: "Candidate Details",
+        labelName: "Name / Nickname",
+        labelDiscord: "Discord Username",
+        labelEmail: "Your Email",
+        sheet1Title: "Sheet 1 — Road Rules, Speed & Truck Maneuvers",
+        sheet1Desc: "Select the best answer for each question.",
+        sheet2Title: "Sheet 2 — Mechanics, Braking, Safety & VTC Rules",
+        sheet2Desc: "Select the best answer for each question.",
+        labelNote: "Additional Notes (optional)",
+        submitAppBtn: "Prepare Application",
+        copyAppBtn: "Copy Answers",
+        copiedMsg: "Application summary copied to clipboard.",
+        readyMsg: "Your application summary is ready below. For help contact " + SUPPORT_EMAIL,
+        contactTitle: "Contact",
+        contactText: "Reach out to the TransSliven team for questions, convoys, or support.",
+        supportHeading: "Trouble or Error",
+        supportDesc: "If you experience any trouble or error during application, email support at:",
+        contactDiscordBtn: "Open Discord",
+        contactMailBtn: "Send Email"
+      }
+    };
+
+    let currentLang = "bg";
+    let savedAnswers = {};
+
+    function saveCurrentAnswers() {
+      document.querySelectorAll('input[type="radio"]:checked').forEach((el) => {
+        savedAnswers[el.name] = el.value;
+      });
+    }
+
+    function renderQuestions() {
+      saveCurrentAnswers();
+      const lang = currentLang;
+
+      ["sheet1", "sheet2"].forEach((sheetKey, idx) => {
+        const container = document.getElementById(idx === 0 ? "sheet1Questions" : "sheet2Questions");
+        container.innerHTML = "";
+        QUESTIONS[sheetKey].forEach((item) => {
+          const data = item[lang];
+          const qDiv = document.createElement("div");
+          qDiv.className = "question-item";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "q-title";
+          titleEl.textContent = data.q;
+          qDiv.appendChild(titleEl);
+
+          const optsEl = document.createElement("div");
+          optsEl.className = "options-list";
+
+          data.opts.forEach((optText, optIndex) => {
+            const label = document.createElement("label");
+            label.className = "option-row";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = item.id;
+            radio.value = String(optIndex);
+            if (savedAnswers[item.id] === String(optIndex)) {
+              radio.checked = true;
+            }
+            radio.addEventListener("change", () => {
+              savedAnswers[item.id] = radio.value;
+            });
+
+            const span = document.createElement("span");
+            span.textContent = optText;
+
+            label.appendChild(radio);
+            label.appendChild(span);
+            optsEl.appendChild(label);
+          });
+
+          qDiv.appendChild(optsEl);
+          container.appendChild(qDiv);
+        });
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btnBG").classList.toggle("active", lang === "bg");
+      document.getElementById("btnEN").classList.toggle("active", lang === "en");
+
+      const t = I18N[lang];
+      const tickerText = t.ticker.join("   •   ");
+      document.getElementById("tickerTrack").innerHTML =
+        `<span>${tickerText}</span><span>${tickerText}</span>`;
+
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navRules").textContent = t.navRules;
+      document.getElementById("navApply").textContent = t.navApply;
+      document.getElementById("navContact").textContent = t.navContact;
+
+      document.getElementById("homeTitle").textContent = t.homeTitle;
+      document.getElementById("homeLead").textContent = t.homeLead;
+      document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
+      document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
+      document.getElementById("homeCard1Title").textContent = t.homeCard1Title;
+      document.getElementById("homeCard1Text").textContent = t.homeCard1Text;
+      document.getElementById("homeCard2Title").textContent = t.homeCard2Title;
+      document.getElementById("homeCard2Text").textContent = t.homeCard2Text;
+
+      document.getElementById("rulesTitle").textContent = t.rulesTitle;
+      document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
+      const rulesUl = document.getElementById("rulesList");
+      rulesUl.innerHTML = "";
+      t.rulesList.forEach((r) => {
+        const li = document.createElement("li");
+        li.textContent = r;
+        rulesUl.appendChild(li);
+      });
+
+      document.getElementById("applyEyebrow").textContent = t.applyEyebrow;
+      document.getElementById("applyMainHeading").textContent = t.applyMainHeading;
+      document.getElementById("applySubHeading").textContent = t.applySubHeading;
+      document.getElementById("candidateInfoHeading").textContent = t.candidateInfoHeading;
+      document.getElementById("labelName").textContent = t.labelName;
+      document.getElementById("labelDiscord").textContent = t.labelDiscord;
+      document.getElementById("labelEmail").textContent = t.labelEmail;
+      document.getElementById("sheet1Title").textContent = t.sheet1Title;
+      document.getElementById("sheet1Desc").textContent = t.sheet1Desc;
+      document.getElementById("sheet2Title").textContent = t.sheet2Title;
+      document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
+      document.getElementById("labelNote").textContent = t.labelNote;
+      document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
+      document.getElementById("copyAppBtn").textContent = t.copyAppBtn;
+
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("contactText").textContent = t.contactText;
+      document.getElementById("supportHeading").textContent = t.supportHeading;
+      document.getElementById("supportDesc").textContent = t.supportDesc;
+      document.getElementById("contactDiscordBtn").textContent = t.contactDiscordBtn;
+      document.getElementById("contactMailBtn").textContent = t.contactMailBtn;
+
+      renderQuestions();
+    }
+
+    function openPage(pageName) {
+      document.querySelectorAll(".page-view").forEach((view) => {
+        view.classList.toggle("active", view.id === "page-" + pageName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToApplication() {
+      openPage("apply");
+      setTimeout(() => {
+        const banner = document.getElementById("applyTopBanner");
+        if (banner) {
+          banner.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
+    }
+
+    function buildSummaryText() {
+      const lang = currentLang;
+      const name = document.getElementById("driverName").value.trim();
+      const discord = document.getElementById("driverDiscord").value.trim();
+      const email = document.getElementById("driverEmail").value.trim();
+      const note = document.getElementById("driverNote").value.trim();
+
+      const lines = [
+        "TransSliven VTC — " + (lang === "bg" ? "Попълни кандидатурата" : "Application"),
+        "Name / Име: " + name,
+        "Discord: " + discord,
+        "Email / Имейл: " + email,
+        "Support / Помощ: " + SUPPORT_EMAIL,
+        "----------------------------------------"
+      ];
+
+      ["sheet1", "sheet2"].forEach((sKey, idx) => {
+        lines.push(idx === 0 ? "--- Sheet 1 / Лист 1 ---" : "--- Sheet 2 / Лист 2 ---");
+        QUESTIONS[sKey].forEach((item) => {
+          const val = savedAnswers[item.id];
+          const chosen = val !== undefined ? item[lang].opts[Number(val)] : "-";
+          lines.push(`${item[lang].q} -> ${chosen}`);
+        });
+      });
+
+      if (note) {
+        lines.push("----------------------------------------");
+        lines.push("Note / Бележка: " + note);
+      }
+
+      return lines.join("\n");
+    }
+
+    function handleApplicationSubmit(event) {
+      event.preventDefault();
+      saveCurrentAnswers();
+      const summary = buildSummaryText();
+      const box = document.getElementById("summaryBox");
+      box.textContent = summary;
+      box.hidden = false;
+      document.getElementById("appStatus").textContent = I18N[currentLang].readyMsg;
+    }
+
+    function copySummary() {
+      saveCurrentAnswers();
+      const summary = buildSummaryText();
+      const box = document.getElementById("summaryBox");
+      box.textContent = summary;
+      box.hidden = false;
+      navigator.clipboard?.writeText(summary).catch(() => {});
+      document.getElementById("appStatus").textContent = I18N[currentLang].copiedMsg;
+    }
+
+    setLang("bg");
+  </script>
 </body>
 </html>
