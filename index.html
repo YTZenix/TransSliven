@@ -3,166 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TransSliven VTC | Виртуална транспортна компания</title>
+    <title>TransSliven VTC</title>
     <style>
-        :root {
-            --bg-primary: #0f172a;
-            --bg-surface: #1e293b;
-            --accent: #f59e0b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --discord-blue: #5865f2;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-main);
+            font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            line-height: 1.6;
+            background-color: #121212;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        marquee {
+            background-color: #0056b3;
+            color: #fff;
+            padding: 10px 0;
+            font-weight: bold;
+            font-size: 1.2rem;
         }
 
         header {
-            background-color: var(--bg-surface);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--accent);
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
         }
 
         nav a {
-            color: var(--text-main);
+            margin: 0 15px;
+            color: #ccc;
             text-decoration: none;
-            margin-left: 1.5rem;
             font-weight: bold;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background-color: var(--bg-surface);
-            border-radius: 8px;
+        nav a:hover {
+            color: #fff;
         }
 
-        h1, h2 {
-            color: var(--accent);
+        .hero {
+            padding: 50px 20px;
         }
 
-        .holiday-banner {
-            background: linear-gradient(45deg, #065f46, #047857);
-            padding: 1rem;
-            border-radius: 6px;
-            text-align: center;
-            margin-bottom: 2rem;
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 1.1rem;
             font-weight: bold;
-        }
-
-        .btn-discord {
-            background-color: var(--discord-blue);
-            color: white;
-            padding: 0.8rem 1.5rem;
             text-decoration: none;
             border-radius: 5px;
-            display: inline-block;
-            font-weight: bold;
-            margin-bottom: 2rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--text-muted);
-        }
-
-        input[type="text"], input[type="email"], textarea {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #334155;
-            border-radius: 4px;
-            background-color: #0f172a;
-            color: white;
-            box-sizing: border-box;
-        }
-
-        button.submit-btn {
-            background-color: var(--accent);
-            color: #0f172a;
-            border: none;
-            padding: 1rem 2rem;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 4px;
+            margin: 10px;
             cursor: pointer;
+            border: none;
         }
 
-        .reports-section {
-            margin-top: 3rem;
-            border-top: 1px solid #334155;
-            padding-top: 2rem;
+        .apply-btn {
+            background-color: #ff9800;
+            color: #000000;
+        }
+
+        .discord-btn {
+            background-color: #5865F2;
+            color: #ffffff;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>TransSliven VTC</h1>
-    <nav>
-        <a href="#">Начало</a>
-        <a href="#">Правила</a>
-        <a href="#">Кандидатури</a>
-        <a href="#">Контакт</a>
-    </nav>
-</header>
+    <marquee scrollamount="6">Весели празници от TransSliven VTC! 🎄🚛</marquee>
 
-<div class="container">
-    <div class="holiday-banner">
-        🎄 Весели празници с TransSliven VTC! Успешни курсове през зимата! ❄️
+    <header>
+        <h1>TransSliven VTC</h1>
+        <nav>
+            <a href="#kandidaturi">Кандидатури</a>
+            <a href="#pravila">Правила</a>
+            <a href="#kontakt">Контакт</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <button class="btn apply-btn" onclick="document.getElementById('kandidaturi').scrollIntoView()">Кандидатствай</button>
+        <a href="https://discord.gg/ТВОЯТ-ЛИНК" class="btn discord-btn" target="_blank">Влез в нашия Discord</a>
     </div>
 
-    <h2>Добре дошли в TransSliven VTC</h2>
-    <p>Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.</p>
+    <section id="kandidaturi">
+        <h2>Кандидатури</h2>
+        <p>Тук ще бъде формата за кандидатстване.</p>
+    </section>
 
-    <a href="https://discord.gg/ваш-линк" class="btn-discord" target="_blank">Влез в Discord Сървъра</a>
+    <section id="pravila">
+        <h2>Правила</h2>
+        <p>Тук ще бъдат правилата на компанията.</p>
+    </section>
 
-    <hr style="border: 0; height: 1px; background: #334155; margin: 2rem 0;">
-
-    <h2>Кандидатствай за шофьор</h2>
-    <form action="mailto:твоят-имейл@gmail.com" method="post" enctype="text/plain">
-        <div class="form-group">
-            <label for="name">Име и Фамилия:</label>
-            <input type="text" id="name" name="Name" required>
-        </div>
-
-        <div class="form-group">
-            <label for="Discord">Discord потребител:</label>
-            <input type="text" id="Discord" name="Discord" required>
-        </div>
-
-        <div class="form-group">
-            <label for="email">Твоят Gmail адрес (за връзка):</label>
-            <input type="email" id="email" name="Email" required>
-        </div>
-
-        <div class="form-group">
-            <label for="experience">Опит с Euro Truck Simulator 2:</label>
-            <textarea id="experience" name="Experience" rows="4" required></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn">Изпрати кандидатурата</button>
-    </form>
-
-    <div class="reports-section">
-        <h3>Справки и отчетност</h3>
-        <p>Тук се намират архивите с изминатите километри и седмичните отчети на компанията.</p>
-    </div>
-</div>
+    <section id="kontakt">
+        <h2>Контакт</h2>
+        <p>Свържете се с нас чрез:</p>
+        <p>Имейл: твоето-място@gmail.com</p>
+    </section>
 
 </body>
 </html>
