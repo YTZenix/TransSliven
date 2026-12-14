@@ -33,13 +33,20 @@
       min-height: 100vh;
     }
 
-    /* Горна движеща се лента */
+    /* Горна коледна движеща се лента */
     .ticker-wrap {
-      background: linear-gradient(90deg, #7c2d12, #9a3412, #1e3a8a, #7c2d12);
-      border-bottom: 1px solid var(--line);
+      background: repeating-linear-gradient(
+        135deg,
+        #7f1d1d 0px,
+        #7f1d1d 18px,
+        #14532d 18px,
+        #14532d 36px
+      );
+      border-bottom: 2px solid rgba(254, 240, 138, 0.45);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
       overflow: hidden;
       white-space: nowrap;
-      padding: 9px 0;
+      padding: 10px 0;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -48,11 +55,23 @@
     .ticker-track {
       display: inline-flex;
       align-items: center;
-      gap: 48px;
+      gap: 44px;
       padding-left: 100%;
       animation: tickerMove 24s linear infinite;
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #fef9c3;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 15, 23, 0.45);
+      border: 1px solid rgba(254, 240, 138, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .ticker-wrap:hover .ticker-track {
@@ -457,11 +476,6 @@
         </div>
       </div>
 
-      <div class="card">
-        <h2 id="homeCard1Title"></h2>
-        <p id="homeCard1Text"></p>
-      </div>
-
       <div class="grid-2">
         <div class="card">
           <h2 id="stepsTitle"></h2>
@@ -851,9 +865,9 @@
     const I18N = {
       bg: {
         ticker: [
-          "Весела Коледа от TransSliven!",
-          "Отворени кандидатури за нови шофьори на камиони — натисни „Кандидатствай“.",
-          "Спазвайте дистанция, скорост и добрия тон по пътищата."
+          "🎄 Весела Коледа от TransSliven! ✨",
+          "❄️ Щастливи празници и безаварийни курсове с TransSliven! 🚚",
+          "🎁 Отворени празнични кандидатури за нови шофьори — натисни „Кандидатствай“. ⭐"
         ],
         navHome: "Начало",
         navRules: "Правила",
@@ -863,20 +877,16 @@
         homeLead: "Реалистично каране на камиони, организирани курсове и конвои, ясни правила и коректна общност.",
         heroApplyBtn: "Кандидатствай",
         heroDiscordBtn: "Discord",
-        homeCard1Title: "Кандидатстване с листовки",
-        homeCard1Text: "Натисни бутона „Кандидатствай“, за да отидеш директно към секцията „Попълни кандидатурата“ с два листа въпроси за камиони.",
         stepsTitle: "Стъпки за кандидатстване",
         stepsList: [
           "Прочети правилата на TransSliven в страница „Правила“.",
           "Натисни бутона „Кандидатствай“, за да отидеш на „Попълни кандидатурата“.",
-          "Влез в сървъра ни в Discord, за да следиш съобщенията и конвоите.",
           "Попълни данните си и отговори на двата листа с въпроси за камиони.",
           "Натисни „Подготви кандидатурата“ и изчакай преглед от екипа."
         ],
         approvalTitle: "Как да видим дали сме одобрени",
         approvalText: "След като подадеш кандидатурата си, статусът ти се потвърждава от екипа на TransSliven:",
         approvalList: [
-          "Проверявай Discord сървъра на TransSliven за известие, роля или съобщение от екипа.",
           "Следи имейла, който си посочил в кандидатурата си, за отговор.",
           "При забавяне, затруднение или грешка пиши на имейла за съдействие: jivkokrasenovtotev@gmail.com."
         ],
@@ -911,9 +921,9 @@
       },
       en: {
         ticker: [
-          "Merry Christmas from TransSliven!",
-          "Applications are open for new truck drivers — click “Apply”.",
-          "Keep safe distance, respect speed limits, and drive cleanly."
+          "🎄 Merry Christmas from TransSliven! ✨",
+          "❄️ Happy holidays and safe hauls with TransSliven! 🚚",
+          "🎁 Festive driver applications are open — click “Apply”. ⭐"
         ],
         navHome: "Home",
         navRules: "Rules",
@@ -923,20 +933,16 @@
         homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
         heroApplyBtn: "Apply",
         heroDiscordBtn: "Discord",
-        homeCard1Title: "Кандидатстване с листовки",
-        homeCard1Text: "Натисни бутона „Кандидатствай“, за да отидеш директно към секцията „Попълни кандидатурата“ с два листа въпроси за камиони.",
         stepsTitle: "Application Steps",
         stepsList: [
           "Read the TransSliven rules on the “Rules” page.",
           "Click “Apply” to go directly to “Fill out the application”.",
-          "Join our Discord server to stay up to date with announcements and convoys.",
           "Fill in your details and answer both sheets of truck questions.",
           "Click “Prepare Application” and wait for review by the team."
         ],
         approvalTitle: "How to See If You Are Approved",
         approvalText: "Once you submit your application, your status is confirmed by the TransSliven team:",
         approvalList: [
-          "Check the TransSliven Discord server for staff messages, updates, or driver roles.",
           "Watch the email address you entered in the application for a response.",
           "If you have trouble or an error, email support at: jivkokrasenovtotev@gmail.com."
         ],
@@ -1045,9 +1051,11 @@
       document.getElementById("btnEN").classList.toggle("active", lang === "en");
 
       const t = I18N[lang];
-      const tickerText = t.ticker.join("   •   ");
+      const tickerBadges = t.ticker
+        .map((msg) => `<span class="ticker-item">${msg}</span>`)
+        .join("");
       document.getElementById("tickerTrack").innerHTML =
-        `<span>${tickerText}</span><span>${tickerText}</span>`;
+        `<span>${tickerBadges}</span><span>${tickerBadges}</span>`;
 
       document.getElementById("navHome").textContent = t.navHome;
       document.getElementById("navRules").textContent = t.navRules;
@@ -1058,8 +1066,6 @@
       document.getElementById("homeLead").textContent = t.homeLead;
       document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
       document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
-      document.getElementById("homeCard1Title").textContent = t.homeCard1Title;
-      document.getElementById("homeCard1Text").textContent = t.homeCard1Text;
 
       document.getElementById("stepsTitle").textContent = t.stepsTitle;
       const stepsOl = document.getElementById("stepsList");
