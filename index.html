@@ -715,6 +715,14 @@
       font-weight: 700;
     }
 
+    .applicant-written-box {
+      background: rgba(11, 15, 23, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
     .owner-note-box {
       display: flex;
       gap: 8px;
@@ -1913,6 +1921,8 @@
           return {
             ...item,
             id: item.id || `${item.date || "app"}-${idx}`,
+            note: typeof item.note === "string" ? item.note : "",
+            answers: item.answers && typeof item.answers === "object" ? item.answers : {},
             status: reviewed ? (item.status || "pending") : "pending",
             manualReview: reviewed,
             reviewNote: typeof item.reviewNote === "string" ? item.reviewNote : "",
@@ -1967,6 +1977,80 @@
       const updated = all.filter((entry) => entry.id !== appId);
       saveAppHistory(updated);
       renderMyApplications();
+    }
+
+    function renderApplicantAnswersList(entry) {
+      const wrap = document.createElement("div");
+      wrap.style.marginTop = "10px";
+      wrap.style.paddingTop = "10px";
+      wrap.style.borderTop = "1px solid rgba(255, 255, 255, 0.08)";
+      wrap.style.display = "flex";
+      wrap.style.flexDirection = "column";
+      wrap.style.gap = "8px";
+      wrap.style.fontSize = "0.86rem";
+
+      const ansMap = entry.answers || {};
+      const allQuestions = [...QUESTIONS.sheet1, ...QUESTIONS.sheet2];
+
+      if (Object.keys(ansMap).length === 0) {
+        const empty = document.createElement("div");
+        empty.style.color = "#9aa7bd";
+        empty.textContent =
+          currentLang === "bg"
+            ? "Няма запазени отговори за този запис."
+            : "No saved answers for this entry.";
+        wrap.appendChild(empty);
+        return wrap;
+      }
+
+      allQuestions.forEach((qItem) => {
+        const qData = qItem[currentLang];
+        const pickedIdx = ansMap[qItem.id] !== undefined ? Number(ansMap[qItem.id]) : null;
+        const isCorrect = pickedIdx !== null && pickedIdx === qItem.correct;
+
+        const itemBox = document.createElement("div");
+        itemBox.style.background = "rgba(9, 13, 20, 0.55)";
+        itemBox.style.border = "1px solid rgba(255, 255, 255, 0.07)";
+        itemBox.style.borderLeft = `3px solid ${isCorrect ? "#22c55e" : "#ef4444"}`;
+        itemBox.style.borderRadius = "8px";
+        itemBox.style.padding = "8px 10px";
+
+        const qTitle = document.createElement("div");
+        qTitle.style.fontWeight = "600";
+        qTitle.style.color = "#f3f6fb";
+        qTitle.style.marginBottom = "4px";
+        qTitle.textContent = qData.q;
+
+        const pickedLine = document.createElement("div");
+        const pickedText =
+          pickedIdx !== null && qData.opts[pickedIdx]
+            ? qData.opts[pickedIdx]
+            : currentLang === "bg"
+              ? "Без отговор"
+              : "No answer";
+        pickedLine.style.color = isCorrect ? "#4ade80" : "#f87171";
+        pickedLine.textContent =
+          (currentLang === "bg" ? "Избран отговор: " : "Selected answer: ") +
+          pickedText +
+          (isCorrect ? " ✓" : " ✗");
+
+        itemBox.appendChild(qTitle);
+        itemBox.appendChild(pickedLine);
+
+        if (!isCorrect && qData.opts[qItem.correct]) {
+          const rightLine = document.createElement("div");
+          rightLine.style.color = "#9aa7bd";
+          rightLine.style.marginTop = "2px";
+          rightLine.textContent =
+            (currentLang === "bg" ? "Верен отговор: " : "Correct answer: ") +
+            qData.opts[qItem.correct];
+          itemBox.appendChild(rightLine);
+        }
+
+        wrap.appendChild(itemBox);
+      });
+
+      return wrap;
     }
 
     function renderMyApplications() {
@@ -2101,6 +2185,62 @@
         top.appendChild(main);
         top.appendChild(controls);
         row.appendChild(top);
+
+        const applicantBox = document.createElement("div");
+        applicantBox.className = "applicant-written-box";
+
+        const emailLine = document.createElement("div");
+        emailLine.style.color = "#9aa7bd";
+        emailLine.style.marginBottom = "4px";
+        emailLine.textContent =
+          (currentLang === "bg" ? "Имейл: " : "Email: ") + (entry.email || "—");
+
+        const noteLine = document.createElement("div");
+        noteLine.style.color = "#f3f6fb";
+        noteLine.style.whiteSpace = "pre-wrap";
+        noteLine.textContent =
+          (currentLang === "bg" ? "Написано от кандидата: " : "Written by applicant: ") +
+          (entry.note && entry.note.trim()
+            ? entry.note.trim()
+            : currentLang === "bg"
+              ? "Няма допълнителна бележка."
+              : "No additional note.");
+
+        applicantBox.appendChild(emailLine);
+        applicantBox.appendChild(noteLine);
+        row.appendChild(applicantBox);
+
+        const answersHolder = document.createElement("div");
+        answersHolder.hidden = true;
+
+        const toggleAnswersBtn = document.createElement("button");
+        toggleAnswersBtn.type = "button";
+        toggleAnswersBtn.className = "btn-muted";
+        toggleAnswersBtn.style.padding = "6px 12px";
+        toggleAnswersBtn.style.fontSize = "0.82rem";
+        toggleAnswersBtn.style.alignSelf = "flex-start";
+        toggleAnswersBtn.textContent =
+          currentLang === "bg" ? "Виж отговорите" : "View Answers";
+
+        let answersRendered = false;
+        toggleAnswersBtn.addEventListener("click", () => {
+          const nextHidden = !answersHolder.hidden;
+          if (!nextHidden && !answersRendered) {
+            answersHolder.appendChild(renderApplicantAnswersList(entry));
+            answersRendered = true;
+          }
+          answersHolder.hidden = nextHidden;
+          toggleAnswersBtn.textContent = !nextHidden
+            ? currentLang === "bg"
+              ? "Скрий отговорите"
+              : "Hide Answers"
+            : currentLang === "bg"
+              ? "Виж отговорите"
+              : "View Answers";
+        });
+
+        row.appendChild(toggleAnswersBtn);
+        row.appendChild(answersHolder);
 
         if (canReview) {
           const noteBox = document.createElement("div");
@@ -2697,6 +2837,8 @@
       const candidateName = document.getElementById("driverName").value.trim() || sess.nick;
       const candidateDiscord = document.getElementById("driverDiscord").value.trim();
       const candidateEmail = document.getElementById("driverEmail").value.trim() || sess.email;
+      const candidateNote = (document.getElementById("driverNote")?.value || "").trim();
+      const answersSnapshot = { ...savedAnswers };
 
       const scoreObj = calculateScore();
       const t = I18N[currentLang];
@@ -2720,6 +2862,8 @@
         nick: candidateName,
         discord: candidateDiscord,
         email: candidateEmail,
+        note: candidateNote,
+        answers: answersSnapshot,
         score: scoreObj.score,
         total: scoreObj.total,
         status: "pending",
