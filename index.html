@@ -785,32 +785,34 @@
       font-size: 0.98rem;
     }
 
-    .chat-top-bar {
-      display: flex;
-      flex-wrap: wrap;
+    .messenger-toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      align-items: end;
-      justify-content: space-between;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
       margin-bottom: 14px;
     }
 
-    .chat-nick-row {
-      flex: 1 1 240px;
-      max-width: 340px;
-      margin-bottom: 0;
+    .call-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
     }
 
-    .call-dial-row {
+    .ringtone-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
 
-    .call-dial-row input {
-      width: 190px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
+    .ringtone-row select {
+      flex: 1 1 160px;
     }
 
     .btn-call-green {
@@ -843,6 +845,38 @@
       background: #b91c1c;
     }
 
+    .incoming-call-modal {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      width: min(380px, calc(100vw - 32px));
+      background: linear-gradient(145deg, #0f291e, #121826);
+      border: 2px solid #22c55e;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+      animation: ringPulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55), 0 18px 42px rgba(0, 0, 0, 0.7); }
+      50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0), 0 18px 42px rgba(0, 0, 0, 0.7); }
+    }
+
+    .incoming-caller-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #dcfce7;
+      margin-bottom: 4px;
+    }
+
+    .incoming-caller-sub {
+      font-size: 0.88rem;
+      color: #86efac;
+      margin-bottom: 14px;
+    }
+
     .messenger-call-panel {
       background: var(--panel-2);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -852,26 +886,11 @@
       margin-bottom: 14px;
     }
 
-    .incoming-call-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(22, 163, 74, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      color: #dcfce7;
-      font-weight: 700;
-    }
-
     .call-status-line {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: #bae6fd;
       margin-bottom: 10px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .call-media-grid {
@@ -983,7 +1002,8 @@
     @media (prefers-reduced-motion: reduce) {
       .snowflake,
       .bulb,
-      .ticker-track {
+      .ticker-track,
+      .incoming-call-modal {
         animation: none !important;
       }
     }
@@ -991,6 +1011,16 @@
 </head>
 <body>
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <!-- ГЛОБАЛЕН ИЗСКАЧАЩ ПАНЕЛ ПРИ ВХОДЯЩО ОБАЖДАНЕ (РАБОТИ НА ВСЯКА СТРАНИЦА) -->
+  <div class="incoming-call-modal" id="incomingCallModal" hidden>
+    <div class="incoming-caller-title" id="incomingCallerTitle"></div>
+    <div class="incoming-caller-sub" id="incomingCallerSub"></div>
+    <div style="display:flex; gap:10px;">
+      <button type="button" class="btn-call-green" style="flex:1;" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
+      <button type="button" class="btn-call-red" style="flex:1;" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
+    </div>
+  </div>
 
   <div class="xmas-header-wrap">
     <div class="lights-bar" aria-hidden="true">
@@ -1183,30 +1213,41 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ЗВУНЕНЕ) -->
+    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ИЗБОР НА ПОТРЕБИТЕЛ + МЕЛОДИЯ) -->
     <section class="page-view" id="page-chat">
       <div class="card">
         <h1 id="chatTitle"></h1>
         <p id="chatSubtitle"></p>
 
-        <div class="chat-top-bar">
-          <div class="chat-nick-row">
+        <div class="messenger-toolbar">
+          <div>
             <label class="field-label" for="chatNick" id="labelChatNick"></label>
             <input type="text" id="chatNick" maxlength="32" />
           </div>
 
-          <div class="call-dial-row">
-            <input type="text" id="callTargetNick" />
-            <button type="button" class="btn-call-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, false)"></button>
-            <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 0.88rem;" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, true)"></button>
+          <div>
+            <label class="field-label" for="callUserSelect" id="labelSelectUserToCall"></label>
+            <select id="callUserSelect"></select>
+            <div class="call-action-group">
+              <button type="button" class="btn-call-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callUserSelect').value, false)"></button>
+              <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 0.88rem;" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callUserSelect').value, true)"></button>
+              <button type="button" class="btn-muted" style="padding: 8px 11px; font-size: 0.82rem;" id="refreshUsersBtn" onclick="refreshRegisteredUsersList()">↻</button>
+            </div>
           </div>
-        </div>
 
-        <div class="incoming-call-banner" id="incomingCallBanner" hidden>
-          <span id="incomingCallText"></span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-call-green" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
-            <button type="button" class="btn-call-red" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
+          <div>
+            <label class="field-label" for="ringtoneSelect" id="labelRingtoneSelect"></label>
+            <div class="ringtone-row">
+              <select id="ringtoneSelect" onchange="handleRingtoneChange()">
+                <option value="classic" id="optRingClassic"></option>
+                <option value="xmas" id="optRingXmas"></option>
+                <option value="messenger" id="optRingMessenger"></option>
+                <option value="digital" id="optRingDigital"></option>
+                <option value="custom" id="optRingCustom"></option>
+              </select>
+              <button type="button" class="btn-muted" style="padding: 8px 12px; font-size: 0.84rem;" id="previewRingtoneBtn" onclick="previewSelectedRingtone()"></button>
+            </div>
+            <input type="file" id="customRingtoneFile" accept="audio/*" style="margin-top:8px; font-size:0.82rem;" onchange="handleCustomRingtoneUpload(event)" />
           </div>
         </div>
 
@@ -1332,6 +1373,8 @@
     const CLEAR_CHAT_SECRET = "TRANSSLIVEN-CLEAR-2026";
     const SESSION_STORAGE_KEY = "transsliven_session_v1";
     const APP_HISTORY_KEY = "transsliven_app_history_v1";
+    const RINGTONE_CHOICE_KEY = "transsliven_ringtone_choice_v1";
+    const RINGTONE_CUSTOM_KEY = "transsliven_ringtone_custom_v1";
     const PASS_THRESHOLD = 11;
 
     const OWNER_REVIEW_EMAIL = "jivkokrasenovtotev@gmail.com";
@@ -1776,14 +1819,25 @@
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
         readyMsg: "Кандидатурата е предадена и записана в „Моите кандидатури“. За помощ: " + SUPPORT_EMAIL,
         chatTitle: "Чат в сайта",
-        chatSubtitle: "Пиши съобщения тук или звъни с аудио/видео като в Messenger.",
+        chatSubtitle: "Пиши съобщения, избери регистриран потребител за обаждане (онлайн или офлайн) и избери своя мелодия.",
         labelChatNick: "Твоето име / никнейм",
         chatNickPlaceholder: "Например: Шофьор / TransSliven",
-        callTargetPlaceholder: "Ник на кого звъниш...",
+        labelSelectUserToCall: "Избери потребител за обаждане",
+        selectUserEmpty: "Няма други регистрирани потребители",
+        userStatusOnline: "Онлайн",
+        userStatusOffline: "Офлайн",
+        labelRingtoneSelect: "Мелодия за звънене",
+        optRingClassic: "Класически телефон",
+        optRingXmas: "Коледна камбанка",
+        optRingMessenger: "Нежен Messenger",
+        optRingDigital: "Електронен сигнал",
+        optRingCustom: "Качена моя мелодия",
+        previewRingtoneBtn: "Чуй",
         audioCallBtn: "Звъни",
         videoCallBtn: "Видео",
-        incomingCallText: "{from} ти звъни ({mode})...",
-        acceptCallBtn: "Приеми",
+        incomingCallerTitle: "Звъни ти: {from}",
+        incomingCallerSub: "Входящо {mode} повикване от {from}",
+        acceptCallBtn: "Вдигни",
         rejectCallBtn: "Откажи",
         localMediaLabel: "Ти",
         remoteMediaLabel: "Събеседник",
@@ -1923,14 +1977,25 @@
         scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
         readyMsg: "Application submitted and saved to “My Applications”. For help: " + SUPPORT_EMAIL,
         chatTitle: "Site Chat",
-        chatSubtitle: "Send messages or start Messenger-style audio/video calls.",
+        chatSubtitle: "Send messages, choose any registered user to call (online or offline), and pick your ringtone.",
         labelChatNick: "Your name / nickname",
         chatNickPlaceholder: "e.g. Driver / TransSliven",
-        callTargetPlaceholder: "Target nickname...",
+        labelSelectUserToCall: "Select registered user to call",
+        selectUserEmpty: "No other registered users",
+        userStatusOnline: "Online",
+        userStatusOffline: "Offline",
+        labelRingtoneSelect: "Ringtone",
+        optRingClassic: "Classic Phone",
+        optRingXmas: "Christmas Bell",
+        optRingMessenger: "Soft Messenger",
+        optRingDigital: "Digital Pulse",
+        optRingCustom: "My Uploaded Audio",
+        previewRingtoneBtn: "Test",
         audioCallBtn: "Call",
         videoCallBtn: "Video",
-        incomingCallText: "{from} is calling you ({mode})...",
-        acceptCallBtn: "Accept",
+        incomingCallerTitle: "Incoming call: {from}",
+        incomingCallerSub: "{from} is calling you ({mode})",
+        acceptCallBtn: "Answer",
         rejectCallBtn: "Decline",
         localMediaLabel: "You",
         remoteMediaLabel: "Caller",
@@ -1988,17 +2053,227 @@
 
     let rtcPeer = null;
     let localStream = null;
+    let sbClientInstance = null;
+    let presenceChannel = null;
     let callChannel = null;
-    let subscribedCallNick = "";
-    let pendingRemoteOffer = null;
+    let onlineNicksSet = new Set();
+    let activeCallRecord = null;
     let activePeerNick = "";
     let micMuted = false;
     let camDisabled = false;
+    let callPollTimer = null;
+
+    let ringtoneInterval = null;
+    let customAudioEl = null;
+    let audioCtx = null;
+
+    function getSbClient() {
+      if (!window.supabase || !isSupabaseConfigured()) return null;
+      if (!sbClientInstance) {
+        sbClientInstance = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+      return sbClientInstance;
+    }
+
+    function getSelectedRingtone() {
+      try {
+        return localStorage.getItem(RINGTONE_CHOICE_KEY) || "classic";
+      } catch (e) {
+        return "classic";
+      }
+    }
+
+    function playSingleTonePattern(kind) {
+      if (kind === "custom") {
+        try {
+          const dataUrl = localStorage.getItem(RINGTONE_CUSTOM_KEY);
+          if (dataUrl) {
+            if (!customAudioEl) {
+              customAudioEl = new Audio(dataUrl);
+              customAudioEl.loop = true;
+            }
+            customAudioEl.play().catch(() => {});
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+
+      const now = audioCtx.currentTime;
+      const sequences = {
+        classic: [
+          { f: 440, d: 0.16, t: 0 },
+          { f: 480, d: 0.16, t: 0.18 },
+          { f: 440, d: 0.16, t: 0.36 },
+          { f: 480, d: 0.16, t: 0.54 }
+        ],
+        xmas: [
+          { f: 659.25, d: 0.18, t: 0 },
+          { f: 659.25, d: 0.18, t: 0.22 },
+          { f: 659.25, d: 0.32, t: 0.44 },
+          { f: 783.99, d: 0.28, t: 0.82 }
+        ],
+        messenger: [
+          { f: 523.25, d: 0.14, t: 0 },
+          { f: 659.25, d: 0.14, t: 0.15 },
+          { f: 783.99, d: 0.24, t: 0.30 }
+        ],
+        digital: [
+          { f: 880, d: 0.12, t: 0 },
+          { f: 1174.66, d: 0.12, t: 0.16 },
+          { f: 880, d: 0.12, t: 0.32 }
+        ]
+      };
+
+      const notes = sequences[kind] || sequences.classic;
+      notes.forEach((n) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = kind === "xmas" ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(n.f, now + n.t);
+        gain.gain.setValueAtTime(0.001, now + n.t);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + n.t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.02);
+      });
+    }
+
+    function startRingtoneLoop() {
+      stopRingtoneLoop();
+      const choice = getSelectedRingtone();
+      if (choice === "custom") {
+        try {
+          const dataUrl = localStorage.getItem(RINGTONE_CUSTOM_KEY);
+          if (dataUrl) {
+            customAudioEl = new Audio(dataUrl);
+            customAudioEl.loop = true;
+            customAudioEl.play().catch(() => {});
+            return;
+          }
+        } catch (e) {}
+      }
+      playSingleTonePattern(choice);
+      ringtoneInterval = setInterval(() => {
+        playSingleTonePattern(getSelectedRingtone());
+      }, 2100);
+    }
+
+    function stopRingtoneLoop() {
+      if (ringtoneInterval) {
+        clearInterval(ringtoneInterval);
+        ringtoneInterval = null;
+      }
+      if (customAudioEl) {
+        customAudioEl.pause();
+        customAudioEl.currentTime = 0;
+      }
+    }
+
+    function handleRingtoneChange() {
+      const sel = document.getElementById("ringtoneSelect");
+      if (!sel) return;
+      try {
+        localStorage.setItem(RINGTONE_CHOICE_KEY, sel.value);
+      } catch (e) {}
+    }
+
+    function previewSelectedRingtone() {
+      const choice = getSelectedRingtone();
+      if (choice === "custom") {
+        try {
+          const dataUrl = localStorage.getItem(RINGTONE_CUSTOM_KEY);
+          if (dataUrl) {
+            const temp = new Audio(dataUrl);
+            temp.play().catch(() => {});
+            setTimeout(() => temp.pause(), 2500);
+            return;
+          }
+        } catch (e) {}
+      }
+      playSingleTonePattern(choice);
+    }
+
+    function handleCustomRingtoneUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(RINGTONE_CUSTOM_KEY, String(reader.result || ""));
+          localStorage.setItem(RINGTONE_CHOICE_KEY, "custom");
+          const sel = document.getElementById("ringtoneSelect");
+          if (sel) sel.value = "custom";
+          customAudioEl = null;
+          previewSelectedRingtone();
+        } catch (e) {}
+      };
+      reader.readAsDataURL(file);
+    }
 
     function getCurrentChatNick() {
       const sess = loadSession();
       const inputVal = (document.getElementById("chatNick")?.value || "").trim();
-      return (sess?.nick || inputVal || (currentLang === "bg" ? "Гост" : "Guest")).trim();
+      return (sess?.nick || inputVal || "").trim();
+    }
+
+    async function refreshRegisteredUsersList() {
+      const selectEl = document.getElementById("callUserSelect");
+      if (!selectEl) return;
+
+      const myNick = getCurrentChatNick().toLowerCase();
+      const usersMap = new Map();
+      usersMap.set(CHAT_OWNER_NICK.toLowerCase(), CHAT_OWNER_NICK);
+
+      try {
+        if (isSupabaseConfigured()) {
+          const rows = await sbRequest("vtc_users?select=nick&order=nick.asc");
+          if (Array.isArray(rows)) {
+            rows.forEach((r) => {
+              if (r && r.nick) {
+                usersMap.set(String(r.nick).trim().toLowerCase(), String(r.nick).trim());
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      const previousValue = selectEl.value;
+      selectEl.innerHTML = "";
+
+      const candidates = Array.from(usersMap.values()).filter(
+        (nick) => nick.toLowerCase() !== myNick
+      );
+
+      if (candidates.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = I18N[currentLang].selectUserEmpty;
+        selectEl.appendChild(opt);
+        return;
+      }
+
+      candidates.forEach((nick) => {
+        const isOnline = onlineNicksSet.has(nick.toLowerCase());
+        const statusWord = isOnline
+          ? `🟢 ${I18N[currentLang].userStatusOnline}`
+          : `⚪ ${I18N[currentLang].userStatusOffline}`;
+        const opt = document.createElement("option");
+        opt.value = nick;
+        opt.textContent = `${nick} (${statusWord})`;
+        if (previousValue && previousValue.toLowerCase() === nick.toLowerCase()) {
+          opt.selected = true;
+        }
+        selectEl.appendChild(opt);
+      });
     }
 
     function setCallStatus(text) {
@@ -2014,90 +2289,163 @@
       line.textContent = text;
     }
 
-    function showIncomingCallBanner(fromNick, withVideo) {
-      const banner = document.getElementById("incomingCallBanner");
-      const textEl = document.getElementById("incomingCallText");
-      if (!banner || !textEl) return;
-      const modeLabel = withVideo
+    function showIncomingCallModal(callRow) {
+      const modal = document.getElementById("incomingCallModal");
+      const titleEl = document.getElementById("incomingCallerTitle");
+      const subEl = document.getElementById("incomingCallerSub");
+      if (!modal || !titleEl || !subEl) return;
+
+      const modeLabel = callRow.with_video
         ? (currentLang === "bg" ? "видео" : "video")
         : (currentLang === "bg" ? "аудио" : "audio");
-      textEl.textContent = I18N[currentLang].incomingCallText
-        .replace("{from}", fromNick)
+
+      titleEl.textContent = I18N[currentLang].incomingCallerTitle.replace("{from}", callRow.caller_nick);
+      subEl.textContent = I18N[currentLang].incomingCallerSub
+        .replace("{from}", callRow.caller_nick)
         .replace("{mode}", modeLabel);
-      banner.hidden = false;
+
+      modal.hidden = false;
+      startRingtoneLoop();
     }
 
-    function hideIncomingCallBanner() {
-      const banner = document.getElementById("incomingCallBanner");
-      if (banner) banner.hidden = true;
+    function hideIncomingCallModal() {
+      const modal = document.getElementById("incomingCallModal");
+      if (modal) modal.hidden = true;
+      stopRingtoneLoop();
     }
 
-    function initCallSignaling() {
-      if (!window.supabase || !isSupabaseConfigured()) return;
+    function initPresenceAndCalls() {
+      const client = getSbClient();
       const myNick = getCurrentChatNick();
-      if (callChannel && subscribedCallNick === myNick) return;
+      if (!client || !myNick) return;
 
-      if (callChannel) {
-        callChannel.unsubscribe();
-        callChannel = null;
+      if (!presenceChannel) {
+        presenceChannel = client.channel("transsliven-online-presence", {
+          config: { presence: { key: myNick.toLowerCase() } }
+        });
+
+        presenceChannel
+          .on("presence", { event: "sync" }, () => {
+            const state = presenceChannel.presenceState();
+            onlineNicksSet = new Set(Object.keys(state).map((k) => k.toLowerCase()));
+            refreshRegisteredUsersList();
+          })
+          .subscribe(async (status) => {
+            if (status === "SUBSCRIBED") {
+              await presenceChannel.track({ nick: myNick, online_at: new Date().toISOString() });
+            }
+          });
       }
 
-      subscribedCallNick = myNick;
-      const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (!callChannel) {
+        callChannel = client
+          .channel("transsliven-vtc-calls-db")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "vtc_calls" },
+            (payload) => {
+              const row = payload.new;
+              if (!row) return;
+              handleCallRecordUpdate(row);
+            }
+          )
+          .subscribe();
+      }
 
-      callChannel = sbClient.channel("transsliven-messenger-calls", {
-        config: { broadcast: { self: false } }
-      });
-
-      callChannel
-        .on("broadcast", { event: "call_signal" }, async ({ payload }) => {
-          const currentNick = getCurrentChatNick().toLowerCase();
-          if (!payload || String(payload.to || "").toLowerCase() !== currentNick) return;
-
-          if (payload.type === "offer") {
-            pendingRemoteOffer = payload;
-            showIncomingCallBanner(payload.from, payload.withVideo);
-          } else if (payload.type === "answer" && rtcPeer) {
-            await rtcPeer.setRemoteDescription(new RTCSessionDescription(payload.sdp));
-            setCallStatus(
-              currentLang === "bg"
-                ? `Свързан разговор с ${payload.from}`
-                : `Connected with ${payload.from}`
-            );
-          } else if (payload.type === "ice" && rtcPeer && payload.candidate) {
-            try {
-              await rtcPeer.addIceCandidate(new RTCIceCandidate(payload.candidate));
-            } catch (e) {}
-          } else if (payload.type === "hangup" || payload.type === "reject") {
-            endCallCleanup(
-              payload.type === "reject"
-                ? (currentLang === "bg" ? "Обаждането беше отказано." : "Call declined.")
-                : (currentLang === "bg" ? "Разговорът приключи." : "Call ended.")
-            );
-          }
-        })
-        .subscribe();
+      if (!callPollTimer) {
+        callPollTimer = setInterval(checkPendingCallsForMe, 3000);
+        checkPendingCallsForMe();
+      }
     }
 
-    function createPeerConnection(targetNick) {
+    async function checkPendingCallsForMe() {
+      const myNick = getCurrentChatNick();
+      if (!myNick || !isSupabaseConfigured()) return;
+
+      try {
+        const rows = await sbRequest(
+          `vtc_calls?callee_nick=ilike.${encodeURIComponent(myNick)}&status=eq.ringing&order=created_at.desc&limit=1`
+        );
+        if (Array.isArray(rows) && rows.length > 0) {
+          const incoming = rows[0];
+          if (!activeCallRecord || activeCallRecord.id !== incoming.id) {
+            activeCallRecord = incoming;
+            showIncomingCallModal(incoming);
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function handleCallRecordUpdate(row) {
+      const myNick = getCurrentChatNick().toLowerCase();
+      if (!myNick) return;
+
+      const isCallee = String(row.callee_nick || "").toLowerCase() === myNick;
+      const isCaller = String(row.caller_nick || "").toLowerCase() === myNick;
+
+      if (isCallee && row.status === "ringing" && (!activeCallRecord || activeCallRecord.id !== row.id)) {
+        activeCallRecord = row;
+        showIncomingCallModal(row);
+        return;
+      }
+
+      if (!activeCallRecord || activeCallRecord.id !== row.id) return;
+      activeCallRecord = row;
+
+      if (isCaller && row.status === "accepted" && row.answer_sdp && rtcPeer) {
+        stopRingtoneLoop();
+        if (!rtcPeer.currentRemoteDescription) {
+          await rtcPeer.setRemoteDescription(new RTCSessionDescription(row.answer_sdp));
+        }
+        if (Array.isArray(row.callee_ice)) {
+          for (const cand of row.callee_ice) {
+            try {
+              await rtcPeer.addIceCandidate(new RTCIceCandidate(cand));
+            } catch (e) {}
+          }
+        }
+        setCallStatus(
+          currentLang === "bg"
+            ? `В разговор с ${row.callee_nick}`
+            : `Connected with ${row.callee_nick}`
+        );
+      }
+
+      if (isCallee && row.status === "accepted" && rtcPeer && Array.isArray(row.caller_ice)) {
+        for (const cand of row.caller_ice) {
+          try {
+            await rtcPeer.addIceCandidate(new RTCIceCandidate(cand));
+          } catch (e) {}
+        }
+      }
+
+      if (row.status === "rejected" || row.status === "ended") {
+        endCallCleanup(
+          row.status === "rejected"
+            ? (currentLang === "bg" ? "Обаждането беше отказано." : "Call declined.")
+            : (currentLang === "bg" ? "Разговорът приключи." : "Call ended.")
+        );
+      }
+    }
+
+    function createPeerConnection(callId, role) {
       const pc = new RTCPeerConnection(RTC_CONFIG);
 
       if (localStream) {
         localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
       }
 
-      pc.onicecandidate = (event) => {
-        if (event.candidate && callChannel) {
-          callChannel.send({
-            type: "broadcast",
-            event: "call_signal",
-            payload: {
-              type: "ice",
-              from: getCurrentChatNick(),
-              to: targetNick,
-              candidate: event.candidate
-            }
-          });
+      const collectedIce = [];
+      pc.onicecandidate = async (event) => {
+        if (event.candidate && callId && isSupabaseConfigured()) {
+          collectedIce.push(event.candidate.toJSON());
+          const field = role === "caller" ? "caller_ice" : "callee_ice";
+          try {
+            await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(callId)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ [field]: collectedIce })
+            });
+          } catch (e) {}
         }
       };
 
@@ -2113,26 +2461,26 @@
 
     async function startMessengerCall(targetNick, withVideo = false) {
       const myNick = getCurrentChatNick();
+      if (!myNick) {
+        openPage("auth");
+        return;
+      }
+
       const cleanTarget = (targetNick || "").trim();
       if (!cleanTarget || cleanTarget.toLowerCase() === myNick.toLowerCase()) {
         setCallStatus(
           currentLang === "bg"
-            ? "Въведи никнейма на човека, на когото звъниш."
-            : "Enter the nickname of the person you want to call."
+            ? "Избери регистриран потребител от списъка."
+            : "Select a registered user from the list."
         );
         return;
       }
 
-      if (!isSupabaseConfigured() || !window.supabase) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Сигнализацията за обаждания изисква активен Supabase."
-            : "Call signaling requires an active Supabase connection."
-        );
+      if (!isSupabaseConfigured()) {
+        setCallStatus(I18N[currentLang].errDbNotConfigured);
         return;
       }
 
-      initCallSignaling();
       activePeerNick = cleanTarget;
       micMuted = false;
       camDisabled = false;
@@ -2146,8 +2494,8 @@
       } catch (err) {
         setCallStatus(
           currentLang === "bg"
-            ? "Няма достъп до микрофон/камера или е отказано разрешение."
-            : "Microphone/camera access denied or unavailable."
+            ? "Няма достъп до микрофон/камера."
+            : "Microphone/camera access denied."
         );
         return;
       }
@@ -2155,45 +2503,64 @@
       const localEl = document.getElementById("localMedia");
       if (localEl) localEl.srcObject = localStream;
 
-      rtcPeer = createPeerConnection(cleanTarget);
-      const offer = await rtcPeer.createOffer();
-      await rtcPeer.setLocalDescription(offer);
+      const tempPc = new RTCPeerConnection(RTC_CONFIG);
+      localStream.getTracks().forEach((track) => tempPc.addTrack(track, localStream));
+      const offer = await tempPc.createOffer();
+      await tempPc.setLocalDescription(offer);
+      tempPc.close();
 
-      callChannel.send({
-        type: "broadcast",
-        event: "call_signal",
-        payload: {
-          type: "offer",
-          from: myNick,
-          to: cleanTarget,
-          withVideo,
-          sdp: offer
-        }
-      });
+      try {
+        const created = await sbRequest("vtc_calls", {
+          method: "POST",
+          headers: { Prefer: "return=representation" },
+          body: JSON.stringify([
+            {
+              caller_nick: myNick,
+              callee_nick: cleanTarget,
+              with_video: withVideo,
+              status: "ringing",
+              offer_sdp: offer
+            }
+          ])
+        });
 
-      setCallStatus(
-        currentLang === "bg"
-          ? `Звъни на ${cleanTarget}...`
-          : `Calling ${cleanTarget}...`
-      );
+        const row = Array.isArray(created) ? created[0] : null;
+        if (!row) return;
+
+        activeCallRecord = row;
+        rtcPeer = createPeerConnection(row.id, "caller");
+        await rtcPeer.setLocalDescription(offer);
+
+        const isOnline = onlineNicksSet.has(cleanTarget.toLowerCase());
+        const offlineNote = isOnline
+          ? ""
+          : currentLang === "bg"
+            ? " (потребителят е офлайн — ще види повикването веднага щом влезе)"
+            : " (user is offline — will see the call as soon as they open the site)";
+
+        setCallStatus(
+          (currentLang === "bg" ? `Звъни на ${cleanTarget}...` : `Calling ${cleanTarget}...`) +
+            offlineNote
+        );
+        startRingtoneLoop();
+      } catch (err) {
+        setCallStatus(String(err.message || err));
+      }
     }
 
     async function acceptIncomingCall() {
-      if (!pendingRemoteOffer) return;
-      initCallSignaling();
-
-      const myNick = getCurrentChatNick();
-      const { from, withVideo, sdp } = pendingRemoteOffer;
-      activePeerNick = from;
+      if (!activeCallRecord) return;
+      const callRow = activeCallRecord;
+      activePeerNick = callRow.caller_nick;
       micMuted = false;
       camDisabled = false;
       updateCallMediaButtons();
-      hideIncomingCallBanner();
+      hideIncomingCallModal();
 
       try {
         localStream = await navigator.mediaDevices.getUserMedia({
           audio: true,
-          video: Boolean(withVideo)
+          video: Boolean(callRow.with_video)
         });
       } catch (err) {
         setCallStatus(
@@ -2207,44 +2574,47 @@
       const localEl = document.getElementById("localMedia");
       if (localEl) localEl.srcObject = localStream;
 
-      rtcPeer = createPeerConnection(from);
-      await rtcPeer.setRemoteDescription(new RTCSessionDescription(sdp));
+      rtcPeer = createPeerConnection(callRow.id, "callee");
+      await rtcPeer.setRemoteDescription(new RTCSessionDescription(callRow.offer_sdp));
       const answer = await rtcPeer.createAnswer();
       await rtcPeer.setLocalDescription(answer);
 
-      callChannel.send({
-        type: "broadcast",
-        event: "call_signal",
-        payload: {
-          type: "answer",
-          from: myNick,
-          to: from,
-          sdp: answer
+      try {
+        await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(callRow.id)}`, {
+          method: "PATCH",
+          body: JSON.stringify({
+            status: "accepted",
+            answer_sdp: answer
+          })
+        });
+      } catch (e) {}
+
+      if (Array.isArray(callRow.caller_ice)) {
+        for (const cand of callRow.caller_ice) {
+          try {
+            await rtcPeer.addIceCandidate(new RTCIceCandidate(cand));
+          } catch (e) {}
         }
-      });
+      }
 
       setCallStatus(
         currentLang === "bg"
-          ? `В разговор с ${from}`
-          : `On call with ${from}`
+          ? `В разговор с ${callRow.caller_nick}`
+          : `On call with ${callRow.caller_nick}`
       );
-      pendingRemoteOffer = null;
     }
 
-    function rejectIncomingCall() {
-      if (pendingRemoteOffer && callChannel) {
-        callChannel.send({
-          type: "broadcast",
-          event: "call_signal",
-          payload: {
-            type: "reject",
-            from: getCurrentChatNick(),
-            to: pendingRemoteOffer.from
-          }
-        });
+    async function rejectIncomingCall() {
+      if (activeCallRecord && isSupabaseConfigured()) {
+        try {
+          await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(activeCallRecord.id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: "rejected" })
+          });
+        } catch (e) {}
       }
-      pendingRemoteOffer = null;
-      hideIncomingCallBanner();
+      activeCallRecord = null;
+      hideIncomingCallModal();
     }
 
     function toggleCallMic() {
@@ -2273,22 +2643,20 @@
       if (camBtn) camBtn.textContent = camDisabled ? t.toggleCamBtnOn : t.toggleCamBtnOff;
     }
 
-    function hangupMessengerCall() {
-      if (callChannel && activePeerNick) {
-        callChannel.send({
-          type: "broadcast",
-          event: "call_signal",
-          payload: {
-            type: "hangup",
-            from: getCurrentChatNick(),
-            to: activePeerNick
-          }
-        });
+    async function hangupMessengerCall() {
+      if (activeCallRecord && isSupabaseConfigured()) {
+        try {
+          await sbRequest(`vtc_calls?id=eq.${encodeURIComponent(activeCallRecord.id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: "ended" })
+          });
+        } catch (e) {}
       }
       endCallCleanup(currentLang === "bg" ? "Разговорът приключи." : "Call ended.");
     }
 
     function endCallCleanup(msgText) {
+      stopRingtoneLoop();
       if (rtcPeer) {
         rtcPeer.close();
         rtcPeer = null;
@@ -2302,7 +2670,8 @@
       if (localEl) localEl.srcObject = null;
       if (remoteEl) remoteEl.srcObject = null;
       activePeerNick = "";
-      hideIncomingCallBanner();
+      activeCallRecord = null;
+      hideIncomingCallModal();
       setCallStatus(msgText || "");
     }
 
@@ -2531,7 +2900,7 @@
 
       const ordered = filtered.slice();
       if (sortMode === "oldest") {
-        // Keep chronological insertion order
+        // Chronological order
       } else if (sortMode === "scoreDesc") {
         ordered.sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
       } else if (sortMode === "scoreAsc") {
@@ -2667,13 +3036,11 @@
         toggleAnswersBtn.textContent =
           currentLang === "bg" ? "Виж отговорите" : "View Answers";
 
-        let answersRendered = false;
         toggleAnswersBtn.addEventListener("click", () => {
           const nextHidden = !answersHolder.hidden;
           if (!nextHidden) {
             answersHolder.innerHTML = "";
             answersHolder.appendChild(renderApplicantAnswersList(entry));
-            answersRendered = true;
           }
           answersHolder.hidden = nextHidden;
           toggleAnswersBtn.textContent = !nextHidden
@@ -2756,6 +3123,7 @@
         if (driverEmailInput && !driverEmailInput.value && sess.email) {
           driverEmailInput.value = sess.email;
         }
+        initPresenceAndCalls();
       } else {
         chip.textContent = "🔐 " + I18N[currentLang].chipGuest;
         if (sessionBox) sessionBox.hidden = true;
@@ -2764,7 +3132,12 @@
         }
       }
 
-      initCallSignaling();
+      const ringSel = document.getElementById("ringtoneSelect");
+      if (ringSel) {
+        ringSel.value = getSelectedRingtone();
+      }
+
+      refreshRegisteredUsersList();
       updateClearButtonVisibility();
       renderChatFeed();
       renderMyApplications();
@@ -2926,6 +3299,10 @@
     function logoutUser() {
       pendingApplyAfterAuth = false;
       hangupMessengerCall();
+      if (presenceChannel) {
+        presenceChannel.unsubscribe();
+        presenceChannel = null;
+      }
       saveSession(null);
       document.getElementById("chatNick").readOnly = false;
       applySessionToUI();
@@ -3207,7 +3584,14 @@
       document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
       document.getElementById("labelChatNick").textContent = t.labelChatNick;
       document.getElementById("chatNick").placeholder = t.chatNickPlaceholder;
-      document.getElementById("callTargetNick").placeholder = t.callTargetPlaceholder;
+      document.getElementById("labelSelectUserToCall").textContent = t.labelSelectUserToCall;
+      document.getElementById("labelRingtoneSelect").textContent = t.labelRingtoneSelect;
+      document.getElementById("optRingClassic").textContent = t.optRingClassic;
+      document.getElementById("optRingXmas").textContent = t.optRingXmas;
+      document.getElementById("optRingMessenger").textContent = t.optRingMessenger;
+      document.getElementById("optRingDigital").textContent = t.optRingDigital;
+      document.getElementById("optRingCustom").textContent = t.optRingCustom;
+      document.getElementById("previewRingtoneBtn").textContent = t.previewRingtoneBtn;
       document.getElementById("audioCallBtn").textContent = t.audioCallBtn;
       document.getElementById("videoCallBtn").textContent = t.videoCallBtn;
       document.getElementById("acceptCallBtn").textContent = t.acceptCallBtn;
@@ -3256,7 +3640,7 @@
         btn.classList.toggle("active", btn.dataset.page === pageName);
       });
       if (pageName === "chat") {
-        initCallSignaling();
+        refreshRegisteredUsersList();
         renderChatFeed();
       }
       if (pageName === "my-apps") {
@@ -3362,10 +3746,7 @@
       }
     } catch (e) {}
 
-    document.getElementById("chatNick").addEventListener("input", () => {
-      initCallSignaling();
-      renderChatFeed();
-    });
+    document.getElementById("chatNick").addEventListener("input", renderChatFeed);
 
     generateNewTestSet();
     createSnowflakes();
