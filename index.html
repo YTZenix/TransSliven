@@ -2,86 +2,81 @@
 <html lang="bg">
 <head>
     <meta charset="UTF-8">
-    <title>TransSliven VTC | Виртуална транспортна компания</title>
-    <!-- Firebase SDKs -->
-    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-</head>
-<body>
-    <div id="auth-error" style="color: red; margin-bottom: 10px;"></div>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТрансСливен VTC | Виртуална транспортна компания</title>
+    <!-- Firebase Modular SDK -->
     <script type="module">
-        // Инициализация - замени с твоите данни от Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
         const firebaseConfig = {
-            apiKey: "YOUR_PROJECT_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.appspot.com",
-            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyBrofcy0tPtRUBx6yL5yfJGULEfPBgmaXFM",
+            authDomain: "transliven-52fc9.firebaseapp.com",
+            projectId: "transliven-52fc9",
+            storageBucket: "transliven-52fc9.firebasestorage.app",
+            messagingSenderId: "746619931577",
+            appId: "1:746619931577:web:09c8475bf321e94d324468",
+            measurementId: "G-JPR88BWTE6"
         };
 
-        const app = firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-        const db = firebase.firestore();
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
 
-        const ADMIN_EMAILS = ["jvkokrasenovtotev@gmail.com"];
-        let currentUser = null;
-        let isAdmin = false;
+        const ADMIN_EMAILS = ["jivkosaransenovted@gmail.com"];
 
-        // Вход в системата
-        window.handleAuth = async () => {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const errorElement = document.getElementById('auth-error');
-            errorElement.innerText = "";
+        window.handleAuth = function() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const errorDiv = document.getElementById("auth-error");
+            errorDiv.innerText = "";
 
-            try {
-                await auth.signInWithEmailAndPassword(email, password);
-                // Пренасочване или обновяване на интерфейса се случва чрез onAuthStateChanged
-            } catch (error) {
-                if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
-                    errorElement.innerText = "Грешен имейл или парола.";
-                } else {
-                    errorElement.innerText = "Грешка при влизане: " + error.message;
-                }
-            }
+            signInWithEmailAndPassword(auth, email, password)
+                .then(() => {
+                    alert("Успешно влизане!");
+                })
+                .catch((error) => {
+                    errorDiv.innerText = "Грешка при влизане: " + error.message;
+                });
         };
 
-        // Регистрация на нов потребител
-        window.handleRegister = async () => {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const errorElement = document.getElementById('auth-error');
-            errorElement.innerText = "";
+        window.handleRegister = function() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const errorDiv = document.getElementById("auth-error");
+            errorDiv.innerText = "";
 
-            try {
-                await auth.createUserWithEmailAndPassword(email, password);
-                alert("Успешна регистрация!");
-            } catch (error) {
-                if (error.code === 'auth/email-already-in-use') {
-                    errorElement.innerText = "Този имейл вече е регистриран. Моля, влезте в профила си.";
-                } else if (error.code === 'auth/weak-password') {
-                    errorElement.innerText = "Паролата трябва да бъде поне 6 символа.";
-                } else {
-                    errorElement.innerText = "Грешка при регистрация: " + error.message;
-                }
-            }
+            createUserWithEmailAndPassword(auth, email, password)
+                .then(() => {
+                    alert("Успешна регистрация!");
+                })
+                .catch((error) => {
+                    if (error.code === "auth/email-already-in-use") {
+                        errorDiv.innerText = "Този имейл вече е регистриран.";
+                    } else {
+                        errorDiv.innerText = "Грешка при регистрация: " + error.message;
+                    }
+                });
         };
 
-        // Следене на състоянието на потребителя
-        auth.onAuthStateChanged((user) => {
-            currentUser = user;
+        onAuthStateChanged(auth, (user) => {
             if (user) {
-                isAdmin = ADMIN_EMAILS.includes(user.email);
+                const isAdmin = ADMIN_EMAILS.includes(user.email.toLowerCase());
                 console.log("Потребител:", user.email, "Админ:", isAdmin);
-                // Тук добави логиката за показване на съответните панели
             } else {
-                isAdmin = false;
                 console.log("Потребителят е излязъл");
             }
         });
     </script>
+</head>
+<body>
+    <div id="auth-box">
+        <input type="email" id="email" placeholder="Имейл" autocomplete="email">
+        <input type="password" id="password" placeholder="Парола" autocomplete="current-password">
+        <button type="button" onclick="handleAuth()">Вход</button>
+        <button type="button" onclick="handleRegister()">Регистрация</button>
+    </div>
+    <div id="auth-error" style="color: red; margin-top: 10px;"></div>
 </body>
 </html>
