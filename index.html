@@ -265,13 +265,21 @@
       background: var(--blue-hover);
     }
 
-    ul.clean-list {
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    ul.clean-list,
+    ol.steps-list {
       margin: 0;
       padding-left: 20px;
       color: var(--text);
     }
 
-    ul.clean-list li {
+    ul.clean-list li,
+    ol.steps-list li {
       margin-bottom: 8px;
     }
 
@@ -452,6 +460,19 @@
       <div class="card">
         <h2 id="homeCard1Title"></h2>
         <p id="homeCard1Text"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="stepsTitle"></h2>
+          <ol class="steps-list" id="stepsList"></ol>
+        </div>
+
+        <div class="card">
+          <h2 id="approvalTitle"></h2>
+          <p id="approvalText"></p>
+          <ul class="clean-list" id="approvalList"></ul>
+        </div>
       </div>
     </section>
 
@@ -844,6 +865,21 @@
         heroDiscordBtn: "Discord",
         homeCard1Title: "Кандидатстване с листовки",
         homeCard1Text: "Натисни бутона „Кандидатствай“, за да отидеш директно към секцията „Попълни кандидатурата“ с два листа въпроси за камиони.",
+        stepsTitle: "Стъпки за кандидатстване",
+        stepsList: [
+          "Прочети правилата на TransSliven в страница „Правила“.",
+          "Натисни бутона „Кандидатствай“, за да отидеш на „Попълни кандидатурата“.",
+          "Влез в сървъра ни в Discord, за да следиш съобщенията и конвоите.",
+          "Попълни данните си и отговори на двата листа с въпроси за камиони.",
+          "Натисни „Подготви кандидатурата“ и изчакай преглед от екипа."
+        ],
+        approvalTitle: "Как да видим дали сме одобрени",
+        approvalText: "След като подадеш кандидатурата си, статусът ти се потвърждава от екипа на TransSliven:",
+        approvalList: [
+          "Проверявай Discord сървъра на TransSliven за известие, роля или съобщение от екипа.",
+          "Следи имейла, който си посочил в кандидатурата си, за отговор.",
+          "При забавяне, затруднение или грешка пиши на имейла за съдействие: jivkokrasenovtotev@gmail.com."
+        ],
         rulesTitle: "Правила на TransSliven",
         rulesSubtitle: "Основни изисквания за всеки шофьор в компанията:",
         rulesList: [
@@ -887,8 +923,23 @@
         homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
         heroApplyBtn: "Apply",
         heroDiscordBtn: "Discord",
-        homeCard1Title: "Truck Questionnaire Sheets",
-        homeCard1Text: "Click “Apply” to go directly to “Fill out the application” with two sheets of truck driving questions.",
+        homeCard1Title: "Кандидатстване с листовки",
+        homeCard1Text: "Натисни бутона „Кандидатствай“, за да отидеш директно към секцията „Попълни кандидатурата“ с два листа въпроси за камиони.",
+        stepsTitle: "Application Steps",
+        stepsList: [
+          "Read the TransSliven rules on the “Rules” page.",
+          "Click “Apply” to go directly to “Fill out the application”.",
+          "Join our Discord server to stay up to date with announcements and convoys.",
+          "Fill in your details and answer both sheets of truck questions.",
+          "Click “Prepare Application” and wait for review by the team."
+        ],
+        approvalTitle: "How to See If You Are Approved",
+        approvalText: "Once you submit your application, your status is confirmed by the TransSliven team:",
+        approvalList: [
+          "Check the TransSliven Discord server for staff messages, updates, or driver roles.",
+          "Watch the email address you entered in the application for a response.",
+          "If you have trouble or an error, email support at: jivkokrasenovtotev@gmail.com."
+        ],
         rulesTitle: "TransSliven Rules",
         rulesSubtitle: "Core standards for every driver in the company:",
         rulesList: [
@@ -1009,6 +1060,25 @@
       document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
       document.getElementById("homeCard1Title").textContent = t.homeCard1Title;
       document.getElementById("homeCard1Text").textContent = t.homeCard1Text;
+
+      document.getElementById("stepsTitle").textContent = t.stepsTitle;
+      const stepsOl = document.getElementById("stepsList");
+      stepsOl.innerHTML = "";
+      t.stepsList.forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepsOl.appendChild(li);
+      });
+
+      document.getElementById("approvalTitle").textContent = t.approvalTitle;
+      document.getElementById("approvalText").textContent = t.approvalText;
+      const approvalUl = document.getElementById("approvalList");
+      approvalUl.innerHTML = "";
+      t.approvalList.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        approvalUl.appendChild(li);
+      });
 
       document.getElementById("rulesTitle").textContent = t.rulesTitle;
       document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
