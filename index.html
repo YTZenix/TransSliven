@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TransSliven VTC | Кандидатстване и Тест</title>
+  <title>TransSliven VTC | Виртуална транспортна компания</title>
   <style>
     :root {
       --bg-main: #0b0f17;
@@ -147,24 +147,40 @@
       <div class="nav-links">
         <button class="nav-btn active" data-page="home">Начало</button>
         <button class="nav-btn" data-page="rules">Правила</button>
-        <button class="nav-btn active" data-page="apply">Кандидатстване</button>
+        <button class="nav-btn" data-page="apply">Кандидатстване</button>
+        <button class="nav-btn" data-page="contact">Контакт</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section id="page-home" class="page">
-      <h2>Добре дошли в TransSliven VTC</h2>
-      <p>Организираме конвои и спазваме правилата. Избери „Кандидатстване“, за да започнеш.</p>
+    <!-- НАЧАЛО -->
+    <section id="page-home" class="page active">
+      <div class="card">
+        <h2>Добре дошли в TransSliven VTC</h2>
+        <p>Ние сме виртуална транспортна компания, обединяваща водачи с интерес към реалистичното шофиране, конвоите и спазването на правилата за движение.</p>
+        <p style="margin-top: 12px;">Избери „Кандидатстване“ от менюто, за да попълниш формуляра за прием.</p>
+      </div>
     </section>
 
+    <!-- ПРАВИЛА -->
     <section id="page-rules" class="page">
-      <h2>Правила на компанията</h2>
-      <p>Изискваме спазване на дистанция, етикет и правилата на TruckersMP.</p>
+      <h2>Правила на TransSliven VTC</h2>
+      <div class="questions-list">
+        <div class="question-card">
+          <p>1. Общи изисквания и поведение</p>
+          <p style="font-weight: normal; color: var(--text-muted);">Изискваме уважение към всички членове, спазване на правилата в движението и добра комуникация.</p>
+        </div>
+        <div class="question-card">
+          <p>2. Участие в конвои</p>
+          <p style="font-weight: normal; color: var(--text-muted);">Спазване на дистанция, скоростни ограничения и инструкциите на водача на конвоя.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="page-apply" class="page active">
-      <h2>Форма за кандидатстване и изпит</h2>
+    <!-- КАНДИДАТСТВАНЕ -->
+    <section id="page-apply" class="page">
+      <h2>Форма за кандидатстване</h2>
       <form id="appForm">
         
         <div class="card">
@@ -172,7 +188,7 @@
           
           <div class="field">
             <label for="ign">Име / Прякор в играта *</label>
-            <input type="text" id="ign" required placeholder="Напр. Ivan_BG" />
+            <input type="text" id="ign" required placeholder="Напр. Ivan" />
           </div>
 
           <div class="field">
@@ -181,28 +197,18 @@
           </div>
 
           <div class="field">
-            <label for="discord">Discord потребителско име (таг) *</label>
+            <label for="discord">Discord потребителско име *</label>
             <input type="text" id="discord" required placeholder="Напр. ivan123" />
-          </div>
-
-          <div class="field">
-            <label for="tmp">TruckersMP профил / ID *</label>
-            <input type="text" id="tmp" required placeholder="Напр. 1234567" />
           </div>
 
           <div class="field">
             <label for="truck">Предпочитана марка камион *</label>
             <input type="text" id="truck" required placeholder="Напр. Scania / Volvo" />
           </div>
-
-          <div class="field">
-            <label for="trailer">Предпочитан тип ремарке *</label>
-            <input type="text" id="trailer" required placeholder="Напр. Хладилно / Бордово" />
-          </div>
         </div>
 
         <div class="card">
-          <h3>Стъпка 2: Теоретичен тест (12 въпроса)</h3>
+          <h3>Стъпка 2: Теоретичен тест</h3>
           
           <div class="questions-list">
 
@@ -216,7 +222,7 @@
             </div>
 
             <div class="question-card">
-              <p>2. С каква скорост се кара тежък камион / състав извън града по обикновен път?</p>
+              <p>2. С каква скорост се кара тежък камион извън града?</p>
               <div class="options">
                 <label class="option-label"><input type="radio" name="q2" value="70 км/ч" required> а) 70 км/ч</label>
                 <label class="option-label"><input type="radio" name="q2" value="90 км/ч"> б) 90 км/ч</label>
@@ -225,82 +231,82 @@
             </div>
 
             <div class="question-card">
-              <p>3. С каква скорост се кара камион над 3,5 m / състав по магистрала?</p>
+              <p>3. Накъде се върти воланът при заден ход с ремарке?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q3" value="60 км/ч" required> а) 60 км/ч</label>
-                <label class="option-label"><input type="radio" name="q3" value="80 км/ч"> б) 80 км/ч</label>
-                <label class="option-label"><input type="radio" name="q3" value="90 км/ч"> в) 90 км/ч</label>
+                <label class="option-label"><input type="radio" name="q3" value="Обратно" required> Обратно на посоката на ремаркето</label>
+                <label class="option-label"><input type="radio" name="q3" value="Посока"> В същата посока</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>4. Накъде се върти воланът при движение на заден ход с ремарке?</p>
+              <p>4. Кой е с предимство на кръстовище без знаци?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q4" value="Обратно на посоката на ремаркето" required> Наобратно на посоката, в която искаме да завие ремаркето</label>
-                <label class="option-label"><input type="radio" name="q4" value="По посока на ремаркето"> В същата посока</label>
+                <label class="option-label"><input type="radio" name="q4" value="Дясно" required> Този, който идва от дясно</label>
+                <label class="option-label"><input type="radio" name="q4" value="Направо"> Този, който се движи направо</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>5. При кръстовище без знаци, ако две коли дойдат едновременно, кой е с предимство?</p>
+              <p>5. Скорост на магистрала за камиони над 3,5 тона?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q5" value="Идващият от дясно" required> Този, който идва от дясно</label>
-                <label class="option-label"><input type="radio" name="q5" value="Движещият се направо"> Този, който се движи направо</label>
+                <label class="option-label"><input type="radio" name="q5" value="60 км/ч" required> а) 60 км/ч</label>
+                <label class="option-label"><input type="radio" name="q5" value="80 км/ч"> б) 80 км/ч</label>
+                <label class="option-label"><input type="radio" name="q5" value="90 км/ч"> в) 90 км/ч</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>6. Кога е разрешено изпреварването на магистрала с товарен автомобил?</p>
+              <p>6. Кога се изпреварва на магистрала?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q6" value="Когато е безопасно" required> Само когато е безопасно и не се пречи</label>
+                <label class="option-label"><input type="radio" name="q6" value="Безопасност" required> Само когато е безопасно</label>
                 <label class="option-label"><input type="radio" name="q6" value="Никога"> Никога</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>7. Коя е най-важната част от проверката на камиона преди тръгване?</p>
+              <p>7. Най-важна проверка преди тръгване?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q7" value="Спирачки, светлини и гуми" required> Спирачната система, светлините и налягането в гумите</label>
-                <label class="option-label"><input type="radio" name="q7" value="Интериор"> Настройката на радиото</label>
+                <label class="option-label"><input type="radio" name="q7" value="Спирачки" required> Спирачки, светлини и гуми</label>
+                <label class="option-label"><input type="radio" name="q7" value="Радио"> Настройка на музика</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>8. Какво се прави при навлизане в кръгово кръстовище?</p>
+              <p>8. Влизане в кръгово кръстовище?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q8" value="Пропускат се движещите се" required> Пропускат се автомобилите в кръга</label>
-                <label class="option-label"><input type="radio" name="q8" value="Влизане с предимство"> Влиза се директно с предимство</label>
+                <label class="option-label"><input type="radio" name="q8" value="Пропускане" required> Пропускат се движещите се в него</label>
+                <label class="option-label"><input type="radio" name="q8" value="Предимство"> Влиза се с предимство</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>9. Каква е правилната дистанция при движение в конвой зад друг камион?</p>
+              <p>9. Дистанция в конвой?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q9" value="60-80 метра" required> Поне 60-80 метра за безопасно спиране</label>
-                <label class="option-label"><input type="radio" name="q9" value="Плътно отзад"> Плътно зад бронята</label>
+                <label class="option-label"><input type="radio" name="q9" value="60-80м" required> Поне 60-80 метра</label>
+                <label class="option-label"><input type="radio" name="q9" value="Плътно"> Плътно отзад</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>10. При спускане с голям наклон, каква предавка се използва?</p>
+              <p>10. Спускане с наклон?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q10" value="По-ниска с ретардер/моторна" required> По-ниска предавка за моторна спирачка / ретардер</label>
-                <label class="option-label"><input type="radio" name="q10" value="Изключване от скорост"> Изключване от скорост</label>
+                <label class="option-label"><input type="radio" name="q10" value="Спирачки" required> По-ниска предавка за моторна спирачка</label>
+                <label class="option-label"><input type="radio" name="q10" value="Свободна"> Изключване от скорост</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>11. Какво се прави при авария на камиона по време на конвой?</p>
+              <p>11. Действие при авария?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q11" value="Отбива се безопасно" required> Отбива се безопасно и се уведомява екипът</label>
-                <label class="option-label"><input type="radio" name="q11" value="Продължава се"> Продължава се на всяка цена</label>
+                <label class="option-label"><input type="radio" name="q11" value="Отбиване" required> Отбива се безопасно</label>
+                <label class="option-label"><input type="radio" name="q11" value="Продължаване"> Продължава се на всяка цена</label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>12. Потвърждаваш ли, че практическият изпитпо кормуване в TruckersMP с МАНДАТОРЕН гласов разговор е задължителен?</p>
+              <p>12. Задължителен гласов изпит за кормуване?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q12" value="Да, съгласен съм" required> Да, съгласен съм</label>
+                <label class="option-label"><input type="radio" name="q12" value="Съгласен" required> Да, съгласен съм</label>
                 <label class="option-label"><input type="radio" name="q12" value="Не"> Не</label>
               </div>
             </div>
@@ -308,9 +314,18 @@
           </div>
         </div>
 
-        <button type="submit" class="btn">Изпрати кандидатурата</button>
+        <button type="submit" class="btn">Изпрати заявката</button>
         <div id="formStatus" class="status"></div>
       </form>
+    </section>
+
+    <!-- КОНТАКТ -->
+    <section id="page-contact" class="page">
+      <div class="card">
+        <h2>Контакт с нас</h2>
+        <p>Ако имате въпроси или нужда от съдействие, можете да се свържете с ръководството на компанията директно чрез имейл:</p>
+        <p style="margin-top: 15px; font-weight: bold; color: var(--accent);">твоят.имейл@example.com</p>
+      </div>
     </section>
   </main>
 
@@ -319,7 +334,6 @@
   </footer>
 
   <script>
-    // Навигация
     const navButtons = document.querySelectorAll("[data-page]");
     const pages = document.querySelectorAll(".page");
 
@@ -339,7 +353,6 @@
       btn.addEventListener("click", () => showPage(btn.dataset.page));
     });
 
-    // Обработка на формата без уебхук
     const contactForm = document.getElementById("appForm");
     const statusBox = document.getElementById("formStatus");
 
@@ -351,7 +364,7 @@
 
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      setStatus("ok", "Кандидатурата е получена! Ще се свържем с вас скоро.");
+      setStatus("ok", "Кандидатурата е приета успешно! Ще се свържем с вас скоро.");
       contactForm.reset();
     });
   </script>
