@@ -1,676 +1,89 @@
-<!DOCTYPE html>
-<html lang="bg">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TransSliven VTC | Виртуална транспортна компания</title>
-  <style>
-    :root {
-      --bg-main: #0b0f17;
-      --bg-surface: #121826;
-      --bg-card: #172033;
-      --text-main: #f3f6fc;
-      --text-muted: #9fb0cc;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --discord-blue: #5865f2;
-      --discord-blue-hover: #4752c4;
-      --border: #26334d;
-      --christmas-red: #dc2626;
-      --christmas-green: #15803d;
-    }
+const { Client, GatewayIntentBits, ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } = require('discord.js');
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+const TOKEN = 'YOUR_BOT_TOKEN'; // ЗАМЕНИ С ТВОЯ ТОКЕН
+const REVIEW_CHANNEL_ID = 'CHANNEL_ID'; // ЗАМЕНИ С ID НА КАНАЛА ЗА КАНДИДАТУРИ
 
-    body {
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.DirectMessages
+  ]
+});
 
-    /* Коледна лента */
-    .xmas-banner {
-      background: linear-gradient(90deg, var(--christmas-red) 50%, var(--christmas-green) 50%);
-      color: #fff;
-      text-align: center;
-      padding: 6px 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
+client.once('ready', () => {
+  console.log(`Ботът е онлайн като ${client.user.tag}`);
+});
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
+async function sendApplication(appData) {
+  const channel = await client.channels.fetch(REVIEW_CHANNEL_ID);
+  if (!channel) return;
 
-    .nav {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+  const embed = new EmbedBuilder()
+    .setTitle('🚚 Нова кандидатура за TransSliven VTC')
+    .setColor(0xf59e0b)
+    .addFields(
+      { name: 'Име / Прякор', value: appData.ign || '-', inline: true },
+      { name: 'Възраст', value: String(appData.age || '-'), inline: true },
+      { name: 'Discord', value: appData.discord || '-', inline: true },
+      { name: 'TruckersMP ID', value: appData.tmp || '-', inline: true },
+      { name: 'Камион', value: appData.truck || '-', inline: true },
+      { name: 'Статус', value: '⏳ Очаква решение', inline: false }
+    )
+    .setTimestamp();
 
-    .brand { font-size: 1.15rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  const row = new ActionRowBuilder().addComponents(
+    new ButtonBuilder()
+      .setCustomId('approve_app')
+      .setLabel('Одобрен')
+      .setStyle(ButtonStyle.Success),
+    new ButtonBuilder()
+      .setCustomId('reject_app')
+      .setLabel('Не одобрен')
+      .setStyle(ButtonStyle.Danger)
+  );
 
-    .nav-btn {
-      background: transparent;
-      color: var(--text-main);
-      border: 1px solid transparent;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
+  await channel.send({ embeds: [embed], components: [row] });
+}
 
-    .nav-btn:hover, .nav-btn.active {
-      background: var(--bg-card);
-      border-color: var(--border);
-      color: var(--accent);
-    }
+client.on('interactionCreate', async interaction => {
+  if (!interaction.isButton()) return;
 
-    .lang-toggle { display: flex; gap: 4px; border-left: 1px solid var(--border); padding-left: 10px; }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 4px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-    .lang-btn.active { border-color: var(--accent); color: var(--accent); }
+  const isApprove = interaction.customId === 'approve_app';
+  const isReject = interaction.customId === 'reject_app';
+  if (!isApprove && !isReject) return;
 
-    .container { max-width: 900px; margin: 0 auto; padding: 36px 20px; flex: 1; }
-    .page { display: none; }
-    .page.active { display: block; }
+  const oldEmbed = interaction.message.embeds[0];
+  const discordField = oldEmbed?.fields?.find(f => f.name === 'Discord');
+  const applicantUsername = discordField?.value?.trim();
 
-    h2 { margin-bottom: 20px; color: var(--accent); }
-    h3 { margin-bottom: 12px; color: var(--text-main); }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    .xmas-card {
-      border-top: 4px solid var(--christmas-red);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .feature-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .feature-box p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 1rem;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .btn-accent { background: var(--accent); color: #111827; }
-    .btn-accent:hover { background: var(--accent-hover); }
-    .btn-discord { background: var(--discord-blue); color: #ffffff; border-color: transparent; }
-    .btn-discord:hover { background: var(--discord-blue-hover); }
-
-    .field { margin-bottom: 20px; }
-    label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.92rem; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-
-    .questions-list { display: flex; flex-direction: column; gap: 24px; }
-    .question-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 18px;
-    }
-
-    .question-card p { font-weight: 600; margin-bottom: 12px; }
-    .options { display: flex; flex-direction: column; gap: 8px; }
-    .option-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: normal; }
-    .option-label input { width: auto; margin-top: 4px; }
-
-    .status {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 8px;
-      display: none;
-      font-size: 0.95rem;
-    }
-
-    .status.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #bbf7d0; }
-    .status.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fecaca; }
-
-    .contact-email {
-      margin-top: 12px;
-      font-weight: bold;
-      color: var(--accent);
-      word-break: break-all;
-    }
-  </style>
-</head>
-<body>
-  <div class="xmas-banner">🎄 ВЕСЕЛИ ПРАЗНИЦИ С TRANSSLIVEN VTC! УСПЕШНИ КУРСОВЕ ПРЕЗ ЗИМАТА! 🎄</div>
-
-  <header>
-    <div class="nav">
-      <div class="brand">TRANSSLIVEN VTC</div>
-      <div class="nav-links">
-        <button class="nav-btn active" data-page="home" data-i18n="nav_home">Home</button>
-        <button class="nav-btn" data-page="rules" data-i18n="nav_rules">Rules</button>
-        <button class="nav-btn" data-page="contact" data-i18n="nav_contact">Контакт</button>
-
-        <div class="lang-toggle">
-          <button class="lang-btn active" onclick="setLang('bg')">BG</button>
-          <button class="lang-btn" onclick="setLang('en')">EN</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- НАЧАЛО -->
-    <section id="page-home" class="page active">
-      <div class="card">
-        <h1 data-i18n="home_title">Добре дошли в TransSliven VTC</h1>
-        <p style="margin-top: 10px; color: var(--text-muted)" data-i18n="home_subtitle">Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.</p>
-
-        <div class="actions">
-          <button class="btn btn-accent" onclick="showPage('apply')" data-i18n="btn_apply">Кандидатстване</button>
-          <a data-i18n="btn_discord" id="discordInviteBtn" href="https://discord.gg/Bm9dJzNA2k" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Влизане в Discord</a>
-        </div>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-box">
-          <h3 data-i18n="feat_1_title">Реалистично шофиране</h3>
-          <p data-i18n="feat_1_desc">Спазваме скоростни ограничения, дистанция и коректно поведение по пътищата.</p>
-        </div>
-        <div class="feature-box">
-          <h3 data-i18n="feat_2_title">Конвои и събития</h3>
-          <p data-i18n="feat_2_desc">Организираме регулярни групови карания с ясна координация и екипност.</p>
-        </div>
-        <div class="feature-box">
-          <h3 data-i18n="feat_3_title">Прием и гласов изпит</h3>
-          <p data-i18n="feat_3_desc">Попълваш теоретичния тест и преминаваш кратък гласов изпит за кормуване преди прием.</p>
-        </div>
-      </div>
-
-      <div class="card xmas-card">
-        <h3 data-i18n="how_to_join_title">Как да станеш част от фирмата</h3>
-        <div style="color: var(--text-muted); font-size: 0.95rem; display: flex; flex-direction: column; gap: 8px;">
-          <p data-i18n="step_1">1. Прочети внимателно всички правила в секция „Rules“.</p>
-          <p data-i18n="step_2">2. Натисни жълтия бутон „Кандидатстване“ по-горе и попълни данните си заедно с 12-те въпроса от теста.</p>
-          <p data-i18n="step_3">3. Влез в нашия Discord сървър чрез синия бутон за потвърждение на кандидатурата и кратък гласов изпит по кормуване.</p>
-        </div>
-        <p style="margin-top: 14px; color: var(--accent); font-weight: 600;" data-i18n="fleet_xmas">🎅 Специално за коледните празници организираме празничен конвой за всички активни шофьори!</p>
-      </div>
-    </section>
-
-    <!-- ПРАВИЛА -->
-    <section id="page-rules" class="page">
-      <h2 data-i18n="rules_title">Правила на TransSliven VTC</h2>
-      <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
-        <p data-i18n="rule_1">1. Изискваме коректно и уважително отношение към останалите шофьори във фирмата и в играта, както и стриктно спазване на правилата за движение.</p>
-        <p data-i18n="rule_2">2. Задължително спазване на безопасна дистанция (поне 60-80 метра) по време на общите карания и изпълнение на инструкциите на организаторите на конвоя.</p>
-        <p data-i18n="rule_3">3. Активността в Discord и редовното присъствие на фирмените конвои и събития са силно препоръчителни.</p>
-        <p data-i18n="rule_4">4. Използването на модификации (mods), чийто ефект пречи на останалите участници, или неразрешени прикачни устройства по време на конвой е строго забранено.</p>
-        <p data-i18n="rule_5">5. При планирано отсъствие за повече от 2 седмици е необходимо предварително да уведомите ръководството в Discord.</p>
-        <p data-i18n="rule_6">6. По време на официални конвои всички шофьори трябва да използват фирмената боя (livery) и таг на TransSliven VTC.</p>
-        <p data-i18n="rule_7">7. Изпреварването в колона по време на конвой е забранено, освен при изрично разрешение от водача на конвоя или при авария.</p>
-        <p data-i18n="rule_8">8. Забранено е шофирането с превишена скорост и агресивното поведение на пътя, което уронва престижа на компанията.</p>
-      </div>
-    </section>
-
-    <!-- КАНДИДАТСТВАНЕ -->
-    <section id="page-apply" class="page">
-      <h2 data-i18n="apply_title">Кандидатстване в TransSliven</h2>
-      <form id="appForm">
-        <div class="card">
-          <h3 data-i18n="form_driver_data">Данни за водача</h3>
-
-          <div class="field">
-            <label for="ign" data-i18n="label_ign">Име / Прякор в играта *</label>
-            <input type="text" id="ign" required placeholder="Напр. Ivan" />
-          </div>
-
-          <div class="field">
-            <label for="age" data-i18n="label_age">Възраст *</label>
-            <input type="number" id="age" required min="12" max="99" />
-          </div>
-
-          <div class="field">
-            <label for="discord" data-i18n="label_discord">Discord потребителско име *</label>
-            <input type="text" id="discord" required placeholder="Напр. ivan123" />
-          </div>
-
-          <div class="field">
-            <label for="tmp" data-i18n="label_tmp">TruckersMP ID *</label>
-            <input type="text" id="tmp" required placeholder="Напр. 1234567" />
-          </div>
-
-          <div class="field">
-            <label for="truck" data-i18n="label_truck">Любима марка камион *</label>
-            <input type="text" id="truck" required placeholder="Напр. Scania / Volvo" />
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 data-i18n="form_test_title">Теоретичен тест</h3>
-
-          <div class="questions-list">
-            <div class="question-card">
-              <p data-i18n="q1_text">1. С каква скорост се кара камион в градски условия, ако няма друг знак?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q1" value="50 км/ч" required> а) 50 км/ч</label>
-                <label class="option-label"><input type="radio" name="q1" value="80 км/ч"> б) 80 км/ч</label>
-                <label class="option-label"><input type="radio" name="q1" value="100 км/ч"> в) 100 км/ч</label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q2_text">2. С каква скорост се кара тежък камион извън града?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q2" value="70 км/ч" required> а) 70 км/ч</label>
-                <label class="option-label"><input type="radio" name="q2" value="90 км/ч"> б) 90 км/ч</label>
-                <label class="option-label"><input type="radio" name="q2" value="110 км/ч"> в) 110 км/ч</label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q3_text">3. Накъде се върти воланът при заден ход с ремарке?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q3" value="Обратно" required> <span data-i18n="q3_opt1">Обратно на посоката на ремаркето</span></label>
-                <label class="option-label"><input type="radio" name="q3" value="Посока"> <span data-i18n="q3_opt2">В същата посока</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q4_text">4. Кой е с предимство на кръстовище без знаци?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q4" value="Дясно" required> <span data-i18n="q4_opt1">Този, който идва от дясно</span></label>
-                <label class="option-label"><input type="radio" name="q4" value="Направо"> <span data-i18n="q4_opt2">Този, който се движи направо</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q5_text">5. Скорост на магистрала за камиони над 3,5 тона?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q5" value="60 км/ч" required> а) 60 км/ч</label>
-                <label class="option-label"><input type="radio" name="q5" value="80 км/ч"> б) 80 км/ч</label>
-                <label class="option-label"><input type="radio" name="q5" value="90 км/ч"> в) 90 км/ч</label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q6_text">6. Кога се изпреварва на магистрала?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q6" value="Безопасност" required> <span data-i18n="q6_opt1">Само когато е безопасно</span></label>
-                <label class="option-label"><input type="radio" name="q6" value="Никога"> <span data-i18n="q6_opt2">Никога</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q7_text">7. Най-важна проверка преди тръгване?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q7" value="Спирачки" required> <span data-i18n="q7_opt1">Спирачки, светлини и гуми</span></label>
-                <label class="option-label"><input type="radio" name="q7" value="Радио"> <span data-i18n="q7_opt2">Настройка на музика</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q8_text">8. Влизане в кръгово кръстовище?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q8" value="Пропускане" required> <span data-i18n="q8_opt1">Пропускат се движещите се в него</span></label>
-                <label class="option-label"><input type="radio" name="q8" value="Предимство"> <span data-i18n="q8_opt2">Влиза се с предимство</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q9_text">9. Дистанция в конвой?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q9" value="60-80м" required> <span data-i18n="q9_opt1">Поне 60-80 метра</span></label>
-                <label class="option-label"><input type="radio" name="q9" value="Плътно"> <span data-i18n="q9_opt2">Плътно отзад</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q10_text">10. Спускане с наклон?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q10" value="Спирачки" required> <span data-i18n="q10_opt1">По-ниска предавка за моторна спирачка</span></label>
-                <label class="option-label"><input type="radio" name="q10" value="Свободна"> <span data-i18n="q10_opt2">Изключване от скорост</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q11_text">11. Действие при авария?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q11" value="Отбиване" required> <span data-i18n="q11_opt1">Отбива се безопасно</span></label>
-                <label class="option-label"><input type="radio" name="q11" value="Продължаване"> <span data-i18n="q11_opt2">Продължава се на всяка цена</span></label>
-              </div>
-            </div>
-
-            <div class="question-card">
-              <p data-i18n="q12_text">12. Задължителен гласов изпит за кормуване?</p>
-              <div class="options">
-                <label class="option-label"><input type="radio" name="q12" value="Съгласен" required> <span data-i18n="q12_opt1">Да, съгласен съм</span></label>
-                <label class="option-label"><input type="radio" name="q12" value="Не"> <span data-i18n="q12_opt2">Не</span></label>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <button type="submit" id="submitBtn" class="btn btn-accent" data-i18n="btn_submit">Изпрати кандидатурата</button>
-        <div id="formStatus" class="status"></div>
-      </form>
-    </section>
-
-    <!-- КОНТАКТ -->
-    <section id="page-contact" class="page">
-      <div class="card">
-        <h2 data-i18n="contact_title">Контакт с нас</h2>
-        <p data-i18n="contact_text">Ако срещнете проблем или имате въпроси, свържете се с ръководството чрез имейл:</p>
-        <p class="contact-email">jivkokrasenovtotev@gmail.com</p>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1582040521256206467/3DXRMVPzqKjze6OoGmrPJ9-wzVF9Ctyyp6IpoLu-QUMYBluINXa_DkkwQpEz0oRClfsR";
-    const CONTACT_EMAIL = "jivkokrasenovtotev@gmail.com";
-
-    const translations = {
-      bg: {
-        nav_home: "Home",
-        nav_rules: "Rules",
-        nav_contact: "Контакт",
-        home_title: "Добре дошли в TransSliven VTC",
-        home_subtitle: "Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.",
-        btn_apply: "Кандидатстване",
-        btn_discord: "Влизане в Discord",
-        feat_1_title: "Реалистично шофиране",
-        feat_1_desc: "Спазваме скоростни ограничения, дистанция и коректно поведение по пътищата.",
-        feat_2_title: "Конвои и събития",
-        feat_2_desc: "Организираме регулярни групови карания с ясна координация и екипност.",
-        feat_3_title: "Прием и гласов изпит",
-        feat_3_desc: "Попълваш теоретичния тест и преминаваш кратък гласов изпит за кормуване преди прием.",
-        how_to_join_title: "Как да станеш част от фирмата",
-        step_1: "1. Прочети внимателно всички правила в секция „Rules“.",
-        step_2: "2. Натисни жълтия бутон „Кандидатстване“ по-горе и попълни данните си заедно с 12-те въпроса от теста.",
-        step_3: "3. Влез в нашия Discord сървър чрез синия бутон за потвърждение на кандидатурата и кратък гласов изпит по кормуване.",
-        fleet_xmas: "🎅 Специално за коледните празници организираме празничен конвой за всички активни шофьори!",
-        rules_title: "Правила на TransSliven VTC",
-        rule_1: "1. Изискваме коректно и уважително отношение към останалите шофьори във фирмата и в играта, както и стриктно спазване на правилата за движение.",
-        rule_2: "2. Задължително спазване на безопасна дистанция (поне 60-80 метра) по време на общите карания и изпълнение на инструкциите на организаторите на конвоя.",
-        rule_3: "3. Активността в Discord и редовното присъствие на фирмените конвои и събития са силно препоръчителни.",
-        rule_4: "4. Използването на модификации (mods), чийто ефект пречи на останалите участници, или неразрешени прикачни устройства по време на конвой е строго забранено.",
-        rule_5: "5. При планирано отсъствие за повече от 2 седмици е необходимо предварително да уведомите ръководството в Discord.",
-        rule_6: "6. По време на официални конвои всички шофьори трябва да използват фирмената боя (livery) и таг на TransSliven VTC.",
-        rule_7: "7. Изпреварването в колона по време на конвой е забранено, освен при изрично разрешение от водача на конвоя или при авария.",
-        rule_8: "8. Забранено е шофирането с превишена скорост и агресивното поведение на пътя, което уронва престижа на компанията.",
-        apply_title: "Кандидатстване в TransSliven",
-        form_driver_data: "Данни за водача",
-        label_ign: "Име / Прякор в играта *",
-        label_age: "Възраст *",
-        label_discord: "Discord потребителско име *",
-        label_tmp: "TruckersMP ID *",
-        label_truck: "Любима марка камион *",
-        form_test_title: "Теоретичен тест",
-        q1_text: "1. С каква скорост се кара камион в градски условия, ако няма друг знак?",
-        q2_text: "2. С каква скорост се кара тежък камион извън града?",
-        q3_text: "3. Накъде се върти воланът при заден ход с ремарке?",
-        q3_opt1: "Обратно на посоката на ремаркето",
-        q3_opt2: "В същата посока",
-        q4_text: "4. Кой е с предимство на кръстовище без знаци?",
-        q4_opt1: "Този, който идва от дясно",
-        q4_opt2: "Този, който се движи направо",
-        q5_text: "5. Скорост на магистрала за камиони над 3,5 тона?",
-        q6_text: "6. Кога се изпреварва на магистрала?",
-        q6_opt1: "Само когато е безопасно",
-        q6_opt2: "Никога",
-        q7_text: "7. Най-важна проверка преди тръгване?",
-        q7_opt1: "Спирачки, светлини и гуми",
-        q7_opt2: "Настройка на музика",
-        q8_text: "8. Влизане в кръгово кръстовище?",
-        q8_opt1: "Пропускат се движещите се в него",
-        q8_opt2: "Влиза се с предимство",
-        q9_text: "9. Дистанция в конвой?",
-        q9_opt1: "Поне 60-80 метра",
-        q9_opt2: "Плътно отзад",
-        q10_text: "10. Спускане с наклон?",
-        q10_opt1: "По-ниска предавка за моторна спирачка",
-        q10_opt2: "Изключване от скорост",
-        q11_text: "11. Действие при авария?",
-        q11_opt1: "Отбива се безопасно",
-        q11_opt2: "Продължава се на всяка цена",
-        q12_text: "12. Задължителен гласов изпит за кормуване?",
-        q12_opt1: "Да, съгласен съм",
-        q12_opt2: "Не",
-        btn_submit: "Изпрати кандидатурата",
-        contact_title: "Контакт с нас",
-        contact_text: "Ако срещнете проблем или имате въпроси, свържете се с ръководството чрез имейл:"
-      },
-      en: {
-        nav_home: "Home",
-        nav_rules: "Rules",
-        nav_contact: "Contact",
-        home_title: "Welcome to TransSliven VTC",
-        home_subtitle: "Virtual trucking company for drivers interested in realistic driving, road discipline, and community events.",
-        btn_apply: "Apply",
-        btn_discord: "Join Discord",
-        feat_1_title: "Realistic Driving",
-        feat_1_desc: "We follow speed limits, safe distance, and respectful road etiquette.",
-        feat_2_title: "Convoys & Events",
-        feat_2_desc: "We host regular group drives with clear coordination and teamwork.",
-        feat_3_title: "Application & Voice Test",
-        feat_3_desc: "Complete the theoretical test and pass a short driving voice check before joining.",
-        how_to_join_title: "How to Join the Company",
-        step_1: "1. Carefully read all guidelines in the 'Rules' section.",
-        step_2: "2. Click the yellow 'Apply' button above and fill in your details along with the 12 test questions.",
-        step_3: "3. Join our Discord server via the blue button to confirm your application and complete a short voice driving check.",
-        fleet_xmas: "🎅 Especially for the Christmas holidays, we are organizing a festive convoy for all active drivers!",
-        rules_title: "TransSliven VTC Rules",
-        rule_1: "1. We require respectful and polite behavior towards other drivers in the company and in-game, as well as strict adherence to traffic rules.",
-        rule_2: "2. Mandatory safe distance keeping (at least 60-80 meters) during group drives and following convoy organizers' instructions.",
-        rule_3: "3. Activity in Discord and regular attendance at company convoys and events are highly recommended.",
-        rule_4: "4. The use of mods that interfere with other participants, or unauthorized attachments during a convoy, is strictly prohibited.",
-        rule_5: "5. In case of planned absence for more than 2 weeks, it is necessary to notify management in Discord in advance.",
-        rule_6: "6. During official convoys, all drivers must use the official TransSliven VTC livery and player tag.",
-        rule_7: "7. Overtaking in line during a convoy is prohibited unless explicitly permitted by the convoy leader or in case of a breakdown.",
-        rule_8: "8. Speeding and aggressive road behavior that harms the company's reputation are prohibited.",
-        apply_title: "Apply to TransSliven",
-        form_driver_data: "Driver Details",
-        label_ign: "In-game Name / Nickname *",
-        label_age: "Age *",
-        label_discord: "Discord Username *",
-        label_tmp: "TruckersMP ID *",
-        label_truck: "Favorite Truck Brand *",
-        form_test_title: "Theoretical Test",
-        q1_text: "1. What is the speed limit for a truck in urban areas unless marked otherwise?",
-        q2_text: "2. What is the speed limit for a heavy truck outside urban areas?",
-        q3_text: "3. Which way do you turn the wheel when reversing with a trailer?",
-        q3_opt1: "Opposite to the trailer's direction",
-        q3_opt2: "In the same direction",
-        q4_text: "4. Who has the right of way at an unmarked intersection?",
-        q4_opt1: "The one coming from the right",
-        q4_opt2: "The one proceeding straight",
-        q5_text: "5. Highway speed limit for trucks over 3.5 tons?",
-        q6_text: "6. When is overtaking on the highway permitted?",
-        q6_opt1: "Only when safe",
-        q6_opt2: "Never",
-        q7_text: "7. The most important pre-departure check?",
-        q7_opt1: "Brakes, lights, and tires",
-        q7_opt2: "Music settings",
-        q8_text: "8. Entering a roundabout?",
-        q8_opt1: "Yield to traffic already inside",
-        q8_opt2: "Enter with right of way",
-        q9_text: "9. Distance in a convoy?",
-        q9_opt1: "At least 60-80 meters",
-        q9_opt2: "Tailgating close behind",
-        q10_text: "10. Driving downhill?",
-        q10_opt1: "Lower gear for engine braking",
-        q10_opt2: "Neutral gear",
-        q11_text: "11. Action in case of a breakdown?",
-        q11_opt1: "Pull over safely",
-        q11_opt2: "Continue at all costs",
-        q12_text: "12. Mandatory voice driving test?",
-        q12_opt1: "Yes, I agree",
-        q12_opt2: "No",
-        btn_submit: "Submit Application",
-        contact_title: "Contact Us",
-        contact_text: "If you encounter problems or have questions, contact management via email:"
-      }
-    };
-
-    const navButtons = document.querySelectorAll("[data-page]");
-    const pages = document.querySelectorAll(".page");
-
-    function showPage(pageName) {
-      pages.forEach((p) => p.classList.remove("active"));
-      const targetPage = document.getElementById("page-" + pageName);
-      if (targetPage) targetPage.classList.add("active");
-
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === pageName);
-      });
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    navButtons.forEach((btn) => {
-      btn.addEventListener("click", () => showPage(btn.dataset.page));
+  const updatedEmbed = EmbedBuilder.from(oldEmbed)
+    .setColor(isApprove ? 0x22c55e : 0xef4444)
+    .spliceFields(-1, 1, {
+      name: 'Решение',
+      value: isApprove ? '🟢 Одобрен' : '🔴 Не одобрен',
+      inline: false
     });
 
-    const appForm = document.getElementById("appForm");
-    const statusBox = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
+  await interaction.update({ embeds: [updatedEmbed], components: [] });
 
-    if (appForm) {
-      appForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
+  if (applicantUsername && interaction.guild) {
+    const members = await interaction.guild.members.fetch();
+    const targetMember = members.find(m =>
+      m.user.username.toLowerCase() === applicantUsername.toLowerCase() ||
+      m.user.tag.toLowerCase() === applicantUsername.toLowerCase()
+    );
 
-        const ign = document.getElementById("ign").value.trim();
-        const age = document.getElementById("age").value.trim();
-        const discord = document.getElementById("discord").value.trim();
-        const tmp = document.getElementById("tmp").value.trim();
-        const truck = document.getElementById("truck").value.trim();
+    if (targetMember) {
+      const candidateFeedbackEmbed = new EmbedBuilder()
+        .setTitle('TransSliven VTC — Обратна връзка')
+        .setColor(isApprove ? 0x22c55e : 0xef4444)
+        .setDescription(isApprove ? 'Честито, одобрен си!' : 'Съжалявам, не си одобрен, опитай по-късно.')
+        .setTimestamp();
 
-        const answers = [];
-        for (let i = 1; i <= 12; i++) {
-          const selected = document.querySelector(`input[name="q${i}"]:checked`);
-          answers.push(`**Въпрос ${i}:** ${selected ? selected.value : "Няма отговор"}`);
-        }
-
-        const payload = {
-          username: "TransSliven VTC Bot",
-          embeds: [
-            {
-              title: "🚚 Нова кандидатура за TransSliven VTC",
-              color: 16096779,
-              fields: [
-                { name: "Име / Прякор в играта", value: ign || "-", inline: true },
-                { name: "Възраст", value: age || "-", inline: true },
-                { name: "Discord", value: discord || "-", inline: true },
-                { name: "TruckersMP ID", value: tmp || "-", inline: true },
-                { name: "Любима марка камион", value: truck || "-", inline: true },
-                { name: "Имейл за контакт", value: CONTACT_EMAIL, inline: true },
-                { name: "📝 Отговори от теоретичния тест", value: answers.join("\n"), inline: false }
-              ],
-              timestamp: new Date().toISOString()
-            }
-          ]
-        };
-
-        submitBtn.disabled = true;
-        statusBox.className = "status ok";
-        statusBox.textContent = "Изпращане на кандидатурата...";
-        statusBox.style.display = "block";
-
-        try {
-          const res = await fetch(DISCORD_WEBHOOK_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-
-          statusBox.className = "status ok";
-          statusBox.textContent = "Кандидатурата е изпратена успешно в Discord!";
-          appForm.reset();
-        } catch (err) {
-          statusBox.className = "status err";
-          statusBox.textContent = "Възникна грешка при изпращането към Discord. Провери връзката или уебхука.";
-        } finally {
-          submitBtn.disabled = false;
-        }
-      });
+      await targetMember.send({ embeds: [candidateFeedbackEmbed] }).catch(() => {});
     }
+  }
+});
 
-    function setLang(lang) {
-      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-      const activeBtn = Array.from(document.querySelectorAll('.lang-btn')).find(b => b.textContent === lang.toUpperCase());
-      if (activeBtn) activeBtn.classList.add('active');
-
-      document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) {
-          element.textContent = translations[lang][key];
-        }
-      });
-    }
-  </script>
-</body>
-</html>
+client.login(TOKEN);
