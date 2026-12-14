@@ -265,12 +265,6 @@
       background: var(--blue-hover);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
     ul.clean-list {
       margin: 0;
       padding-left: 20px;
@@ -325,6 +319,15 @@
       color: var(--text);
       font-size: 0.95rem;
       font-family: inherit;
+    }
+
+    /* Забрана за маркиране и копиране на въпросите и опциите */
+    .no-copy,
+    .no-copy * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
     }
 
     .sheet-box {
@@ -446,15 +449,9 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h2 id="homeCard1Title"></h2>
-          <p id="homeCard1Text"></p>
-        </div>
-        <div class="card">
-          <h2 id="homeCard2Title"></h2>
-          <p id="homeCard2Text"></p>
-        </div>
+      <div class="card">
+        <h2 id="homeCard1Title"></h2>
+        <p id="homeCard1Text"></p>
       </div>
     </section>
 
@@ -493,14 +490,14 @@
         </div>
 
         <!-- ЛИСТ 1 -->
-        <div class="sheet-box">
+        <div class="sheet-box no-copy" id="sheet1Box">
           <h3 id="sheet1Title"></h3>
           <p id="sheet1Desc"></p>
           <div id="sheet1Questions"></div>
         </div>
 
         <!-- ЛИСТ 2 -->
-        <div class="sheet-box">
+        <div class="sheet-box no-copy" id="sheet2Box">
           <h3 id="sheet2Title"></h3>
           <p id="sheet2Desc"></p>
           <div id="sheet2Questions"></div>
@@ -513,7 +510,6 @@
 
         <div class="cta-row">
           <button type="submit" class="btn-orange" id="submitAppBtn"></button>
-          <button type="button" class="btn-blue" onclick="copySummary()" id="copyAppBtn"></button>
         </div>
 
         <div class="status-note" id="appStatus"></div>
@@ -848,8 +844,6 @@
         heroDiscordBtn: "Discord",
         homeCard1Title: "Кандидатстване с листовки",
         homeCard1Text: "Натисни бутона „Кандидатствай“, за да отидеш директно към секцията „Попълни кандидатурата“ с два листа въпроси за камиони.",
-        homeCard2Title: "Отделни страници без излишно повтаряне",
-        homeCard2Text: "Начало, Правила, Кандидатстване и Контакти са на свои отделни страници, без да се дублират една под друга.",
         rulesTitle: "Правила на TransSliven",
         rulesSubtitle: "Основни изисквания за всеки шофьор в компанията:",
         rulesList: [
@@ -871,8 +865,6 @@
         sheet2Desc: "Избери най-точния отговор за всеки въпрос.",
         labelNote: "Допълнителна информация (по желание)",
         submitAppBtn: "Подготви кандидатурата",
-        copyAppBtn: "Копирай отговорите",
-        copiedMsg: "Кандидатурата е копирана в клипборда.",
         readyMsg: "Кандидатурата е готова по-долу. При нужда от помощ пиши на " + SUPPORT_EMAIL,
         contactTitle: "Контакти",
         contactText: "Свържи се с екипа на TransSliven за въпроси, конвои или съдействие.",
@@ -897,8 +889,6 @@
         heroDiscordBtn: "Discord",
         homeCard1Title: "Truck Questionnaire Sheets",
         homeCard1Text: "Click “Apply” to go directly to “Fill out the application” with two sheets of truck driving questions.",
-        homeCard2Title: "Separate Pages Without Duplication",
-        homeCard2Text: "Home, Rules, Apply, and Contact live on their own separate views without stacking everything on one scroll.",
         rulesTitle: "TransSliven Rules",
         rulesSubtitle: "Core standards for every driver in the company:",
         rulesList: [
@@ -920,8 +910,6 @@
         sheet2Desc: "Select the best answer for each question.",
         labelNote: "Additional Notes (optional)",
         submitAppBtn: "Prepare Application",
-        copyAppBtn: "Copy Answers",
-        copiedMsg: "Application summary copied to clipboard.",
         readyMsg: "Your application summary is ready below. For help contact " + SUPPORT_EMAIL,
         contactTitle: "Contact",
         contactText: "Reach out to the TransSliven team for questions, convoys, or support.",
@@ -988,6 +976,15 @@
           container.appendChild(qDiv);
         });
       });
+
+      ["sheet1Box", "sheet2Box"].forEach((boxId) => {
+        const boxEl = document.getElementById(boxId);
+        if (boxEl) {
+          boxEl.oncopy = (e) => e.preventDefault();
+          boxEl.oncut = (e) => e.preventDefault();
+          boxEl.oncontextmenu = (e) => e.preventDefault();
+        }
+      });
     }
 
     function setLang(lang) {
@@ -1012,8 +1009,6 @@
       document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
       document.getElementById("homeCard1Title").textContent = t.homeCard1Title;
       document.getElementById("homeCard1Text").textContent = t.homeCard1Text;
-      document.getElementById("homeCard2Title").textContent = t.homeCard2Title;
-      document.getElementById("homeCard2Text").textContent = t.homeCard2Text;
 
       document.getElementById("rulesTitle").textContent = t.rulesTitle;
       document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
@@ -1038,7 +1033,6 @@
       document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
       document.getElementById("labelNote").textContent = t.labelNote;
       document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
-      document.getElementById("copyAppBtn").textContent = t.copyAppBtn;
 
       document.getElementById("contactTitle").textContent = t.contactTitle;
       document.getElementById("contactText").textContent = t.contactText;
@@ -1111,16 +1105,6 @@
       box.textContent = summary;
       box.hidden = false;
       document.getElementById("appStatus").textContent = I18N[currentLang].readyMsg;
-    }
-
-    function copySummary() {
-      saveCurrentAnswers();
-      const summary = buildSummaryText();
-      const box = document.getElementById("summaryBox");
-      box.textContent = summary;
-      box.hidden = false;
-      navigator.clipboard?.writeText(summary).catch(() => {});
-      document.getElementById("appStatus").textContent = I18N[currentLang].copiedMsg;
     }
 
     setLang("bg");
