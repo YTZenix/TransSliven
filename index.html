@@ -82,6 +82,7 @@
     .page.active { display: block; }
 
     h2 { margin-bottom: 20px; color: var(--accent); }
+    h3 { margin-bottom: 12px; color: var(--text-main); }
 
     .card {
       background: var(--bg-card);
@@ -89,6 +90,26 @@
       border-radius: 14px;
       padding: 24px;
       margin-bottom: 24px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .feature-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .feature-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
     }
 
     .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
@@ -146,6 +167,13 @@
 
     .status.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #bbf7d0; }
 
+    .contact-email {
+      margin-top: 12px;
+      font-weight: bold;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       margin-top: 48px;
@@ -179,12 +207,32 @@
     <section id="page-home" class="page active">
       <div class="card">
         <h1 data-i18n="home_title">Добре дошли в TransSliven VTC</h1>
-        <p style="margin-top: 10px; color: var(--text-muted)" data-i18n="home_subtitle">Виртуална транспортна компания за водачи с интерес към реалистичното шофиране.</p>
-        
+        <p style="margin-top: 10px; color: var(--text-muted)" data-i18n="home_subtitle">Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.</p>
+
         <div class="actions">
           <button class="btn btn-accent" onclick="showPage('apply')" data-i18n="btn_apply">Кандидатстване</button>
-          <a href="#" class="btn btn-secondary" data-i18n="btn_discord">Влизане в Discord</a>
+          <a id="discordInviteBtn" href="https://discord.gg/Bm9dJzNA2k" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="btn_discord">Влизане в Discord</a>
         </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3 data-i18n="feat_1_title">Реалистично шофиране</h3>
+          <p data-i18n="feat_1_desc">Спазваме скоростни ограничения, дистанция и коректно поведение по пътищата.</p>
+        </div>
+        <div class="feature-box">
+          <h3 data-i18n="feat_2_title">Конвои и събития</h3>
+          <p data-i18n="feat_2_desc">Организираме регулярни групови карания с ясна координация и екипност.</p>
+        </div>
+        <div class="feature-box">
+          <h3 data-i18n="feat_3_title">Прием и гласов изпит</h3>
+          <p data-i18n="feat_3_desc">Попълваш теоретичния тест и преминаваш кратък гласов изпит за кормуване преди прием.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="steps_title">Как да станеш част от екипа</h3>
+        <p style="color: var(--text-muted);" data-i18n="steps_desc">1. Прочети правилата в „Rules“. 2. Натисни жълтия бутон „Кандидатстване“ и отговори на 12-те въпроса. 3. Влез в Discord сървъра ни за потвърждение и гласов изпит.</p>
       </div>
     </section>
 
@@ -348,7 +396,8 @@
       <div class="card">
         <h2 data-i18n="contact_title">Контакт с нас</h2>
         <p data-i18n="contact_text">Ако срещнете проблем или имате въпроси, свържете се с ръководството чрез имейл:</p>
-        <p style="margin-top: 15px; font-weight: bold; color: var(--accent);">zivko.krasenov.totev@gmail.com</p>
+        <p class="contact-email">jivkokrasenovtotev@gmail.com</p>
+        <p class="contact-email">zivko.krasenov.totev@gmail.com</p>
       </div>
     </section>
   </main>
@@ -365,9 +414,17 @@
         nav_apply: "Кандидатстване",
         nav_contact: "Контакт",
         home_title: "Добре дошли в TransSliven VTC",
-        home_subtitle: "Виртуална транспортна компания за водачи с интерес към реалистичното шофиране.",
+        home_subtitle: "Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.",
         btn_apply: "Кандидатстване",
         btn_discord: "Влизане в Discord",
+        feat_1_title: "Реалистично шофиране",
+        feat_1_desc: "Спазваме скоростни ограничения, дистанция и коректно поведение по пътищата.",
+        feat_2_title: "Конвои и събития",
+        feat_2_desc: "Организираме регулярни групови карания с ясна координация и екипност.",
+        feat_3_title: "Прием и гласов изпит",
+        feat_3_desc: "Попълваш теоретичния тест и преминаваш кратък гласов изпит за кормуване преди прием.",
+        steps_title: "Как да станеш част от екипа",
+        steps_desc: "1. Прочети правилата в „Rules“. 2. Натисни жълтия бутон „Кандидатстване“ и отговори на 12-те въпроса. 3. Влез в Discord сървъра ни за потвърждение и гласов изпит.",
         rules_title: "Правила на TransSliven VTC",
         rule_1: "1. Изискваме коректно отношение към останалите шофьори и спазване на правилата в движението.",
         rule_2: "2. Задължително спазване на дистанция по време на общите карания и инструкциите на организаторите.",
@@ -390,9 +447,17 @@
         nav_apply: "Apply",
         nav_contact: "Contact",
         home_title: "Welcome to TransSliven VTC",
-        home_subtitle: "Virtual trucking company for drivers interested in realistic driving.",
+        home_subtitle: "Virtual trucking company for drivers interested in realistic driving, road discipline, and community events.",
         btn_apply: "Apply",
         btn_discord: "Join Discord",
+        feat_1_title: "Realistic Driving",
+        feat_1_desc: "We follow speed limits, safe distance, and respectful road etiquette.",
+        feat_2_title: "Convoys & Events",
+        feat_2_desc: "We host regular group drives with clear coordination and teamwork.",
+        feat_3_title: "Application & Voice Test",
+        feat_3_desc: "Complete the theoretical test and pass a short driving voice check before joining.",
+        steps_title: "How to Join the Team",
+        steps_desc: "1. Read the guidelines under Rules. 2. Click the yellow Apply button and answer all 12 questions. 3. Join our Discord server for confirmation and voice check.",
         rules_title: "TransSliven VTC Rules",
         rule_1: "1. We require respectful behavior towards other drivers and adherence to traffic rules.",
         rule_2: "2. Mandatory distance keeping during convoys and following organizers' instructions.",
