@@ -2,140 +2,167 @@
 <html lang="bg">
 <head>
     <meta charset="UTF-8">
-    <title>TransSliven VTC</title>
-    <!-- Firebase SDKs -->
-    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
-    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
-    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransSliven VTC | Виртуална транспортна компания</title>
     <style>
-        body { font-family: sans-serif; background-color: #0d1b2a; color: #fff; margin: 0; padding: 20px; }
-        .auth-container, .app-container { max-width: 600px; margin: 20px auto; padding: 20px; background: #1b263b; border-radius: 8px; }
-        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; background: #0d1b2a; border: 1px solid #415a77; color: white; border-radius: 4px; }
-        button { padding: 10px 20px; background-color: #ffb703; border: none; color: #000; font-weight: bold; cursor: pointer; border-radius: 4px; }
-        button:hover { background-color: #fb8500; }
-        .status { font-weight: bold; }
-        .status-pending { color: #ffb703; }
-        .status-approved { color: #38b000; }
-        .status-rejected { color: #e63946; }
-        .admin-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid #415a77; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-surface: #1e293b;
+            --accent: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --discord-blue: #5865f2;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--bg-surface);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--bg-surface);
+            border-radius: 8px;
+        }
+
+        h1, h2 {
+            color: var(--accent);
+        }
+
+        .holiday-banner {
+            background: linear-gradient(45deg, #065f46, #047857);
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        .btn-discord {
+            background-color: var(--discord-blue);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            background-color: #0f172a;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        button.submit-btn {
+            background-color: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .reports-section {
+            margin-top: 3rem;
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+        }
     </style>
 </head>
 <body>
 
-<div id="auth-section" class="auth-container">
-    <h2 id="auth-title">Вход в системата</h2>
-    <input type="email" id="email" placeholder="Имейл адрес">
-    <input type="password" id="password" placeholder="Парола">
-    <button onclick="handleAuth()">Влез</button>
-    <p id="auth-error" style="color: #e63946;"></p>
-</div>
+<header>
+    <h1>TransSliven VTC</h1>
+    <nav>
+        <a href="#">Начало</a>
+        <a href="#">Правила</a>
+        <a href="#">Кандидатури</a>
+        <a href="#">Контакт</a>
+    </nav>
+</header>
 
-<div id="app-section" class="app-container" style="display: none;">
-    <h2>Кандидатури</h2>
-    <div id="admin-panel" style="display: none; background: #0d1b2a; padding: 15px; margin-bottom: 20px; border-radius: 6px;">
-        <h3>Административен панел</h3>
-        <div id="admin-applications-list"></div>
+<div class="container">
+    <div class="holiday-banner">
+        🎄 Весели празници с TransSliven VTC! Успешни курсове през зимата! ❄️
     </div>
-    <div id="user-applications-list"></div>
+
+    <h2>Добре дошли в TransSliven VTC</h2>
+    <p>Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.</p>
+
+    <a href="https://discord.gg/ваш-линк" class="btn-discord" target="_blank">Влез в Discord Сървъра</a>
+
+    <hr style="border: 0; height: 1px; background: #334155; margin: 2rem 0;">
+
+    <h2>Кандидатствай за шофьор</h2>
+    <form action="mailto:твоят-имейл@gmail.com" method="post" enctype="text/plain">
+        <div class="form-group">
+            <label for="name">Име и Фамилия:</label>
+            <input type="text" id="name" name="Name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Discord">Discord потребител:</label>
+            <input type="text" id="Discord" name="Discord" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Твоят Gmail адрес (за връзка):</label>
+            <input type="email" id="email" name="Email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="experience">Опит с Euro Truck Simulator 2:</label>
+            <textarea id="experience" name="Experience" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Изпрати кандидатурата</button>
+    </form>
+
+    <div class="reports-section">
+        <h3>Справки и отчетност</h3>
+        <p>Тук се намират архивите с изминатите километри и седмичните отчети на компанията.</p>
+    </div>
 </div>
-
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-    // ПРИМЕРНА КОНФИГУРАЦИЯ - ЗАМЕНИ С ТВОИТЕ ДАННИ ОТ FIREBASE
-    const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT_ID.appspot.com",
-        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-        appId: "YOUR_APP_ID"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    const ADMIN_EMAILS = ["jvkokrasenovtotev@gmail.com"];
-    let currentUser = null;
-    let isAdmin = false;
-
-    window.handleAuth = async () => {
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
-        const errorElement = document.getElementById('auth-error');
-        errorElement.innerText = "";
-        
-        try {
-            await signInWithEmailAndPassword(auth, email, password);
-        } catch (error) {
-            errorElement.innerText = "Грешен имейл или парола.";
-        }
-    };
-
-    onAuthStateChanged(auth, (user) => {
-        currentUser = user;
-        if (user) {
-            document.getElementById('auth-section').style.display = 'none';
-            document.getElementById('app-section').style.display = 'block';
-            isAdmin = ADMIN_EMAILS.includes(user.email);
-            if (isAdmin) {
-                document.getElementById('admin-panel').style.display = 'block';
-            }
-            loadApplications();
-        } else {
-            document.getElementById('auth-section').style.display = 'block';
-            document.getElementById('app-section').style.display = 'none';
-        }
-    });
-
-    function loadApplications() {
-        const appsRef = collection(db, "applications");
-        const q = isAdmin ? 
-            query(appsRef, orderBy("createdAt", "desc")) : 
-            query(appsRef, where("userId", "==", currentUser.uid), orderBy("createdAt", "desc"));
-
-        onSnapshot(q, (snapshot) => {
-            const userList = document.getElementById('user-applications-list');
-            const adminList = document.getElementById('admin-applications-list');
-            userList.innerHTML = '';
-            adminList.innerHTML = '';
-
-            snapshot.forEach((docSnap) => {
-                const data = docSnap.data();
-                const statusClass = `status-${data.status.toLowerCase()}`;
-                
-                const cardHtml = `
-                    <div style="border-bottom: 1px solid #415a77; padding: 10px 0;">
-                        <p><strong>Водач:</strong> ${data.inGameName} | <strong>ID:</strong> ${data.truckersMpId}</p>
-                        <p><strong>Статус:</strong> <span class="status ${statusClass}">${data.status}</span></p>
-                    </div>
-                `;
-
-                if (isAdmin) {
-                    const adminActions = `
-                        <div class="admin-actions">
-                            <button onclick="updateStatus('${docSnap.id}', 'Approved')">Одобри</button>
-                            <button onclick="updateStatus('${docSnap.id}', 'Rejected')">Отхвърли</button>
-                        </div>
-                    `;
-                    adminList.innerHTML += cardHtml + adminActions;
-                } else {
-                    userList.innerHTML += cardHtml;
-                }
-            });
-        });
-    }
-
-    window.updateStatus = async (appId, newStatus) => {
-        if (!isAdmin) return;
-        await updateDoc(doc(db, "applications", appId), {
-            status: newStatus
-        });
-    };
-</script>
 
 </body>
 </html>
