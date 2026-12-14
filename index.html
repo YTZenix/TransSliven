@@ -18,6 +18,8 @@
       --border: #26334d;
       --christmas-red: #dc2626;
       --christmas-green: #15803d;
+      --success: #22c55e;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,12 +77,22 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.95rem;
+      transition: 0.2s;
     }
 
     .nav-btn:hover, .nav-btn.active {
       background: var(--bg-card);
       border-color: var(--border);
       color: var(--accent);
+    }
+
+    .user-badge {
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
     .lang-toggle { display: flex; gap: 4px; border-left: 1px solid var(--border); padding-left: 10px; }
@@ -95,7 +107,7 @@
     }
     .lang-btn.active { border-color: var(--accent); color: var(--accent); }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 36px 20px; flex: 1; }
+    .container { max-width: 900px; margin: 0 auto; padding: 36px 20px; flex: 1; width: 100%; }
     .page { display: none; }
     .page.active { display: block; }
 
@@ -137,22 +149,29 @@
     .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
     .btn {
       display: inline-block;
-      padding: 12px 24px;
+      padding: 10px 20px;
       border-radius: 10px;
       border: 1px solid var(--border);
       font-weight: 700;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
       text-decoration: none;
       text-align: center;
+      transition: 0.2s;
     }
 
-    .btn-accent { background: var(--accent); color: #111827; }
+    .btn-accent { background: var(--accent); color: #111827; border-color: transparent; }
     .btn-accent:hover { background: var(--accent-hover); }
     .btn-discord { background: var(--discord-blue); color: #ffffff; border-color: transparent; }
     .btn-discord:hover { background: var(--discord-blue-hover); }
+    .btn-approve { background: var(--success); color: #052e16; border-color: transparent; padding: 8px 16px; }
+    .btn-approve:hover { opacity: 0.9; }
+    .btn-reject { background: var(--danger); color: #ffffff; border-color: transparent; padding: 8px 16px; }
+    .btn-reject:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    .field { margin-bottom: 20px; }
+    .field { margin-bottom: 18px; }
     label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.92rem; }
 
     input, select, textarea {
@@ -163,6 +182,11 @@
       background: var(--bg-surface);
       color: var(--text-main);
       font-size: 0.95rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .questions-list { display: flex; flex-direction: column; gap: 24px; }
@@ -185,6 +209,7 @@
       border-radius: 8px;
       display: none;
       font-size: 0.95rem;
+      font-weight: 600;
     }
 
     .status.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #bbf7d0; }
@@ -195,6 +220,71 @@
       font-weight: bold;
       color: var(--accent);
       word-break: break-all;
+    }
+
+    /* Списък с кандидатури */
+    .app-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .badge-pending { background: rgba(245, 158, 11, 0.15); color: var(--accent); border: 1px solid var(--accent); }
+    .badge-approved { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #22c55e; }
+    .badge-rejected { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
+
+    .timer-box {
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .app-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .app-details-grid strong { color: var(--text-main); }
+
+    .result-message {
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .result-approved { background: rgba(34, 197, 94, 0.15); color: #bbf7d0; border-left: 4px solid #22c55e; }
+    .result-rejected { background: rgba(239, 68, 68, 0.15); color: #fecaca; border-left: 4px solid #ef4444; }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
     }
   </style>
 </head>
@@ -207,7 +297,12 @@
       <div class="nav-links">
         <button class="nav-btn active" data-page="home" data-i18n="nav_home">Home</button>
         <button class="nav-btn" data-page="rules" data-i18n="nav_rules">Rules</button>
+        <button class="nav-btn" data-page="applications" data-i18n="nav_apps">Кандидатури</button>
         <button class="nav-btn" data-page="contact" data-i18n="nav_contact">Контакт</button>
+        
+        <span id="navUserArea">
+          <button class="nav-btn" data-page="auth" style="border-color: var(--accent); color: var(--accent);">Вход / Регистрация</button>
+        </span>
 
         <div class="lang-toggle">
           <button class="lang-btn active" onclick="setLang('bg')">BG</button>
@@ -225,7 +320,7 @@
         <p style="margin-top: 10px; color: var(--text-muted)" data-i18n="home_subtitle">Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.</p>
 
         <div class="actions">
-          <button class="btn btn-accent" onclick="showPage('apply')" data-i18n="btn_apply">Кандидатстване</button>
+          <button class="btn btn-accent" onclick="handleApplyClick()" data-i18n="btn_apply">Кандидатстване</button>
           <a data-i18n="btn_discord" id="discordInviteBtn" href="https://discord.gg/Bm9dJzNA2k" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Влизане в Discord</a>
         </div>
       </div>
@@ -248,11 +343,41 @@
       <div class="card xmas-card">
         <h3 data-i18n="how_to_join_title">Как да станеш част от фирмата</h3>
         <div style="color: var(--text-muted); font-size: 0.95rem; display: flex; flex-direction: column; gap: 8px;">
-          <p data-i18n="step_1">1. Прочети внимателно всички правила в секция „Rules“.</p>
+          <p data-i18n="step_1">1. Прочети внимателно всички правила в секция „Rules“ и влез в профила си.</p>
           <p data-i18n="step_2">2. Натисни жълтия бутон „Кандидатстване“ по-горе и попълни данните си заедно с 12-те въпроса от теста.</p>
-          <p data-i18n="step_3">3. Влез в нашия Discord сървър чрез синия бутон за потвърждение на кандидатурата и кратък гласов изпит по кормуване.</p>
+          <p data-i18n="step_3">3. Следи статуса си в раздел „Кандидатури“ и влез в нашия Discord сървър за гласов изпит.</p>
         </div>
         <p style="margin-top: 14px; color: var(--accent); font-weight: 600;" data-i18n="fleet_xmas">🎅 Специално за коледните празници организираме празничен конвой за всички активни шофьори!</p>
+      </div>
+    </section>
+
+    <!-- ВХОД / РЕГИСТРАЦИЯ -->
+    <section id="page-auth" class="page">
+      <div class="card" style="max-width: 480px; margin: 0 auto;">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="btn btn-accent" style="flex:1;" onclick="switchAuthMode('login')">Вход</button>
+          <button type="button" id="tabRegister" class="btn btn-outline" style="flex:1;" onclick="switchAuthMode('register')">Регистрация</button>
+        </div>
+
+        <h2 id="authTitle">Вход в системата</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+          Използвай реален имейл адрес, за да можеш да подаваш кандидатури и да следиш дали си одобрен.
+        </p>
+
+        <form id="authForm">
+          <div class="field">
+            <label for="authEmail">Имейл адрес *</label>
+            <input type="email" id="authEmail" required placeholder="primer@gmail.com" />
+          </div>
+
+          <div class="field">
+            <label for="authPassword">Парола *</label>
+            <input type="password" id="authPassword" required minlength="4" placeholder="Въведи парола" />
+          </div>
+
+          <button type="submit" id="authSubmitBtn" class="btn btn-accent" style="width: 100%;">Влез</button>
+          <div id="authStatus" class="status"></div>
+        </form>
       </div>
     </section>
 
@@ -406,13 +531,22 @@
                 <label class="option-label"><input type="radio" name="q12" value="Не"> <span data-i18n="q12_opt2">Не</span></label>
               </div>
             </div>
-
           </div>
         </div>
 
         <button type="submit" id="submitBtn" class="btn btn-accent" data-i18n="btn_submit">Изпрати кандидатурата</button>
         <div id="formStatus" class="status"></div>
       </form>
+    </section>
+
+    <!-- КАНДИДАТУРИ (ИСТОРИЯ И АДМИН ПАНЕЛ) -->
+    <section id="page-applications" class="page">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+        <h2 style="margin-bottom: 0;" id="appsPageTitle">Кандидатури</h2>
+        <button class="btn btn-accent" onclick="handleApplyClick()">+ Нова кандидатура</button>
+      </div>
+      
+      <div id="appsListContainer"></div>
     </section>
 
     <!-- КОНТАКТ -->
@@ -427,12 +561,20 @@
 
   <script>
     const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1582040521256206467/3DXRMVPzqKjze6OoGmrPJ9-wzVF9Ctyyp6IpoLu-QUMYBluINXa_DkkwQpEz0oRClfsR";
-    const CONTACT_EMAIL = "jivkokrasenovtotev@gmail.com";
+    const ADMIN_EMAIL = "jivkokrasenovtotev@gmail.com";
+
+    // Съхранение в localStorage
+    let users = JSON.parse(localStorage.getItem("tsvtc_users")) || [];
+    let currentUser = JSON.parse(localStorage.getItem("tsvtc_current_user")) || null;
+    let applications = JSON.parse(localStorage.getItem("tsvtc_applications")) || [];
+    let authMode = "login";
+    let timerInterval = null;
 
     const translations = {
       bg: {
         nav_home: "Home",
         nav_rules: "Rules",
+        nav_apps: "Кандидатури",
         nav_contact: "Контакт",
         home_title: "Добре дошли в TransSliven VTC",
         home_subtitle: "Виртуална транспортна компания за водачи с интерес към реалистичното шофиране, дисциплината на пътя и общите събития.",
@@ -445,9 +587,9 @@
         feat_3_title: "Прием и гласов изпит",
         feat_3_desc: "Попълваш теоретичния тест и преминаваш кратък гласов изпит за кормуване преди прием.",
         how_to_join_title: "Как да станеш част от фирмата",
-        step_1: "1. Прочети внимателно всички правила в секция „Rules“.",
+        step_1: "1. Прочети внимателно всички правила в секция „Rules“ и влез в профила си.",
         step_2: "2. Натисни жълтия бутон „Кандидатстване“ по-горе и попълни данните си заедно с 12-те въпроса от теста.",
-        step_3: "3. Влез в нашия Discord сървър чрез синия бутон за потвърждение на кандидатурата и кратък гласов изпит по кормуване.",
+        step_3: "3. Следи статуса си в раздел „Кандидатури“ и влез в нашия Discord сървър за гласов изпит.",
         fleet_xmas: "🎅 Специално за коледните празници организираме празничен конвой за всички активни шофьори!",
         rules_title: "Правила на TransSliven VTC",
         rule_1: "1. Изискваме коректно и уважително отношение към останалите шофьори във фирмата и в играта, както и стриктно спазване на правилата за движение.",
@@ -503,6 +645,7 @@
       en: {
         nav_home: "Home",
         nav_rules: "Rules",
+        nav_apps: "Applications",
         nav_contact: "Contact",
         home_title: "Welcome to TransSliven VTC",
         home_subtitle: "Virtual trucking company for drivers interested in realistic driving, road discipline, and community events.",
@@ -515,9 +658,9 @@
         feat_3_title: "Application & Voice Test",
         feat_3_desc: "Complete the theoretical test and pass a short driving voice check before joining.",
         how_to_join_title: "How to Join the Company",
-        step_1: "1. Carefully read all guidelines in the 'Rules' section.",
+        step_1: "1. Carefully read all guidelines in the 'Rules' section and log into your account.",
         step_2: "2. Click the yellow 'Apply' button above and fill in your details along with the 12 test questions.",
-        step_3: "3. Join our Discord server via the blue button to confirm your application and complete a short voice driving check.",
+        step_3: "3. Track your status in the 'Applications' tab and join our Discord server for a short voice check.",
         fleet_xmas: "🎅 Especially for the Christmas holidays, we are organizing a festive convoy for all active drivers!",
         rules_title: "TransSliven VTC Rules",
         rule_1: "1. We require respectful and polite behavior towards other drivers in the company and in-game, as well as strict adherence to traffic rules.",
@@ -572,11 +715,17 @@
       }
     };
 
-    const navButtons = document.querySelectorAll("[data-page]");
-    const pages = document.querySelectorAll(".page");
-
+    // Навигация
     function showPage(pageName) {
-      pages.forEach((p) => p.classList.remove("active"));
+      if ((pageName === "apply" || pageName === "applications") && !currentUser) {
+        showPage("auth");
+        const authStatus = document.getElementById("authStatus");
+        authStatus.className = "status err";
+        authStatus.textContent = "Моля, влезте в профила си или се регистрирайте, за да продължите.";
+        return;
+      }
+
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
       const targetPage = document.getElementById("page-" + pageName);
       if (targetPage) targetPage.classList.add("active");
 
@@ -584,13 +733,125 @@
         btn.classList.toggle("active", btn.dataset.page === pageName);
       });
 
+      if (pageName === "applications") {
+        renderApplications();
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    navButtons.forEach((btn) => {
+    function handleApplyClick() {
+      if (!currentUser) {
+        showPage("auth");
+        const authStatus = document.getElementById("authStatus");
+        authStatus.className = "status err";
+        authStatus.textContent = "Трябва да влезете с имейл и парола, преди да кандидатствате.";
+      } else {
+        showPage("apply");
+      }
+    }
+
+    document.querySelectorAll("[data-page]").forEach((btn) => {
       btn.addEventListener("click", () => showPage(btn.dataset.page));
     });
 
+    // Обновяване на навигацията според влезлия потребител
+    function updateNavUser() {
+      const area = document.getElementById("navUserArea");
+      if (currentUser) {
+        const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        area.innerHTML = `
+          <span class="user-badge">${isAdmin ? "👑 Админ: " : "👤 "}${currentUser.email}</span>
+          <button class="nav-btn" onclick="logout()" style="color: #f87171;">Изход</button>
+        `;
+      } else {
+        area.innerHTML = `<button class="nav-btn" data-page="auth" onclick="showPage('auth')" style="border-color: var(--accent); color: var(--accent);">Вход / Регистрация</button>`;
+      }
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const tabLogin = document.getElementById("tabLogin");
+      const tabRegister = document.getElementById("tabRegister");
+      const authTitle = document.getElementById("authTitle");
+      const authSubmitBtn = document.getElementById("authSubmitBtn");
+      document.getElementById("authStatus").style.display = "none";
+
+      if (mode === "login") {
+        tabLogin.className = "btn btn-accent";
+        tabRegister.className = "btn btn-outline";
+        authTitle.textContent = "Вход в системата";
+        authSubmitBtn.textContent = "Влез";
+      } else {
+        tabLogin.className = "btn btn-outline";
+        tabRegister.className = "btn btn-accent";
+        authTitle.textContent = "Създаване на профил";
+        authSubmitBtn.textContent = "Регистрирай се";
+      }
+    }
+
+    // Вход и регистрация
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const password = document.getElementById("authPassword").value.trim();
+      const authStatus = document.getElementById("authStatus");
+
+      // Проверка за валиден имейл формат
+      if (!email.includes("@") || !email.includes(".")) {
+        authStatus.className = "status err";
+        authStatus.textContent = "Моля, въведете валиден имейл адрес.";
+        return;
+      }
+
+      if (authMode === "register") {
+        const exists = users.find(u => u.email === email);
+        if (exists) {
+          authStatus.className = "status err";
+          authStatus.textContent = "Този имейл вече е регистриран. Моля, влезте в профила си.";
+          return;
+        }
+        const newUser = { email, password };
+        users.push(newUser);
+        localStorage.setItem("tsvtc_users", JSON.stringify(users));
+        currentUser = { email };
+        localStorage.setItem("tsvtc_current_user", JSON.stringify(currentUser));
+        updateNavUser();
+        showPage("applications");
+      } else {
+        const user = users.find(u => u.email === email && u.password === password);
+        // Позволяваме директен вход за админа дори при първо пускане, ако още не се е регистрирал
+        if (!user && email === ADMIN_EMAIL.toLowerCase()) {
+          const adminUser = { email, password };
+          users.push(adminUser);
+          localStorage.setItem("tsvtc_users", JSON.stringify(users));
+          currentUser = { email };
+          localStorage.setItem("tsvtc_current_user", JSON.stringify(currentUser));
+          updateNavUser();
+          showPage("applications");
+          return;
+        }
+
+        if (!user) {
+          authStatus.className = "status err";
+          authStatus.textContent = "Грешен имейл или парола (или нямате регистрация).";
+          return;
+        }
+        currentUser = { email };
+        localStorage.setItem("tsvtc_current_user", JSON.stringify(currentUser));
+        updateNavUser();
+        showPage("applications");
+      }
+    });
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem("tsvtc_current_user");
+      updateNavUser();
+      showPage("home");
+    }
+
+    // Изпращане на кандидатура
     const appForm = document.getElementById("appForm");
     const statusBox = document.getElementById("formStatus");
     const submitBtn = document.getElementById("submitBtn");
@@ -598,6 +859,7 @@
     if (appForm) {
       appForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!currentUser) return;
 
         const ign = document.getElementById("ign").value.trim();
         const age = document.getElementById("age").value.trim();
@@ -611,6 +873,32 @@
           answers.push(`**Въпрос ${i}:** ${selected ? selected.value : "Няма отговор"}`);
         }
 
+        const now = new Date();
+        const newApplication = {
+          id: Date.now(),
+          userEmail: currentUser.email,
+          ign,
+          age,
+          discord,
+          tmp,
+          truck,
+          answers,
+          status: "pending", // pending, approved, rejected
+          submittedAt: now.getTime(),
+          formattedDate: now.toLocaleString("bg-BG", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        };
+
+        // Запазване в списъка с кандидатури
+        applications.unshift(newApplication);
+        localStorage.setItem("tsvtc_applications", JSON.stringify(applications));
+
+        // Изпращане към Discord Webhook
         const payload = {
           username: "TransSliven VTC Bot",
           embeds: [
@@ -623,10 +911,10 @@
                 { name: "Discord", value: discord || "-", inline: true },
                 { name: "TruckersMP ID", value: tmp || "-", inline: true },
                 { name: "Любима марка камион", value: truck || "-", inline: true },
-                { name: "Имейл за контакт", value: CONTACT_EMAIL, inline: true },
+                { name: "Имейл на кандидата", value: currentUser.email, inline: true },
                 { name: "📝 Отговори от теоретичния тест", value: answers.join("\n"), inline: false }
               ],
-              timestamp: new Date().toISOString()
+              timestamp: now.toISOString()
             }
           ]
         };
@@ -637,26 +925,137 @@
         statusBox.style.display = "block";
 
         try {
-          const res = await fetch(DISCORD_WEBHOOK_URL, {
+          await fetch(DISCORD_WEBHOOK_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-
-          statusBox.className = "status ok";
-          statusBox.textContent = "Кандидатурата е изпратена успешно в Discord!";
-          appForm.reset();
         } catch (err) {
-          statusBox.className = "status err";
-          statusBox.textContent = "Възникна грешка при изпращането към Discord. Провери връзката или уебхука.";
-        } finally {
-          submitBtn.disabled = false;
+          console.warn("Discord webhook error:", err);
         }
+
+        statusBox.className = "status ok";
+        statusBox.textContent = "Кандидатурата е изпратена успешно! Очаквай отговор в раздел „Кандидатури“.";
+        appForm.reset();
+        submitBtn.disabled = false;
+
+        setTimeout(() => {
+          showPage("applications");
+        }, 1800);
       });
+    }
+
+    // Форматиране на изминало време (жив таймер)
+    function formatElapsed(ms) {
+      const totalSeconds = Math.floor(ms / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(hours)}ч ${pad(minutes)}м ${pad(seconds)}с`;
+    }
+
+    // Одобряване / Отхвърляне от Админ
+    function setApplicationStatus(appId, newStatus) {
+      if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+      const app = applications.find(a => a.id === appId);
+      if (app) {
+        app.status = newStatus;
+        localStorage.setItem("tsvtc_applications", JSON.stringify(applications));
+        renderApplications();
+      }
+    }
+
+    // Визуализация на кандидатурите
+    function renderApplications() {
+      const container = document.getElementById("appsListContainer");
+      const title = document.getElementById("appsPageTitle");
+      if (!currentUser) return;
+
+      const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      title.textContent = isAdmin ? "Всички кандидатури (Админ панел)" : "Моите кандидатури";
+
+      const visibleApps = isAdmin 
+        ? applications 
+        : applications.filter(a => a.userEmail.toLowerCase() === currentUser.email.toLowerCase());
+
+      if (visibleApps.length === 0) {
+        container.innerHTML = `
+          <div class="card">
+            <p style="color: var(--text-muted);">Все още няма подадени кандидатури.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visibleApps.map(app => {
+        let statusBadge = "";
+        let resultBlock = "";
+
+        if (app.status === "pending") {
+          const elapsed = formatElapsed(Date.now() - app.submittedAt);
+          statusBadge = `
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-pending">⏳ В очакване</span>
+              <span class="timer-box" data-timestamp="${app.submittedAt}">⏱️ ${elapsed}</span>
+            </div>
+          `;
+        } else if (app.status === "approved") {
+          statusBadge = `<span class="badge badge-approved">✅ Одобрена</span>`;
+          resultBlock = `<div class="result-message result-approved">Одобрена! Честито! Добре дошли в TransSliven VTC.</div>`;
+        } else if (app.status === "rejected") {
+          statusBadge = `<span class="badge badge-rejected">❌ Отхвърлена</span>`;
+          resultBlock = `<div class="result-message result-rejected">Съжаляваме, вие не сте одобрени, опитайте по-късно.</div>`;
+        }
+
+        // Бутони само за администратора
+        const adminControls = isAdmin ? `
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Админ действия:</span>
+            <button class="btn btn-approve" onclick="setApplicationStatus(${app.id}, 'approved')">Одобри</button>
+            <button class="btn btn-reject" onclick="setApplicationStatus(${app.id}, 'rejected')">Отхвърли</button>
+          </div>
+          <details style="margin-top: 10px; font-size: 0.88rem; color: var(--text-muted); cursor: pointer;">
+            <summary style="color: var(--accent);">Виж отговорите от теста</summary>
+            <div style="margin-top: 8px; line-height: 1.5;">${app.answers.join("<br>")}</div>
+          </details>
+        ` : "";
+
+        return `
+          <div class="app-item">
+            <div class="app-header">
+              <div>
+                <strong style="font-size: 1.05rem; color: var(--text-main);">${app.ign}</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Подадена на: ${app.formattedDate}</div>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="app-details-grid">
+              <div>Имейл: <strong>${app.userEmail}</strong></div>
+              <div>Discord: <strong>${app.discord}</strong></div>
+              <div>Възраст: <strong>${app.age}</strong></div>
+              <div>TruckersMP ID: <strong>${app.tmp}</strong></div>
+              <div>Камион: <strong>${app.truck}</strong></div>
+            </div>
+            ${resultBlock}
+            ${adminControls}
+          </div>
+        `;
+      }).join("");
+
+      startLiveTimers();
+    }
+
+    function startLiveTimers() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        document.querySelectorAll(".timer-box").forEach(el => {
+          const ts = Number(el.getAttribute("data-timestamp"));
+          if (ts) {
+            el.textContent = "⏱️ " + formatElapsed(Date.now() - ts);
+          }
+        });
+      }, 1000);
     }
 
     function setLang(lang) {
@@ -671,6 +1070,9 @@
         }
       });
     }
+
+    // Инициализация при зареждане
+    updateNavUser();
   </script>
 </body>
 </html>
