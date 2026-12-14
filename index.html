@@ -544,6 +544,8 @@
     input[type="text"],
     input[type="email"],
     input[type="password"],
+    input[type="date"],
+    select,
     textarea {
       width: 100%;
       padding: 10px 12px;
@@ -610,10 +612,16 @@
       color: #fef08a;
     }
 
-    .history-box {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
     }
 
     .history-item {
@@ -621,10 +629,53 @@
       border: 1px solid rgba(250, 204, 21, 0.18);
       border-left: 3px solid var(--orange);
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
       color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .history-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .history-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .status-pill.approved {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .status-pill.pending {
+      background: rgba(234, 179, 8, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+    }
+
+    .status-pill.rejected {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.45);
     }
 
     .status-note {
@@ -646,23 +697,6 @@
       color: #fde047;
       font-weight: 700;
       font-size: 0.98rem;
-    }
-
-    .chat-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .chat-side-card {
-      margin-bottom: 0;
-    }
-
-    .chat-side-list {
-      max-height: 515px;
-      overflow-y: auto;
-      padding-right: 4px;
     }
 
     .chat-nick-row {
@@ -742,16 +776,6 @@
       resize: vertical;
     }
 
-    @media (max-width: 880px) {
-      .chat-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .chat-side-list {
-        max-height: 320px;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .snowflake,
       .bulb,
@@ -803,6 +827,7 @@
         <button class="nav-btn active" data-page="home" onclick="openPage('home')" id="navHome"></button>
         <button class="nav-btn" data-page="rules" onclick="openPage('rules')" id="navRules"></button>
         <button class="nav-btn" data-page="apply" onclick="goToApplication()" id="navApply"></button>
+        <button class="nav-btn" data-page="my-apps" onclick="openPage('my-apps')" id="navMyApps"></button>
         <button class="nav-btn" data-page="chat" onclick="openPage('chat')" id="navChat"></button>
         <button class="nav-btn" data-page="auth" onclick="openPage('auth')" id="navAuth"></button>
         <button class="nav-btn" data-page="contact" onclick="openPage('contact')" id="navContact"></button>
@@ -904,44 +929,63 @@
 
         <div class="score-banner" id="scoreBanner" hidden></div>
         <div class="status-note" id="appStatus"></div>
-
-        <div class="history-box">
-          <h3 id="historyTitle"></h3>
-          <div id="historyList"></div>
-        </div>
       </form>
     </section>
 
-    <!-- СТРАНИЦА 4: ЧАТ + ИСТОРИЯ НА КАНДИДАТУРИТЕ ДО НЕГО -->
-    <section class="page-view" id="page-chat">
-      <div class="chat-layout">
-        <div class="card" style="margin-bottom: 0;">
-          <h1 id="chatTitle"></h1>
-          <p id="chatSubtitle"></p>
+    <!-- СТРАНИЦА 4: МОИТЕ КАНДИДАТУРИ -->
+    <section class="page-view" id="page-my-apps">
+      <div class="card">
+        <h1 id="myAppsTitle"></h1>
+        <p id="myAppsSubtitle"></p>
 
-          <div class="chat-nick-row">
-            <label class="field-label" for="chatNick" id="labelChatNick"></label>
-            <input type="text" id="chatNick" maxlength="32" />
+        <div class="filters-grid">
+          <div>
+            <label class="field-label" for="filterNick" id="labelFilterNick"></label>
+            <input type="text" id="filterNick" oninput="renderMyApplications()" />
           </div>
 
-          <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+          <div>
+            <label class="field-label" for="filterStatus" id="labelFilterStatus"></label>
+            <select id="filterStatus" onchange="renderMyApplications()">
+              <option value="all" id="optStatusAll"></option>
+              <option value="approved" id="optStatusApproved"></option>
+              <option value="pending" id="optStatusPending"></option>
+              <option value="rejected" id="optStatusRejected"></option>
+            </select>
+          </div>
 
-          <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
-            <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
-            <button type="submit" class="btn-orange" id="chatSendBtn"></button>
-            <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
-          </form>
+          <div>
+            <label class="field-label" for="filterDate" id="labelFilterDate"></label>
+            <input type="date" id="filterDate" onchange="renderMyApplications()" />
+          </div>
         </div>
 
-        <aside class="card chat-side-card" aria-label="Application history next to chat">
-          <h2 id="chatHistoryTitle"></h2>
-          <p id="chatHistorySubtitle"></p>
-          <div class="chat-side-list" id="chatHistoryList"></div>
-        </aside>
+        <div id="myAppsList"></div>
       </div>
     </section>
 
-    <!-- СТРАНИЦА 5: ВХОД И РЕГИСТРАЦИЯ -->
+    <!-- СТРАНИЦА 5: ЧАТ -->
+    <section class="page-view" id="page-chat">
+      <div class="card">
+        <h1 id="chatTitle"></h1>
+        <p id="chatSubtitle"></p>
+
+        <div class="chat-nick-row">
+          <label class="field-label" for="chatNick" id="labelChatNick"></label>
+          <input type="text" id="chatNick" maxlength="32" />
+        </div>
+
+        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+        <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
+          <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
+          <button type="submit" class="btn-orange" id="chatSendBtn"></button>
+          <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- СТРАНИЦА 6: ВХОД И РЕГИСТРАЦИЯ -->
     <section class="page-view" id="page-auth">
       <div class="card">
         <h1 id="authPageTitle"></h1>
@@ -956,52 +1000,54 @@
           </div>
         </div>
 
-        <div class="auth-tabs" role="tablist">
-          <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')"></button>
-          <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')"></button>
+        <div id="authFormsWrap">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')"></button>
+            <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')"></button>
+          </div>
+
+          <form class="auth-panel active" id="loginForm" onsubmit="handleLogin(event)">
+            <div class="auth-field">
+              <label class="field-label" for="loginIdentifier" id="labelLoginId"></label>
+              <input type="text" id="loginIdentifier" required />
+            </div>
+            <div class="auth-field">
+              <label class="field-label" for="loginPassword" id="labelLoginPass"></label>
+              <input type="password" id="loginPassword" required />
+            </div>
+            <button type="submit" class="btn-orange" id="loginSubmitBtn"></button>
+          </form>
+
+          <form class="auth-panel" id="registerForm" onsubmit="handleRegister(event)" novalidate>
+            <div class="auth-field">
+              <label class="field-label" for="regNick" id="labelRegNick"></label>
+              <input type="text" id="regNick" maxlength="32" required />
+            </div>
+            <div class="auth-field">
+              <label class="field-label" for="regEmail" id="labelRegEmail"></label>
+              <input type="email" id="regEmail" required />
+            </div>
+            <div class="auth-field">
+              <label class="field-label" for="regEmail2" id="labelRegEmail2"></label>
+              <input type="email" id="regEmail2" required />
+            </div>
+            <div class="auth-field">
+              <label class="field-label" for="regPassword" id="labelRegPass"></label>
+              <input type="password" id="regPassword" minlength="6" required />
+            </div>
+            <div class="auth-field">
+              <label class="field-label" for="regPassword2" id="labelRegPass2"></label>
+              <input type="password" id="regPassword2" minlength="6" required />
+            </div>
+            <button type="submit" class="btn-orange" id="registerSubmitBtn"></button>
+          </form>
         </div>
-
-        <form class="auth-panel active" id="loginForm" onsubmit="handleLogin(event)">
-          <div class="auth-field">
-            <label class="field-label" for="loginIdentifier" id="labelLoginId"></label>
-            <input type="text" id="loginIdentifier" required />
-          </div>
-          <div class="auth-field">
-            <label class="field-label" for="loginPassword" id="labelLoginPass"></label>
-            <input type="password" id="loginPassword" required />
-          </div>
-          <button type="submit" class="btn-orange" id="loginSubmitBtn"></button>
-        </form>
-
-        <form class="auth-panel" id="registerForm" onsubmit="handleRegister(event)" novalidate>
-          <div class="auth-field">
-            <label class="field-label" for="regNick" id="labelRegNick"></label>
-            <input type="text" id="regNick" maxlength="32" required />
-          </div>
-          <div class="auth-field">
-            <label class="field-label" for="regEmail" id="labelRegEmail"></label>
-            <input type="email" id="regEmail" required />
-          </div>
-          <div class="auth-field">
-            <label class="field-label" for="regEmail2" id="labelRegEmail2"></label>
-            <input type="email" id="regEmail2" required />
-          </div>
-          <div class="auth-field">
-            <label class="field-label" for="regPassword" id="labelRegPass"></label>
-            <input type="password" id="regPassword" minlength="6" required />
-          </div>
-          <div class="auth-field">
-            <label class="field-label" for="regPassword2" id="labelRegPass2"></label>
-            <input type="password" id="regPassword2" minlength="6" required />
-          </div>
-          <button type="submit" class="btn-orange" id="registerSubmitBtn"></button>
-        </form>
 
         <div class="auth-feedback" id="authFeedback"></div>
       </div>
     </section>
 
-    <!-- СТРАНИЦА 6: КОНТАКТИ / CONTACT -->
+    <!-- СТРАНИЦА 7: КОНТАКТИ / CONTACT -->
     <section class="page-view" id="page-contact">
       <div class="card">
         <h1 id="contactTitle"></h1>
@@ -1480,6 +1526,7 @@
         navHome: "Начало",
         navRules: "Правила",
         navApply: "Кандидатствай",
+        navMyApps: "Моите кандидатури",
         navChat: "Чат",
         navAuth: "Вход / Регистрация",
         navContact: "Контакти",
@@ -1495,7 +1542,7 @@
           "Прочети правилата на TransSliven в страница „Правила“.",
           "Натисни бутона „Кандидатствай“ — ако нямаш профил, първо ще се отвори регистрацията или входът.",
           "Попълни данните си и отговори на двата листа с въпроси за камиони.",
-          "Натисни „Предай кандидатурата“ и виж резултата и историята си."
+          "Натисни „Предай кандидатурата“ и виж резултата си и страница „Моите кандидатури“."
         ],
         approvalTitle: "Как да видим дали сме одобрени",
         approvalText: "След като предадеш кандидатурата си, статусът ти се потвърждава от екипа на TransSliven:",
@@ -1530,13 +1577,23 @@
         sheet2Desc: "Избери най-точния отговор за всеки въпрос.",
         labelNote: "Допълнителна информация (по желание)",
         submitAppBtn: "Предай кандидатурата",
-        historyTitle: "История на моите кандидатури",
-        chatHistoryTitle: "История на кандидатурите",
-        chatHistorySubtitle: "Последни подадени кандидатури и резултати.",
-        historyEmpty: "Все още нямаш подадени кандидатури.",
+        myAppsTitle: "Моите кандидатури",
+        myAppsSubtitle: "Търси по ник и филтрирай кандидатурите по статус или дата.",
+        labelFilterNick: "Търсене по ник",
+        filterNickPlaceholder: "Въведи никнейм...",
+        labelFilterStatus: "Статус",
+        optStatusAll: "Всички статуси",
+        optStatusApproved: "Одобрена",
+        optStatusPending: "Чакаща",
+        optStatusRejected: "Отказана",
+        labelFilterDate: "Дата",
+        statusApproved: "Одобрена",
+        statusPending: "Чакаща",
+        statusRejected: "Отказана",
+        myAppsEmpty: "Няма намерени кандидатури по избраните критерии.",
         scorePass: "Резултат: {score}/{total} верни — Покрива минималния праг ({threshold}/{total}).",
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
-        readyMsg: "Кандидатурата е предадена и записана в историята ти. За помощ: " + SUPPORT_EMAIL,
+        readyMsg: "Кандидатурата е предадена и записана в „Моите кандидатури“. За помощ: " + SUPPORT_EMAIL,
         chatTitle: "Чат в сайта",
         chatSubtitle: "Пиши съобщения тук заедно с общността на TransSliven.",
         labelChatNick: "Твоето име / никнейм",
@@ -1592,6 +1649,7 @@
         navHome: "Home",
         navRules: "Rules",
         navApply: "Apply",
+        navMyApps: "My Applications",
         navChat: "Chat",
         navAuth: "Login / Register",
         navContact: "Contact",
@@ -1607,7 +1665,7 @@
           "Read the TransSliven rules on the “Rules” page.",
           "Click “Apply” — if you don't have an account yet, registration or login opens first.",
           "Fill in your details and answer both sheets of truck questions.",
-          "Click “Submit Application” and view your score and history."
+          "Click “Submit Application” and view your score and “My Applications”."
         ],
         approvalTitle: "How to See If You Are Approved",
         approvalText: "Once you submit your application, your status is confirmed by the TransSliven team:",
@@ -1642,13 +1700,23 @@
         sheet2Desc: "Select the best answer for each question.",
         labelNote: "Additional Notes (optional)",
         submitAppBtn: "Submit Application",
-        historyTitle: "My Application History",
-        chatHistoryTitle: "Application History",
-        chatHistorySubtitle: "Recent submitted applications and scores.",
-        historyEmpty: "No submitted applications yet.",
+        myAppsTitle: "My Applications",
+        myAppsSubtitle: "Search by nickname and filter applications by status or date.",
+        labelFilterNick: "Search by nickname",
+        filterNickPlaceholder: "Enter nickname...",
+        labelFilterStatus: "Status",
+        optStatusAll: "All statuses",
+        optStatusApproved: "Approved",
+        optStatusPending: "Pending",
+        optStatusRejected: "Rejected",
+        labelFilterDate: "Date",
+        statusApproved: "Approved",
+        statusPending: "Pending",
+        statusRejected: "Rejected",
+        myAppsEmpty: "No applications match the selected filters.",
         scorePass: "Score: {score}/{total} correct — Meets minimum threshold ({threshold}/{total}).",
         scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
-        readyMsg: "Application submitted and saved to your history. For help: " + SUPPORT_EMAIL,
+        readyMsg: "Application submitted and saved to “My Applications”. For help: " + SUPPORT_EMAIL,
         chatTitle: "Site Chat",
         chatSubtitle: "Write messages here with the TransSliven community.",
         labelChatNick: "Your name / nickname",
@@ -1699,11 +1767,25 @@
     let savedAnswers = {};
     let pendingApplyAfterAuth = false;
 
+    function toIsoDate(d) {
+      const dateObj = d instanceof Date ? d : new Date(d);
+      if (Number.isNaN(dateObj.getTime())) return "";
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const day = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
     function loadAppHistory() {
       try {
         const raw = localStorage.getItem(APP_HISTORY_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map((item) => ({
+          ...item,
+          status: item.status || (Number(item.score) >= PASS_THRESHOLD ? "approved" : "rejected"),
+          isoDate: item.isoDate || toIsoDate(item.timestamp || item.date || Date.now())
+        }));
       } catch (e) {
         return [];
       }
@@ -1715,34 +1797,70 @@
       } catch (e) {}
     }
 
-    function renderHistoryIntoContainer(container) {
-      if (!container) return;
+    function getStatusLabel(statusKey) {
+      const t = I18N[currentLang];
+      if (statusKey === "approved") return t.statusApproved;
+      if (statusKey === "rejected") return t.statusRejected;
+      return t.statusPending;
+    }
+
+    function renderMyApplications() {
+      const listEl = document.getElementById("myAppsList");
+      if (!listEl) return;
+
       const sess = loadSession();
       const all = loadAppHistory();
-      const filtered = sess?.email
+      const baseList = sess?.email
         ? all.filter((item) => item.email === sess.email || item.nick === sess.nick)
         : all;
 
-      container.innerHTML = "";
+      const nickFilter = (document.getElementById("filterNick")?.value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("filterStatus")?.value || "all";
+      const dateFilter = document.getElementById("filterDate")?.value || "";
+
+      const filtered = baseList.filter((entry) => {
+        const nickMatch = !nickFilter || String(entry.nick || "").toLowerCase().includes(nickFilter);
+        const statusMatch = statusFilter === "all" || entry.status === statusFilter;
+        const dateMatch = !dateFilter || entry.isoDate === dateFilter;
+        return nickMatch && statusMatch && dateMatch;
+      });
+
+      listEl.innerHTML = "";
       if (filtered.length === 0) {
         const p = document.createElement("p");
         p.style.margin = "0";
-        p.textContent = I18N[currentLang].historyEmpty;
-        container.appendChild(p);
+        p.textContent = I18N[currentLang].myAppsEmpty;
+        listEl.appendChild(p);
         return;
       }
 
       filtered.slice().reverse().forEach((entry) => {
-        const div = document.createElement("div");
-        div.className = "history-item";
-        div.textContent = `${entry.date} • ${entry.nick} (${entry.discord}) — ${entry.score}/${entry.total}`;
-        container.appendChild(div);
-      });
-    }
+        const row = document.createElement("div");
+        row.className = "history-item";
 
-    function renderAppHistory() {
-      renderHistoryIntoContainer(document.getElementById("historyList"));
-      renderHistoryIntoContainer(document.getElementById("chatHistoryList"));
+        const main = document.createElement("div");
+        main.className = "history-main";
+
+        const title = document.createElement("div");
+        title.textContent = `${entry.nick} (${entry.discord}) — ${entry.score}/${entry.total}`;
+        title.style.fontWeight = "700";
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+        meta.textContent = entry.date;
+
+        main.appendChild(title);
+        main.appendChild(meta);
+
+        const pill = document.createElement("span");
+        const st = entry.status || "pending";
+        pill.className = `status-pill ${st}`;
+        pill.textContent = getStatusLabel(st);
+
+        row.appendChild(main);
+        row.appendChild(pill);
+        listEl.appendChild(row);
+      });
     }
 
     function applySessionToUI() {
@@ -1750,11 +1868,26 @@
       const chip = document.getElementById("userChip");
       const sessionBox = document.getElementById("sessionBox");
       const sessionDetails = document.getElementById("sessionDetails");
+      const authFormsWrap = document.getElementById("authFormsWrap");
+      const navAuthBtn = document.getElementById("navAuth");
+      const heroAuthBtn = document.getElementById("heroAuthBtn");
       const nickInput = document.getElementById("chatNick");
       const driverNameInput = document.getElementById("driverName");
       const driverEmailInput = document.getElementById("driverEmail");
 
-      if (sess && sess.nick) {
+      const isLoggedIn = Boolean(sess && sess.nick);
+
+      if (navAuthBtn) {
+        navAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
+      }
+      if (heroAuthBtn) {
+        heroAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
+      }
+      if (authFormsWrap) {
+        authFormsWrap.style.display = isLoggedIn ? "none" : "block";
+      }
+
+      if (isLoggedIn) {
         chip.textContent = "👤 " + I18N[currentLang].chipLogged + sess.nick;
         if (sessionBox && sessionDetails) {
           sessionBox.hidden = false;
@@ -1780,7 +1913,7 @@
 
       updateClearButtonVisibility();
       renderChatFeed();
-      renderAppHistory();
+      renderMyApplications();
     }
 
     function switchAuthTab(mode) {
@@ -2128,6 +2261,7 @@
       document.getElementById("navHome").textContent = t.navHome;
       document.getElementById("navRules").textContent = t.navRules;
       document.getElementById("navApply").textContent = t.navApply;
+      document.getElementById("navMyApps").textContent = t.navMyApps;
       document.getElementById("navChat").textContent = t.navChat;
       document.getElementById("navAuth").textContent = t.navAuth;
       document.getElementById("navContact").textContent = t.navContact;
@@ -2180,9 +2314,17 @@
       document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
       document.getElementById("labelNote").textContent = t.labelNote;
       document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
-      document.getElementById("historyTitle").textContent = t.historyTitle;
-      document.getElementById("chatHistoryTitle").textContent = t.chatHistoryTitle;
-      document.getElementById("chatHistorySubtitle").textContent = t.chatHistorySubtitle;
+
+      document.getElementById("myAppsTitle").textContent = t.myAppsTitle;
+      document.getElementById("myAppsSubtitle").textContent = t.myAppsSubtitle;
+      document.getElementById("labelFilterNick").textContent = t.labelFilterNick;
+      document.getElementById("filterNick").placeholder = t.filterNickPlaceholder;
+      document.getElementById("labelFilterStatus").textContent = t.labelFilterStatus;
+      document.getElementById("optStatusAll").textContent = t.optStatusAll;
+      document.getElementById("optStatusApproved").textContent = t.optStatusApproved;
+      document.getElementById("optStatusPending").textContent = t.optStatusPending;
+      document.getElementById("optStatusRejected").textContent = t.optStatusRejected;
+      document.getElementById("labelFilterDate").textContent = t.labelFilterDate;
 
       document.getElementById("chatTitle").textContent = t.chatTitle;
       document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
@@ -2229,10 +2371,9 @@
       });
       if (pageName === "chat") {
         renderChatFeed();
-        renderAppHistory();
       }
-      if (pageName === "apply") {
-        renderAppHistory();
+      if (pageName === "my-apps") {
+        renderMyApplications();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2288,19 +2429,21 @@
 
       document.getElementById("appStatus").textContent = t.readyMsg;
 
+      const now = new Date();
       const history = loadAppHistory();
       history.push({
-        date: new Date().toLocaleString(),
+        date: now.toLocaleString(),
+        isoDate: toIsoDate(now),
         nick: candidateName,
         discord: candidateDiscord,
         email: candidateEmail,
         score: scoreObj.score,
-        total: scoreObj.total
+        total: scoreObj.total,
+        status: scoreObj.score >= PASS_THRESHOLD ? "approved" : "rejected"
       });
       saveAppHistory(history);
-      renderAppHistory();
+      renderMyApplications();
 
-      // Нулиране на избраните отговори и полета след предаване
       savedAnswers = {};
       document.querySelectorAll('input[type="radio"]').forEach((radio) => {
         radio.checked = false;
