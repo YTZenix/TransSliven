@@ -38,7 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* Падащи снежинки на заден план */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -65,7 +64,6 @@
       }
     }
 
-    /* Горна коледна украса + движеща се лента */
     .xmas-header-wrap {
       position: sticky;
       top: 0;
@@ -173,7 +171,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Навигация между страниците */
     header.topbar {
       position: relative;
       z-index: 20;
@@ -287,7 +284,6 @@
       color: #fff;
     }
 
-    /* Основен контейнер за изгледите */
     main.page-shell {
       position: relative;
       z-index: 10;
@@ -454,7 +450,6 @@
       margin-bottom: 10px;
     }
 
-    /* Вход и регистрация */
     .auth-tabs {
       display: flex;
       gap: 10px;
@@ -512,7 +507,6 @@
       color: var(--err);
     }
 
-    /* Форма и листовки */
     .top-apply-banner {
       background:
         linear-gradient(90deg, rgba(127, 29, 29, 0.35), rgba(20, 83, 45, 0.28)),
@@ -561,15 +555,6 @@
       font-family: inherit;
     }
 
-    /* Забрана за маркиране и копиране на въпросите, опциите и резюмето */
-    .no-copy,
-    .no-copy * {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-
     .sheet-box {
       background: var(--panel-2);
       border: 1px solid rgba(250, 204, 21, 0.24);
@@ -615,6 +600,16 @@
       accent-color: var(--orange);
     }
 
+    .score-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      font-weight: 700;
+      color: #fef08a;
+    }
+
     .summary-output {
       background: #090d14;
       border: 1px solid var(--line);
@@ -625,6 +620,21 @@
       font-size: 0.85rem;
       white-space: pre-wrap;
       margin-top: 14px;
+    }
+
+    .history-box {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .history-item {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
     }
 
     .status-note {
@@ -648,7 +658,6 @@
       font-size: 0.98rem;
     }
 
-    /* Месинджър / Чат стилове */
     .chat-nick-row {
       max-width: 340px;
       margin-bottom: 16px;
@@ -736,10 +745,8 @@
   </style>
 </head>
 <body>
-  <!-- Снежинки на заден план -->
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-  <!-- Горна коледна украса + движеща се лента -->
   <div class="xmas-header-wrap">
     <div class="lights-bar" aria-hidden="true">
       <span class="bulb red"></span>
@@ -768,7 +775,6 @@
     </div>
   </div>
 
-  <!-- Навигация между страниците -->
   <header class="topbar">
     <div class="nav-container">
       <div class="brand">
@@ -779,7 +785,7 @@
       <nav class="page-links" aria-label="Main navigation">
         <button class="nav-btn active" data-page="home" onclick="openPage('home')" id="navHome"></button>
         <button class="nav-btn" data-page="rules" onclick="openPage('rules')" id="navRules"></button>
-        <button class="nav-btn" data-page="apply" onclick="openPage('apply')" id="navApply"></button>
+        <button class="nav-btn" data-page="apply" onclick="goToApplication()" id="navApply"></button>
         <button class="nav-btn" data-page="chat" onclick="openPage('chat')" id="navChat"></button>
         <button class="nav-btn" data-page="auth" onclick="openPage('auth')" id="navAuth"></button>
         <button class="nav-btn" data-page="contact" onclick="openPage('contact')" id="navContact"></button>
@@ -858,15 +864,13 @@
           </div>
         </div>
 
-        <!-- ЛИСТ 1 -->
-        <div class="sheet-box no-copy" id="sheet1Box">
+        <div class="sheet-box" id="sheet1Box">
           <h3 id="sheet1Title"></h3>
           <p id="sheet1Desc"></p>
           <div id="sheet1Questions"></div>
         </div>
 
-        <!-- ЛИСТ 2 -->
-        <div class="sheet-box no-copy" id="sheet2Box">
+        <div class="sheet-box" id="sheet2Box">
           <h3 id="sheet2Title"></h3>
           <p id="sheet2Desc"></p>
           <div id="sheet2Questions"></div>
@@ -881,8 +885,14 @@
           <button type="submit" class="btn-orange" id="submitAppBtn"></button>
         </div>
 
+        <div class="score-banner" id="scoreBanner" hidden></div>
         <div class="status-note" id="appStatus"></div>
-        <div class="summary-output no-copy" id="summaryBox" hidden></div>
+        <div class="summary-output" id="summaryBox" hidden></div>
+
+        <div class="history-box">
+          <h3 id="historyTitle"></h3>
+          <div id="historyList"></div>
+        </div>
       </form>
     </section>
 
@@ -927,7 +937,6 @@
           <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')"></button>
         </div>
 
-        <!-- ФОРМА ЗА ВХОД -->
         <form class="auth-panel active" id="loginForm" onsubmit="handleLogin(event)">
           <div class="auth-field">
             <label class="field-label" for="loginIdentifier" id="labelLoginId"></label>
@@ -940,7 +949,6 @@
           <button type="submit" class="btn-orange" id="loginSubmitBtn"></button>
         </form>
 
-        <!-- ФОРМА ЗА РЕГИСТРАЦИЯ -->
         <form class="auth-panel" id="registerForm" onsubmit="handleRegister(event)" novalidate>
           <div class="auth-field">
             <label class="field-label" for="regNick" id="labelRegNick"></label>
@@ -999,6 +1007,8 @@
     const CHAT_OWNER_NICK = "YTZenix";
     const CLEAR_CHAT_SECRET = "TRANSSLIVEN-CLEAR-2026";
     const SESSION_STORAGE_KEY = "transsliven_session_v1";
+    const APP_HISTORY_KEY = "transsliven_app_history_v1";
+    const PASS_THRESHOLD = 11;
 
     const BLOCKED_FAKE_EMAILS = new Set([
       "test@test.com",
@@ -1131,17 +1141,11 @@
       }
     }
 
-    function lockCopy(el) {
-      if (!el) return;
-      el.oncopy = (e) => e.preventDefault();
-      el.oncut = (e) => e.preventDefault();
-      el.oncontextmenu = (e) => e.preventDefault();
-    }
-
     const QUESTIONS = {
       sheet1: [
         {
           id: "q1",
+          correct: 1,
           bg: {
             q: "1. С каква максимална скорост се движат тежкотоварните автомобили (над 3.5 т) в населено място (град), освен ако пътен знак не указва друго?",
             opts: ["А) 40 км/ч", "Б) 50 км/ч", "В) 60 км/ч"]
@@ -1153,6 +1157,7 @@
         },
         {
           id: "q2",
+          correct: 1,
           bg: {
             q: "2. Каква е стандартната максимална скорост за тежкотоварни автомобили извън населено място (обикновен път)?",
             opts: ["А) 70 км/ч", "Б) 80 км/ч", "В) 90 км/ч"]
@@ -1164,6 +1169,7 @@
         },
         {
           id: "q3",
+          correct: 1,
           bg: {
             q: "3. Каква максимална скорост е разрешена за тежкотоварни автомобили по автомагистрала (освен при друго ограничение)?",
             opts: ["А) 80 км/ч", "Б) 90 км/ч", "В) 100 км/ч"]
@@ -1175,6 +1181,7 @@
         },
         {
           id: "q4",
+          correct: 1,
           bg: {
             q: "4. При движение в конвой на VTC каква дистанция трябва да се спазва между камионите?",
             opts: [
@@ -1194,6 +1201,7 @@
         },
         {
           id: "q5",
+          correct: 1,
           bg: {
             q: "5. Какво трябва да направи водачът на камион при навлизане в кръгово кръстовище?",
             opts: [
@@ -1213,6 +1221,7 @@
         },
         {
           id: "q6",
+          correct: 1,
           bg: {
             q: "6. Кога се включва пътепоказател (мигач) при маневра с камион и ремарке?",
             opts: [
@@ -1232,6 +1241,7 @@
         },
         {
           id: "q7",
+          correct: 0,
           bg: {
             q: "7. Какво е особеното при десен завой с дълъг камион и полуремарке в града?",
             opts: [
@@ -1251,6 +1261,7 @@
         },
         {
           id: "q8",
+          correct: 0,
           bg: {
             q: "8. Какво се прави при гъста мъгла, силен дъжд или хлъзгав път с тежък товар?",
             opts: [
@@ -1272,6 +1283,7 @@
       sheet2: [
         {
           id: "q9",
+          correct: 0,
           bg: {
             q: "9. Защо спирачният път на натоварен камион е по-дълъг от този на лека кола?",
             opts: [
@@ -1291,6 +1303,7 @@
         },
         {
           id: "q10",
+          correct: 1,
           bg: {
             q: "10. Какво е правилно при спускане с тежък камион по дълъг наклон?",
             opts: [
@@ -1310,6 +1323,7 @@
         },
         {
           id: "q11",
+          correct: 1,
           bg: {
             q: "11. Какво се проверява преди тръгване на курс с камион и ремарке?",
             opts: [
@@ -1329,6 +1343,7 @@
         },
         {
           id: "q12",
+          correct: 1,
           bg: {
             q: "12. Как се движи безопасно на заден ход с камион и ремарке?",
             opts: [
@@ -1348,6 +1363,7 @@
         },
         {
           id: "q13",
+          correct: 1,
           bg: {
             q: "13. Какво е правилото при повреда, инцидент или спиране край пътя?",
             opts: [
@@ -1367,6 +1383,7 @@
         },
         {
           id: "q14",
+          correct: 1,
           bg: {
             q: "14. Какво е забранено по време на официален конвой на TransSliven?",
             opts: [
@@ -1386,6 +1403,7 @@
         },
         {
           id: "q15",
+          correct: 0,
           bg: {
             q: "15. Какво се изисква при попълване на кандидатура за TransSliven?",
             opts: [
@@ -1405,6 +1423,7 @@
         },
         {
           id: "q16",
+          correct: 1,
           bg: {
             q: "16. Как постъпваш при опасен играч или нарушение по време на курс/конвой?",
             opts: [
@@ -1450,12 +1469,12 @@
         stepsTitle: "Стъпки за кандидатстване",
         stepsList: [
           "Прочети правилата на TransSliven в страница „Правила“.",
-          "Натисни бутона „Кандидатствай“ — ако нямаш профил, първо ще се отвори регистрацията.",
+          "Натисни бутона „Кандидатствай“ — ако нямаш профил, първо ще се отвори регистрацията или входът.",
           "Попълни данните си и отговори на двата листа с въпроси за камиони.",
-          "Натисни „Подготви кандидатурата“ и изчакай преглед от екипа."
+          "Натисни „Предай кандидатурата“ и виж резултата и историята си."
         ],
         approvalTitle: "Как да видим дали сме одобрени",
-        approvalText: "След като подадеш кандидатурата си, статусът ти се потвърждава от екипа на TransSliven:",
+        approvalText: "След като предадеш кандидатурата си, статусът ти се потвърждава от екипа на TransSliven:",
         approvalList: [
           "Следи имейла, който си посочил в кандидатурата си, за отговор.",
           "При забавяне, затруднение или грешка пиши на имейла за съдействие: jivkokrasenovtotev@gmail.com."
@@ -1486,10 +1505,14 @@
         sheet2Title: "Лист 2 — Техника, спирачки, безопасност и правила на VTC",
         sheet2Desc: "Избери най-точния отговор за всеки въпрос.",
         labelNote: "Допълнителна информация (по желание)",
-        submitAppBtn: "Подготви кандидатурата",
-        readyMsg: "Кандидатурата е подготвена по-долу (копирането е забранено). За помощ: " + SUPPORT_EMAIL,
+        submitAppBtn: "Предай кандидатурата",
+        historyTitle: "История на моите кандидатури",
+        historyEmpty: "Все още нямаш подадени кандидатури.",
+        scorePass: "Резултат: {score}/{total} верни — Покрива минималния праг ({threshold}/{total}).",
+        scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
+        readyMsg: "Кандидатурата е предадена и записана в историята ти. За помощ: " + SUPPORT_EMAIL,
         chatTitle: "Чат в сайта",
-        chatSubtitle: "Пиши съобщения тук (акаунтите са в Supabase, а чатът се пази в браузъра).",
+        chatSubtitle: "Пиши съобщения тук заедно с общността на TransSliven.",
         labelChatNick: "Твоето име / никнейм",
         chatNickPlaceholder: "Например: Шофьор / TransSliven",
         chatInputPlaceholder: "Напиши съобщение...",
@@ -1499,8 +1522,8 @@
         clearSecretPrompt: "Въведи тайния код за изчистване на чата:",
         clearSecretWrong: "Грешен код за изчистване.",
         authPageTitle: "Вход и регистрация",
-        authPageDesc: "Създай акаунт с реален имейл или влез в съществуващ профил от всяко устройство.",
-        registerRequiredNotice: "Първо се регистрирай, за да продължиш към кандидатурата.",
+        authPageDesc: "Създай нов акаунт или влез в съществуващ профил, за да продължиш.",
+        authRequiredNotice: "Първо се регистрирай или влез в акаунта си, за да кандидатстваш или да предадеш анкетата.",
         tabLogin: "Вход",
         tabRegister: "Регистрация",
         labelLoginId: "Никнейм или имейл",
@@ -1556,9 +1579,9 @@
         stepsTitle: "Application Steps",
         stepsList: [
           "Read the TransSliven rules on the “Rules” page.",
-          "Click “Apply” — if you don't have an account yet, registration opens first.",
+          "Click “Apply” — if you don't have an account yet, registration or login opens first.",
           "Fill in your details and answer both sheets of truck questions.",
-          "Click “Prepare Application” and wait for review by the team."
+          "Click “Submit Application” and view your score and history."
         ],
         approvalTitle: "How to See If You Are Approved",
         approvalText: "Once you submit your application, your status is confirmed by the TransSliven team:",
@@ -1592,10 +1615,14 @@
         sheet2Title: "Sheet 2 — Mechanics, Braking, Safety & VTC Rules",
         sheet2Desc: "Select the best answer for each question.",
         labelNote: "Additional Notes (optional)",
-        submitAppBtn: "Prepare Application",
-        readyMsg: "Your application summary is ready below (copying is disabled). For help: " + SUPPORT_EMAIL,
+        submitAppBtn: "Submit Application",
+        historyTitle: "My Application History",
+        historyEmpty: "No submitted applications yet.",
+        scorePass: "Score: {score}/{total} correct — Meets minimum threshold ({threshold}/{total}).",
+        scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
+        readyMsg: "Application submitted and saved to your history. For help: " + SUPPORT_EMAIL,
         chatTitle: "Site Chat",
-        chatSubtitle: "Write messages here (accounts are stored in Supabase, chat is stored in browser).",
+        chatSubtitle: "Write messages here with the TransSliven community.",
         labelChatNick: "Your name / nickname",
         chatNickPlaceholder: "e.g. Driver / TransSliven",
         chatInputPlaceholder: "Type a message...",
@@ -1605,8 +1632,8 @@
         clearSecretPrompt: "Enter the secret code to clear the chat:",
         clearSecretWrong: "Invalid clear code.",
         authPageTitle: "Login & Register",
-        authPageDesc: "Create an account with a real email or log in to an existing profile from any device.",
-        registerRequiredNotice: "Please register first to continue to the application.",
+        authPageDesc: "Create an account or log in to an existing profile to continue.",
+        authRequiredNotice: "Please register or log in first to apply or submit the application.",
         tabLogin: "Login",
         tabRegister: "Register",
         labelLoginId: "Nickname or Email",
@@ -1644,6 +1671,48 @@
     let savedAnswers = {};
     let pendingApplyAfterAuth = false;
 
+    function loadAppHistory() {
+      try {
+        const raw = localStorage.getItem(APP_HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAppHistory(items) {
+      try {
+        localStorage.setItem(APP_HISTORY_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function renderAppHistory() {
+      const listEl = document.getElementById("historyList");
+      if (!listEl) return;
+      const sess = loadSession();
+      const all = loadAppHistory();
+      const filtered = sess?.email
+        ? all.filter((item) => item.email === sess.email || item.nick === sess.nick)
+        : all;
+
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        const p = document.createElement("p");
+        p.style.margin = "0";
+        p.textContent = I18N[currentLang].historyEmpty;
+        listEl.appendChild(p);
+        return;
+      }
+
+      filtered.slice().reverse().forEach((entry) => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.textContent = `${entry.date} • ${entry.nick} (${entry.discord}) — ${entry.score}/${entry.total}`;
+        listEl.appendChild(div);
+      });
+    }
+
     function applySessionToUI() {
       const sess = loadSession();
       const chip = document.getElementById("userChip");
@@ -1679,6 +1748,7 @@
 
       updateClearButtonVisibility();
       renderChatFeed();
+      renderAppHistory();
     }
 
     function switchAuthTab(mode) {
@@ -1696,6 +1766,29 @@
       const fb = document.getElementById("authFeedback");
       fb.textContent = msg;
       fb.className = "auth-feedback " + (type || "");
+    }
+
+    function completeAuthAndContinue(nick, email, successText) {
+      saveSession({ nick, email });
+      try {
+        localStorage.setItem(CHAT_NICK_KEY, nick);
+      } catch (e) {}
+
+      applySessionToUI();
+
+      if (pendingApplyAfterAuth) {
+        pendingApplyAfterAuth = false;
+        openPage("apply");
+        setTimeout(() => {
+          const banner = document.getElementById("applyTopBanner");
+          if (banner) {
+            banner.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 60);
+        return;
+      }
+
+      setAuthFeedback(successText, "ok");
     }
 
     async function handleRegister(event) {
@@ -1761,27 +1854,8 @@
           body: JSON.stringify([{ nick, email, pass_hash: passHash }])
         });
 
-        saveSession({ nick, email });
-        try {
-          localStorage.setItem(CHAT_NICK_KEY, nick);
-        } catch (e) {}
-
         document.getElementById("registerForm").reset();
-        applySessionToUI();
-
-        if (pendingApplyAfterAuth) {
-          pendingApplyAfterAuth = false;
-          openPage("apply");
-          setTimeout(() => {
-            const banner = document.getElementById("applyTopBanner");
-            if (banner) {
-              banner.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          }, 60);
-          return;
-        }
-
-        setAuthFeedback(t.regSuccess, "ok");
+        completeAuthAndContinue(nick, email, t.regSuccess);
       } catch (err) {
         setAuthFeedback(String(err.message || err), "err");
       }
@@ -1814,14 +1888,8 @@
           return;
         }
 
-        saveSession({ nick: found.nick, email: found.email });
-        try {
-          localStorage.setItem(CHAT_NICK_KEY, found.nick);
-        } catch (e) {}
-
         document.getElementById("loginForm").reset();
-        applySessionToUI();
-        setAuthFeedback(t.loginSuccess, "ok");
+        completeAuthAndContinue(found.nick, found.email, t.loginSuccess);
       } catch (err) {
         setAuthFeedback(String(err.message || err), "err");
       }
@@ -1998,10 +2066,17 @@
           container.appendChild(qDiv);
         });
       });
+    }
 
-      lockCopy(document.getElementById("sheet1Box"));
-      lockCopy(document.getElementById("sheet2Box"));
-      lockCopy(document.getElementById("summaryBox"));
+    function calculateScore() {
+      const allQ = [...QUESTIONS.sheet1, ...QUESTIONS.sheet2];
+      let score = 0;
+      allQ.forEach((q) => {
+        if (savedAnswers[q.id] !== undefined && Number(savedAnswers[q.id]) === q.correct) {
+          score += 1;
+        }
+      });
+      return { score, total: allQ.length };
     }
 
     function setLang(lang) {
@@ -2073,6 +2148,7 @@
       document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
       document.getElementById("labelNote").textContent = t.labelNote;
       document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
+      document.getElementById("historyTitle").textContent = t.historyTitle;
 
       document.getElementById("chatTitle").textContent = t.chatTitle;
       document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
@@ -2120,16 +2196,23 @@
       if (pageName === "chat") {
         renderChatFeed();
       }
+      if (pageName === "apply") {
+        renderAppHistory();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function promptAuthForApply() {
+      pendingApplyAfterAuth = true;
+      openPage("auth");
+      switchAuthTab("register");
+      setAuthFeedback(I18N[currentLang].authRequiredNotice, "err");
     }
 
     function goToApplication() {
       const sess = loadSession();
       if (!sess || !sess.nick) {
-        pendingApplyAfterAuth = true;
-        openPage("auth");
-        switchAuthTab("register");
-        setAuthFeedback(I18N[currentLang].registerRequiredNotice, "err");
+        promptAuthForApply();
         return;
       }
 
@@ -2143,7 +2226,7 @@
       }, 60);
     }
 
-    function buildSummaryText() {
+    function buildSummaryText(scoreObj) {
       const lang = currentLang;
       const name = document.getElementById("driverName").value.trim();
       const discord = document.getElementById("driverDiscord").value.trim();
@@ -2151,10 +2234,11 @@
       const note = document.getElementById("driverNote").value.trim();
 
       const lines = [
-        "TransSliven VTC — " + (lang === "bg" ? "Попълни кандидатурата" : "Application"),
+        "TransSliven VTC — " + (lang === "bg" ? "Попълнена кандидатура" : "Application"),
         "Name / Име: " + name,
         "Discord: " + discord,
         "Email / Имейл: " + email,
+        "Score / Резултат: " + `${scoreObj.score}/${scoreObj.total}`,
         "----------------------------------------"
       ];
 
@@ -2178,13 +2262,42 @@
     function handleApplicationSubmit(event) {
       event.preventDefault();
       saveCurrentAnswers();
-      const summary = buildSummaryText();
+
+      const sess = loadSession();
+      if (!sess || !sess.nick) {
+        promptAuthForApply();
+        return;
+      }
+
+      const scoreObj = calculateScore();
+      const summary = buildSummaryText(scoreObj);
+      const t = I18N[currentLang];
+
+      const scoreEl = document.getElementById("scoreBanner");
+      const template = scoreObj.score >= PASS_THRESHOLD ? t.scorePass : t.scoreFail;
+      scoreEl.textContent = template
+        .replace("{score}", String(scoreObj.score))
+        .replace("{total}", String(scoreObj.total))
+        .replace("{threshold}", String(PASS_THRESHOLD));
+      scoreEl.hidden = false;
 
       const box = document.getElementById("summaryBox");
       box.textContent = summary;
       box.hidden = false;
-      lockCopy(box);
-      document.getElementById("appStatus").textContent = I18N[currentLang].readyMsg;
+
+      document.getElementById("appStatus").textContent = t.readyMsg;
+
+      const history = loadAppHistory();
+      history.push({
+        date: new Date().toLocaleString(),
+        nick: document.getElementById("driverName").value.trim() || sess.nick,
+        discord: document.getElementById("driverDiscord").value.trim(),
+        email: document.getElementById("driverEmail").value.trim() || sess.email,
+        score: scoreObj.score,
+        total: scoreObj.total
+      });
+      saveAppHistory(history);
+      renderAppHistory();
     }
 
     try {
