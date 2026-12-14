@@ -24,6 +24,9 @@
       background: var(--bg-main);
       color: var(--text-main);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
@@ -77,7 +80,7 @@
     }
     .lang-btn.active { border-color: var(--accent); color: var(--accent); }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 36px 20px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 36px 20px; flex: 1; }
     .page { display: none; }
     .page.active { display: block; }
 
@@ -157,6 +160,16 @@
     .option-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: normal; }
     .option-label input { width: auto; margin-top: 4px; }
 
+    .btn-submit {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
     .status {
       margin-top: 16px;
       padding: 14px;
@@ -172,15 +185,6 @@
       font-weight: bold;
       color: var(--accent);
       word-break: break-all;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: 48px;
-      padding: 22px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -285,7 +289,7 @@
           
           <div class="questions-list">
             <div class="question-card">
-              <p>1. С каква скорост се кара камион в градски условия, ако няма друг знак?</p>
+              <p data-i18n="q1_text">1. С каква скорост се кара камион в градски условия, ако няма друг знак?</p>
               <div class="options">
                 <label class="option-label"><input type="radio" name="q1" value="50 км/ч" required> а) 50 км/ч</label>
                 <label class="option-label"><input type="radio" name="q1" value="80 км/ч"> б) 80 км/ч</label>
@@ -294,7 +298,7 @@
             </div>
 
             <div class="question-card">
-              <p>2. С каква скорост се кара тежък камион извън града?</p>
+              <p data-i18n="q2_text">2. С каква скорост се кара тежък камион извън града?</p>
               <div class="options">
                 <label class="option-label"><input type="radio" name="q2" value="70 км/ч" required> а) 70 км/ч</label>
                 <label class="option-label"><input type="radio" name="q2" value="90 км/ч"> б) 90 км/ч</label>
@@ -303,23 +307,23 @@
             </div>
 
             <div class="question-card">
-              <p>3. Накъде се върти воланът при заден ход с ремарке?</p>
+              <p data-i18n="q3_text">3. Накъде се върти воланът при заден ход с ремарке?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q3" value="Обратно" required> Обратно на посоката на ремаркето</label>
-                <label class="option-label"><input type="radio" name="q3" value="Посока"> В същата посока</label>
+                <label class="option-label"><input type="radio" name="q3" value="Обратно" required> <span data-i18n="q3_opt1">Обратно на посоката на ремаркето</span></label>
+                <label class="option-label"><input type="radio" name="q3" value="Посока"> <span data-i18n="q3_opt2">В същата посока</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>4. Кой е с предимство на кръстовище без знаци?</p>
+              <p data-i18n="q4_text">4. Кой е с предимство на кръстовище без знаци?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q4" value="Дясно" required> Този, който идва от дясно</label>
-                <label class="option-label"><input type="radio" name="q4" value="Направо"> Този, който се движи направо</label>
+                <label class="option-label"><input type="radio" name="q4" value="Дясно" required> <span data-i18n="q4_opt1">Този, който идва от дясно</span></label>
+                <label class="option-label"><input type="radio" name="q4" value="Направо"> <span data-i18n="q4_opt2">Този, който се движи направо</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>5. Скорост на магистрала за камиони над 3,5 тона?</p>
+              <p data-i18n="q5_text">5. Скорост на магистрала за камиони над 3,5 тона?</p>
               <div class="options">
                 <label class="option-label"><input type="radio" name="q5" value="60 км/ч" required> а) 60 км/ч</label>
                 <label class="option-label"><input type="radio" name="q5" value="80 км/ч"> б) 80 км/ч</label>
@@ -328,58 +332,58 @@
             </div>
 
             <div class="question-card">
-              <p>6. Кога се изпреварва на магистрала?</p>
+              <p data-i18n="q6_text">6. Кога се изпреварва на магистрала?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q6" value="Безопасност" required> Само когато е безопасно</label>
-                <label class="option-label"><input type="radio" name="q6" value="Никога"> Никога</label>
+                <label class="option-label"><input type="radio" name="q6" value="Безопасност" required> <span data-i18n="q6_opt1">Само когато е безопасно</span></label>
+                <label class="option-label"><input type="radio" name="q6" value="Никога"> <span data-i18n="q6_opt2">Никога</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>7. Най-важна проверка преди тръгване?</p>
+              <p data-i18n="q7_text">7. Най-важна проверка преди тръгване?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q7" value="Спирачки" required> Спирачки, светлини и гуми</label>
-                <label class="option-label"><input type="radio" name="q7" value="Радио"> Настройка на музика</label>
+                <label class="option-label"><input type="radio" name="q7" value="Спирачки" required> <span data-i18n="q7_opt1">Спирачки, светлини и гуми</span></label>
+                <label class="option-label"><input type="radio" name="q7" value="Радио"> <span data-i18n="q7_opt2">Настройка на музика</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>8. Влизане в кръгово кръстовище?</p>
+              <p data-i18n="q8_text">8. Влизане в кръгово кръстовище?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q8" value="Пропускане" required> Пропускат се движещите се в него</label>
-                <label class="option-label"><input type="radio" name="q8" value="Предимство"> Влиза се с предимство</label>
+                <label class="option-label"><input type="radio" name="q8" value="Пропускане" required> <span data-i18n="q8_opt1">Пропускат се движещите се в него</span></label>
+                <label class="option-label"><input type="radio" name="q8" value="Предимство"> <span data-i18n="q8_opt2">Влиза се с предимство</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>9. Дистанция в конвой?</p>
+              <p data-i18n="q9_text">9. Дистанция в конвой?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q9" value="60-80м" required> Поне 60-80 метра</label>
-                <label class="option-label"><input type="radio" name="q9" value="Плътно"> Плътно отзад</label>
+                <label class="option-label"><input type="radio" name="q9" value="60-80м" required> <span data-i18n="q9_opt1">Поне 60-80 метра</span></label>
+                <label class="option-label"><input type="radio" name="q9" value="Плътно"> <span data-i18n="q9_opt2">Плътно отзад</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>10. Спускане с наклон?</p>
+              <p data-i18n="q10_text">10. Спускане с наклон?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q10" value="Спирачки" required> По-ниска предавка за моторна спирачка</label>
-                <label class="option-label"><input type="radio" name="q10" value="Свободна"> Изключване от скорост</label>
+                <label class="option-label"><input type="radio" name="q10" value="Спирачки" required> <span data-i18n="q10_opt1">По-ниска предавка за моторна спирачка</span></label>
+                <label class="option-label"><input type="radio" name="q10" value="Свободна"> <span data-i18n="q10_opt2">Изключване от скорост</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>11. Действие при авария?</p>
+              <p data-i18n="q11_text">11. Действие при авария?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q11" value="Отбиване" required> Отбива се безопасно</label>
-                <label class="option-label"><input type="radio" name="q11" value="Продължаване"> Продължава се на всяка цена</label>
+                <label class="option-label"><input type="radio" name="q11" value="Отбиване" required> <span data-i18n="q11_opt1">Отбива се безопасно</span></label>
+                <label class="option-label"><input type="radio" name="q11" value="Продължаване"> <span data-i18n="q11_opt2">Продължава се на всяка цена</span></label>
               </div>
             </div>
 
             <div class="question-card">
-              <p>12. Задължителен гласов изпит за кормуване?</p>
+              <p data-i18n="q12_text">12. Задължителен гласов изпит за кормуване?</p>
               <div class="options">
-                <label class="option-label"><input type="radio" name="q12" value="Съгласен" required> Да, съгласен съм</label>
-                <label class="option-label"><input type="radio" name="q12" value="Не"> Не</label>
+                <label class="option-label"><input type="radio" name="q12" value="Съгласен" required> <span data-i18n="q12_opt1">Да, съгласен съм</span></label>
+                <label class="option-label"><input type="radio" name="q12" value="Не"> <span data-i18n="q12_opt2">Не</span></label>
               </div>
             </div>
 
@@ -396,15 +400,10 @@
       <div class="card">
         <h2 data-i18n="contact_title">Контакт с нас</h2>
         <p data-i18n="contact_text">Ако срещнете проблем или имате въпроси, свържете се с ръководството чрез имейл:</p>
-        <p class="contact-email">jivkokrasenovtotev@gmail.com</p>
         <p class="contact-email">zivko.krasenov.totev@gmail.com</p>
       </div>
     </section>
   </main>
-
-  <footer>
-    TransSliven VTC • Всички права запазени
-  </footer>
 
   <script>
     const translations = {
@@ -437,6 +436,36 @@
         label_tmp: "TruckersMP ID *",
         label_truck: "Любима марка камион *",
         form_test_title: "Теоретичен тест",
+        q1_text: "1. С каква скорост се кара камион в градски условия, ако няма друг знак?",
+        q2_text: "2. С каква скорост се кара тежък камион извън града?",
+        q3_text: "3. Накъде се върти воланът при заден ход с ремарке?",
+        q3_opt1: "Обратно на посоката на ремаркето",
+        q3_opt2: "В същата посока",
+        q4_text: "4. Кой е с предимство на кръстовище без знаци?",
+        q4_opt1: "Този, който идва от дясно",
+        q4_opt2: "Този, който се движи направо",
+        q5_text: "5. Скорост на магистрала за камиони над 3,5 тона?",
+        q6_text: "6. Кога се изпреварва на магистрала?",
+        q6_opt1: "Само когато е безопасно",
+        q6_opt2: "Никога",
+        q7_text: "7. Най-важна проверка преди тръгване?",
+        q7_opt1: "Спирачки, светлини и гуми",
+        q7_opt2: "Настройка на музика",
+        q8_text: "8. Влизане в кръгово кръстовище?",
+        q8_opt1: "Пропускат се движещите се в него",
+        q8_opt2: "Влиза се с предимство",
+        q9_text: "9. Дистанция в конвой?",
+        q9_opt1: "Поне 60-80 метра",
+        q9_opt2: "Плътно отзад",
+        q10_text: "10. Спускане с наклон?",
+        q10_opt1: "По-ниска предавка за моторна спирачка",
+        q10_opt2: "Изключване от скорост",
+        q11_text: "11. Действие при авария?",
+        q11_opt1: "Отбива се безопасно",
+        q11_opt2: "Продължава се на всяка цена",
+        q12_text: "12. Задължителен гласов изпит за кормуване?",
+        q12_opt1: "Да, съгласен съм",
+        q12_opt2: "Не",
         btn_submit: "Изпрати кандидатурата",
         contact_title: "Контакт с нас",
         contact_text: "Ако срещнете проблем или имате въпроси, свържете се с ръководството чрез имейл:"
@@ -470,6 +499,36 @@
         label_tmp: "TruckersMP ID *",
         label_truck: "Favorite Truck Brand *",
         form_test_title: "Theoretical Test",
+        q1_text: "1. What is the speed limit for a truck in urban areas unless marked otherwise?",
+        q2_text: "2. What is the speed limit for a heavy truck outside urban areas?",
+        q3_text: "3. Which way do you turn the wheel when reversing with a trailer?",
+        q3_opt1: "Opposite to the trailer's direction",
+        q3_opt2: "In the same direction",
+        q4_text: "4. Who has the right of way at an unmarked intersection?",
+        q4_opt1: "The one coming from the right",
+        q4_opt2: "The one proceeding straight",
+        q5_text: "5. Highway speed limit for trucks over 3.5 tons?",
+        q6_text: "6. When is overtaking on the highway permitted?",
+        q6_opt1: "Only when safe",
+        q6_opt2: "Never",
+        q7_text: "7. The most important pre-departure check?",
+        q7_opt1: "Brakes, lights, and tires",
+        q7_opt2: "Music settings",
+        q8_text: "8. Entering a roundabout?",
+        q8_opt1: "Yield to traffic already inside",
+        q8_opt2: "Enter with right of way",
+        q9_text: "9. Distance in a convoy?",
+        q9_opt1: "At least 60-80 meters",
+        q9_opt2: "Tailgating close behind",
+        q10_text: "10. Driving downhill?",
+        q10_opt1: "Lower gear for engine braking",
+        q10_opt2: "Neutral gear",
+        q11_text: "11. Action in case of a breakdown?",
+        q11_opt1: "Pull over safely",
+        q11_opt2: "Continue at all costs",
+        q12_text: "12. Mandatory voice driving test?",
+        q12_opt1: "Yes, I agree",
+        q12_opt2: "No",
         btn_submit: "Submit Application",
         contact_title: "Contact Us",
         contact_text: "If you encounter problems or have questions, contact management via email:"
