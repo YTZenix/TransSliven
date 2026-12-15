@@ -980,6 +980,184 @@
       resize: vertical;
     }
 
+    /* DISCORD ЛЕНТА ВДЯСНО */
+    .chat-layout-wrap {
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .chat-main-col {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .discord-sidebar {
+      width: 270px;
+      flex-shrink: 0;
+      background: #0d121d;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .discord-sidebar.collapsed {
+      display: none;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 5px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .role-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .role-badge.owner {
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.14);
+    }
+
+    .role-creator-box {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .role-creator-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .role-creator-row input[type="color"] {
+      width: 38px;
+      height: 36px;
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      cursor: pointer;
+    }
+
+    /* TRUCKERSMP LIVE НАВИГАЦИЯ */
+    .nav-app-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .nav-app-grid {
+        grid-template-columns: 1fr;
+      }
+      .discord-sidebar {
+        width: 100%;
+      }
+    }
+
+    .phone-nav-panel {
+      background: #0d131f;
+      border: 2px solid rgba(250, 204, 21, 0.35);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .map-canvas-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #090e16;
+      height: 540px;
+    }
+
+    #tmpMapCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .dot-bg-flag {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      background: linear-gradient(180deg, #ffffff 0% 33%, #16a34a 33% 66%, #dc2626 66% 100%);
+      border: 1.5px solid #fff;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    .dot-other-player {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .sync-status-pill {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-weight: 600;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .snowflake,
       .bulb,
@@ -1033,6 +1211,7 @@
         <button class="nav-btn" data-page="apply" onclick="goToApplication()" id="navApply"></button>
         <button class="nav-btn" data-page="my-apps" onclick="openPage('my-apps')" id="navMyApps"></button>
         <button class="nav-btn" data-page="chat" onclick="openPage('chat')" id="navChat"></button>
+        <button class="nav-btn" data-page="navi" onclick="openPage('navi')" id="navNavi">🧭 Навигация</button>
         <button class="nav-btn" data-page="auth" onclick="openPage('auth')" id="navAuth"></button>
         <button class="nav-btn" data-page="contact" onclick="openPage('contact')" id="navContact"></button>
       </nav>
@@ -1183,63 +1362,153 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ЗВУНЕНЕ) -->
+    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ЗВУНЕНЕ + DISCORD ЛЕНТА) -->
     <section class="page-view" id="page-chat">
       <div class="card">
-        <h1 id="chatTitle"></h1>
-        <p id="chatSubtitle"></p>
-
-        <div class="chat-top-bar">
-          <div class="chat-nick-row">
-            <label class="field-label" for="chatNick" id="labelChatNick"></label>
-            <input type="text" id="chatNick" maxlength="32" />
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h1 id="chatTitle" style="margin-bottom:4px;"></h1>
+            <p id="chatSubtitle" style="margin-bottom:10px;"></p>
           </div>
-
-          <div class="call-dial-row">
-            <input type="text" id="callTargetNick" />
-            <button type="button" class="btn-call-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, false)"></button>
-            <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 0.88rem;" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, true)"></button>
-          </div>
+          <button type="button" class="btn-muted" onclick="toggleDiscordSidebar()">👥 Участници и роли</button>
         </div>
 
-        <div class="incoming-call-banner" id="incomingCallBanner" hidden>
-          <span id="incomingCallText"></span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-call-green" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
-            <button type="button" class="btn-call-red" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
-          </div>
-        </div>
+        <div class="chat-layout-wrap">
+          <div class="chat-main-col">
+            <div class="chat-top-bar">
+              <div class="chat-nick-row">
+                <label class="field-label" for="chatNick" id="labelChatNick"></label>
+                <input type="text" id="chatNick" maxlength="32" />
+              </div>
 
-        <div class="messenger-call-panel" id="messengerCallPanel" hidden>
-          <div class="call-status-line" id="callStatusLine"></div>
-          <div class="call-media-grid">
-            <div class="call-media-box">
-              <video id="localMedia" autoplay muted playsinline></video>
-              <div class="call-media-label" id="localMediaLabel"></div>
+              <div class="call-dial-row">
+                <input type="text" id="callTargetNick" />
+                <button type="button" class="btn-call-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, false)"></button>
+                <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 0.88rem;" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, true)"></button>
+              </div>
             </div>
-            <div class="call-media-box">
-              <video id="remoteMedia" autoplay playsinline></video>
-              <div class="call-media-label" id="remoteMediaLabel"></div>
+
+            <div class="incoming-call-banner" id="incomingCallBanner" hidden>
+              <span id="incomingCallText"></span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-call-green" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
+                <button type="button" class="btn-call-red" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
+              </div>
             </div>
+
+            <div class="messenger-call-panel" id="messengerCallPanel" hidden>
+              <div class="call-status-line" id="callStatusLine"></div>
+              <div class="call-media-grid">
+                <div class="call-media-box">
+                  <video id="localMedia" autoplay muted playsinline></video>
+                  <div class="call-media-label" id="localMediaLabel"></div>
+                </div>
+                <div class="call-media-box">
+                  <video id="remoteMedia" autoplay playsinline></video>
+                  <div class="call-media-label" id="remoteMediaLabel"></div>
+                </div>
+              </div>
+              <div class="call-controls-bar">
+                <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleMicBtn" onclick="toggleCallMic()"></button>
+                <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleCamBtn" onclick="toggleCallCam()"></button>
+                <button type="button" class="btn-call-red" id="hangupCallBtn" onclick="hangupMessengerCall()"></button>
+              </div>
+            </div>
+
+            <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+            <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
+              <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
+              <button type="submit" class="btn-orange" id="chatSendBtn"></button>
+              <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
+            </form>
           </div>
-          <div class="call-controls-bar">
-            <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleMicBtn" onclick="toggleCallMic()"></button>
-            <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleCamBtn" onclick="toggleCallCam()"></button>
-            <button type="button" class="btn-call-red" id="hangupCallBtn" onclick="hangupMessengerCall()"></button>
-          </div>
+
+          <!-- ПРИБИРАЩА СЕ ДЯСНА ЛЕНТА ТИП DISCORD -->
+          <aside class="discord-sidebar" id="discordSidebar">
+            <div>
+              <div class="sidebar-section-title">
+                <span>👑 OWNER НА СЪРВЪРА</span>
+                <button type="button" class="btn-muted" style="padding:2px 8px; font-size:0.75rem;" onclick="toggleDiscordSidebar()">✕</button>
+              </div>
+              <div class="member-row">
+                <span>YTZenix</span>
+                <span class="role-badge owner">OWNER</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="sidebar-section-title">
+                <span>УЧАСТНИЦИ & РОЛИ</span>
+              </div>
+              <div id="discordMembersList"></div>
+            </div>
+
+            <div class="role-creator-box">
+              <div class="sidebar-section-title"><span>+ СЪЗДАЙ И ЗАДАЙ РОЛЯ</span></div>
+              <div class="role-creator-row">
+                <input type="text" id="newRoleName" placeholder="Име на роля..." />
+                <input type="color" id="newRoleColor" value="#22c55e" />
+              </div>
+              <button type="button" class="btn-orange" style="padding:8px 12px; font-size:0.84rem;" onclick="createCustomRole()">Създай роля</button>
+
+              <select id="assignMemberSelect" style="font-size:0.84rem; padding:7px;"></select>
+              <select id="assignRoleSelect" style="font-size:0.84rem; padding:7px;"></select>
+              <button type="button" class="btn-blue" style="padding:8px 12px; font-size:0.84rem;" onclick="assignRoleToMember()">Задай роля</button>
+            </div>
+          </aside>
         </div>
-
-        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
-
-        <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
-          <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
-          <button type="submit" class="btn-orange" id="chatSendBtn"></button>
-          <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
-        </form>
       </div>
     </section>
 
-    <!-- СТРАНИЦА 6: ВХОД И РЕГИСТРАЦИЯ -->
+    <!-- СТРАНИЦА 6: НАВИГАЦИЯ (TRUCKERSMP LIVE + ТЕЛЕФОН) -->
+    <section class="page-view" id="page-navi">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h1 style="margin-bottom:4px;">🧭 TransSliven GPS — TruckersMP Live Навигация</h1>
+            <p style="margin-bottom:0;">100% безплатно приложение за телефон и компютър. Отвори на телефона и дай <strong>„Добави към началния екран“</strong>.</p>
+          </div>
+          <span class="sync-status-pill">🟢 Синхронизация Телефон ↔ Игра: Безплатно</span>
+        </div>
+
+        <div class="nav-app-grid">
+          <div class="phone-nav-panel">
+            <div style="font-weight:800; color:#fef08a; font-size:1.05rem;">📱 Телефонно управление</div>
+
+            <div>
+              <label class="field-label" for="naviFromCity">Начален град</label>
+              <input type="text" id="naviFromCity" list="tmpCitiesList" value="Сливен" />
+            </div>
+
+            <div>
+              <label class="field-label" for="naviToCity">Къде искаш да отидеш?</label>
+              <input type="text" id="naviToCity" list="tmpCitiesList" placeholder="Град или дестинация..." />
+            </div>
+
+            <datalist id="tmpCitiesList"></datalist>
+
+            <button type="button" class="btn-orange" style="justify-content:center; font-size:1.02rem;" onclick="startPhoneNavigation()">▶ СТАРТ</button>
+            <button type="button" class="btn-muted" style="justify-content:center;" onclick="clearPhoneNavigation()">Изчисти</button>
+
+            <div id="naviRouteInfo" style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.86rem; color:var(--text);">
+              Напиши къде искаш да отидеш и натисни <strong>СТАРТ</strong> от телефона.
+            </div>
+          </div>
+
+          <div class="map-canvas-wrap">
+            <canvas id="tmpMapCanvas"></canvas>
+            <div class="map-legend">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-bg-flag"></span> Твоята фирма (TransSliven)</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-other-player"></span> Други играчи в TruckersMP</span>
+              <span style="color:#facc15; font-weight:700;">━━ Маршрут</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТРАНИЦА 7: ВХОД И РЕГИСТРАЦИЯ -->
     <section class="page-view" id="page-auth">
       <div class="card">
         <h1 id="authPageTitle"></h1>
@@ -1301,7 +1570,7 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 7: КОНТАКТИ / CONTACT -->
+    <!-- СТРАНИЦА 8: КОНТАКТИ / CONTACT -->
     <section class="page-view" id="page-contact">
       <div class="card">
         <h1 id="contactTitle"></h1>
@@ -2502,18 +2771,13 @@
       const listEl = document.getElementById("myAppsList");
       if (!listEl) return;
 
-      const sess = loadSession();
       const all = loadAppHistory();
       const canReview = canReviewApplications();
 
       document.getElementById("ownerMinScoreWrap")?.classList.toggle("visible", canReview);
       document.getElementById("ownerSortWrap")?.classList.toggle("visible", canReview);
 
-      const baseList = canReview
-        ? all
-        : sess?.email
-          ? all.filter((item) => item.email === sess.email || item.nick === sess.nick)
-          : all;
+      const baseList = all;
 
       const nickFilter = (document.getElementById("filterNick")?.value || "").trim().toLowerCase();
       const statusFilter = document.getElementById("filterStatus")?.value || "all";
@@ -2667,13 +2931,11 @@
         toggleAnswersBtn.textContent =
           currentLang === "bg" ? "Виж отговорите" : "View Answers";
 
-        let answersRendered = false;
         toggleAnswersBtn.addEventListener("click", () => {
           const nextHidden = !answersHolder.hidden;
           if (!nextHidden) {
             answersHolder.innerHTML = "";
             answersHolder.appendChild(renderApplicantAnswersList(entry));
-            answersRendered = true;
           }
           answersHolder.hidden = nextHidden;
           toggleAnswersBtn.textContent = !nextHidden
@@ -2768,6 +3030,7 @@
       updateClearButtonVisibility();
       renderChatFeed();
       renderMyApplications();
+      renderDiscordSidebar();
     }
 
     function switchAuthTab(mode) {
@@ -2993,32 +3256,28 @@
       });
 
       feed.scrollTop = feed.scrollHeight;
+      renderDiscordSidebar();
     }
 
     function handleChatSend(event) {
       event.preventDefault();
-      const inputEl = document.getElementById("chatInput");
-      const nickEl = document.getElementById("chatNick");
-      const text = (inputEl.value || "").trim();
+      const input = document.getElementById("chatInput");
+      const text = (input.value || "").trim();
       if (!text) return;
 
-      const sess = loadSession();
-      const nick =
-        (sess?.nick || nickEl.value || "").trim() ||
-        (currentLang === "bg" ? "Гост" : "Guest");
-
+      const nick = getCurrentChatNick();
       try {
         localStorage.setItem(CHAT_NICK_KEY, nick);
       } catch (e) {}
 
-      const now = new Date();
-      const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
       const msgs = loadChatMessages();
-      msgs.push({ nick, text, time });
+      msgs.push({
+        nick,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
       saveChatMessages(msgs);
-
-      inputEl.value = "";
+      input.value = "";
       renderChatFeed();
     }
 
@@ -3030,7 +3289,6 @@
     }
 
     function clearChatMessages() {
-      if (!isChatOwner()) return;
       const t = I18N[currentLang];
       const entered = window.prompt(t.clearSecretPrompt);
       if (entered === null) return;
@@ -3043,224 +3301,93 @@
     }
 
     function saveCurrentAnswers() {
-      document.querySelectorAll('input[type="radio"]:checked').forEach((el) => {
-        savedAnswers[el.name] = el.value;
+      document.querySelectorAll('input[type="radio"]:checked').forEach((radio) => {
+        savedAnswers[radio.name] = Number(radio.value);
       });
     }
 
-    function renderQuestions() {
-      if (!activeTestSet.sheet1.length || !activeTestSet.sheet2.length) {
-        generateNewTestSet();
-      }
+    function calculateScore() {
       saveCurrentAnswers();
-      const lang = currentLang;
+      const allQs = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
+      let score = 0;
+      allQs.forEach((q) => {
+        if (savedAnswers[q.id] === q.correct) {
+          score++;
+        }
+      });
+      return { score, total: allQs.length };
+    }
+
+    function renderQuestions() {
       const lettersBg = ["А) ", "Б) ", "В) "];
       const lettersEn = ["A) ", "B) ", "C) "];
 
-      ["sheet1", "sheet2"].forEach((sheetKey, idx) => {
-        const container = document.getElementById(idx === 0 ? "sheet1Questions" : "sheet2Questions");
+      ["sheet1", "sheet2"].forEach((sheetKey) => {
+        const container = document.getElementById(sheetKey + "Questions");
+        if (!container) return;
         container.innerHTML = "";
-        activeTestSet[sheetKey].forEach((item, qIdx) => {
-          const data = item[lang];
-          const qNumber = idx * 8 + qIdx + 1;
-          const qDiv = document.createElement("div");
-          qDiv.className = "question-item";
 
-          const titleEl = document.createElement("div");
-          titleEl.className = "q-title";
-          titleEl.textContent = `${qNumber}. ${data.q}`;
-          qDiv.appendChild(titleEl);
+        activeTestSet[sheetKey].forEach((item, idx) => {
+          const qData = item[currentLang];
+          const qWrap = document.createElement("div");
+          qWrap.className = "question-item";
 
-          const optsEl = document.createElement("div");
-          optsEl.className = "options-list";
+          const title = document.createElement("div");
+          title.className = "q-title";
+          title.textContent = `${idx + 1}. ${qData.q}`;
+          qWrap.appendChild(title);
 
-          data.opts.forEach((optText, optIndex) => {
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "options-list";
+
+          qData.opts.forEach((optText, optIdx) => {
             const label = document.createElement("label");
             label.className = "option-row";
 
             const radio = document.createElement("input");
             radio.type = "radio";
             radio.name = item.id;
-            radio.value = String(optIndex);
-            if (savedAnswers[item.id] === String(optIndex)) {
+            radio.value = String(optIdx);
+            if (savedAnswers[item.id] === optIdx) {
               radio.checked = true;
             }
             radio.addEventListener("change", () => {
-              savedAnswers[item.id] = radio.value;
+              savedAnswers[item.id] = optIdx;
             });
 
-            const prefix = (lang === "bg" ? lettersBg : lettersEn)[optIndex] || "";
+            const prefix = currentLang === "bg" ? lettersBg[optIdx] : lettersEn[optIdx];
             const span = document.createElement("span");
             span.textContent = prefix + optText;
 
             label.appendChild(radio);
             label.appendChild(span);
-            optsEl.appendChild(label);
+            optsWrap.appendChild(label);
           });
 
-          qDiv.appendChild(optsEl);
-          container.appendChild(qDiv);
+          qWrap.appendChild(optsWrap);
+          container.appendChild(qWrap);
         });
       });
     }
 
-    function calculateScore() {
-      const allQ = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
-      let score = 0;
-      allQ.forEach((q) => {
-        if (savedAnswers[q.id] !== undefined && Number(savedAnswers[q.id]) === q.correct) {
-          score += 1;
-        }
-      });
-      return { score, total: allQ.length };
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById("btnBG").classList.toggle("active", lang === "bg");
-      document.getElementById("btnEN").classList.toggle("active", lang === "en");
-
-      const t = I18N[lang];
-      const tickerBadges = t.ticker
-        .map((msg) => `<span class="ticker-item"><span class="ticker-flake">❄</span><span>${msg}</span></span>`)
-        .join("");
-      document.getElementById("tickerTrack").innerHTML =
-        `<span>${tickerBadges}</span><span>${tickerBadges}</span>`;
-
-      document.getElementById("xmasRibbon").textContent = t.xmasRibbon;
-      document.getElementById("navHome").textContent = t.navHome;
-      document.getElementById("navRules").textContent = t.navRules;
-      document.getElementById("navApply").textContent = t.navApply;
-      document.getElementById("navMyApps").textContent = t.navMyApps;
-      document.getElementById("navChat").textContent = t.navChat;
-      document.getElementById("navAuth").textContent = t.navAuth;
-      document.getElementById("navContact").textContent = t.navContact;
-
-      document.getElementById("homeTitle").textContent = t.homeTitle;
-      document.getElementById("homeLead").textContent = t.homeLead;
-      document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
-      document.getElementById("heroAuthBtn").textContent = t.heroAuthBtn;
-      document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
-
-      document.getElementById("stepsTitle").textContent = t.stepsTitle;
-      const stepsOl = document.getElementById("stepsList");
-      stepsOl.innerHTML = "";
-      t.stepsList.forEach((step) => {
-        const li = document.createElement("li");
-        li.textContent = step;
-        stepsOl.appendChild(li);
-      });
-
-      document.getElementById("approvalTitle").textContent = t.approvalTitle;
-      document.getElementById("approvalText").textContent = t.approvalText;
-      const approvalUl = document.getElementById("approvalList");
-      approvalUl.innerHTML = "";
-      t.approvalList.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        approvalUl.appendChild(li);
-      });
-
-      document.getElementById("rulesTitle").textContent = t.rulesTitle;
-      document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
-      const rulesUl = document.getElementById("rulesList");
-      rulesUl.innerHTML = "";
-      t.rulesList.forEach((r) => {
-        const li = document.createElement("li");
-        li.textContent = r;
-        rulesUl.appendChild(li);
-      });
-
-      document.getElementById("applyEyebrow").textContent = t.applyEyebrow;
-      document.getElementById("applyMainHeading").textContent = t.applyMainHeading;
-      document.getElementById("applySubHeading").textContent = t.applySubHeading;
-      document.getElementById("candidateInfoHeading").textContent = t.candidateInfoHeading;
-      document.getElementById("labelName").textContent = t.labelName;
-      document.getElementById("labelDiscord").textContent = t.labelDiscord;
-      document.getElementById("labelEmail").textContent = t.labelEmail;
-      document.getElementById("sheet1Title").textContent = t.sheet1Title;
-      document.getElementById("sheet1Desc").textContent = t.sheet1Desc;
-      document.getElementById("sheet2Title").textContent = t.sheet2Title;
-      document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
-      document.getElementById("labelNote").textContent = t.labelNote;
-      document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
-
-      document.getElementById("myAppsTitle").textContent = t.myAppsTitle;
-      document.getElementById("myAppsSubtitle").textContent = t.myAppsSubtitle;
-      document.getElementById("labelFilterNick").textContent = t.labelFilterNick;
-      document.getElementById("filterNick").placeholder = t.filterNickPlaceholder;
-      document.getElementById("labelFilterStatus").textContent = t.labelFilterStatus;
-      document.getElementById("optStatusAll").textContent = t.optStatusAll;
-      document.getElementById("optStatusApproved").textContent = t.optStatusApproved;
-      document.getElementById("optStatusPending").textContent = t.optStatusPending;
-      document.getElementById("optStatusRejected").textContent = t.optStatusRejected;
-      document.getElementById("labelFilterDate").textContent = t.labelFilterDate;
-      document.getElementById("labelFilterMinScore").textContent = t.labelFilterMinScore;
-      document.getElementById("labelFilterSort").textContent = t.labelFilterSort;
-      document.getElementById("optSortNewest").textContent = t.optSortNewest;
-      document.getElementById("optSortOldest").textContent = t.optSortOldest;
-      document.getElementById("optSortScoreDesc").textContent = t.optSortScoreDesc;
-      document.getElementById("optSortScoreAsc").textContent = t.optSortScoreAsc;
-
-      document.getElementById("chatTitle").textContent = t.chatTitle;
-      document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
-      document.getElementById("labelChatNick").textContent = t.labelChatNick;
-      document.getElementById("chatNick").placeholder = t.chatNickPlaceholder;
-      document.getElementById("callTargetNick").placeholder = t.callTargetPlaceholder;
-      document.getElementById("audioCallBtn").textContent = t.audioCallBtn;
-      document.getElementById("videoCallBtn").textContent = t.videoCallBtn;
-      document.getElementById("acceptCallBtn").textContent = t.acceptCallBtn;
-      document.getElementById("rejectCallBtn").textContent = t.rejectCallBtn;
-      document.getElementById("localMediaLabel").textContent = t.localMediaLabel;
-      document.getElementById("remoteMediaLabel").textContent = t.remoteMediaLabel;
-      document.getElementById("hangupCallBtn").textContent = t.hangupCallBtn;
-      document.getElementById("chatInput").placeholder = t.chatInputPlaceholder;
-      document.getElementById("chatSendBtn").textContent = t.chatSendBtn;
-      document.getElementById("chatClearBtn").textContent = t.chatClearBtn;
-      updateCallMediaButtons();
-
-      document.getElementById("authPageTitle").textContent = t.authPageTitle;
-      document.getElementById("authPageDesc").textContent = t.authPageDesc;
-      document.getElementById("tabLogin").textContent = t.tabLogin;
-      document.getElementById("tabRegister").textContent = t.tabRegister;
-      document.getElementById("labelLoginId").textContent = t.labelLoginId;
-      document.getElementById("labelLoginPass").textContent = t.labelLoginPass;
-      document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
-      document.getElementById("labelRegNick").textContent = t.labelRegNick;
-      document.getElementById("labelRegEmail").textContent = t.labelRegEmail;
-      document.getElementById("labelRegEmail2").textContent = t.labelRegEmail2;
-      document.getElementById("labelRegPass").textContent = t.labelRegPass;
-      document.getElementById("labelRegPass2").textContent = t.labelRegPass2;
-      document.getElementById("registerSubmitBtn").textContent = t.registerSubmitBtn;
-      document.getElementById("sessionHeading").textContent = t.sessionHeading;
-      document.getElementById("sessionGoChatBtn").textContent = t.sessionGoChatBtn;
-      document.getElementById("logoutBtn").textContent = t.logoutBtn;
-
-      document.getElementById("contactTitle").textContent = t.contactTitle;
-      document.getElementById("contactText").textContent = t.contactText;
-      document.getElementById("supportHeading").textContent = t.supportHeading;
-      document.getElementById("supportDesc").textContent = t.supportDesc;
-      document.getElementById("contactDiscordBtn").textContent = t.contactDiscordBtn;
-      document.getElementById("contactMailBtn").textContent = t.contactMailBtn;
-
-      renderQuestions();
-      applySessionToUI();
-    }
-
-    function openPage(pageName) {
-      document.querySelectorAll(".page-view").forEach((view) => {
-        view.classList.toggle("active", view.id === "page-" + pageName);
+    function openPage(pageId) {
+      document.querySelectorAll(".page-view").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === "page-" + pageId);
       });
       document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.page === pageName);
+        btn.classList.toggle("active", btn.dataset.page === pageId);
       });
-      if (pageName === "chat") {
+      if (pageId === "chat") {
         initCallSignaling();
         renderChatFeed();
+        renderDiscordSidebar();
       }
-      if (pageName === "my-apps") {
+      if (pageId === "my-apps") {
         renderMyApplications();
+      }
+      if (pageId === "navi") {
+        initNaviCitiesAndRealtime();
+        renderTmpRealisticMap();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3278,7 +3405,6 @@
         promptAuthForApply();
         return;
       }
-
       pendingApplyAfterAuth = false;
       openPage("apply");
       setTimeout(() => {
@@ -3355,6 +3481,542 @@
       renderQuestions();
     }
 
+    function renderTicker() {
+      const track = document.getElementById("tickerTrack");
+      if (!track) return;
+      const items = I18N[currentLang].ticker;
+      const doubled = items.concat(items);
+      track.innerHTML = "";
+      doubled.forEach((txt) => {
+        const span = document.createElement("span");
+        span.className = "ticker-item";
+        const flake = document.createElement("span");
+        flake.className = "ticker-flake";
+        flake.textContent = "❄";
+        const label = document.createElement("span");
+        label.textContent = txt;
+        span.appendChild(flake);
+        span.appendChild(label);
+        track.appendChild(span);
+      });
+    }
+
+    function setLang(lang) {
+      saveCurrentAnswers();
+      currentLang = lang === "en" ? "en" : "bg";
+      document.documentElement.lang = currentLang;
+
+      document.getElementById("btnBG").classList.toggle("active", currentLang === "bg");
+      document.getElementById("btnEN").classList.toggle("active", currentLang === "en");
+
+      const t = I18N[currentLang];
+      renderTicker();
+
+      document.getElementById("xmasRibbon").textContent = t.xmasRibbon;
+      document.getElementById("navHome").textContent = t.navHome;
+      document.getElementById("navRules").textContent = t.navRules;
+      document.getElementById("navApply").textContent = t.navApply;
+      document.getElementById("navMyApps").textContent = t.navMyApps;
+      document.getElementById("navChat").textContent = t.navChat;
+      document.getElementById("navAuth").textContent = t.navAuth;
+      document.getElementById("navContact").textContent = t.navContact;
+
+      document.getElementById("homeTitle").textContent = t.homeTitle;
+      document.getElementById("homeLead").textContent = t.homeLead;
+      document.getElementById("heroApplyBtn").textContent = t.heroApplyBtn;
+      document.getElementById("heroAuthBtn").textContent = t.heroAuthBtn;
+      document.getElementById("heroDiscordBtn").textContent = t.heroDiscordBtn;
+      document.getElementById("stepsTitle").textContent = t.stepsTitle;
+      document.getElementById("approvalTitle").textContent = t.approvalTitle;
+      document.getElementById("approvalText").textContent = t.approvalText;
+
+      const stepsEl = document.getElementById("stepsList");
+      stepsEl.innerHTML = "";
+      t.stepsList.forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepsEl.appendChild(li);
+      });
+
+      const appListEl = document.getElementById("approvalList");
+      appListEl.innerHTML = "";
+      t.approvalList.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        appListEl.appendChild(li);
+      });
+
+      document.getElementById("rulesTitle").textContent = t.rulesTitle;
+      document.getElementById("rulesSubtitle").textContent = t.rulesSubtitle;
+      const rulesEl = document.getElementById("rulesList");
+      rulesEl.innerHTML = "";
+      t.rulesList.forEach((rule) => {
+        const li = document.createElement("li");
+        li.textContent = rule;
+        rulesEl.appendChild(li);
+      });
+
+      document.getElementById("applyEyebrow").textContent = t.applyEyebrow;
+      document.getElementById("applyMainHeading").textContent = t.applyMainHeading;
+      document.getElementById("applySubHeading").textContent = t.applySubHeading;
+      document.getElementById("candidateInfoHeading").textContent = t.candidateInfoHeading;
+      document.getElementById("labelName").textContent = t.labelName;
+      document.getElementById("labelDiscord").textContent = t.labelDiscord;
+      document.getElementById("labelEmail").textContent = t.labelEmail;
+      document.getElementById("sheet1Title").textContent = t.sheet1Title;
+      document.getElementById("sheet1Desc").textContent = t.sheet1Desc;
+      document.getElementById("sheet2Title").textContent = t.sheet2Title;
+      document.getElementById("sheet2Desc").textContent = t.sheet2Desc;
+      document.getElementById("labelNote").textContent = t.labelNote;
+      document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
+
+      document.getElementById("myAppsTitle").textContent = t.myAppsTitle;
+      document.getElementById("myAppsSubtitle").textContent = t.myAppsSubtitle;
+      document.getElementById("labelFilterNick").textContent = t.labelFilterNick;
+      document.getElementById("filterNick").placeholder = t.filterNickPlaceholder;
+      document.getElementById("labelFilterStatus").textContent = t.labelFilterStatus;
+      document.getElementById("optStatusAll").textContent = t.optStatusAll;
+      document.getElementById("optStatusApproved").textContent = t.optStatusApproved;
+      document.getElementById("optStatusPending").textContent = t.optStatusPending;
+      document.getElementById("optStatusRejected").textContent = t.optStatusRejected;
+      document.getElementById("labelFilterDate").textContent = t.labelFilterDate;
+      document.getElementById("labelFilterMinScore").textContent = t.labelFilterMinScore;
+      document.getElementById("labelFilterSort").textContent = t.labelFilterSort;
+      document.getElementById("optSortNewest").textContent = t.optSortNewest;
+      document.getElementById("optSortOldest").textContent = t.optSortOldest;
+      document.getElementById("optSortScoreDesc").textContent = t.optSortScoreDesc;
+      document.getElementById("optSortScoreAsc").textContent = t.optSortScoreAsc;
+
+      document.getElementById("chatTitle").textContent = t.chatTitle;
+      document.getElementById("chatSubtitle").textContent = t.chatSubtitle;
+      document.getElementById("labelChatNick").textContent = t.labelChatNick;
+      document.getElementById("chatNick").placeholder = t.chatNickPlaceholder;
+      document.getElementById("callTargetNick").placeholder = t.callTargetPlaceholder;
+      document.getElementById("audioCallBtn").textContent = t.audioCallBtn;
+      document.getElementById("videoCallBtn").textContent = t.videoCallBtn;
+      document.getElementById("acceptCallBtn").textContent = t.acceptCallBtn;
+      document.getElementById("rejectCallBtn").textContent = t.rejectCallBtn;
+      document.getElementById("localMediaLabel").textContent = t.localMediaLabel;
+      document.getElementById("remoteMediaLabel").textContent = t.remoteMediaLabel;
+      document.getElementById("hangupCallBtn").textContent = t.hangupCallBtn;
+      updateCallMediaButtons();
+      document.getElementById("chatInput").placeholder = t.chatInputPlaceholder;
+      document.getElementById("chatSendBtn").textContent = t.chatSendBtn;
+      document.getElementById("chatClearBtn").textContent = t.chatClearBtn;
+
+      document.getElementById("authPageTitle").textContent = t.authPageTitle;
+      document.getElementById("authPageDesc").textContent = t.authPageDesc;
+      document.getElementById("tabLogin").textContent = t.tabLogin;
+      document.getElementById("tabRegister").textContent = t.tabRegister;
+      document.getElementById("labelLoginId").textContent = t.labelLoginId;
+      document.getElementById("labelLoginPass").textContent = t.labelLoginPass;
+      document.getElementById("loginSubmitBtn").textContent = t.loginSubmitBtn;
+      document.getElementById("labelRegNick").textContent = t.labelRegNick;
+      document.getElementById("labelRegEmail").textContent = t.labelRegEmail;
+      document.getElementById("labelRegEmail2").textContent = t.labelRegEmail2;
+      document.getElementById("labelRegPass").textContent = t.labelRegPass;
+      document.getElementById("labelRegPass2").textContent = t.labelRegPass2;
+      document.getElementById("registerSubmitBtn").textContent = t.registerSubmitBtn;
+      document.getElementById("sessionHeading").textContent = t.sessionHeading;
+      document.getElementById("sessionGoChatBtn").textContent = t.sessionGoChatBtn;
+      document.getElementById("logoutBtn").textContent = t.logoutBtn;
+
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("contactText").textContent = t.contactText;
+      document.getElementById("supportHeading").textContent = t.supportHeading;
+      document.getElementById("supportDesc").textContent = t.supportDesc;
+      document.getElementById("contactDiscordBtn").textContent = t.contactDiscordBtn;
+      document.getElementById("contactMailBtn").textContent = t.contactMailBtn;
+
+      renderQuestions();
+      applySessionToUI();
+    }
+
+    /* =========================================================
+       DISCORD-STYLE ДЯСНА ЛЕНТА (УЧАСТНИЦИ, OWNER И РОЛИ)
+       ========================================================= */
+    const ROLES_STORAGE_KEY = "transsliven_custom_roles_v1";
+    const MEMBER_ROLES_KEY = "transsliven_member_roles_v1";
+
+    function loadCustomRoles() {
+      try {
+        const raw = localStorage.getItem(ROLES_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      return [
+        { name: "Шофьор TransSliven", color: "#22c55e" },
+        { name: "Конвой Лидер", color: "#f97316" }
+      ];
+    }
+
+    function saveCustomRoles(roles) {
+      try { localStorage.setItem(ROLES_STORAGE_KEY, JSON.stringify(roles)); } catch (e) {}
+    }
+
+    function loadMemberRoles() {
+      try {
+        const raw = localStorage.getItem(MEMBER_ROLES_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMemberRoles(map) {
+      try { localStorage.setItem(MEMBER_ROLES_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function toggleDiscordSidebar() {
+      const sb = document.getElementById("discordSidebar");
+      if (sb) sb.classList.toggle("collapsed");
+    }
+
+    function getActiveChatMembers() {
+      const names = new Set([CHAT_OWNER_NICK]);
+      const sess = loadSession();
+      if (sess?.nick) names.add(sess.nick);
+      loadChatMessages().forEach((m) => { if (m.nick) names.add(m.nick); });
+      loadAppHistory().forEach((a) => { if (a.nick) names.add(a.nick); });
+      return Array.from(names);
+    }
+
+    function renderDiscordSidebar() {
+      const listEl = document.getElementById("discordMembersList");
+      const memberSel = document.getElementById("assignMemberSelect");
+      const roleSel = document.getElementById("assignRoleSelect");
+      if (!listEl) return;
+
+      const roles = loadCustomRoles();
+      const memberRoles = loadMemberRoles();
+      const members = getActiveChatMembers();
+
+      listEl.innerHTML = "";
+      if (memberSel) memberSel.innerHTML = "";
+
+      members.forEach((nick) => {
+        if (nick.toLowerCase() === CHAT_OWNER_NICK.toLowerCase()) return;
+
+        const row = document.createElement("div");
+        row.className = "member-row";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = nick;
+        row.appendChild(nameSpan);
+
+        const assigned = memberRoles[nick];
+        if (assigned) {
+          const badge = document.createElement("span");
+          badge.className = "role-badge";
+          badge.style.color = assigned.color || "#22c55e";
+          badge.textContent = assigned.name;
+          row.appendChild(badge);
+        }
+
+        listEl.appendChild(row);
+
+        if (memberSel) {
+          const opt = document.createElement("option");
+          opt.value = nick;
+          opt.textContent = nick;
+          memberSel.appendChild(opt);
+        }
+      });
+
+      if (roleSel) {
+        roleSel.innerHTML = "";
+        roles.forEach((r, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = r.name;
+          roleSel.appendChild(opt);
+        });
+      }
+    }
+
+    function createCustomRole() {
+      const nameInput = document.getElementById("newRoleName");
+      const colorInput = document.getElementById("newRoleColor");
+      const roleName = (nameInput?.value || "").trim();
+      if (!roleName) return;
+
+      const roles = loadCustomRoles();
+      roles.push({ name: roleName, color: colorInput?.value || "#22c55e" });
+      saveCustomRoles(roles);
+      nameInput.value = "";
+      renderDiscordSidebar();
+    }
+
+    function assignRoleToMember() {
+      const member = document.getElementById("assignMemberSelect")?.value;
+      const roleIdx = Number(document.getElementById("assignRoleSelect")?.value);
+      const roles = loadCustomRoles();
+      if (!member || !roles[roleIdx]) return;
+
+      const map = loadMemberRoles();
+      map[member] = roles[roleIdx];
+      saveMemberRoles(map);
+      renderDiscordSidebar();
+    }
+
+    /* =========================================================
+       TRUCKERSMP REALISTIC LIVE НАВИГАЦИЯ (ТЕЛЕФОН ↔ ИГРА)
+       ========================================================= */
+    const TMP_CITIES = [
+      { name: "Сливен", x: 0.76, y: 0.68 },
+      { name: "Бургас", x: 0.84, y: 0.69 },
+      { name: "София", x: 0.66, y: 0.67 },
+      { name: "Пловдив", x: 0.71, y: 0.70 },
+      { name: "Варна", x: 0.83, y: 0.62 },
+      { name: "Русе", x: 0.75, y: 0.59 },
+      { name: "Белград", x: 0.58, y: 0.58 },
+      { name: "Букурещ", x: 0.74, y: 0.55 },
+      { name: "Виена", x: 0.49, y: 0.44 },
+      { name: "Прага", x: 0.44, y: 0.36 },
+      { name: "Берлин", x: 0.42, y: 0.25 },
+      { name: "Duisburg", x: 0.26, y: 0.29 },
+      { name: "Calais", x: 0.14, y: 0.31 },
+      { name: "Париж", x: 0.18, y: 0.41 },
+      { name: "Милано", x: 0.34, y: 0.53 },
+      { name: "Мюнхен", x: 0.39, y: 0.43 }
+    ];
+
+    const TMP_ROADS = [
+      ["Бургас", "Сливен"], ["Сливен", "Пловдив"], ["Пловдив", "София"],
+      ["Сливен", "Варна"], ["Варна", "Русе"], ["Русе", "Букурещ"],
+      ["София", "Белград"], ["Белград", "Виена"], ["Виена", "Прага"],
+      ["Прага", "Берлин"], ["Берлин", "Duisburg"], ["Duisburg", "Calais"],
+      ["Calais", "Париж"], ["Париж", "Милано"], ["Милано", "Мюнхен"],
+      ["Мюнхен", "Виена"], ["Мюнхен", "Прага"]
+    ];
+
+    let activeGpsRoute = null;
+    let naviSignalChannel = null;
+
+    let livePlayers = [
+      { nick: "YTZenix", company: "TransSliven", x: 0.76, y: 0.68, vx: 0.0005, vy: -0.0002 },
+      { nick: "TransSliven_BG", company: "TransSliven", x: 0.71, y: 0.70, vx: -0.0004, vy: -0.0002 },
+      { nick: "Driver_01", company: "Other", x: 0.23, y: 0.30, vx: 0.0006, vy: 0.0001 },
+      { nick: "EuroTrucker99", company: "Other", x: 0.19, y: 0.30, vx: -0.0005, vy: 0.0001 },
+      { nick: "CargoMaster", company: "Other", x: 0.54, y: 0.52, vx: -0.0004, vy: -0.0004 },
+      { nick: "NordicExpress", company: "Other", x: 0.43, y: 0.31, vx: 0.0002, vy: 0.0005 }
+    ];
+
+    function initNaviCitiesAndRealtime() {
+      const dl = document.getElementById("tmpCitiesList");
+      if (dl && dl.children.length === 0) {
+        TMP_CITIES.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.name;
+          dl.appendChild(opt);
+        });
+      }
+
+      if (window.supabase && isSupabaseConfigured() && !naviSignalChannel) {
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        naviSignalChannel = sb.channel("transsliven-live-gps", {
+          config: { broadcast: { self: false } }
+        });
+        naviSignalChannel
+          .on("broadcast", { event: "gps_route" }, ({ payload }) => {
+            if (payload && payload.from && payload.to) {
+              activeGpsRoute = payload;
+              updateNaviStatusBox();
+              forwardRouteToLocalGameBridge(payload);
+            }
+          })
+          .subscribe();
+      }
+    }
+
+    async function forwardRouteToLocalGameBridge(routePayload) {
+      try {
+        await fetch("http://localhost:25555/api/ets2/set-waypoint", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(routePayload)
+        });
+      } catch (e) {}
+    }
+
+    function findCityByName(name) {
+      const clean = (name || "").trim().toLowerCase();
+      return TMP_CITIES.find((c) => c.name.toLowerCase() === clean) || null;
+    }
+
+    function startPhoneNavigation() {
+      const fromName = document.getElementById("naviFromCity")?.value || "Сливен";
+      const toName = document.getElementById("naviToCity")?.value || "";
+      const fromCity = findCityByName(fromName) || TMP_CITIES[0];
+      const toCity = findCityByName(toName);
+
+      if (!toCity) {
+        document.getElementById("naviRouteInfo").innerHTML =
+          "⚠️ Избери валиден град от списъка (напр. <strong>София</strong>, <strong>Бургас</strong>, <strong>Duisburg</strong>, <strong>Calais</strong>).";
+        return;
+      }
+
+      activeGpsRoute = {
+        from: fromCity,
+        to: toCity,
+        startedAt: new Date().toLocaleTimeString()
+      };
+
+      if (naviSignalChannel) {
+        naviSignalChannel.send({
+          type: "broadcast",
+          event: "gps_route",
+          payload: activeGpsRoute
+        });
+      }
+
+      forwardRouteToLocalGameBridge(activeGpsRoute);
+      updateNaviStatusBox();
+    }
+
+    function clearPhoneNavigation() {
+      activeGpsRoute = null;
+      document.getElementById("naviRouteInfo").innerHTML = "Маршрутът е изчистен.";
+    }
+
+    function updateNaviStatusBox() {
+      const box = document.getElementById("naviRouteInfo");
+      if (!box || !activeGpsRoute) return;
+      const dx = (activeGpsRoute.to.x - activeGpsRoute.from.x) * 2800;
+      const dy = (activeGpsRoute.to.y - activeGpsRoute.from.y) * 2200;
+      const km = Math.max(45, Math.round(Math.hypot(dx, dy)));
+      box.innerHTML = `
+        <div style="color:#4ade80; font-weight:800; margin-bottom:4px;">✅ Маршрутът е маркиран в телефона и играта!</div>
+        <div><strong>От:</strong> ${activeGpsRoute.from.name}</div>
+        <div><strong>До:</strong> ${activeGpsRoute.to.name}</div>
+        <div><strong>Разстояние:</strong> ~${km} км • <strong>Цена:</strong> 0.00 лв. (Безплатно)</div>
+      `;
+    }
+
+    function renderTmpRealisticMap() {
+      const canvas = document.getElementById("tmpMapCanvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 30, w * 0.5, h * 0.5, w * 0.75);
+      bgGrad.addColorStop(0, "#152232");
+      bgGrad.addColorStop(0.6, "#0d1622");
+      bgGrad.addColorStop(1, "#070b12");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.07)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 48) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 48) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      TMP_ROADS.forEach(([aName, bName]) => {
+        const a = findCityByName(aName);
+        const b = findCityByName(bName);
+        if (!a || !b) return;
+        ctx.strokeStyle = "rgba(251, 146, 60, 0.35)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(a.x * w, a.y * h);
+        ctx.lineTo(b.x * w, b.y * h);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(254, 240, 138, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(a.x * w, a.y * h);
+        ctx.lineTo(b.x * w, b.y * h);
+        ctx.stroke();
+      });
+
+      if (activeGpsRoute) {
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 6;
+        ctx.shadowColor = "#facc15";
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(activeGpsRoute.from.x * w, activeGpsRoute.from.y * h);
+        ctx.lineTo(activeGpsRoute.to.x * w, activeGpsRoute.to.y * h);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+
+      TMP_CITIES.forEach((city) => {
+        const cx = city.x * w;
+        const cy = city.y * h;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = "600 11px system-ui, sans-serif";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(city.name, cx + 7, cy + 4);
+      });
+
+      livePlayers.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0.1 || p.x > 0.9) p.vx *= -1;
+        if (p.y < 0.15 || p.y > 0.85) p.vy *= -1;
+
+        const px = p.x * w;
+        const py = p.y * h;
+
+        if (p.company === "TransSliven") {
+          const r = 8;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.clip();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(px - r, py - r, r * 2, (r * 2) / 3);
+          ctx.fillStyle = "#16a34a";
+          ctx.fillRect(px - r, py - r + (r * 2) / 3, r * 2, (r * 2) / 3);
+          ctx.fillStyle = "#dc2626";
+          ctx.fillRect(px - r, py - r + ((r * 2) * 2) / 3, r * 2, (r * 2) / 3);
+          ctx.restore();
+
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.font = "700 11px system-ui, sans-serif";
+          ctx.fillStyle = "#86efac";
+          ctx.fillText(p.nick, px + 11, py + 4);
+        } else {
+          ctx.fillStyle = "#38bdf8";
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          ctx.font = "500 10px system-ui, sans-serif";
+          ctx.fillStyle = "#7dd3fc";
+          ctx.fillText(p.nick, px + 8, py + 3);
+        }
+      });
+
+      requestAnimationFrame(renderTmpRealisticMap);
+    }
+
     try {
       const savedNick = localStorage.getItem(CHAT_NICK_KEY);
       if (savedNick) {
@@ -3367,6 +4029,9 @@
       renderChatFeed();
     });
 
+    initNaviCitiesAndRealtime();
+    renderDiscordSidebar();
+    renderTmpRealisticMap();
     generateNewTestSet();
     createSnowflakes();
     setLang("bg");
