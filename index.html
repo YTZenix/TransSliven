@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TransSliven VTC</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -803,127 +801,12 @@
     .mod-actions-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .mod-status-msg { font-size: 0.78rem; color: #86efac; min-height: 16px; }
 
-    /* =========================================================
-       TRANSSLIVEN LIVE GPS — АВТОМАТИЧНО СЛЕДВАНЕ + KLAGENFURT
-       ========================================================= */
-    .ts-gps-grid {
-      display: grid;
-      grid-template-columns: 345px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
     @media (max-width: 900px) {
-      .ts-gps-grid { grid-template-columns: 1fr; }
       .discord-sidebar { width: 100%; }
     }
 
-    .ts-gps-panel {
-      background: #0d131f;
-      border: 1px solid rgba(250, 204, 21, 0.32);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-    }
-
-    .ts-gps-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
-    }
-
-    .ts-gps-brand { font-weight: 900; font-size: 1.05rem; color: #fef08a; }
-
-    .ts-gps-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-
-    .ts-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-
-    .ts-stat-card {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 7px 6px;
-      text-align: center;
-    }
-
-    .ts-stat-val { font-size: 0.88rem; font-weight: 800; color: #ffffff; }
-    .ts-stat-lbl { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; }
-
-    .ts-turn-banner {
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
-    }
-
-    .ts-turn-arrow { font-size: 1.45rem; font-weight: 900; min-width: 26px; text-align: center; }
-
-    .ts-row-inline { display: flex; gap: 6px; align-items: center; }
-
-    .ts-map-frame {
-      position: relative;
-      height: 600px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #080d15;
-      z-index: 2;
-    }
-
-    #tsGpsMap {
-      width: 100%;
-      height: 100%;
-      background:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        #080d15;
-      background-size: 48px 48px;
-    }
-
-    .ts-truck-pin {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #22c55e;
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.95);
-    }
-
-    .ts-dest-pin {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #ef4444;
-      border: 3px solid #facc15;
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.95);
-      animation: tsPinPulse 1.3s infinite ease-in-out;
-    }
-
-    @keyframes tsPinPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.22); }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .snowflake, .bulb, .ticker-track, .ts-dest-pin { animation: none !important; }
+      .snowflake, .bulb, .ticker-track { animation: none !important; }
     }
   </style>
 </head>
@@ -956,7 +839,6 @@
         <button class="nav-btn" data-page="apply" onclick="goToApplication()" id="navApply"></button>
         <button class="nav-btn" data-page="my-apps" onclick="openPage('my-apps')" id="navMyApps"></button>
         <button class="nav-btn" data-page="chat" onclick="openPage('chat')" id="navChat"></button>
-        <button class="nav-btn" data-page="navi" onclick="openPage('navi')" id="navNavi">Навигация</button>
         <button class="nav-btn" data-page="auth" onclick="openPage('auth')" id="navAuth"></button>
         <button class="nav-btn" data-page="contact" onclick="openPage('contact')" id="navContact"></button>
       </nav>
@@ -1227,74 +1109,6 @@
               <div class="mod-status-msg" id="modActionStatus"></div>
             </div>
           </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-navi">
-      <div class="card">
-        <div class="ts-gps-grid">
-          <aside class="ts-gps-panel">
-            <div class="ts-gps-header">
-              <span class="ts-gps-brand">🚚 TransSliven GPS</span>
-              <span class="ts-gps-badge" id="tsGpsModeBadge">ОФЛАЙН</span>
-            </div>
-
-            <div class="ts-stats-grid">
-              <div class="ts-stat-card">
-                <div class="ts-stat-val" id="tsSpeedReadout">0 км/ч</div>
-                <div class="ts-stat-lbl">Скорост</div>
-              </div>
-              <div class="ts-stat-card">
-                <div class="ts-stat-val" id="tsHeadingReadout">000°</div>
-                <div class="ts-stat-lbl">Посока</div>
-              </div>
-              <div class="ts-stat-card">
-                <div class="ts-stat-val" id="tsDistReadout">—</div>
-                <div class="ts-stat-lbl">Остават км</div>
-              </div>
-            </div>
-
-            <div class="ts-turn-banner">
-              <div class="ts-turn-arrow" id="tsTurnArrow">🛰️</div>
-              <div>
-                <div style="font-weight: 900; font-size: 0.9rem;" id="tsTurnMain">Свържи Telemetry IP/URL</div>
-                <div style="font-size: 0.74rem; opacity: 0.92;" id="tsTurnSub">Автоматично ще показва къде си и ще брои километрите при пътуване</div>
-              </div>
-            </div>
-
-            <div>
-              <label class="field-label" for="tsTelemetryUrl" style="font-size:0.78rem;">Telemetry IP / URL (напр. http://localhost:25555/api/ets2/telemetry)</label>
-              <div class="ts-row-inline">
-                <input type="text" id="tsTelemetryUrl" value="http://localhost:25555/api/ets2/telemetry" />
-                <button type="button" class="btn-blue" style="padding:9px 12px; font-size:0.82rem;" id="tsConnectBtn" onclick="tsToggleTelemetry()">Свържи</button>
-              </div>
-            </div>
-
-            <div>
-              <label class="field-label" for="tsHubSelect" style="font-size:0.78rem;">Маркирай цел / град (например Klagenfurt)</label>
-              <div class="ts-row-inline">
-                <select id="tsHubSelect" onchange="tsSelectHubFromDropdown(this.value)">
-                  <option value="">— Избери град (напр. Klagenfurt) или кликни на картата —</option>
-                </select>
-                <button type="button" class="btn-orange" style="padding:9px 11px; font-size:0.8rem;" onclick="tsMarkKlagenfurt()">Klagenfurt</button>
-              </div>
-            </div>
-
-            <div class="ts-row-inline">
-              <button type="button" class="btn-muted" style="flex:1; padding:9px 12px; font-size:0.84rem;" onclick="tsCenterOnTruck()">🎯 Центрирай към мен</button>
-              <button type="button" class="btn-muted" style="padding:9px 12px; font-size:0.84rem;" onclick="tsClearRoute()">Изчисти маркер</button>
-            </div>
-
-            <div id="tsRouteSummaryBox" style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.8rem; color:var(--text);">
-              1. Пусни локалния си telemetry сървър на PC-то и натисни <strong>Свържи</strong> — камионът ти ще се появи автоматично там, където си в момента.<br />
-              2. Маркирай <strong>Klagenfurt</strong> (или друга точка/град) — докато караш и минаваш през маршрута, оставащите километри ще намаляват реално.
-            </div>
-          </aside>
-
-          <div class="ts-map-frame">
-            <div id="tsGpsMap"></div>
-          </div>
         </div>
       </div>
     </section>
@@ -1844,7 +1658,7 @@
         ],
         xmasRibbon: "🎄 Празнично издание на TransSliven • Весела Коледа ❄️",
         navHome: "Начало", navRules: "Правила", navApply: "Кандидатствай", navMyApps: "Моите кандидатури",
-        navChat: "Чат", navNavi: "Навигация", navAuth: "Вход / Регистрация", navContact: "Контакти",
+        navChat: "Чат", navAuth: "Вход / Регистрация", navContact: "Контакти",
         chipGuest: "Гост • Влез", chipLogged: "Профил: ",
         homeTitle: "TransSliven — Виртуална транспортна компания",
         homeLead: "Реалистично каране на камиони, организирани курсове и конвои, ясни правила и коректна общност.",
@@ -1939,7 +1753,7 @@
         ],
         xmasRibbon: "🎄 TransSliven Holiday Edition • Merry Christmas ❄️",
         navHome: "Home", navRules: "Rules", navApply: "Apply", navMyApps: "My Applications",
-        navChat: "Chat", navNavi: "Navigation", navAuth: "Login / Register", navContact: "Contact",
+        navChat: "Chat", navAuth: "Login / Register", navContact: "Contact",
         chipGuest: "Guest • Sign in", chipLogged: "Account: ",
         homeTitle: "TransSliven — Virtual Trucking Company",
         homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
@@ -2958,411 +2772,6 @@
       });
     }
 
-    /* =========================================================
-       TRANSSLIVEN LIVE GPS — АВТОМАТИЧНО СЛЕДВАНЕ + KLAGENFURT
-       ========================================================= */
-    const TS_MAP_NODES = [
-      { id: "hamburg", name: "Hamburg Hub", x: 18, y: 86, gx: -42000, gz: -36000 },
-      { id: "berlin", name: "Berlin Ring", x: 36, y: 86, gx: -12000, gz: -36000 },
-      { id: "warszawa", name: "Warszawa Hub", x: 60, y: 82, gx: 28000, gz: -30000 },
-      { id: "leipzig", name: "Leipzig Hub", x: 38, y: 70, gx: -9000, gz: -12000 },
-      { id: "katowice", name: "Katowice A1", x: 62, y: 70, gx: 31000, gz: -12000 },
-      { id: "koln", name: "Koln Hub", x: 20, y: 56, gx: -39000, gz: 8000 },
-      { id: "frankfurt", name: "Frankfurt A3", x: 34, y: 58, gx: -15000, gz: 5000 },
-      { id: "prague", name: "Prague Hub", x: 54, y: 52, gx: 18000, gz: 14000 },
-      { id: "stuttgart", name: "Stuttgart Hub", x: 36, y: 40, gx: -12000, gz: 31000 },
-      { id: "munich", name: "Munich Hub", x: 48, y: 38, gx: 8000, gz: 34000 },
-      { id: "vienna", name: "Vienna Hub", x: 68, y: 44, gx: 41000, gz: 25000 },
-      { id: "zurich", name: "Zurich Hub", x: 52, y: 24, gx: 14000, gz: 54000 },
-      { id: "klagenfurt", name: "Klagenfurt", x: 64, y: 30, gx: 34000, gz: 45000 },
-      { id: "maribor", name: "Maribor Hub", x: 76, y: 32, gx: 54000, gz: 42000 },
-      { id: "grudo_n", name: "Сектор Грудо Север", x: 74, y: 22, gx: 51000, gz: 57000 },
-      { id: "grudo_w", name: "Сектор Грудо Запад", x: 71, y: 14, gx: 46000, gz: 69000 },
-      { id: "grudo_e", name: "Сектор Грудо Изток", x: 80, y: 15, gx: 61000, gz: 67000 },
-      { id: "grudo_depot", name: "Grudo Depot", x: 76, y: 10, gx: 54000, gz: 75000 }
-    ];
-
-    const TS_MAP_EDGES = [
-      ["hamburg", "berlin", 290, true],
-      ["berlin", "warszawa", 570, true],
-      ["hamburg", "koln", 425, false],
-      ["berlin", "leipzig", 190, true],
-      ["warszawa", "katowice", 295, false],
-      ["koln", "frankfurt", 190, false],
-      ["frankfurt", "stuttgart", 205, true],
-      ["leipzig", "prague", 265, false],
-      ["katowice", "prague", 525, false],
-      ["stuttgart", "munich", 230, true],
-      ["munich", "vienna", 435, true],
-      ["munich", "zurich", 315, false],
-      ["munich", "klagenfurt", 295, true],
-      ["prague", "vienna", 335, true],
-      ["vienna", "klagenfurt", 310, true],
-      ["vienna", "maribor", 265, true],
-      ["klagenfurt", "maribor", 145, true],
-      ["zurich", "maribor", 660, true],
-      ["maribor", "grudo_n", 48, true],
-      ["grudo_n", "grudo_w", 32, false],
-      ["grudo_n", "grudo_e", 36, false],
-      ["grudo_w", "grudo_depot", 28, false],
-      ["grudo_e", "grudo_depot", 30, false]
-    ];
-
-    let tsMap = null;
-    let tsTruckPos = { x: 76, y: 10 };
-    let tsDestPos = null;
-    let tsDestLabel = "";
-    let tsRouteWaypoints = [];
-    let tsTotalRouteKm = 0;
-    let tsRemainingKm = 0;
-    let tsTelemetryTimer = null;
-    let tsTelemetryConnected = false;
-    let tsTruckMarker = null;
-    let tsDestMarker = null;
-    let tsRoutePolyline = null;
-    let tsAutoFollow = true;
-
-    function tsPopulateHubSelect() {
-      const sel = document.getElementById("tsHubSelect");
-      if (!sel || sel.options.length > 1) return;
-      TS_MAP_NODES.forEach((n) => {
-        const opt = document.createElement("option");
-        opt.value = n.id;
-        opt.textContent = n.name;
-        sel.appendChild(opt);
-      });
-    }
-
-    function initTransSlivenGpsMap() {
-      tsPopulateHubSelect();
-      const mapEl = document.getElementById("tsGpsMap");
-      if (!mapEl || !window.L) return;
-
-      if (!tsMap) {
-        tsMap = L.map("tsGpsMap", {
-          crs: L.CRS.Simple,
-          minZoom: -1,
-          maxZoom: 3,
-          zoomSnap: 0.25
-        });
-
-        tsMap.setView([tsTruckPos.y, tsTruckPos.x], 1.2);
-        tsMap.setMaxBounds([[-25, -25], [125, 125]]);
-
-        TS_MAP_EDGES.forEach(([aId, bId, _km, isHighway]) => {
-          const a = TS_MAP_NODES.find((n) => n.id === aId);
-          const b = TS_MAP_NODES.find((n) => n.id === bId);
-          if (!a || !b) return;
-          L.polyline([[a.y, a.x], [b.y, b.x]], {
-            color: isHighway ? "#d97706" : "#475569",
-            weight: isHighway ? 5 : 3,
-            opacity: isHighway ? 0.92 : 0.72
-          }).addTo(tsMap);
-        });
-
-        L.rectangle([[6, 68], [26, 84]], {
-          color: "#eab308",
-          weight: 1.5,
-          dashArray: "5 5",
-          fillOpacity: 0.03
-        }).addTo(tsMap);
-
-        TS_MAP_NODES.forEach((node) => {
-          const isKlagenfurt = node.id === "klagenfurt";
-          const circle = L.circleMarker([node.y, node.x], {
-            radius: isKlagenfurt ? 7 : 5.5,
-            color: "#0f172a",
-            weight: 1.5,
-            fillColor: isKlagenfurt ? "#38bdf8" : "#facc15",
-            fillOpacity: 1
-          }).addTo(tsMap);
-
-          circle.bindTooltip(node.name, { permanent: true, direction: "right", offset: [6, 0] });
-          circle.on("click", (ev) => {
-            L.DomEvent.stopPropagation(ev);
-            tsMarkTarget({ x: node.x, y: node.y }, node.name);
-            const sel = document.getElementById("tsHubSelect");
-            if (sel) sel.value = node.id;
-          });
-        });
-
-        const truckIcon = L.divIcon({ className: "ts-truck-pin", iconSize: [18, 18] });
-        tsTruckMarker = L.marker([tsTruckPos.y, tsTruckPos.x], { icon: truckIcon })
-          .addTo(tsMap)
-          .bindPopup("Твоят камион (GPS)");
-
-        tsRoutePolyline = L.polyline([], {
-          color: "#22c55e",
-          weight: 5,
-          opacity: 0.95
-        }).addTo(tsMap);
-
-        tsMap.on("click", (e) => {
-          const clickX = Math.max(2, Math.min(98, e.latlng.lng));
-          const clickY = Math.max(2, Math.min(98, e.latlng.lat));
-          const sel = document.getElementById("tsHubSelect");
-          if (sel) sel.value = "";
-          tsMarkTarget({ x: clickX, y: clickY }, `Маркер (${clickX.toFixed(0)}, ${clickY.toFixed(0)})`);
-        });
-      }
-
-      setTimeout(() => {
-        if (tsMap) tsMap.invalidateSize();
-      }, 120);
-    }
-
-    function tsMarkKlagenfurt() {
-      const k = TS_MAP_NODES.find((n) => n.id === "klagenfurt");
-      if (!k) return;
-      const sel = document.getElementById("tsHubSelect");
-      if (sel) sel.value = "klagenfurt";
-      tsMarkTarget({ x: k.x, y: k.y }, "Klagenfurt");
-    }
-
-    function tsSelectHubFromDropdown(nodeId) {
-      if (!nodeId) return;
-      const node = TS_MAP_NODES.find((n) => n.id === nodeId);
-      if (!node) return;
-      tsMarkTarget({ x: node.x, y: node.y }, node.name);
-    }
-
-    function tsCenterOnTruck() {
-      initTransSlivenGpsMap();
-      tsAutoFollow = true;
-      if (tsMap) tsMap.setView([tsTruckPos.y, tsTruckPos.x], Math.max(tsMap.getZoom(), 1.3));
-    }
-
-    function tsFindNearestNode(pt) {
-      let best = TS_MAP_NODES[0];
-      let bestDist = Infinity;
-      TS_MAP_NODES.forEach((n) => {
-        const d = Math.hypot(n.x - pt.x, n.y - pt.y);
-        if (d < bestDist) {
-          bestDist = d;
-          best = n;
-        }
-      });
-      return best;
-    }
-
-    function tsComputeShortestPath(startPt, endPt) {
-      const startNode = tsFindNearestNode(startPt);
-      const endNode = tsFindNearestNode(endPt);
-
-      const adj = {};
-      TS_MAP_NODES.forEach((n) => { adj[n.id] = []; });
-      TS_MAP_EDGES.forEach(([a, b, km]) => {
-        adj[a].push({ to: b, km: Number(km) || 80 });
-        adj[b].push({ to: a, km: Number(km) || 80 });
-      });
-
-      const dist = {};
-      const prev = {};
-      const unvisited = new Set(TS_MAP_NODES.map((n) => n.id));
-      TS_MAP_NODES.forEach((n) => { dist[n.id] = Infinity; });
-      dist[startNode.id] = 0;
-
-      while (unvisited.size > 0) {
-        let curr = null;
-        unvisited.forEach((id) => {
-          if (curr === null || dist[id] < dist[curr]) curr = id;
-        });
-        if (curr === null || dist[curr] === Infinity) break;
-        unvisited.delete(curr);
-        if (curr === endNode.id) break;
-
-        adj[curr].forEach((edge) => {
-          if (!unvisited.has(edge.to)) return;
-          const alt = dist[curr] + edge.km;
-          if (alt < dist[edge.to]) {
-            dist[edge.to] = alt;
-            prev[edge.to] = curr;
-          }
-        });
-      }
-
-      const nodePath = [];
-      let trace = endNode.id;
-      while (trace) {
-        nodePath.unshift(trace);
-        if (trace === startNode.id) break;
-        trace = prev[trace];
-      }
-
-      const points = [{ x: startPt.x, y: startPt.y }];
-      nodePath.forEach((id) => {
-        const n = TS_MAP_NODES.find((item) => item.id === id);
-        if (n) points.push({ x: n.x, y: n.y });
-      });
-      points.push({ x: endPt.x, y: endPt.y });
-
-      let totalKm = 0;
-      for (let i = 0; i < points.length - 1; i++) {
-        const p1 = points[i];
-        const p2 = points[i + 1];
-        totalKm += Math.max(8, Math.round(Math.hypot(p2.x - p1.x, p2.y - p1.y) * 9.5));
-      }
-
-      return { points, totalKm };
-    }
-
-    function tsRecalculateRemainingFromCurrentTruckPos() {
-      if (!tsDestPos) return;
-      const computed = tsComputeShortestPath(tsTruckPos, tsDestPos);
-      tsRouteWaypoints = computed.points;
-      if (tsTotalRouteKm <= 0) tsTotalRouteKm = computed.totalKm;
-
-      // Разстоянието намалява спрямо реалната позиция на камиона спрямо началния маршрут
-      const directRemainingRatio = Math.min(1, computed.totalKm / Math.max(1, tsTotalRouteKm));
-      tsRemainingKm = Math.max(0, Number((tsTotalRouteKm * directRemainingRatio).toFixed(1)));
-
-      if (tsRoutePolyline) {
-        tsRoutePolyline.setLatLngs(tsRouteWaypoints.map((p) => [p.y, p.x]));
-      }
-
-      document.getElementById("tsDistReadout").textContent = `${tsRemainingKm.toFixed(1)} км`;
-
-      if (tsRemainingKm <= 2.5) {
-        document.getElementById("tsTurnArrow").textContent = "🏁";
-        document.getElementById("tsTurnMain").textContent = `Пристигнахте: ${tsDestLabel}`;
-        document.getElementById("tsTurnSub").textContent = "Маркерът е преминат";
-        document.getElementById("tsRouteSummaryBox").innerHTML =
-          `🏁 Преминахте през маркера <strong>${tsDestLabel}</strong>!`;
-      } else {
-        document.getElementById("tsTurnArrow").textContent = "⬆";
-        document.getElementById("tsTurnMain").textContent = `Към ${tsDestLabel}`;
-        document.getElementById("tsTurnSub").textContent = `Остават ${tsRemainingKm.toFixed(1)} км`;
-        document.getElementById("tsRouteSummaryBox").innerHTML =
-          `📍 Маркер: <strong>${tsDestLabel}</strong> • Остават <strong>${tsRemainingKm.toFixed(1)} км</strong> от общо <strong>${tsTotalRouteKm.toFixed(1)} км</strong> (обновява се докато пътуваш).`;
-      }
-    }
-
-    function tsMarkTarget(pt, label) {
-      initTransSlivenGpsMap();
-      tsDestPos = { x: pt.x, y: pt.y };
-      tsDestLabel = label;
-
-      const destIcon = L.divIcon({ className: "ts-dest-pin", iconSize: [18, 18] });
-      if (!tsDestMarker) {
-        tsDestMarker = L.marker([tsDestPos.y, tsDestPos.x], { icon: destIcon }).addTo(tsMap);
-      } else {
-        tsDestMarker.setLatLng([tsDestPos.y, tsDestPos.x]);
-      }
-      tsDestMarker.bindPopup(`Маркер: ${tsDestLabel}`).openPopup();
-
-      const computed = tsComputeShortestPath(tsTruckPos, tsDestPos);
-      tsTotalRouteKm = computed.totalKm;
-      tsRecalculateRemainingFromCurrentTruckPos();
-    }
-
-    function tsClearRoute() {
-      tsDestPos = null;
-      tsDestLabel = "";
-      tsRouteWaypoints = [];
-      tsTotalRouteKm = 0;
-      tsRemainingKm = 0;
-      if (tsRoutePolyline) tsRoutePolyline.setLatLngs([]);
-      if (tsDestMarker && tsMap) { tsMap.removeLayer(tsDestMarker); tsDestMarker = null; }
-      const sel = document.getElementById("tsHubSelect");
-      if (sel) sel.value = "";
-      document.getElementById("tsDistReadout").textContent = "—";
-      document.getElementById("tsTurnArrow").textContent = tsTelemetryConnected ? "🛰️" : "📍";
-      document.getElementById("tsTurnMain").textContent = tsTelemetryConnected
-        ? "Свързано — постави маркер (напр. Klagenfurt)"
-        : "Свържи Telemetry IP/URL";
-      document.getElementById("tsTurnSub").textContent = "Позицията ти се следи автоматично";
-      document.getElementById("tsRouteSummaryBox").innerHTML =
-        "Маркирай <strong>Klagenfurt</strong> (или друга точка/град) и карай — километрите ще падат докато минаваш по маршрута.";
-    }
-
-    function tsMapGameCoordsToMap(gx, gz) {
-      // Превръща координати от играта в координати на твоята карта
-      let bestDist = Infinity;
-      let bestNode = null;
-      TS_MAP_NODES.forEach((n) => {
-        const d = Math.hypot(n.gx - gx, n.gz - gz);
-        if (d < bestDist) {
-          bestDist = d;
-          bestNode = n;
-        }
-      });
-
-      if (bestNode && bestDist < 12000) {
-        const dx = (gx - bestNode.gx) / 1400;
-        const dy = -(gz - bestNode.gz) / 1400;
-        return {
-          x: Math.max(2, Math.min(98, bestNode.x + dx)),
-          y: Math.max(2, Math.min(98, bestNode.y + dy))
-        };
-      }
-
-      const normX = Math.max(5, Math.min(95, 50 + gx / 1200));
-      const normY = Math.max(5, Math.min(95, 50 - gz / 1200));
-      return { x: normX, y: normY };
-    }
-
-    async function tsPollTelemetryOnce() {
-      const urlInput = document.getElementById("tsTelemetryUrl");
-      const url = (urlInput?.value || "").trim();
-      if (!url) return;
-
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-
-        const truck = data.truck || {};
-        const placement = truck.placement || data.placement || {};
-        const rawX = placement.x ?? truck.x ?? data.x;
-        const rawZ = placement.z ?? truck.z ?? data.z;
-
-        const speedMs = Number(truck.speed ?? data.speed ?? 0);
-        const speedKmh = Math.max(0, Math.round(Math.abs(speedMs) > 6 ? speedMs : speedMs * 3.6));
-
-        const rawHeading = Number(placement.heading ?? truck.heading ?? data.heading ?? 0);
-        const headingDeg = Math.round(((rawHeading * (Math.abs(rawHeading) <= Math.PI * 2 ? 180 / Math.PI : 1)) % 360 + 360) % 360);
-
-        document.getElementById("tsSpeedReadout").textContent = `${speedKmh} км/ч`;
-        document.getElementById("tsHeadingReadout").textContent = `${String(headingDeg).padStart(3, "0")}°`;
-        document.getElementById("tsGpsModeBadge").textContent = "ОНЛАЙН GPS";
-
-        if (typeof rawX === "number" && typeof rawZ === "number") {
-          const mapped = tsMapGameCoordsToMap(rawX, rawZ);
-          tsTruckPos = mapped;
-          initTransSlivenGpsMap();
-          if (tsTruckMarker) tsTruckMarker.setLatLng([tsTruckPos.y, tsTruckPos.x]);
-          if (tsAutoFollow && tsMap) {
-            tsMap.panTo([tsTruckPos.y, tsTruckPos.x], { animate: true, duration: 0.35 });
-          }
-          if (tsDestPos) {
-            tsRecalculateRemainingFromCurrentTruckPos();
-          } else {
-            document.getElementById("tsTurnArrow").textContent = "🚚";
-            document.getElementById("tsTurnMain").textContent = "Позицията ти се следи в реално време";
-            document.getElementById("tsTurnSub").textContent = "Маркирай Klagenfurt или друга точка на картата";
-          }
-        }
-      } catch (err) {
-        document.getElementById("tsGpsModeBadge").textContent = "НЯМА ВРЪЗКА";
-      }
-    }
-
-    function tsToggleTelemetry() {
-      const btn = document.getElementById("tsConnectBtn");
-      if (tsTelemetryConnected) {
-        tsTelemetryConnected = false;
-        if (tsTelemetryTimer) { clearInterval(tsTelemetryTimer); tsTelemetryTimer = null; }
-        if (btn) btn.textContent = "Свържи";
-        document.getElementById("tsGpsModeBadge").textContent = "ОФЛАЙН";
-        return;
-      }
-
-      tsTelemetryConnected = true;
-      if (btn) btn.textContent = "Спри";
-      tsPollTelemetryOnce();
-      tsTelemetryTimer = setInterval(tsPollTelemetryOnce, 500);
-    }
-
     function openPage(pageId) {
       document.querySelectorAll(".page-view").forEach((sec) => {
         sec.classList.toggle("active", sec.id === "page-" + pageId);
@@ -3377,7 +2786,6 @@
         renderDiscordSidebar();
       }
       if (pageId === "my-apps") renderMyApplications();
-      if (pageId === "navi") initTransSlivenGpsMap();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3496,7 +2904,6 @@
       document.getElementById("navApply").textContent = t.navApply;
       document.getElementById("navMyApps").textContent = t.navMyApps;
       document.getElementById("navChat").textContent = t.navChat;
-      document.getElementById("navNavi").textContent = t.navNavi;
       document.getElementById("navAuth").textContent = t.navAuth;
       document.getElementById("navContact").textContent = t.navContact;
 
