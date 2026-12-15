@@ -984,7 +984,7 @@
         <button class="nav-btn" data-page="apply" onclick="goToApplication()" id="navApply"></button>
         <button class="nav-btn" data-page="my-apps" onclick="openPage('my-apps')" id="navMyApps"></button>
         <button class="nav-btn" data-page="chat" onclick="openPage('chat')" id="navChat"></button>
-        <button class="nav-btn" data-page="navi" onclick="openPage('navi')" id="navNavi">🧭 ETS2 GPS</button>
+        <button class="nav-btn" data-page="navi" onclick="openPage('navi')" id="navNavi">Навигация</button>
         <button class="nav-btn" data-page="auth" onclick="openPage('auth')" id="navAuth"></button>
         <button class="nav-btn" data-page="contact" onclick="openPage('contact')" id="navContact"></button>
       </nav>
@@ -1263,8 +1263,8 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
-            <h1 style="margin-bottom:4px;">🗺️ ETS 2 GPS Карта & Навигация</h1>
-            <p style="margin-bottom:0;">Истинска ETS 2 GPS карта с магистрали, градове/хъбове, <strong>ETS 2 Telemetry</strong> връзка (<code>http://localhost:25555</code>) и реален глас.</p>
+            <h1 style="margin-bottom:4px;">🗺️ Навигация</h1>
+            <p style="margin-bottom:0;">GPS карта с магистрали, градове/хъбове, <strong>ETS 2 Telemetry</strong> връзка (<code>http://localhost:25555</code>) и реален глас.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <select id="voiceModeSelect" onchange="handleVoiceModeChange(this.value)" style="width:auto; padding:6px 10px; font-size:0.8rem; font-weight:700;">
@@ -1273,7 +1273,7 @@
               <option value="off">🔇 Изкл.</option>
             </select>
             <button type="button" class="btn-muted" id="deviceGpsBtn" style="padding:6px 10px; font-size:0.8rem;" onclick="toggleDeviceRealGps()">📡 GPS: АВТО</button>
-            <span class="sync-status-pill" id="ets2SyncPill">📍 ETS2 GPS готов</span>
+            <span class="sync-status-pill" id="ets2SyncPill">📍 GPS готов</span>
           </div>
         </div>
 
@@ -1306,7 +1306,7 @@
             <div class="waze-turn-banner" id="wazeTurnBanner">
               <div class="waze-turn-arrow" id="wazeTurnArrow">📍</div>
               <div>
-                <div style="font-weight:900; font-size:0.92rem;" id="wazeTurnInstruction">Кликни върху ETS2 картата</div>
+                <div style="font-weight:900; font-size:0.92rem;" id="wazeTurnInstruction">Кликни върху картата</div>
                 <div style="font-size:0.75rem; opacity:0.9;" id="wazeTurnSub">Избери град, път или точка и натисни СТАРТ</div>
               </div>
             </div>
@@ -1337,7 +1337,7 @@
             <canvas id="tmpMapCanvas"></canvas>
             <div class="map-legend">
               <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-bg-flag"></span> Твоят камион</span>
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-ets2-pin"></span> ETS2 Маркер (цел)</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-ets2-pin"></span> Маркер (цел)</span>
               <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-other-player"></span> Други играчи</span>
               <span style="color:#f59e0b; font-weight:700;">━━ Магистрала</span>
               <span style="color:#4ade80; font-weight:700;">━━ GPS Маршрут</span>
@@ -1892,7 +1892,7 @@
         ],
         xmasRibbon: "🎄 Празнично издание на TransSliven • Весела Коледа ❄️",
         navHome: "Начало", navRules: "Правила", navApply: "Кандидатствай", navMyApps: "Моите кандидатури",
-        navChat: "Чат", navAuth: "Вход / Регистрация", navContact: "Контакти",
+        navChat: "Чат", navNavi: "Навигация", navAuth: "Вход / Регистрация", navContact: "Контакти",
         chipGuest: "Гост • Влез", chipLogged: "Профил: ",
         homeTitle: "TransSliven — Виртуална транспортна компания",
         homeLead: "Реалистично каране на камиони, организирани курсове и конвои, ясни правила и коректна общност.",
@@ -1987,7 +1987,7 @@
         ],
         xmasRibbon: "🎄 TransSliven Holiday Edition • Merry Christmas ❄️",
         navHome: "Home", navRules: "Rules", navApply: "Apply", navMyApps: "My Applications",
-        navChat: "Chat", navAuth: "Login / Register", navContact: "Contact",
+        navChat: "Chat", navNavi: "Navigation", navAuth: "Login / Register", navContact: "Contact",
         chipGuest: "Guest • Sign in", chipLogged: "Account: ",
         homeTitle: "TransSliven — Virtual Trucking Company",
         homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
@@ -3139,6 +3139,7 @@
       document.getElementById("navApply").textContent = t.navApply;
       document.getElementById("navMyApps").textContent = t.navMyApps;
       document.getElementById("navChat").textContent = t.navChat;
+      document.getElementById("navNavi").textContent = t.navNavi;
       document.getElementById("navAuth").textContent = t.navAuth;
       document.getElementById("navContact").textContent = t.navContact;
 
@@ -3429,7 +3430,7 @@
     }
 
     /* =========================================================
-       ETS 2 GPS MAPA (MAGISTRALI, HUBOVE, X/Z KOORDINATI, GLAS)
+       ETS 2 GPS MAPA VUTRE V "НАВИГАЦИЯ"
        ========================================================= */
     const ETS2_NODES = [
       { id: 0, label: "Hamburg Hub", x: 0.12, y: 0.22, highway: true, hub: true },
@@ -3548,7 +3549,7 @@
     let ets2PollTimer = null;
     let liveEts2GameCoords = null;
 
-    let heroTruck = { x: ETS2_NODES[26].x, y: ETS2_NODES[26].y, speedKmh: 84, turnText: "Кликни върху ETS2 картата", turnArrow: "📍" };
+    let heroTruck = { x: ETS2_NODES[26].x, y: ETS2_NODES[26].y, speedKmh: 84, turnText: "Кликни върху картата", turnArrow: "📍" };
     let livePlayers = [
       { nick: "TransSliven_BG", company: "TransSliven", nodeIdx: 7, nextIdx: 8, t: 0.3, speed: 0.0022 },
       { nick: "Driver_01", company: "Other", nodeIdx: 10, nextIdx: 11, t: 0.2, speed: 0.0025 },
@@ -3756,7 +3757,7 @@
           document.getElementById("ets2SyncPill").textContent = `📌 ${pinLabel}`;
           document.getElementById("wazeTurnArrow").textContent = "📌";
           document.getElementById("wazeTurnInstruction").textContent = `Цел: ${pinLabel}`;
-          document.getElementById("wazeTurnSub").textContent = "Натисни СТАРТ за път по ETS2 мрежата";
+          document.getElementById("wazeTurnSub").textContent = "Натисни СТАРТ за път по GPS мрежата";
           document.getElementById("naviRouteInfo").innerHTML =
             `📌 Маркирана цел: <strong>${pinLabel}</strong> (${side === "left" ? "отляво" : "отдясно"}). Натисни <strong>СТАРТ</strong>.`;
         });
@@ -3767,9 +3768,9 @@
         naviSignalChannel = sb.channel("transsliven-live-gps", { config: { broadcast: { self: false } } });
         naviSignalChannel.on("broadcast", { event: "ets2_pin_start" }, ({ payload }) => {
           if (payload && typeof payload.targetX === "number" && typeof payload.targetY === "number") {
-            selectedEts2Pin = { x: payload.targetX, y: payload.targetY, side: payload.side || "right", label: payload.label || "ETS2 Цел" };
+            selectedEts2Pin = { x: payload.targetX, y: payload.targetY, side: payload.side || "right", label: payload.label || "Цел" };
             const pathPts = findRoadPath(heroTruck.x, heroTruck.y, payload.targetX, payload.targetY);
-            activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: payload.targetX, targetY: payload.targetY, side: payload.side || "right", label: payload.label || "ETS2 Цел" };
+            activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: payload.targetX, targetY: payload.targetY, side: payload.side || "right", label: payload.label || "Цел" };
             updateNaviStatusBox();
             forwardPinToEts2(activeEts2Route);
           }
@@ -3790,7 +3791,7 @@
 
     function startPhoneNavigation() {
       if (!selectedEts2Pin) {
-        document.getElementById("naviRouteInfo").innerHTML = "⚠️ Първо натисни върху ETS2 картата където искаш да отидеш, след което натисни <strong>СТАРТ</strong>.";
+        document.getElementById("naviRouteInfo").innerHTML = "⚠️ Първо натисни върху картата където искаш да отидеш, след което натисни <strong>СТАРТ</strong>.";
         speakNavigationPhrase("Моля, натисни върху картата къде искаш да отидеш и след това натисни старт.", "Please click on the map where you want to go, then press start.", true);
         return;
       }
@@ -3798,7 +3799,7 @@
       const side = selSide === "left" || selSide === "right" ? selSide : (selectedEts2Pin.x >= heroTruck.x ? "right" : "left");
       selectedEts2Pin.side = side;
       const pathPts = findRoadPath(heroTruck.x, heroTruck.y, selectedEts2Pin.x, selectedEts2Pin.y);
-      activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: selectedEts2Pin.x, targetY: selectedEts2Pin.y, side, label: selectedEts2Pin.label || "ETS2 Цел" };
+      activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: selectedEts2Pin.x, targetY: selectedEts2Pin.y, side, label: selectedEts2Pin.label || "Цел" };
       document.getElementById("ets2SyncPill").textContent = "🟢 GPS Маршрут активен";
       if (naviSignalChannel) naviSignalChannel.send({ type: "broadcast", event: "ets2_pin_start", payload: activeEts2Route });
       forwardPinToEts2(activeEts2Route);
@@ -3808,10 +3809,10 @@
 
     function clearPhoneNavigation() {
       selectedEts2Pin = null; activeEts2Route = null;
-      heroTruck.turnArrow = "📍"; heroTruck.turnText = "Кликни върху ETS2 картата";
-      document.getElementById("ets2SyncPill").textContent = ets2TelemetryConnected ? "🟢 ETS2 LIVE" : "📍 ETS2 GPS готов";
+      heroTruck.turnArrow = "📍"; heroTruck.turnText = "Кликни върху картата";
+      document.getElementById("ets2SyncPill").textContent = ets2TelemetryConnected ? "🟢 ETS2 LIVE" : "📍 GPS готов";
       document.getElementById("wazeTurnArrow").textContent = "📍";
-      document.getElementById("wazeTurnInstruction").textContent = "Кликни върху ETS2 картата";
+      document.getElementById("wazeTurnInstruction").textContent = "Кликни върху картата";
       document.getElementById("wazeTurnSub").textContent = "Избери град, път или точка и натисни СТАРТ";
       document.getElementById("naviRouteInfo").innerHTML = "Кликни върху магистрала, град или сектор на картата за да маркираш цел, след което натисни <strong>СТАРТ</strong>.";
     }
@@ -3821,7 +3822,7 @@
       const target = activeEts2Route || selectedEts2Pin;
       if (!box || !target) return;
       const sideBg = target.side === "left" ? "Отляво" : "Отдясно";
-      const destLabel = target.label || "ETS2 Цел";
+      const destLabel = target.label || "Цел";
       box.innerHTML = `<div style="color:#4ade80; font-weight:800; margin-bottom:3px;">✅ Навигация активна • ${destLabel}</div><div><strong>Страна:</strong> ${sideBg} • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div>`;
     }
 
@@ -3965,7 +3966,7 @@
         ctx.beginPath(); ctx.arc(mx, my - 7, 7, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.moveTo(mx - 5, my - 2); ctx.lineTo(mx + 5, my - 2); ctx.lineTo(mx, my + 7); ctx.closePath(); ctx.fill();
         ctx.font = "800 11px system-ui, sans-serif"; ctx.fillStyle = "#fef08a";
-        ctx.fillText(selectedEts2Pin.label || "ETS2 ЦЕЛ", mx + 12, my + 2);
+        ctx.fillText(selectedEts2Pin.label || "ЦЕЛ", mx + 12, my + 2);
       }
 
       const hx = heroTruck.x * w, hy = heroTruck.y * h, hr = 10;
