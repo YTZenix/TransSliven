@@ -1522,7 +1522,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
             <h1 style="margin-bottom:4px;">🧭 ETS2 Пътна Карта & Навигация</h1>
-            <p style="margin-bottom:0;">Кликни върху картата за да поставиш <strong>ETS2 маркер</strong> и натисни <strong>СТАРТ</strong> — камионът следваш истинската пътна мрежа до точката ти с глас (Гергана BG / English) и страна отляво/отдясно.</p>
+            <p style="margin-bottom:0;">Кликни върху картата за да поставиш <strong>ETS2 маркер</strong> и натисни <strong>СТАРТ</strong> — камионът следва истинската пътна мрежа до точката ти с глас (Гергана BG / English) и страна отляво/отдясно.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <select id="voiceModeSelect" onchange="handleVoiceModeChange(this.value)" style="width:auto; padding:6px 10px; font-size:0.8rem; font-weight:700;">
@@ -1787,6 +1787,7 @@
       } catch (e) {}
     }
 
+    // Само твоята Owner роля има право да преглежда всички кандидатури, отговорите им, да сменя статус и да добавя бележки
     function canReviewApplications() {
       const sess = loadSession();
       if (!sess || !sess.email) return false;
@@ -2089,6 +2090,7 @@
         submitAppBtn: "Предай кандидатурата",
         myAppsTitle: "Моите кандидатури",
         myAppsSubtitle: "Търси по ник и филтрирай кандидатурите по статус или дата.",
+        myAppsOwnerSubtitle: "OWNER ПРЕГЛЕД: Виждаш всички подадени кандидатури, отговорите им и можеш да сменяш статуса на Одобрена / Чакаща / Отказана.",
         labelFilterNick: "Търсене по ник",
         filterNickPlaceholder: "Въведи никнейм...",
         labelFilterStatus: "Статус",
@@ -2114,7 +2116,7 @@
         myAppsEmpty: "Няма намерени кандидатури по избраните критерии.",
         scorePass: "Резултат: {score}/{total} верни — Покрива минималния праг ({threshold}/{total}).",
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
-        readyMsg: "Кандидатурата е предадена и записана в „Моите кандидатури“. За помощ: " + SUPPORT_EMAIL,
+        readyMsg: "Кандидатурата е предадена и записана за преглед. За помощ: " + SUPPORT_EMAIL,
         chatTitle: "Чат в сайта",
         chatSubtitle: "Пиши съобщения тук или звъни с аудио/видео като в Messenger.",
         labelChatNick: "Твоето име / никнейм",
@@ -2236,6 +2238,7 @@
         submitAppBtn: "Submit Application",
         myAppsTitle: "My Applications",
         myAppsSubtitle: "Search by nickname and filter applications by status or date.",
+        myAppsOwnerSubtitle: "OWNER REVIEW: View all submitted applications, their answers, and set status to Approved / Pending / Rejected.",
         labelFilterNick: "Search by nickname",
         filterNickPlaceholder: "Enter nickname...",
         labelFilterStatus: "Status",
@@ -2261,7 +2264,7 @@
         myAppsEmpty: "No applications match the selected filters.",
         scorePass: "Score: {score}/{total} correct — Meets minimum threshold ({threshold}/{total}).",
         scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
-        readyMsg: "Application submitted and saved to “My Applications”. For help: " + SUPPORT_EMAIL,
+        readyMsg: "Application submitted and saved for review. For help: " + SUPPORT_EMAIL,
         chatTitle: "Site Chat",
         chatSubtitle: "Send messages or start Messenger-style audio/video calls.",
         labelChatNick: "Your name / nickname",
@@ -2695,9 +2698,13 @@
         if (!Array.isArray(parsed)) return [];
         return parsed.map((item, idx) => {
           const reviewed = Boolean(item.manualReview);
+          const ownerNick = item.ownerNick || item.nick || "";
+          const ownerEmail = item.ownerEmail || item.email || "";
           return {
             ...item,
             id: item.id || `${item.date || "app"}-${idx}`,
+            ownerNick,
+            ownerEmail,
             note: typeof item.note === "string" ? item.note : "",
             answers: item.answers && typeof item.answers === "object" ? item.answers : {},
             questions: Array.isArray(item.questions) ? item.questions : [],
@@ -2725,6 +2732,7 @@
       return t.statusPending;
     }
 
+    // Само Owner ролята може да променя статуса на кандидатурите
     function updateApplicationStatus(appId, newStatus) {
       if (!canReviewApplications()) return;
       const all = loadAppHistory();
@@ -2737,6 +2745,7 @@
       renderMyApplications();
     }
 
+    // Само Owner ролята може да записва бележка към кандидатура
     function saveApplicationNote(appId, noteText) {
       if (!canReviewApplications()) return;
       const all = loadAppHistory();
@@ -2749,6 +2758,7 @@
       renderMyApplications();
     }
 
+    // Само Owner ролята може да трие кандидатури
     function deleteApplicationEntry(appId) {
       if (!canReviewApplications()) return;
       const all = loadAppHistory();
@@ -2840,15 +2850,32 @@
 
     function renderMyApplications() {
       const listEl = document.getElementById("myAppsList");
+      const subEl = document.getElementById("myAppsSubtitle");
       if (!listEl) return;
 
+      const t = I18N[currentLang];
       const all = loadAppHistory();
       const canReview = canReviewApplications();
+      const sess = loadSession();
+
+      if (subEl) {
+        subEl.textContent = canReview ? t.myAppsOwnerSubtitle : t.myAppsSubtitle;
+      }
 
       document.getElementById("ownerMinScoreWrap")?.classList.toggle("visible", canReview);
       document.getElementById("ownerSortWrap")?.classList.toggle("visible", canReview);
 
-      const baseList = all;
+      // Само Owner ролята вижда кандидатурите на всички потребители; обикновените потребители виждат само своите
+      const baseList = canReview
+        ? all
+        : all.filter((entry) => {
+            if (!sess) return false;
+            const byEmail = sess.email && entry.ownerEmail &&
+              String(entry.ownerEmail).toLowerCase() === String(sess.email).toLowerCase();
+            const byNick = sess.nick && entry.ownerNick &&
+              String(entry.ownerNick).toLowerCase() === String(sess.nick).toLowerCase();
+            return Boolean(byEmail || byNick);
+          });
 
       const nickFilter = (document.getElementById("filterNick")?.value || "").trim().toLowerCase();
       const statusFilter = document.getElementById("filterStatus")?.value || "all";
@@ -2879,12 +2906,10 @@
       if (ordered.length === 0) {
         const p = document.createElement("p");
         p.style.margin = "0";
-        p.textContent = I18N[currentLang].myAppsEmpty;
+        p.textContent = t.myAppsEmpty;
         listEl.appendChild(p);
         return;
       }
-
-      const t = I18N[currentLang];
 
       ordered.forEach((entry) => {
         const row = document.createElement("div");
@@ -2922,6 +2947,7 @@
 
         const st = entry.status || "pending";
 
+        // Само Owner ролята може да променя статуса на Одобрена / Чакаща / Отказана и да трие
         if (canReview) {
           const select = document.createElement("select");
           select.className = "review-select";
@@ -2966,62 +2992,63 @@
         top.appendChild(controls);
         row.appendChild(top);
 
-        const applicantBox = document.createElement("div");
-        applicantBox.className = "applicant-written-box";
-
-        const emailLine = document.createElement("div");
-        emailLine.style.color = "#9aa7bd";
-        emailLine.style.marginBottom = "4px";
-        emailLine.textContent =
-          (currentLang === "bg" ? "Имейл: " : "Email: ") + (entry.email || "—");
-
-        const noteLine = document.createElement("div");
-        noteLine.style.color = "#f3f6fb";
-        noteLine.style.whiteSpace = "pre-wrap";
-        noteLine.textContent =
-          (currentLang === "bg" ? "Написано от кандидата: " : "Written by applicant: ") +
-          (entry.note && entry.note.trim()
-            ? entry.note.trim()
-            : currentLang === "bg"
-              ? "Няма допълнителна бележка."
-              : "No additional note.");
-
-        applicantBox.appendChild(emailLine);
-        applicantBox.appendChild(noteLine);
-        row.appendChild(applicantBox);
-
-        const answersHolder = document.createElement("div");
-        answersHolder.hidden = true;
-
-        const toggleAnswersBtn = document.createElement("button");
-        toggleAnswersBtn.type = "button";
-        toggleAnswersBtn.className = "btn-muted";
-        toggleAnswersBtn.style.padding = "6px 12px";
-        toggleAnswersBtn.style.fontSize = "0.82rem";
-        toggleAnswersBtn.style.alignSelf = "flex-start";
-        toggleAnswersBtn.textContent =
-          currentLang === "bg" ? "Виж отговорите" : "View Answers";
-
-        toggleAnswersBtn.addEventListener("click", () => {
-          const nextHidden = !answersHolder.hidden;
-          if (!nextHidden) {
-            answersHolder.innerHTML = "";
-            answersHolder.appendChild(renderApplicantAnswersList(entry));
-          }
-          answersHolder.hidden = nextHidden;
-          toggleAnswersBtn.textContent = !nextHidden
-            ? currentLang === "bg"
-              ? "Скрий отговорите"
-              : "Hide Answers"
-            : currentLang === "bg"
-              ? "Виж отговорите"
-              : "View Answers";
-        });
-
-        row.appendChild(toggleAnswersBtn);
-        row.appendChild(answersHolder);
-
+        // Само Owner ролята вижда пълните данни, написаното от кандидата и детайлните отговори на всеки въпрос
         if (canReview) {
+          const applicantBox = document.createElement("div");
+          applicantBox.className = "applicant-written-box";
+
+          const emailLine = document.createElement("div");
+          emailLine.style.color = "#9aa7bd";
+          emailLine.style.marginBottom = "4px";
+          emailLine.textContent =
+            (currentLang === "bg" ? "Имейл: " : "Email: ") + (entry.email || "—");
+
+          const noteLine = document.createElement("div");
+          noteLine.style.color = "#f3f6fb";
+          noteLine.style.whiteSpace = "pre-wrap";
+          noteLine.textContent =
+            (currentLang === "bg" ? "Написано от кандидата: " : "Written by applicant: ") +
+            (entry.note && entry.note.trim()
+              ? entry.note.trim()
+              : currentLang === "bg"
+                ? "Няма допълнителна бележка."
+                : "No additional note.");
+
+          applicantBox.appendChild(emailLine);
+          applicantBox.appendChild(noteLine);
+          row.appendChild(applicantBox);
+
+          const answersHolder = document.createElement("div");
+          answersHolder.hidden = true;
+
+          const toggleAnswersBtn = document.createElement("button");
+          toggleAnswersBtn.type = "button";
+          toggleAnswersBtn.className = "btn-muted";
+          toggleAnswersBtn.style.padding = "6px 12px";
+          toggleAnswersBtn.style.fontSize = "0.82rem";
+          toggleAnswersBtn.style.alignSelf = "flex-start";
+          toggleAnswersBtn.textContent =
+            currentLang === "bg" ? "Виж отговорите" : "View Answers";
+
+          toggleAnswersBtn.addEventListener("click", () => {
+            const nextHidden = !answersHolder.hidden;
+            if (!nextHidden) {
+              answersHolder.innerHTML = "";
+              answersHolder.appendChild(renderApplicantAnswersList(entry));
+            }
+            answersHolder.hidden = nextHidden;
+            toggleAnswersBtn.textContent = !nextHidden
+              ? currentLang === "bg"
+                ? "Скрий отговорите"
+                : "Hide Answers"
+              : currentLang === "bg"
+                ? "Виж отговорите"
+                : "View Answers";
+          });
+
+          row.appendChild(toggleAnswersBtn);
+          row.appendChild(answersHolder);
+
           const noteBox = document.createElement("div");
           noteBox.className = "owner-note-box";
 
@@ -3043,6 +3070,13 @@
           noteBox.appendChild(noteInput);
           noteBox.appendChild(saveBtn);
           row.appendChild(noteBox);
+        } else if (entry.reviewNote) {
+          const publicNote = document.createElement("div");
+          publicNote.style.fontSize = "0.85rem";
+          publicNote.style.color = "#fde047";
+          publicNote.textContent =
+            (currentLang === "bg" ? "Бележка от екипа: " : "Staff note: ") + entry.reviewNote;
+          row.appendChild(publicNote);
         }
 
         listEl.appendChild(row);
@@ -3522,6 +3556,8 @@
         id: `${now.getTime()}-${Math.random().toString(36).slice(2, 7)}`,
         date: now.toLocaleString(),
         isoDate: toIsoDate(now),
+        ownerNick: sess.nick,
+        ownerEmail: sess.email || candidateEmail,
         nick: candidateName,
         discord: candidateDiscord,
         email: candidateEmail,
@@ -3642,7 +3678,7 @@
       document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
 
       document.getElementById("myAppsTitle").textContent = t.myAppsTitle;
-      document.getElementById("myAppsSubtitle").textContent = t.myAppsSubtitle;
+      document.getElementById("myAppsSubtitle").textContent = canReviewApplications() ? t.myAppsOwnerSubtitle : t.myAppsSubtitle;
       document.getElementById("labelFilterNick").textContent = t.labelFilterNick;
       document.getElementById("filterNick").placeholder = t.filterNickPlaceholder;
       document.getElementById("labelFilterStatus").textContent = t.labelFilterStatus;
@@ -3851,7 +3887,6 @@
        ИСТИНСКА ETS2 ПЪТНА МРЕЖА + PATHFINDING ПО ПЪТИЩАТА
        ========================================================= */
     const ETS2_NODES = [
-      // Запад / Централна магистрала
       { id: 0, x: 0.12, y: 0.24, highway: true },
       { id: 1, x: 0.22, y: 0.22, highway: true },
       { id: 2, x: 0.34, y: 0.24, highway: true },
@@ -3870,7 +3905,6 @@
       { id: 13, x: 0.55, y: 0.51, highway: true },
       { id: 14, x: 0.67, y: 0.48, highway: false },
 
-      // Юг / Балкани / Изток / Сектор Грудо
       { id: 15, x: 0.24, y: 0.64, highway: false },
       { id: 16, x: 0.36, y: 0.63, highway: true },
       { id: 17, x: 0.48, y: 0.64, highway: true },
@@ -3883,7 +3917,6 @@
       { id: 23, x: 0.76, y: 0.71, highway: true },
       { id: 24, x: 0.84, y: 0.68, highway: false },
 
-      // Вътрешни пътища в сектора на Грудо (за точно пристигане)
       { id: 25, x: 0.76, y: 0.76, highway: false },
       { id: 26, x: 0.81, y: 0.74, highway: false },
       { id: 27, x: 0.85, y: 0.76, highway: false },
@@ -3991,7 +4024,7 @@
     }
 
     let selectedEts2Pin = null;
-    let activeEts2Route = null; // { pathPts, segIndex, segT, targetX, targetY, side }
+    let activeEts2Route = null;
     let naviSignalChannel = null;
     let voiceMode = "gergana";
     let lastSpokenPhrase = "";
@@ -4491,7 +4524,6 @@
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       }
 
-      // Сектор Грудо (чист контур без застъпващи се надписи)
       ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
       ctx.setLineDash([5, 5]);
       ctx.lineWidth = 1.5;
@@ -4501,7 +4533,6 @@
       ctx.fillStyle = "#fde047";
       ctx.fillText("СЕКТОР ГРУДО", w * 0.75, h * 0.686);
 
-      // Истинска ETS2 пътна мрежа (магистрали и второстепенни пътища)
       ETS2_EDGES.forEach(([a, b]) => {
         const na = ETS2_NODES[a];
         const nb = ETS2_NODES[b];
@@ -4515,7 +4546,6 @@
         ctx.stroke();
       });
 
-      // Кръстовища / пътни възли
       ETS2_NODES.forEach((nd) => {
         ctx.fillStyle = nd.highway ? "#fb923c" : "#64748b";
         ctx.beginPath();
@@ -4523,7 +4553,6 @@
         ctx.fill();
       });
 
-      // Активен маршрут по пътищата (pathfinding)
       if (activeEts2Route && Array.isArray(activeEts2Route.pathPts) && activeEts2Route.pathPts.length > 1) {
         updateWazeTurnGuidance();
         const pts = activeEts2Route.pathPts;
@@ -4543,7 +4572,6 @@
         ctx.shadowBlur = 0;
       }
 
-      // ETS2 маркер (цел)
       if (selectedEts2Pin) {
         const mx = selectedEts2Pin.x * w;
         const my = selectedEts2Pin.y * h;
@@ -4570,7 +4598,6 @@
         ctx.fillText("ETS2 ЦЕЛ", mx + 12, my + 2);
       }
 
-      // Твоят камион
       const hx = heroTruck.x * w;
       const hy = heroTruck.y * h;
       const hr = 10;
@@ -4596,7 +4623,6 @@
       ctx.fillStyle = "#fef08a";
       ctx.fillText(`ТИ (${heroTruck.speedKmh} км/ч)`, hx + 13, hy + 4);
 
-      // Други играчи, движещи се по самата пътна мрежа
       livePlayers.forEach((p) => {
         const na = ETS2_NODES[p.nodeIdx];
         const nb = ETS2_NODES[p.nextIdx] || na;
