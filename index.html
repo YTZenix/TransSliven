@@ -22,9 +22,7 @@
       --err: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -57,12 +55,8 @@
     }
 
     @keyframes snowFall {
-      0% {
-        transform: translate3d(0, -24px, 0) rotate(0deg);
-      }
-      100% {
-        transform: translate3d(24px, 105vh, 0) rotate(360deg);
-      }
+      0% { transform: translate3d(0, -24px, 0) rotate(0deg); }
+      100% { transform: translate3d(24px, 105vh, 0) rotate(360deg); }
     }
 
     .xmas-header-wrap {
@@ -89,29 +83,10 @@
       animation: bulbBlink 1.6s infinite ease-in-out;
     }
 
-    .bulb.red {
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-      animation-delay: 0s;
-    }
-
-    .bulb.gold {
-      background: #facc15;
-      box-shadow: 0 0 8px #facc15;
-      animation-delay: 0.35s;
-    }
-
-    .bulb.green {
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      animation-delay: 0.7s;
-    }
-
-    .bulb.ice {
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-      animation-delay: 1.05s;
-    }
+    .bulb.red { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation-delay: 0s; }
+    .bulb.gold { background: #facc15; box-shadow: 0 0 8px #facc15; animation-delay: 0.35s; }
+    .bulb.green { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation-delay: 0.7s; }
+    .bulb.ice { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 1.05s; }
 
     @keyframes bulbBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -122,13 +97,7 @@
       background:
         radial-gradient(circle at 15% 50%, rgba(250, 204, 21, 0.2), transparent 35%),
         radial-gradient(circle at 85% 50%, rgba(56, 189, 248, 0.18), transparent 35%),
-        repeating-linear-gradient(
-          135deg,
-          #7f1d1d 0px,
-          #7f1d1d 20px,
-          #14532d 20px,
-          #14532d 40px
-        );
+        repeating-linear-gradient(135deg, #7f1d1d 0px, #7f1d1d 20px, #14532d 20px, #14532d 40px);
       border-bottom: 2px solid #facc15;
       overflow: hidden;
       white-space: nowrap;
@@ -158,14 +127,8 @@
       box-shadow: inset 0 0 10px rgba(250, 204, 21, 0.14);
     }
 
-    .ticker-flake {
-      color: #bae6fd;
-      font-size: 1.05rem;
-    }
-
-    .ticker-wrap:hover .ticker-track {
-      animation-play-state: paused;
-    }
+    .ticker-flake { color: #bae6fd; font-size: 1.05rem; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
 
     @keyframes tickerMove {
       0% { transform: translateX(0); }
@@ -210,11 +173,7 @@
       border: 1px solid rgba(250, 204, 21, 0.45);
     }
 
-    nav.page-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    nav.page-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .nav-btn {
       background: transparent;
@@ -228,23 +187,10 @@
       transition: 0.15s ease;
     }
 
-    .nav-btn:hover {
-      color: var(--text);
-      background: var(--panel);
-    }
+    .nav-btn:hover { color: var(--text); background: var(--panel); }
+    .nav-btn.active { color: #fef9c3; background: var(--panel-2); border-color: rgba(250, 204, 21, 0.35); }
 
-    .nav-btn.active {
-      color: #fef9c3;
-      background: var(--panel-2);
-      border-color: rgba(250, 204, 21, 0.35);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .user-chip {
       display: inline-flex;
@@ -280,10 +226,7 @@
       font-size: 0.85rem;
     }
 
-    .lang-btn.active {
-      background: var(--orange);
-      color: #fff;
-    }
+    .lang-btn.active { background: var(--orange); color: #fff; }
 
     main.page-shell {
       position: relative;
@@ -293,14 +236,8 @@
       padding: 32px 20px 64px;
     }
 
-    .page-view {
-      display: none;
-    }
-
-    .page-view.active {
-      display: block;
-      animation: fadeIn 0.2s ease;
-    }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeIn 0.2s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -341,41 +278,13 @@
       margin-bottom: 14px;
     }
 
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      line-height: 1.2;
-    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.2; }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; color: #fef08a; }
+    h3 { margin: 0 0 10px; font-size: 1.08rem; color: #fb923c; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    p.lead { color: var(--text); font-size: 1.05rem; max-width: 720px; }
 
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-      color: #fef08a;
-    }
-
-    h3 {
-      margin: 0 0 10px;
-      font-size: 1.08rem;
-      color: #fb923c;
-    }
-
-    p {
-      margin: 0 0 12px;
-      color: var(--muted);
-    }
-
-    p.lead {
-      color: var(--text);
-      font-size: 1.05rem;
-      max-width: 720px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
     .btn-orange {
       background: var(--orange);
@@ -393,9 +302,7 @@
       transition: 0.15s ease;
     }
 
-    .btn-orange:hover {
-      background: var(--orange-hover);
-    }
+    .btn-orange:hover { background: var(--orange-hover); }
 
     .btn-blue {
       background: var(--blue);
@@ -413,9 +320,7 @@
       transition: 0.15s ease;
     }
 
-    .btn-blue:hover {
-      background: var(--blue-hover);
-    }
+    .btn-blue:hover { background: var(--blue-hover); }
 
     .btn-muted {
       background: var(--panel-2);
@@ -429,9 +334,7 @@
       transition: 0.15s ease;
     }
 
-    .btn-muted:hover {
-      border-color: rgba(250, 204, 21, 0.45);
-    }
+    .btn-muted:hover { border-color: rgba(250, 204, 21, 0.45); }
 
     .btn-danger-sm {
       background: rgba(239, 68, 68, 0.15);
@@ -444,34 +347,39 @@
       cursor: pointer;
     }
 
-    .btn-danger-sm:hover {
-      background: rgba(239, 68, 68, 0.28);
+    .btn-danger-sm:hover { background: rgba(239, 68, 68, 0.28); }
+
+    .btn-warn-sm {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+    .btn-warn-sm:hover { background: rgba(245, 158, 11, 0.3); }
+
+    .btn-ok-sm {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    ul.clean-list,
-    ol.steps-list {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--text);
-    }
+    .btn-ok-sm:hover { background: rgba(34, 197, 94, 0.3); }
 
-    ul.clean-list li,
-    ol.steps-list li {
-      margin-bottom: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    ul.clean-list, ol.steps-list { margin: 0; padding-left: 20px; color: var(--text); }
+    ul.clean-list li, ol.steps-list li { margin-bottom: 10px; }
 
-    .auth-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
+    .auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
     .auth-tab {
       background: var(--panel-2);
       color: var(--muted);
@@ -481,25 +389,10 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .auth-tab.active {
-      background: var(--orange);
-      color: #fff;
-      border-color: var(--orange);
-    }
-
-    .auth-panel {
-      display: none;
-      max-width: 520px;
-    }
-
-    .auth-panel.active {
-      display: block;
-    }
-
-    .auth-field {
-      margin-bottom: 14px;
-    }
+    .auth-tab.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .auth-panel { display: none; max-width: 520px; }
+    .auth-panel.active { display: block; }
+    .auth-field { margin-bottom: 14px; }
 
     .session-box {
       background: var(--panel-2);
@@ -509,19 +402,9 @@
       margin-bottom: 22px;
     }
 
-    .auth-feedback {
-      margin-top: 12px;
-      font-size: 0.92rem;
-      min-height: 22px;
-    }
-
-    .auth-feedback.ok {
-      color: var(--ok);
-    }
-
-    .auth-feedback.err {
-      color: var(--err);
-    }
+    .auth-feedback { margin-top: 12px; font-size: 0.92rem; min-height: 22px; }
+    .auth-feedback.ok { color: var(--ok); }
+    .auth-feedback.err { color: var(--err); }
 
     .top-apply-banner {
       background:
@@ -583,28 +466,10 @@
       margin-bottom: 20px;
     }
 
-    .question-item {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .question-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .q-title {
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .question-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .question-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .q-title { font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .options-list { display: flex; flex-direction: column; gap: 6px; }
     .option-row {
       display: flex;
       align-items: flex-start;
@@ -613,11 +478,7 @@
       color: var(--muted);
       cursor: pointer;
     }
-
-    .option-row input {
-      margin-top: 3px;
-      accent-color: var(--orange);
-    }
+    .option-row input { margin-top: 3px; accent-color: var(--orange); }
 
     .score-banner {
       margin-top: 14px;
@@ -641,13 +502,8 @@
       margin-bottom: 20px;
     }
 
-    .owner-only-filter {
-      display: none;
-    }
-
-    .owner-only-filter.visible {
-      display: block;
-    }
+    .owner-only-filter { display: none; }
+    .owner-only-filter.visible { display: block; }
 
     .history-item {
       background: var(--panel-2);
@@ -671,12 +527,7 @@
       gap: 12px;
     }
 
-    .history-main {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    .history-main { display: flex; flex-direction: column; gap: 4px; }
     .history-meta {
       font-size: 0.82rem;
       color: var(--muted);
@@ -696,25 +547,9 @@
       background: rgba(11, 15, 23, 0.55);
     }
 
-    .review-tag.checked {
-      color: #4ade80;
-      border-color: rgba(34, 197, 94, 0.4);
-    }
-
-    .review-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .review-select {
-      width: auto;
-      min-width: 148px;
-      padding: 7px 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
+    .review-tag.checked { color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
+    .review-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .review-select { width: auto; min-width: 148px; padding: 7px 10px; font-size: 0.85rem; font-weight: 700; }
 
     .applicant-written-box {
       background: rgba(11, 15, 23, 0.55);
@@ -724,18 +559,8 @@
       font-size: 0.88rem;
     }
 
-    .owner-note-box {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .owner-note-box input {
-      flex: 1 1 240px;
-      padding: 7px 10px;
-      font-size: 0.86rem;
-    }
+    .owner-note-box { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .owner-note-box input { flex: 1 1 240px; padding: 7px 10px; font-size: 0.86rem; }
 
     .status-pill {
       display: inline-flex;
@@ -746,30 +571,11 @@
       font-weight: 800;
     }
 
-    .status-pill.approved {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.45);
-    }
+    .status-pill.approved { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .status-pill.pending { background: rgba(234, 179, 8, 0.16); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); }
+    .status-pill.rejected { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); }
 
-    .status-pill.pending {
-      background: rgba(234, 179, 8, 0.16);
-      color: #fde047;
-      border: 1px solid rgba(234, 179, 8, 0.45);
-    }
-
-    .status-pill.rejected {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-    }
-
-    .status-note {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--ok);
-      min-height: 20px;
-    }
+    .status-note { margin-top: 10px; font-size: 0.9rem; color: var(--ok); min-height: 20px; }
 
     .support-box {
       border-left: 4px solid #facc15;
@@ -779,11 +585,7 @@
       margin-top: 14px;
     }
 
-    code.mail-code {
-      color: #fde047;
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
+    code.mail-code { color: #fde047; font-weight: 700; font-size: 0.98rem; }
 
     .chat-top-bar {
       display: flex;
@@ -794,24 +596,9 @@
       margin-bottom: 14px;
     }
 
-    .chat-nick-row {
-      flex: 1 1 240px;
-      max-width: 340px;
-      margin-bottom: 0;
-    }
-
-    .call-dial-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .call-dial-row input {
-      width: 190px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
-    }
+    .chat-nick-row { flex: 1 1 240px; max-width: 340px; margin-bottom: 0; }
+    .call-dial-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .call-dial-row input { width: 190px; padding: 9px 12px; font-size: 0.9rem; }
 
     .btn-call-green {
       background: #16a34a;
@@ -823,10 +610,7 @@
       font-size: 0.88rem;
       cursor: pointer;
     }
-
-    .btn-call-green:hover {
-      background: #15803d;
-    }
+    .btn-call-green:hover { background: #15803d; }
 
     .btn-call-red {
       background: #dc2626;
@@ -838,10 +622,7 @@
       font-size: 0.88rem;
       cursor: pointer;
     }
-
-    .btn-call-red:hover {
-      background: #b91c1c;
-    }
+    .btn-call-red:hover { background: #b91c1c; }
 
     .messenger-call-panel {
       background: var(--panel-2);
@@ -867,46 +648,12 @@
       font-weight: 700;
     }
 
-    .call-status-line {
-      font-size: 0.88rem;
-      color: #bae6fd;
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .call-media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .call-media-box {
-      background: #090d14;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px;
-    }
-
-    .call-media-box video {
-      width: 100%;
-      max-height: 210px;
-      border-radius: 8px;
-      background: #05070c;
-      object-fit: cover;
-    }
-
-    .call-media-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .call-controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .call-status-line { font-size: 0.88rem; color: #bae6fd; margin-bottom: 10px; font-weight: 600; }
+    .call-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .call-media-box { background: #090d14; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+    .call-media-box video { width: 100%; max-height: 210px; border-radius: 8px; background: #05070c; object-fit: cover; }
+    .call-media-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .call-controls-bar { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .chat-feed {
       background: #090d14;
@@ -921,12 +668,7 @@
       margin-bottom: 14px;
     }
 
-    .chat-empty {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin: auto;
-      text-align: center;
-    }
+    .chat-empty { color: var(--muted); font-size: 0.93rem; margin: auto; text-align: center; }
 
     .chat-msg {
       background: var(--panel-2);
@@ -944,6 +686,14 @@
       background: rgba(37, 99, 235, 0.16);
     }
 
+    .chat-msg.mod-sys {
+      align-self: center;
+      max-width: 95%;
+      border-left-color: #facc15;
+      background: rgba(250, 204, 21, 0.08);
+      font-size: 0.86rem;
+    }
+
     .chat-meta {
       display: flex;
       justify-content: space-between;
@@ -954,45 +704,29 @@
       font-weight: 700;
     }
 
-    .chat-time {
-      color: var(--muted);
-      font-weight: 500;
+    .chat-time { color: var(--muted); font-weight: 500; }
+    .chat-body { color: var(--text); font-size: 0.95rem; white-space: pre-wrap; word-break: break-word; }
+
+    .chat-compose { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .chat-compose textarea { flex: 1 1 280px; min-height: 46px; max-height: 120px; resize: vertical; }
+
+    .mod-restriction-banner {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
     }
 
-    .chat-body {
-      color: var(--text);
-      font-size: 0.95rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .chat-compose {
-      display: flex;
-      gap: 10px;
-      align-items: flex-end;
-      flex-wrap: wrap;
-    }
-
-    .chat-compose textarea {
-      flex: 1 1 280px;
-      min-height: 46px;
-      max-height: 120px;
-      resize: vertical;
-    }
-
-    .chat-layout-wrap {
-      display: flex;
-      gap: 14px;
-      align-items: stretch;
-    }
-
-    .chat-main-col {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
+    .chat-layout-wrap { display: flex; gap: 14px; align-items: stretch; }
+    .chat-main-col { flex: 1 1 auto; min-width: 0; }
 
     .discord-sidebar {
-      width: 275px;
+      width: 300px;
       flex-shrink: 0;
       background: #0d121d;
       border: 1px solid var(--line);
@@ -1003,9 +737,7 @@
       gap: 14px;
     }
 
-    .discord-sidebar.collapsed {
-      display: none;
-    }
+    .discord-sidebar.collapsed { display: none; }
 
     .sidebar-section-title {
       font-size: 0.74rem;
@@ -1041,10 +773,7 @@
       white-space: nowrap;
     }
 
-    .role-badge.owner {
-      color: #facc15;
-      background: rgba(250, 204, 21, 0.14);
-    }
+    .role-badge.owner { color: #facc15; background: rgba(250, 204, 21, 0.14); }
 
     .role-creator-box {
       border-top: 1px solid var(--line);
@@ -1054,11 +783,7 @@
       gap: 7px;
     }
 
-    .role-creator-row {
-      display: flex;
-      gap: 6px;
-    }
-
+    .role-creator-row { display: flex; gap: 6px; }
     .role-creator-row input[type="color"] {
       width: 38px;
       height: 36px;
@@ -1069,20 +794,36 @@
       cursor: pointer;
     }
 
-    .nav-app-grid {
-      display: grid;
-      grid-template-columns: 290px 1fr;
-      gap: 16px;
-      align-items: start;
+    .mod-panel-box {
+      border-top: 1px solid rgba(239, 68, 68, 0.35);
+      padding-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.05);
+      border-radius: 10px;
+      padding: 10px;
     }
 
+    .mod-panel-box.active { display: flex; }
+
+    .mod-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mod-status-msg {
+      font-size: 0.78rem;
+      color: #86efac;
+      min-height: 16px;
+    }
+
+    .nav-app-grid { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
+
     @media (max-width: 860px) {
-      .nav-app-grid {
-        grid-template-columns: 1fr;
-      }
-      .discord-sidebar {
-        width: 100%;
-      }
+      .nav-app-grid { grid-template-columns: 1fr; }
+      .discord-sidebar { width: 100%; }
     }
 
     .phone-nav-panel {
@@ -1107,13 +848,7 @@
       box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
     }
 
-    .waze-turn-arrow {
-      font-size: 1.55rem;
-      font-weight: 900;
-      line-height: 1;
-      min-width: 28px;
-      text-align: center;
-    }
+    .waze-turn-arrow { font-size: 1.55rem; font-weight: 900; line-height: 1; min-width: 28px; text-align: center; }
 
     .map-canvas-wrap {
       position: relative;
@@ -1124,12 +859,7 @@
       height: 620px;
     }
 
-    #tmpMapCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: crosshair;
-    }
+    #tmpMapCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
 
     .map-zoom-controls {
       position: absolute;
@@ -1156,10 +886,7 @@
       justify-content: center;
     }
 
-    .map-zoom-btn:hover {
-      border-color: #facc15;
-      color: #fef08a;
-    }
+    .map-zoom-btn:hover { border-color: #facc15; color: #fef08a; }
 
     .map-legend {
       position: absolute;
@@ -1218,11 +945,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .snowflake,
-      .bulb,
-      .ticker-track {
-        animation: none !important;
-      }
+      .snowflake, .bulb, .ticker-track { animation: none !important; }
     }
   </style>
 </head>
@@ -1231,26 +954,11 @@
 
   <div class="xmas-header-wrap">
     <div class="lights-bar" aria-hidden="true">
-      <span class="bulb red"></span>
-      <span class="bulb gold"></span>
-      <span class="bulb green"></span>
-      <span class="bulb ice"></span>
-      <span class="bulb red"></span>
-      <span class="bulb gold"></span>
-      <span class="bulb green"></span>
-      <span class="bulb ice"></span>
-      <span class="bulb red"></span>
-      <span class="bulb gold"></span>
-      <span class="bulb green"></span>
-      <span class="bulb ice"></span>
-      <span class="bulb red"></span>
-      <span class="bulb gold"></span>
-      <span class="bulb green"></span>
-      <span class="bulb ice"></span>
-      <span class="bulb red"></span>
-      <span class="bulb gold"></span>
-      <span class="bulb green"></span>
-      <span class="bulb ice"></span>
+      <span class="bulb red"></span><span class="bulb gold"></span><span class="bulb green"></span><span class="bulb ice"></span>
+      <span class="bulb red"></span><span class="bulb gold"></span><span class="bulb green"></span><span class="bulb ice"></span>
+      <span class="bulb red"></span><span class="bulb gold"></span><span class="bulb green"></span><span class="bulb ice"></span>
+      <span class="bulb red"></span><span class="bulb gold"></span><span class="bulb green"></span><span class="bulb ice"></span>
+      <span class="bulb red"></span><span class="bulb gold"></span><span class="bulb green"></span><span class="bulb ice"></span>
     </div>
     <div class="ticker-wrap" aria-live="polite">
       <div class="ticker-track" id="tickerTrack"></div>
@@ -1291,7 +999,6 @@
         <div class="xmas-ribbon" id="xmasRibbon"></div>
         <h1 id="homeTitle"></h1>
         <p class="lead" id="homeLead"></p>
-
         <div class="cta-row">
           <button class="btn-orange" onclick="goToApplication()" id="heroApplyBtn"></button>
           <button class="btn-muted" onclick="openPage('auth')" id="heroAuthBtn"></button>
@@ -1304,7 +1011,6 @@
           <h2 id="stepsTitle"></h2>
           <ol class="steps-list" id="stepsList"></ol>
         </div>
-
         <div class="card">
           <h2 id="approvalTitle"></h2>
           <p id="approvalText"></p>
@@ -1471,6 +1177,8 @@
 
             <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
 
+            <div class="mod-restriction-banner" id="modRestrictionBanner"></div>
+
             <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
               <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
               <button type="submit" class="btn-orange" id="chatSendBtn"></button>
@@ -1500,9 +1208,13 @@
             <div class="role-creator-box">
               <div class="sidebar-section-title"><span>+ СЪЗДАЙ И ЗАДАЙ РОЛЯ</span></div>
               <div class="role-creator-row">
-                <input type="text" id="newRoleName" placeholder="Име на роля..." />
-                <input type="color" id="newRoleColor" value="#22c55e" />
+                <input type="text" id="newRoleName" placeholder="Име на роля (напр. Модератор)..." />
+                <input type="color" id="newRoleColor" value="#38bdf8" />
               </div>
+              <label class="option-row" style="font-size:0.82rem; color:#f3f6fb;">
+                <input type="checkbox" id="newRoleIsMod" />
+                <span>Модераторски права (Mute / Kick)</span>
+              </label>
               <button type="button" class="btn-orange" style="padding:8px 12px; font-size:0.84rem;" onclick="createCustomRole()">Създай роля</button>
 
               <label class="field-label" for="assignMemberSelect" style="font-size:0.78rem; margin-bottom:2px;">Избери регистриран потребител</label>
@@ -1511,6 +1223,30 @@
               <label class="field-label" for="assignRoleSelect" style="font-size:0.78rem; margin-bottom:2px;">Избери роля</label>
               <select id="assignRoleSelect" style="font-size:0.84rem; padding:7px;"></select>
               <button type="button" class="btn-blue" style="padding:8px 12px; font-size:0.84rem;" onclick="assignRoleToMember()">Задай роля</button>
+            </div>
+
+            <div class="mod-panel-box" id="moderatorActionPanel">
+              <div class="sidebar-section-title" style="color:#f87171;">
+                <span>🛡️ МОДЕРАТОРСКИ ПАНЕЛ</span>
+              </div>
+              <label class="field-label" for="modTargetSelect" style="font-size:0.78rem; margin-bottom:2px;">Потребител за действие</label>
+              <select id="modTargetSelect" style="font-size:0.84rem; padding:7px;"></select>
+
+              <label class="field-label" for="modDurationSelect" style="font-size:0.78rem; margin-bottom:2px;">Продължителност на Mute</label>
+              <select id="modDurationSelect" style="font-size:0.84rem; padding:7px;">
+                <option value="5">5 минути</option>
+                <option value="15">15 минути</option>
+                <option value="60">60 минути</option>
+                <option value="perm">Постоянно</option>
+              </select>
+
+              <div class="mod-actions-row">
+                <button type="button" class="btn-warn-sm" onclick="applyModAction('mute')">🔇 Mute</button>
+                <button type="button" class="btn-ok-sm" onclick="applyModAction('unmute')">🔊 Unmute</button>
+                <button type="button" class="btn-danger-sm" onclick="applyModAction('kick')">👢 Изгони</button>
+                <button type="button" class="btn-ok-sm" onclick="applyModAction('restore')">↩ Върни</button>
+              </div>
+              <div class="mod-status-msg" id="modActionStatus"></div>
             </div>
           </aside>
         </div>
@@ -1646,13 +1382,11 @@
       <div class="card">
         <h1 id="contactTitle"></h1>
         <p id="contactText"></p>
-
         <div class="support-box">
           <strong id="supportHeading"></strong>
           <p id="supportDesc" style="margin-top: 6px; margin-bottom: 4px;"></p>
           <code class="mail-code">jivkokrasenovtotev@gmail.com</code>
         </div>
-
         <div class="cta-row">
           <a class="btn-blue" href="https://discord.gg/z7xeKXkBv7" target="_blank" rel="noopener noreferrer" id="contactDiscordBtn"></a>
           <a class="btn-orange" href="mailto:jivkokrasenovtotev@gmail.com" id="contactMailBtn"></a>
@@ -1672,8 +1406,8 @@
     const CLEAR_CHAT_SECRET = "TRANSSLIVEN-CLEAR-2026";
     const SESSION_STORAGE_KEY = "transsliven_session_v1";
     const APP_HISTORY_KEY = "transsliven_app_history_v1";
+    const MOD_STATE_STORAGE_KEY = "transsliven_moderations_v1";
     const PASS_THRESHOLD = 11;
-
     const OWNER_REVIEW_EMAIL = "jivkokrasenovtotev@gmail.com";
 
     const RTC_CONFIG = {
@@ -1684,41 +1418,22 @@
     };
 
     const BLOCKED_FAKE_EMAILS = new Set([
-      "test@test.com",
-      "test@test.bg",
-      "fake@fake.com",
-      "admin@test.com",
-      "user@example.com",
-      "abc@abc.com",
-      "123@123.com",
-      "123@abv.bg",
-      "none@none.com",
-      "no@no.com"
+      "test@test.com", "test@test.bg", "fake@fake.com", "admin@test.com",
+      "user@example.com", "abc@abc.com", "123@123.com", "123@abv.bg",
+      "none@none.com", "no@no.com"
     ]);
 
     const BLOCKED_DISPOSABLE_DOMAINS = new Set([
-      "mailinator.com",
-      "tempmail.com",
-      "10minutemail.com",
-      "guerrillamail.com",
-      "yopmail.com",
-      "trashmail.com",
-      "sharklasers.com",
-      "fakeinbox.com",
-      "getnada.com"
+      "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+      "yopmail.com", "trashmail.com", "sharklasers.com", "fakeinbox.com", "getnada.com"
     ]);
 
     function isSupabaseConfigured() {
-      return (
-        SUPABASE_URL.startsWith("https://") &&
-        SUPABASE_ANON_KEY.trim().length > 10
-      );
+      return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.trim().length > 10;
     }
 
     async function sbRequest(path, options = {}) {
-      if (!isSupabaseConfigured()) {
-        throw new Error("NOT_CONFIGURED");
-      }
+      if (!isSupabaseConfigured()) throw new Error("NOT_CONFIGURED");
       const url = `${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${path}`;
       const headers = {
         apikey: SUPABASE_ANON_KEY,
@@ -1738,22 +1453,12 @@
     function validateRealRegistrationEmail(email) {
       const clean = (email || "").trim().toLowerCase();
       const pattern = /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/;
-      if (!pattern.test(clean)) return false;
-      if (BLOCKED_FAKE_EMAILS.has(clean)) return false;
-
+      if (!pattern.test(clean) || BLOCKED_FAKE_EMAILS.has(clean)) return false;
       const [localPart, domain] = clean.split("@");
-      if (!localPart || !domain) return false;
-      if (BLOCKED_DISPOSABLE_DOMAINS.has(domain)) return false;
-
-      if (/^(test|fake|dummy|asdf|qwerty|1234+|temp|spam|noreply|no-reply)$/i.test(localPart)) {
-        return false;
-      }
-
+      if (!localPart || !domain || BLOCKED_DISPOSABLE_DOMAINS.has(domain)) return false;
+      if (/^(test|fake|dummy|asdf|qwerty|1234+|temp|spam|noreply|no-reply)$/i.test(localPart)) return false;
       const domainBase = domain.split(".")[0];
-      if (/^(test|fake|example|temp|invalid|abc|xyz)$/i.test(domainBase)) {
-        return false;
-      }
-
+      if (/^(test|fake|example|temp|invalid|abc|xyz)$/i.test(domainBase)) return false;
       return true;
     }
 
@@ -1772,22 +1477,16 @@
       try {
         const raw = localStorage.getItem(SESSION_STORAGE_KEY);
         return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function saveSession(session) {
       try {
-        if (session) {
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
-        } else {
-          localStorage.removeItem(SESSION_STORAGE_KEY);
-        }
+        if (session) localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+        else localStorage.removeItem(SESSION_STORAGE_KEY);
       } catch (e) {}
     }
 
-    // Само твоята Owner роля има право да преглежда всички кандидатури, отговорите им, да сменя статус и да добавя бележки
     function canReviewApplications() {
       const sess = loadSession();
       if (!sess || !sess.email) return false;
@@ -1803,10 +1502,198 @@
       return activeNick === CHAT_OWNER_NICK.toLowerCase();
     }
 
+    function hasModeratorPermissions(nickOverride = null) {
+      if (isChatOwner()) return true;
+      const sess = loadSession();
+      const nick = (nickOverride || sess?.nick || document.getElementById("chatNick")?.value || "").trim();
+      if (!nick) return false;
+      const memberRoles = loadMemberRoles();
+      const role = memberRoles[nick];
+      if (!role) return false;
+      if (role.isMod) return true;
+      return /модератор|moderator|mod/i.test(String(role.name || ""));
+    }
+
     function updateClearButtonVisibility() {
       const clearBtn = document.getElementById("chatClearBtn");
       if (!clearBtn) return;
       clearBtn.style.display = isChatOwner() ? "inline-flex" : "none";
+    }
+
+    /* =========================================================
+       РЕАЛНА МОДЕРАЦИЯ (MUTE / UNMUTE / KICK)
+       ========================================================= */
+    function loadModerations() {
+      try {
+        const raw = localStorage.getItem(MOD_STATE_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveModerations(map) {
+      try {
+        localStorage.setItem(MOD_STATE_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    async function syncModerationsFromSupabase() {
+      if (!isSupabaseConfigured()) return;
+      try {
+        const rows = await sbRequest("vtc_moderations?select=target_nick,action,muted_until,moderator_nick");
+        if (!Array.isArray(rows)) return;
+        const map = loadModerations();
+        rows.forEach((r) => {
+          if (!r.target_nick) return;
+          map[r.target_nick] = {
+            action: r.action || "none",
+            mutedUntil: r.muted_until ? new Date(r.muted_until).getTime() : null,
+            by: r.moderator_nick || CHAT_OWNER_NICK
+          };
+        });
+        saveModerations(map);
+        renderChatFeed();
+        renderDiscordSidebar();
+      } catch (e) {}
+    }
+
+    async function persistModerationRecord(targetNick, action, mutedUntilMs, modNick) {
+      const map = loadModerations();
+      map[targetNick] = {
+        action,
+        mutedUntil: mutedUntilMs || null,
+        by: modNick
+      };
+      saveModerations(map);
+
+      if (isSupabaseConfigured()) {
+        try {
+          await sbRequest("vtc_moderations?on_conflict=target_nick", {
+            method: "POST",
+            headers: { Prefer: "resolution=merge-duplicates,return=representation" },
+            body: JSON.stringify([{
+              target_nick: targetNick,
+              action,
+              muted_until: mutedUntilMs ? new Date(mutedUntilMs).toISOString() : null,
+              moderator_nick: modNick,
+              updated_at: new Date().toISOString()
+            }])
+          });
+        } catch (e) {}
+      }
+    }
+
+    function getUserModerationState(nick) {
+      if (!nick) return { status: "none", remainingMin: 0 };
+      if (nick.toLowerCase() === CHAT_OWNER_NICK.toLowerCase()) return { status: "none", remainingMin: 0 };
+      const map = loadModerations();
+      const rec = map[nick];
+      if (!rec || rec.action === "none") return { status: "none", remainingMin: 0 };
+
+      if (rec.action === "kicked") {
+        return { status: "kicked", remainingMin: 0 };
+      }
+
+      if (rec.action === "muted") {
+        if (!rec.mutedUntil) {
+          return { status: "muted_perm", remainingMin: 0 };
+        }
+        const diffMs = rec.mutedUntil - Date.now();
+        if (diffMs <= 0) {
+          rec.action = "none";
+          rec.mutedUntil = null;
+          saveModerations(map);
+          return { status: "none", remainingMin: 0 };
+        }
+        return { status: "muted_temp", remainingMin: Math.max(1, Math.ceil(diffMs / 60000)) };
+      }
+
+      return { status: "none", remainingMin: 0 };
+    }
+
+    function refreshUserRestrictionBanner() {
+      const banner = document.getElementById("modRestrictionBanner");
+      const sendBtn = document.getElementById("chatSendBtn");
+      const inputEl = document.getElementById("chatInput");
+      if (!banner) return;
+
+      const nick = getCurrentChatNick();
+      const state = getUserModerationState(nick);
+
+      if (state.status === "kicked") {
+        banner.style.display = "block";
+        banner.textContent = "👢 Изгонен си от модератор от чата. Не можеш да изпращаш съобщения.";
+        if (sendBtn) sendBtn.disabled = true;
+        if (inputEl) inputEl.disabled = true;
+      } else if (state.status === "muted_perm") {
+        banner.style.display = "block";
+        banner.textContent = "🔇 Мутиран си постоянно от модератор. Не можеш да пишеш в чата.";
+        if (sendBtn) sendBtn.disabled = true;
+        if (inputEl) inputEl.disabled = true;
+      } else if (state.status === "muted_temp") {
+        banner.style.display = "block";
+        banner.textContent = `🔇 Мутиран си от модератор. Оставащо време: ~${state.remainingMin} мин.`;
+        if (sendBtn) sendBtn.disabled = true;
+        if (inputEl) inputEl.disabled = true;
+      } else {
+        banner.style.display = "none";
+        banner.textContent = "";
+        if (sendBtn) sendBtn.disabled = false;
+        if (inputEl) inputEl.disabled = false;
+      }
+    }
+
+    async function applyModAction(actionType) {
+      const statusEl = document.getElementById("modActionStatus");
+      if (!hasModeratorPermissions()) {
+        if (statusEl) statusEl.textContent = "Нямаш модераторски права.";
+        return;
+      }
+
+      const targetNick = (document.getElementById("modTargetSelect")?.value || "").trim();
+      if (!targetNick || targetNick.toLowerCase() === CHAT_OWNER_NICK.toLowerCase()) {
+        if (statusEl) statusEl.textContent = "Избери валиден потребител.";
+        return;
+      }
+
+      const modNick = getCurrentChatNick();
+      const durationVal = document.getElementById("modDurationSelect")?.value || "5";
+
+      let sysText = "";
+      if (actionType === "mute") {
+        if (durationVal === "perm") {
+          await persistModerationRecord(targetNick, "muted", null, modNick);
+          sysText = `🔇 ${modNick} мутира ${targetNick} постоянно.`;
+        } else {
+          const mins = Math.max(1, Number(durationVal) || 5);
+          const untilMs = Date.now() + mins * 60000;
+          await persistModerationRecord(targetNick, "muted", untilMs, modNick);
+          sysText = `🔇 ${modNick} мутира ${targetNick} за ${mins} мин.`;
+        }
+      } else if (actionType === "unmute") {
+        await persistModerationRecord(targetNick, "none", null, modNick);
+        sysText = `🔊 ${modNick} махна mute-а на ${targetNick}.`;
+      } else if (actionType === "kick") {
+        await persistModerationRecord(targetNick, "kicked", null, modNick);
+        sysText = `👢 ${modNick} изгони ${targetNick} от чата.`;
+      } else if (actionType === "restore") {
+        await persistModerationRecord(targetNick, "none", null, modNick);
+        sysText = `↩ ${modNick} върна ${targetNick} в чата.`;
+      }
+
+      const msgs = loadChatMessages();
+      msgs.push({
+        nick: "🛡️ Система",
+        isSystem: true,
+        text: sysText,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      saveChatMessages(msgs);
+
+      if (statusEl) statusEl.textContent = sysText;
+      renderChatFeed();
+      renderDiscordSidebar();
     }
 
     function createSnowflakes() {
@@ -1829,196 +1716,164 @@
     const QUESTION_BANK = {
       sheet1: [
         {
-          id: "s1_1",
-          correct: 1,
+          id: "s1_1", correct: 1,
           bg: { q: "С каква максимална скорост се движат тежкотоварните автомобили (над 3.5 т) в населено място (град), освен ако пътен знак не указва друго?", opts: ["40 км/ч", "50 км/ч", "60 км/ч"] },
           en: { q: "What is the maximum speed limit for heavy trucks (over 3.5t) inside a town/city unless signed otherwise?", opts: ["40 km/h", "50 km/h", "60 km/h"] }
         },
         {
-          id: "s1_2",
-          correct: 1,
+          id: "s1_2", correct: 1,
           bg: { q: "Каква е стандартната максимална скорост за тежкотоварни автомобили извън населено място (обикновен път)?", opts: ["70 км/ч", "80 км/ч", "90 км/ч"] },
           en: { q: "What is the standard maximum speed limit for heavy trucks outside built-up areas on regular roads?", opts: ["70 km/h", "80 km/h", "90 km/h"] }
         },
         {
-          id: "s1_3",
-          correct: 1,
+          id: "s1_3", correct: 1,
           bg: { q: "Каква максимална скорост е разрешена за тежкотоварни автомобили по автомагистрала (освен при друго ограничение)?", opts: ["80 км/ч", "90 км/ч", "100 км/ч"] },
           en: { q: "What is the permitted maximum speed for heavy trucks on a motorway/highway (unless signed otherwise)?", opts: ["80 km/h", "90 km/h", "100 km/h"] }
         },
         {
-          id: "s1_4",
-          correct: 1,
+          id: "s1_4", correct: 1,
           bg: { q: "При движение в конвой на VTC каква дистанция трябва да се спазва между камионите?", opts: ["Много малка, за да не влизат други коли", "Безопасна дистанция спрямо скоростта, теглото и пътя", "Без значение, важното е да е бързо"] },
           en: { q: "When driving in a VTC convoy, what distance should be kept between trucks?", opts: ["Very tight so other vehicles cannot merge", "A safe distance based on speed, weight, and road conditions", "No distance needed as long as it is fast"] }
         },
         {
-          id: "s1_5",
-          correct: 1,
+          id: "s1_5", correct: 1,
           bg: { q: "Какво трябва да направи водачът на камион при навлизане в кръгово кръстовище?", opts: ["Да мине без спиране с клаксон", "Да пропусне движещите се в кръговото и да подаде мигач при излизане", "Винаги има предимство пред всички"] },
           en: { q: "What should a truck driver do when entering a roundabout?", opts: ["Drive through without stopping while honking", "Yield to traffic already in the roundabout and signal when exiting", "Always claim right-of-way over everyone"] }
         },
         {
-          id: "s1_6",
-          correct: 1,
+          id: "s1_6", correct: 1,
           bg: { q: "Кога се включва пътепоказател (мигач) при маневра с камион и ремарке?", opts: ["Само при наличие на камиони отпред", "Навреме преди завой, престрояване или излизане", "Само през нощта"] },
           en: { q: "When should turn signals be used when maneuvering a truck and trailer?", opts: ["Only when trucks are ahead", "In advance before turning, changing lanes, or exiting", "Only at night"] }
         },
         {
-          id: "s1_7",
-          correct: 0,
+          id: "s1_7", correct: 0,
           bg: { q: "Какво е особеното при десен завой с дълъг камион и полуремарке в града?", opts: ["Ремаркето може да заеме вътрешния ъгъл — следи се за пешеходци, велосипедисти и бордюри", "Ремаркето винаги върви точно по предните гуми", "Не се гледат огледала при ниска скорост"] },
           en: { q: "What is important during a right turn in a city with a long truck and semi-trailer?", opts: ["The trailer can cut the inner corner — watch for pedestrians, cyclists, and curbs", "The trailer always follows the exact front wheel tracks", "Mirrors are unnecessary at low speed"] }
         },
         {
-          id: "s1_8",
-          correct: 0,
+          id: "s1_8", correct: 0,
           bg: { q: "Какво се прави при гъста мъгла, силен дъжд или хлъзгав път с тежък товар?", opts: ["Намалява се скоростта, увеличава се дистанцията и се ползват подходящи светлини", "Включват се аварийни светлини и се кара на максимум", "Кара се плътно до предния камион"] },
           en: { q: "What should you do in dense fog, heavy rain, or slippery roads with a heavy load?", opts: ["Reduce speed, increase following distance, and use proper lights", "Turn on hazards and drive at top speed", "Tailgate the truck ahead"] }
         },
         {
-          id: "s1_9",
-          correct: 2,
+          id: "s1_9", correct: 2,
           bg: { q: "Кога е разрешено изпреварването с тежкотоварен камион на двупосочен път?", opts: ["Преди завой без видимост", "При непрекъсната осева линия", "Само при пълна видимост, разрешена маркировка и достатъчно време за прибиране"] },
           en: { q: "When is overtaking allowed with a heavy truck on a two-way road?", opts: ["Before a blind curve", "Across a solid center line", "Only with clear visibility, legal road markings, and safe space to merge back"] }
         },
         {
-          id: "s1_10",
-          correct: 0,
+          id: "s1_10", correct: 0,
           bg: { q: "Какво означава пътен знак с червен кръг и изобразен камион вътре?", opts: ["Забранено влизането на товарни автомобили", "Препоръчителен маршрут за камиони", "Паркинг само за камиони"] },
           en: { q: "What does a road sign with a red circle and a truck symbol inside mean?", opts: ["No entry for goods vehicles / trucks", "Recommended route for trucks", "Truck parking only"] }
         },
         {
-          id: "s1_11",
-          correct: 1,
+          id: "s1_11", correct: 1,
           bg: { q: "Къде се намират най-големите „мъртви точки“ (сляпа зона) около влекача с полуремарке?", opts: ["Само точно пред предното стъкло", "Непосредствено пред кабината, отдясно до вратата и плътно зад ремаркето", "Камионите нямат мъртви точки"] },
           en: { q: "Where are the largest blind spots around a tractor-trailer?", opts: ["Only directly in front of the windshield", "Directly in front of the cab, along the passenger side, and close behind the trailer", "Trucks have no blind spots"] }
         },
         {
-          id: "s1_12",
-          correct: 2,
+          id: "s1_12", correct: 2,
           bg: { q: "Как се преминава през железопътен прелез с дълъг тежкотоварен състав?", opts: ["Спира се върху релсите, за да се огледаш", "Превключваш скорости по средата на прелеза", "Уверяваш се, че от другата страна има място за целия камион и ремарке, преди да навлезеш"] },
           en: { q: "How should you cross a railway level crossing with a long heavy combination?", opts: ["Stop on the tracks to look around", "Shift gears halfway across the tracks", "Make sure there is enough space on the far side for the entire truck and trailer before entering"] }
         },
         {
-          id: "s1_13",
-          correct: 0,
+          id: "s1_13", correct: 0,
           bg: { q: "Какво трябва да направиш, ако в конвой настигнеш по-бавен играч извън групата?", opts: ["Изчакваш безопасен участък и изпреварваш плавно без да засичаш", "Избутваш го в аварийната лента", "Свириш непрекъснато с клаксона зад него"] },
           en: { q: "What should you do if you catch up to a slower non-convoy player?", opts: ["Wait for a safe stretch and overtake smoothly without cutting them off", "Push them onto the shoulder", "Honk continuously behind them"] }
         },
         {
-          id: "s1_14",
-          correct: 1,
+          id: "s1_14", correct: 1,
           bg: { q: "При навлизане от ускорителна лента на автомагистрала с натоварен камион кой има предимство?", opts: ["Камионът от ускорителната лента винаги е с предимство", "Автомобилите, които вече се движат по магистралата", "Който натисне газта по-силно"] },
           en: { q: "When merging from an acceleration lane onto a motorway with a loaded truck, who has right-of-way?", opts: ["The truck in the acceleration lane always has priority", "Traffic already traveling on the motorway", "Whoever accelerates harder"] }
         },
         {
-          id: "s1_15",
-          correct: 2,
+          id: "s1_15", correct: 2,
           bg: { q: "Защо не бива да се кара с включени задни светлини за мъгла при ясно време?", opts: ["Защото харчат твърде много гориво", "Защото камионът намалява скоростта си", "Защото заслепяват водачите отзад и прикриват стоп-светлините"] },
           en: { q: "Why should rear fog lights not be used in clear weather?", opts: ["Because they consume too much fuel", "Because they slow the truck down", "Because they dazzle drivers behind and mask brake lights"] }
         },
         {
-          id: "s1_16",
-          correct: 0,
+          id: "s1_16", correct: 0,
           bg: { q: "Какво правиш при приближаване на стеснен участък или ремонт на пътя?", opts: ["Намаляваш навреме, следиш временните знаци и се престрояваш плавно", "Ускоряваш, за да минеш преди всички", "Спираш в средата на платното"] },
           en: { q: "What should you do when approaching a roadwork bottleneck or lane closure?", opts: ["Slow down early, follow temporary signs, and merge smoothly", "Speed up to pass everyone at the last second", "Stop in the middle of the lane"] }
         }
       ],
       sheet2: [
         {
-          id: "s2_1",
-          correct: 0,
+          id: "s2_1", correct: 0,
           bg: { q: "Защо спирачният път на натоварен камион е по-дълъг от този на лека кола?", opts: ["Заради по-голямата маса (инерция) и въздушната спирачна система", "Защото няма спирачни дискове", "Защото гумите са по-тънки"] },
           en: { q: "Why is the braking distance of a loaded truck longer than a passenger car?", opts: ["Due to greater mass/inertia and air-brake dynamics", "Because trucks have no brakes", "Because tires are narrower"] }
         },
         {
-          id: "s2_2",
-          correct: 1,
+          id: "s2_2", correct: 1,
           bg: { q: "Какво е правилно при спускане с тежък камион по дълъг наклон?", opts: ["Да се кара на свободна скорост", "Подходяща предавка и моторна спирачка/ретардер без прегряване на спирачките", "Постоянно да се натиска газта"] },
           en: { q: "What is proper practice when descending a long slope in a heavy truck?", opts: ["Coast in neutral", "Use an appropriate gear and engine brake/retarder without overheating brakes", "Keep pressing the throttle"] }
         },
         {
-          id: "s2_3",
-          correct: 1,
+          id: "s2_3", correct: 1,
           bg: { q: "Какво се проверява преди тръгване на курс с камион и ремарке?", opts: ["Само радиото", "Светлини, спирачки/въздух, гуми, огледала, прикачване и товар", "Само чистачките"] },
           en: { q: "What is checked before starting a trip with a truck and trailer?", opts: ["Only the radio", "Lights, brakes/air, tires, mirrors, coupling, and cargo", "Only the wipers"] }
         },
         {
-          id: "s2_4",
-          correct: 1,
+          id: "s2_4", correct: 1,
           bg: { q: "Как се движи безопасно на заден ход с камион и ремарке?", opts: ["Без огледала и бързо", "Бавно, с огледалата, контрол на ъгъла на ремаркето и помощ при нужда", "Само на пълна газ"] },
           en: { q: "How do you reverse safely with a truck and trailer?", opts: ["Quickly without using mirrors", "Slowly using mirrors, controlling trailer angle, and getting assistance if needed", "At full throttle"] }
         },
         {
-          id: "s2_5",
-          correct: 1,
+          id: "s2_5", correct: 1,
           bg: { q: "Какво е правилото при повреда, инцидент или спиране край пътя?", opts: ["Спиране рязко в лентата без сигнализация", "Аварийни светлини, безопасно място и спазване на правилата за конвоя", "Продължаване докато спре напълно"] },
           en: { q: "What is the rule during a breakdown, incident, or roadside stop?", opts: ["Stop abruptly in the lane with no warning", "Use hazard lights, move to a safe spot, and follow convoy rules", "Keep driving until it dies completely"] }
         },
         {
-          id: "s2_6",
-          correct: 1,
+          id: "s2_6", correct: 1,
           bg: { q: "Какво е забранено по време на официален конвой на TransSliven?", opts: ["Спазване на реда в колоната", "Блъскане (ramming), блокиране на пътя, тролене и безразсъдно каране", "Съобщаване за проблем на организатора"] },
           en: { q: "What is prohibited during an official TransSliven convoy?", opts: ["Keeping order in the formation", "Ramming, road blocking, trolling, and reckless driving", "Reporting an issue to the convoy lead"] }
         },
         {
-          id: "s2_7",
-          correct: 0,
+          id: "s2_7", correct: 0,
           bg: { q: "Какво се изисква при попълване на кандидатура за TransSliven?", opts: ["Честни отговори, спазване на правилата и коректно отношение", "Произволни букви без четене", "Неверни данни"] },
           en: { q: "What is required when filling out an application for TransSliven?", opts: ["Honest answers, rule compliance, and respectful communication", "Random letters without reading", "False information"] }
         },
         {
-          id: "s2_8",
-          correct: 1,
+          id: "s2_8", correct: 1,
           bg: { q: "Как постъпваш при опасен играч или нарушение по време на курс/конвой?", opts: ["Отвръщаш с блъскане и обиди", "Запазваш спокойствие, пазиш дистанция и сигнализираш на екипа", "Блокираш пътя срещу него"] },
           en: { q: "How do you respond to a reckless player or rule violation during a job/convoy?", opts: ["Retaliate with ramming and insults", "Stay calm, keep distance, and report properly to the team", "Block the road against them"] }
         },
         {
-          id: "s2_9",
-          correct: 2,
+          id: "s2_9", correct: 2,
           bg: { q: "Какво се случва, ако влезеш в остър завой с висока скорост и висок център на тежестта?", opts: ["Камионът спира по-бързо", "Гумите се охлаждат", "Риск от преобръщане на ремаркето и влекача"] },
           en: { q: "What happens if you enter a sharp corner at high speed with a high center of gravity?", opts: ["The truck brakes faster", "The tires cool down", "High risk of rolling over the trailer and tractor"] }
         },
         {
-          id: "s2_10",
-          correct: 0,
+          id: "s2_10", correct: 0,
           bg: { q: "За какво служи ретардерът при тежкотоварните камиони?", opts: ["За плавно поддържане и намаляване на скоростта без прегряване на работните спирачки", "За по-бързо ускорение при изкачване", "За заключване на диференциала"] },
           en: { q: "What is the purpose of a retarder on heavy trucks?", opts: ["To smoothly control and reduce speed without overheating service brakes", "To accelerate faster uphill", "To lock the differential"] }
         },
         {
-          id: "s2_11",
-          correct: 1,
+          id: "s2_11", correct: 1,
           bg: { q: "Кога се използва блокажът на диференциала (Differential Lock)?", opts: ["При 90 км/ч на суха магистрала", "При ниска скорост върху кал, сняг, лед или хлъзгав наклон при пробуксуване", "При паркиране на асфалт"] },
           en: { q: "When should the differential lock be used?", opts: ["At 90 km/h on a dry motorway", "At low speed on mud, snow, ice, or slippery inclines when wheels slip", "When parking on dry asphalt"] }
         },
         {
-          id: "s2_12",
-          correct: 0,
+          id: "s2_12", correct: 0,
           bg: { q: "Какво означава „jackknifing“ (сгъване на състава) при камион с полуремарке?", opts: ["Ремаркето избутва задната ос на влекача и двата елемента се сгъват под остър ъгъл", "Повдигане на предната ос при празен курс", "Нормално завиване на кръгово"] },
           en: { q: "What does 'jackknifing' mean in an articulated truck?", opts: ["The trailer pushes the tractor's rear axle so cab and trailer fold at a sharp angle", "Lifting the front axle when empty", "Normal turning at a roundabout"] }
         },
         {
-          id: "s2_13",
-          correct: 2,
+          id: "s2_13", correct: 2,
           bg: { q: "Какво е правилото в конвой на TransSliven, ако изпуснеш отбивката или сбъркаш пътя?", opts: ["Даваш на заден ход по магистралата", "Правиш обратен завой през мантинелата", "Продължаваш напред до безопасно място и уведомяваш водещия на конвоя"] },
           en: { q: "What is the rule in a TransSliven convoy if you miss an exit or take a wrong turn?", opts: ["Reverse on the motorway", "Make a U-turn across the divider", "Continue ahead to a safe spot and notify the convoy leader"] }
         },
         {
-          id: "s2_14",
-          correct: 1,
+          id: "s2_14", correct: 1,
           bg: { q: "Защо при закачане на ремарке (coupling) е важна проверката на лафета (fifth wheel)?", opts: ["За да свети по-силно таблото", "За да се гарантира, че царският болт е заключен и ремаркето няма да се откачи в движение", "Няма нужда от проверка"] },
           en: { q: "Why is checking the fifth wheel important when coupling a trailer?", opts: ["To make the dashboard brighter", "To ensure the kingpin is locked so the trailer will not detach while driving", "No check is needed"] }
         },
         {
-          id: "s2_15",
-          correct: 0,
+          id: "s2_15", correct: 0,
           bg: { q: "Какво трябва да направиш, ако компютърът ти лагне (FPS drop) по време на конвой?", opts: ["Увеличаваш дистанцията и предупреждаваш колегите зад теб", "Караш плътно до предния камион", "Спираш рязко без предупреждение"] },
           en: { q: "What should you do if your PC experiences lag/FPS drops during a convoy?", opts: ["Increase following distance and warn drivers behind you", "Drive bumper-to-bumper behind the truck ahead", "Stop suddenly without warning"] }
         },
         {
-          id: "s2_16",
-          correct: 1,
+          id: "s2_16", correct: 1,
           bg: { q: "Как се поддържа добър имидж на TransSliven в TruckersMP?", opts: ["Чрез агресивно изпреварване и спор в чата", "Чрез спазване на правилата, толерантност на пътя и коректно поведение", "Чрез блокиране на натоварени градове"] },
           en: { q: "How do you maintain a good image for TransSliven in TruckersMP?", opts: ["Through aggressive overtaking and arguing in chat", "Through obeying rules, road courtesy, and respectful behavior", "By blocking busy cities"] }
         }
@@ -2034,20 +1889,12 @@
           "🔔 Спазвайте правилата, дистанцията и празничния дух на пътя! 🕯️"
         ],
         xmasRibbon: "🎄 Празнично издание на TransSliven • Весела Коледа ❄️",
-        navHome: "Начало",
-        navRules: "Правила",
-        navApply: "Кандидатствай",
-        navMyApps: "Моите кандидатури",
-        navChat: "Чат",
-        navAuth: "Вход / Регистрация",
-        navContact: "Контакти",
-        chipGuest: "Гост • Влез",
-        chipLogged: "Профил: ",
+        navHome: "Начало", navRules: "Правила", navApply: "Кандидатствай", navMyApps: "Моите кандидатури",
+        navChat: "Чат", navAuth: "Вход / Регистрация", navContact: "Контакти",
+        chipGuest: "Гост • Влез", chipLogged: "Профил: ",
         homeTitle: "TransSliven — Виртуална транспортна компания",
         homeLead: "Реалистично каране на камиони, организирани курсове и конвои, ясни правила и коректна общност.",
-        heroApplyBtn: "Кандидатствай",
-        heroAuthBtn: "Вход / Регистрация",
-        heroDiscordBtn: "Discord",
+        heroApplyBtn: "Кандидатствай", heroAuthBtn: "Вход / Регистрация", heroDiscordBtn: "Discord",
         stepsTitle: "Стъпки за кандидатстване",
         stepsList: [
           "Прочети правилата на TransSliven в страница „Правила“.",
@@ -2075,104 +1922,59 @@
           "Дръж уважителен и коректен тон — без обиди, дискриминация, спам или провокации.",
           "Попълвай кандидатурите честно и без преписване или неверни данни; при проблем пиши на jivkokrasenovtotev@gmail.com."
         ],
-        applyEyebrow: "Кандидатура за шофьор",
-        applyMainHeading: "Попълни кандидатурата",
+        applyEyebrow: "Кандидатура за шофьор", applyMainHeading: "Попълни кандидатурата",
         applySubHeading: "Попълни данните си и отговори на двата листа с въпроси за камиони.",
         candidateInfoHeading: "Данни на кандидата",
-        labelName: "Име / Никнейм",
-        labelDiscord: "Discord потребител",
-        labelEmail: "Твоят имейл",
+        labelName: "Име / Никнейм", labelDiscord: "Discord потребител", labelEmail: "Твоят имейл",
         sheet1Title: "Лист 1 — Пътни правила, скорост и маневри с камион",
         sheet1Desc: "Избери най-точния отговор за всеки въпрос (различни въпроси и отговори при всеки тест).",
         sheet2Title: "Лист 2 — Техника, спирачки, безопасност и правила на VTC",
         sheet2Desc: "Избери най-точния отговор за всеки въпрос (различни въпроси и отговори при всеки тест).",
-        labelNote: "Допълнителна информация (по желание)",
-        submitAppBtn: "Предай кандидатурата",
+        labelNote: "Допълнителна информация (по желание)", submitAppBtn: "Предай кандидатурата",
         myAppsTitle: "Моите кандидатури",
         myAppsSubtitle: "Търси по ник и филтрирай кандидатурите по статус или дата.",
         myAppsOwnerSubtitle: "OWNER ПРЕГЛЕД: Виждаш всички подадени кандидатури, отговорите им и можеш да сменяш статуса на Одобрена / Чакаща / Отказана.",
-        labelFilterNick: "Търсене по ник",
-        filterNickPlaceholder: "Въведи никнейм...",
-        labelFilterStatus: "Статус",
-        optStatusAll: "Всички статуси",
-        optStatusApproved: "Одобрена",
-        optStatusPending: "Чакаща",
-        optStatusRejected: "Отказана",
-        labelFilterDate: "Дата",
-        labelFilterMinScore: "Мин. верни точки",
-        labelFilterSort: "Подредба",
-        optSortNewest: "Най-нови първо",
-        optSortOldest: "Най-стари първо",
-        optSortScoreDesc: "Най-висок резултат",
-        optSortScoreAsc: "Най-нисък резултат",
-        ownerNotePlaceholder: "Бележка към оценката...",
-        saveNoteBtn: "Запази бележка",
-        deleteAppBtn: "Изтрий",
-        checkedTag: "Ръчно прегледана",
-        uncheckedTag: "Чака преглед",
-        statusApproved: "Одобрена",
-        statusPending: "Чакаща",
-        statusRejected: "Отказана",
+        labelFilterNick: "Търсене по ник", filterNickPlaceholder: "Въведи никнейм...",
+        labelFilterStatus: "Статус", optStatusAll: "Всички статуси", optStatusApproved: "Одобрена",
+        optStatusPending: "Чакаща", optStatusRejected: "Отказана",
+        labelFilterDate: "Дата", labelFilterMinScore: "Мин. верни точки", labelFilterSort: "Подредба",
+        optSortNewest: "Най-нови първо", optSortOldest: "Най-стари първо",
+        optSortScoreDesc: "Най-висок резултат", optSortScoreAsc: "Най-нисък резултат",
+        ownerNotePlaceholder: "Бележка към оценката...", saveNoteBtn: "Запази бележка", deleteAppBtn: "Изтрий",
+        checkedTag: "Ръчно прегледана", uncheckedTag: "Чака преглед",
+        statusApproved: "Одобрена", statusPending: "Чакаща", statusRejected: "Отказана",
         myAppsEmpty: "Няма намерени кандидатури по избраните критерии.",
         scorePass: "Резултат: {score}/{total} верни — Покрива минималния праг ({threshold}/{total}).",
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
         readyMsg: "Кандидатурата е предадена и записана за преглед. За помощ: " + SUPPORT_EMAIL,
-        chatTitle: "Чат в сайта",
-        chatSubtitle: "Пиши съобщения тук или звъни с аудио/видео като в Messenger.",
-        labelChatNick: "Твоето име / никнейм",
-        chatNickPlaceholder: "Например: Шофьор / TransSliven",
-        callTargetPlaceholder: "Ник на кого звъниш...",
-        audioCallBtn: "Звъни",
-        videoCallBtn: "Видео",
-        incomingCallText: "{from} ти звъни ({mode})...",
-        acceptCallBtn: "Приеми",
-        rejectCallBtn: "Откажи",
-        localMediaLabel: "Ти",
-        remoteMediaLabel: "Събеседник",
-        toggleMicBtnMute: "Изключи микрофона",
-        toggleMicBtnUnmute: "Включи микрофона",
-        toggleCamBtnOff: "Изключи камерата",
-        toggleCamBtnOn: "Включи камерата",
-        hangupCallBtn: "Затвори",
-        chatInputPlaceholder: "Напиши съобщение...",
-        chatSendBtn: "Изпрати",
-        chatClearBtn: "Изчисти чата",
+        chatTitle: "Чат в сайта", chatSubtitle: "Пиши съобщения тук или звъни с аудио/видео като в Messenger.",
+        labelChatNick: "Твоето име / никнейм", chatNickPlaceholder: "Например: Шофьор / TransSliven",
+        callTargetPlaceholder: "Ник на кого звъниш...", audioCallBtn: "Звъни", videoCallBtn: "Видео",
+        incomingCallText: "{from} ти звъни ({mode})...", acceptCallBtn: "Приеми", rejectCallBtn: "Откажи",
+        localMediaLabel: "Ти", remoteMediaLabel: "Събеседник",
+        toggleMicBtnMute: "Изключи микрофона", toggleMicBtnUnmute: "Включи микрофона",
+        toggleCamBtnOff: "Изключи камерата", toggleCamBtnOn: "Включи камерата", hangupCallBtn: "Затвори",
+        chatInputPlaceholder: "Напиши съобщение...", chatSendBtn: "Изпрати", chatClearBtn: "Изчисти чата",
         chatEmpty: "Все още няма съобщения. Напиши първото съобщение по-долу!",
-        clearSecretPrompt: "Въведи тайния код за изчистване на чата:",
-        clearSecretWrong: "Грешен код за изчистване.",
-        authPageTitle: "Вход и регистрация",
-        authPageDesc: "Създай нов акаунт или влез в съществуващ профил, за да продължиш.",
+        clearSecretPrompt: "Въведи тайния код за изчистване на чата:", clearSecretWrong: "Грешен код за изчистване.",
+        authPageTitle: "Вход и регистрация", authPageDesc: "Създай нов акаунт или влез в съществуващ профил, за да продължиш.",
         authRequiredNotice: "Първо се регистрирай или влез в акаунта си, за да кандидатстваш или да предадеш анкетата.",
-        tabLogin: "Вход",
-        tabRegister: "Регистрация",
-        labelLoginId: "Никнейм или имейл",
-        labelLoginPass: "Парола",
-        loginSubmitBtn: "Вход",
-        labelRegNick: "Никнейм",
-        labelRegEmail: "Имейл",
-        labelRegEmail2: "Повтори имейла",
-        labelRegPass: "Парола (мин. 6 символа)",
-        labelRegPass2: "Повтори паролата",
-        registerSubmitBtn: "Създай акаунт",
-        sessionHeading: "Активен профил",
-        sessionDetailsPrefix: "Влязъл като ",
-        sessionGoChatBtn: "Към чата",
-        logoutBtn: "Изход",
+        tabLogin: "Вход", tabRegister: "Регистрация",
+        labelLoginId: "Никнейм или имейл", labelLoginPass: "Парола", loginSubmitBtn: "Вход",
+        labelRegNick: "Никнейм", labelRegEmail: "Имейл", labelRegEmail2: "Повтори имейла",
+        labelRegPass: "Парола (мин. 6 символа)", labelRegPass2: "Повтори паролата", registerSubmitBtn: "Създай акаунт",
+        sessionHeading: "Активен профил", sessionDetailsPrefix: "Влязъл като ",
+        sessionGoChatBtn: "Към чата", logoutBtn: "Изход",
         errDbNotConfigured: "Липсва ключът на Supabase.",
         errInvalidRegEmail: "Въведи реален имейл адрес (без фалшиви или временни адреси).",
-        errEmailMismatch: "Двата имейл адреса не съвпадат.",
-        errPassMismatch: "Паролите не съвпадат.",
-        errNickTaken: "Този никнейм вече е зает.",
-        errEmailTaken: "Този имейл вече е регистриран.",
+        errEmailMismatch: "Двата имейл адреса не съвпадат.", errPassMismatch: "Паролите не съвпадат.",
+        errNickTaken: "Този никнейм вече е зает.", errEmailTaken: "Този имейл вече е регистриран.",
         regSuccess: "Регистрацията е успешна! Акаунтът е записан в базата данни.",
-        loginSuccess: "Успешен вход в профила.",
-        loginError: "Грешен никнейм/имейл или парола.",
-        contactTitle: "Контакти",
-        contactText: "Свържи се с екипа на TransSliven за въпроси, конвои или съдействие.",
+        loginSuccess: "Успешен вход в профила.", loginError: "Грешен никнейм/имейл или парола.",
+        contactTitle: "Контакти", contactText: "Свържи се с екипа на TransSliven за въпроси, конвои или съдействие.",
         supportHeading: "Затруднение или грешка",
         supportDesc: "При затруднение при попълване, техническа грешка или въпрос по кандидатурата пиши на имейла за помощ:",
-        contactDiscordBtn: "Отвори Discord",
-        contactMailBtn: "Пиши по имейл"
+        contactDiscordBtn: "Отвори Discord", contactMailBtn: "Пиши по имейл"
       },
       en: {
         ticker: [
@@ -2182,20 +1984,12 @@
           "🔔 Follow the rules, keep your distance, and keep the festive spirit on the road! 🕯️"
         ],
         xmasRibbon: "🎄 TransSliven Holiday Edition • Merry Christmas ❄️",
-        navHome: "Home",
-        navRules: "Rules",
-        navApply: "Apply",
-        navMyApps: "My Applications",
-        navChat: "Chat",
-        navAuth: "Login / Register",
-        navContact: "Contact",
-        chipGuest: "Guest • Sign in",
-        chipLogged: "Account: ",
+        navHome: "Home", navRules: "Rules", navApply: "Apply", navMyApps: "My Applications",
+        navChat: "Chat", navAuth: "Login / Register", navContact: "Contact",
+        chipGuest: "Guest • Sign in", chipLogged: "Account: ",
         homeTitle: "TransSliven — Virtual Trucking Company",
         homeLead: "Realistic truck driving, organized jobs and convoys, clear rules, and a respectful community.",
-        heroApplyBtn: "Apply",
-        heroAuthBtn: "Login / Register",
-        heroDiscordBtn: "Discord",
+        heroApplyBtn: "Apply", heroAuthBtn: "Login / Register", heroDiscordBtn: "Discord",
         stepsTitle: "Application Steps",
         stepsList: [
           "Read the TransSliven rules on the “Rules” page.",
@@ -2223,104 +2017,58 @@
           "Keep communication respectful and constructive — no insults, discrimination, spam, or provocations.",
           "Complete applications honestly without cheating or false details; for help email jivkokrasenovtotev@gmail.com."
         ],
-        applyEyebrow: "Driver Application",
-        applyMainHeading: "Fill out the application",
+        applyEyebrow: "Driver Application", applyMainHeading: "Fill out the application",
         applySubHeading: "Enter your details and answer both sheets of truck questions.",
         candidateInfoHeading: "Candidate Details",
-        labelName: "Name / Nickname",
-        labelDiscord: "Discord Username",
-        labelEmail: "Your Email",
+        labelName: "Name / Nickname", labelDiscord: "Discord Username", labelEmail: "Your Email",
         sheet1Title: "Sheet 1 — Road Rules, Speed & Truck Maneuvers",
         sheet1Desc: "Select the best answer for each question (different questions and shuffled choices per test).",
         sheet2Title: "Sheet 2 — Mechanics, Braking, Safety & VTC Rules",
         sheet2Desc: "Select the best answer for each question (different questions and shuffled choices per test).",
-        labelNote: "Additional Notes (optional)",
-        submitAppBtn: "Submit Application",
-        myAppsTitle: "My Applications",
-        myAppsSubtitle: "Search by nickname and filter applications by status or date.",
+        labelNote: "Additional Notes (optional)", submitAppBtn: "Submit Application",
+        myAppsTitle: "My Applications", myAppsSubtitle: "Search by nickname and filter applications by status or date.",
         myAppsOwnerSubtitle: "OWNER REVIEW: View all submitted applications, their answers, and set status to Approved / Pending / Rejected.",
-        labelFilterNick: "Search by nickname",
-        filterNickPlaceholder: "Enter nickname...",
-        labelFilterStatus: "Status",
-        optStatusAll: "All statuses",
-        optStatusApproved: "Approved",
-        optStatusPending: "Pending",
-        optStatusRejected: "Rejected",
-        labelFilterDate: "Date",
-        labelFilterMinScore: "Min. score",
-        labelFilterSort: "Sort by",
-        optSortNewest: "Newest first",
-        optSortOldest: "Oldest first",
-        optSortScoreDesc: "Highest score",
-        optSortScoreAsc: "Lowest score",
-        ownerNotePlaceholder: "Review note...",
-        saveNoteBtn: "Save Note",
-        deleteAppBtn: "Delete",
-        checkedTag: "Reviewed",
-        uncheckedTag: "Awaiting review",
-        statusApproved: "Approved",
-        statusPending: "Pending",
-        statusRejected: "Rejected",
+        labelFilterNick: "Search by nickname", filterNickPlaceholder: "Enter nickname...",
+        labelFilterStatus: "Status", optStatusAll: "All statuses", optStatusApproved: "Approved",
+        optStatusPending: "Pending", optStatusRejected: "Rejected",
+        labelFilterDate: "Date", labelFilterMinScore: "Min. score", labelFilterSort: "Sort by",
+        optSortNewest: "Newest first", optSortOldest: "Oldest first",
+        optSortScoreDesc: "Highest score", optSortScoreAsc: "Lowest score",
+        ownerNotePlaceholder: "Review note...", saveNoteBtn: "Save Note", deleteAppBtn: "Delete",
+        checkedTag: "Reviewed", uncheckedTag: "Awaiting review",
+        statusApproved: "Approved", statusPending: "Pending", statusRejected: "Rejected",
         myAppsEmpty: "No applications match the selected filters.",
         scorePass: "Score: {score}/{total} correct — Meets minimum threshold ({threshold}/{total}).",
         scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
         readyMsg: "Application submitted and saved for review. For help: " + SUPPORT_EMAIL,
-        chatTitle: "Site Chat",
-        chatSubtitle: "Send messages or start Messenger-style audio/video calls.",
-        labelChatNick: "Your name / nickname",
-        chatNickPlaceholder: "e.g. Driver / TransSliven",
-        callTargetPlaceholder: "Target nickname...",
-        audioCallBtn: "Call",
-        videoCallBtn: "Video",
-        incomingCallText: "{from} is calling you ({mode})...",
-        acceptCallBtn: "Accept",
-        rejectCallBtn: "Decline",
-        localMediaLabel: "You",
-        remoteMediaLabel: "Caller",
-        toggleMicBtnMute: "Mute Mic",
-        toggleMicBtnUnmute: "Unmute Mic",
-        toggleCamBtnOff: "Turn Cam Off",
-        toggleCamBtnOn: "Turn Cam On",
-        hangupCallBtn: "Hang Up",
-        chatInputPlaceholder: "Type a message...",
-        chatSendBtn: "Send",
-        chatClearBtn: "Clear Chat",
+        chatTitle: "Site Chat", chatSubtitle: "Send messages or start Messenger-style audio/video calls.",
+        labelChatNick: "Your name / nickname", chatNickPlaceholder: "e.g. Driver / TransSliven",
+        callTargetPlaceholder: "Target nickname...", audioCallBtn: "Call", videoCallBtn: "Video",
+        incomingCallText: "{from} is calling you ({mode})...", acceptCallBtn: "Accept", rejectCallBtn: "Decline",
+        localMediaLabel: "You", remoteMediaLabel: "Caller",
+        toggleMicBtnMute: "Mute Mic", toggleMicBtnUnmute: "Unmute Mic",
+        toggleCamBtnOff: "Turn Cam Off", toggleCamBtnOn: "Turn Cam On", hangupCallBtn: "Hang Up",
+        chatInputPlaceholder: "Type a message...", chatSendBtn: "Send", chatClearBtn: "Clear Chat",
         chatEmpty: "No messages yet. Write the first message below!",
-        clearSecretPrompt: "Enter the secret code to clear the chat:",
-        clearSecretWrong: "Invalid clear code.",
-        authPageTitle: "Login & Register",
-        authPageDesc: "Create an account or log in to an existing profile to continue.",
+        clearSecretPrompt: "Enter the secret code to clear the chat:", clearSecretWrong: "Invalid clear code.",
+        authPageTitle: "Login & Register", authPageDesc: "Create an account or log in to an existing profile to continue.",
         authRequiredNotice: "Please register or log in first to apply or submit the application.",
-        tabLogin: "Login",
-        tabRegister: "Register",
-        labelLoginId: "Nickname or Email",
-        labelLoginPass: "Password",
-        loginSubmitBtn: "Log In",
-        labelRegNick: "Nickname",
-        labelRegEmail: "Email",
-        labelRegEmail2: "Confirm Email",
-        labelRegPass: "Password (min. 6 chars)",
-        labelRegPass2: "Confirm Password",
-        registerSubmitBtn: "Create Account",
-        sessionHeading: "Active Session",
-        sessionDetailsPrefix: "Signed in as ",
-        sessionGoChatBtn: "Go to Chat",
-        logoutBtn: "Log Out",
+        tabLogin: "Login", tabRegister: "Register",
+        labelLoginId: "Nickname or Email", labelLoginPass: "Password", loginSubmitBtn: "Log In",
+        labelRegNick: "Nickname", labelRegEmail: "Email", labelRegEmail2: "Confirm Email",
+        labelRegPass: "Password (min. 6 chars)", labelRegPass2: "Confirm Password", registerSubmitBtn: "Create Account",
+        sessionHeading: "Active Session", sessionDetailsPrefix: "Signed in as ",
+        sessionGoChatBtn: "Go to Chat", logoutBtn: "Log Out",
         errDbNotConfigured: "Missing Supabase key.",
         errInvalidRegEmail: "Enter a real email address (no fake or disposable addresses).",
-        errEmailMismatch: "Email addresses do not match.",
-        errPassMismatch: "Passwords do not match.",
-        errNickTaken: "This nickname is already taken.",
-        errEmailTaken: "This email is already registered.",
+        errEmailMismatch: "Email addresses do not match.", errPassMismatch: "Passwords do not match.",
+        errNickTaken: "This nickname is already taken.", errEmailTaken: "This email is already registered.",
         regSuccess: "Registration complete! Account saved to the database.",
-        loginSuccess: "Signed in successfully.",
-        loginError: "Invalid nickname/email or password.",
-        contactTitle: "Contact",
-        contactText: "Reach out to the TransSliven team for questions, convoys, or support.",
+        loginSuccess: "Signed in successfully.", loginError: "Invalid nickname/email or password.",
+        contactTitle: "Contact", contactText: "Reach out to the TransSliven team for questions, convoys, or support.",
         supportHeading: "Trouble or Error",
         supportDesc: "If you experience any trouble or error during application, email support at:",
-        contactDiscordBtn: "Open Discord",
-        contactMailBtn: "Send Email"
+        contactDiscordBtn: "Open Discord", contactMailBtn: "Send Email"
       }
     };
 
@@ -2348,11 +2096,7 @@
       const panel = document.getElementById("messengerCallPanel");
       const line = document.getElementById("callStatusLine");
       if (!panel || !line) return;
-      if (!text) {
-        panel.hidden = true;
-        line.textContent = "";
-        return;
-      }
+      if (!text) { panel.hidden = true; line.textContent = ""; return; }
       panel.hidden = false;
       line.textContent = text;
     }
@@ -2364,9 +2108,7 @@
       const modeLabel = withVideo
         ? (currentLang === "bg" ? "видео" : "video")
         : (currentLang === "bg" ? "аудио" : "audio");
-      textEl.textContent = I18N[currentLang].incomingCallText
-        .replace("{from}", fromNick)
-        .replace("{mode}", modeLabel);
+      textEl.textContent = I18N[currentLang].incomingCallText.replace("{from}", fromNick).replace("{mode}", modeLabel);
       banner.hidden = false;
     }
 
@@ -2379,12 +2121,7 @@
       if (!window.supabase || !isSupabaseConfigured()) return;
       const myNick = getCurrentChatNick();
       if (callChannel && subscribedCallNick === myNick) return;
-
-      if (callChannel) {
-        callChannel.unsubscribe();
-        callChannel = null;
-      }
-
+      if (callChannel) { callChannel.unsubscribe(); callChannel = null; }
       subscribedCallNick = myNick;
       const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -2396,21 +2133,14 @@
         .on("broadcast", { event: "call_signal" }, async ({ payload }) => {
           const currentNick = getCurrentChatNick().toLowerCase();
           if (!payload || String(payload.to || "").toLowerCase() !== currentNick) return;
-
           if (payload.type === "offer") {
             pendingRemoteOffer = payload;
             showIncomingCallBanner(payload.from, payload.withVideo);
           } else if (payload.type === "answer" && rtcPeer) {
             await rtcPeer.setRemoteDescription(new RTCSessionDescription(payload.sdp));
-            setCallStatus(
-              currentLang === "bg"
-                ? `Свързан разговор с ${payload.from}`
-                : `Connected with ${payload.from}`
-            );
+            setCallStatus(currentLang === "bg" ? `Свързан разговор с ${payload.from}` : `Connected with ${payload.from}`);
           } else if (payload.type === "ice" && rtcPeer && payload.candidate) {
-            try {
-              await rtcPeer.addIceCandidate(new RTCIceCandidate(payload.candidate));
-            } catch (e) {}
+            try { await rtcPeer.addIceCandidate(new RTCIceCandidate(payload.candidate)); } catch (e) {}
           } else if (payload.type === "hangup" || payload.type === "reject") {
             endCallCleanup(
               payload.type === "reject"
@@ -2424,33 +2154,20 @@
 
     function createPeerConnection(targetNick) {
       const pc = new RTCPeerConnection(RTC_CONFIG);
-
-      if (localStream) {
-        localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
-      }
-
+      if (localStream) localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
       pc.onicecandidate = (event) => {
         if (event.candidate && callChannel) {
           callChannel.send({
             type: "broadcast",
             event: "call_signal",
-            payload: {
-              type: "ice",
-              from: getCurrentChatNick(),
-              to: targetNick,
-              candidate: event.candidate
-            }
+            payload: { type: "ice", from: getCurrentChatNick(), to: targetNick, candidate: event.candidate }
           });
         }
       };
-
       pc.ontrack = (event) => {
         const remoteEl = document.getElementById("remoteMedia");
-        if (remoteEl && event.streams[0]) {
-          remoteEl.srcObject = event.streams[0];
-        }
+        if (remoteEl && event.streams[0]) remoteEl.srcObject = event.streams[0];
       };
-
       return pc;
     }
 
@@ -2458,23 +2175,13 @@
       const myNick = getCurrentChatNick();
       const cleanTarget = (targetNick || "").trim();
       if (!cleanTarget || cleanTarget.toLowerCase() === myNick.toLowerCase()) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Въведи никнейма на човека, на когото звъниш."
-            : "Enter the nickname of the person you want to call."
-        );
+        setCallStatus(currentLang === "bg" ? "Въведи никнейма на човека, на когото звъниш." : "Enter the nickname of the person you want to call.");
         return;
       }
-
       if (!isSupabaseConfigured() || !window.supabase) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Сигнализацията за обаждания изисква активен Supabase."
-            : "Call signaling requires an active Supabase connection."
-        );
+        setCallStatus(currentLang === "bg" ? "Сигнализацията за обаждания изисква активен Supabase." : "Call signaling requires an active Supabase connection.");
         return;
       }
-
       initCallSignaling();
       activePeerNick = cleanTarget;
       micMuted = false;
@@ -2482,16 +2189,9 @@
       updateCallMediaButtons();
 
       try {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: withVideo
-        });
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo });
       } catch (err) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Няма достъп до микрофон/камера или е отказано разрешение."
-            : "Microphone/camera access denied or unavailable."
-        );
+        setCallStatus(currentLang === "bg" ? "Няма достъп до микрофон/камера или е отказано разрешение." : "Microphone/camera access denied or unavailable.");
         return;
       }
 
@@ -2505,26 +2205,15 @@
       callChannel.send({
         type: "broadcast",
         event: "call_signal",
-        payload: {
-          type: "offer",
-          from: myNick,
-          to: cleanTarget,
-          withVideo,
-          sdp: offer
-        }
+        payload: { type: "offer", from: myNick, to: cleanTarget, withVideo, sdp: offer }
       });
 
-      setCallStatus(
-        currentLang === "bg"
-          ? `Звъни на ${cleanTarget}...`
-          : `Calling ${cleanTarget}...`
-      );
+      setCallStatus(currentLang === "bg" ? `Звъни на ${cleanTarget}...` : `Calling ${cleanTarget}...`);
     }
 
     async function acceptIncomingCall() {
       if (!pendingRemoteOffer) return;
       initCallSignaling();
-
       const myNick = getCurrentChatNick();
       const { from, withVideo, sdp } = pendingRemoteOffer;
       activePeerNick = from;
@@ -2534,16 +2223,9 @@
       hideIncomingCallBanner();
 
       try {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: Boolean(withVideo)
-        });
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: Boolean(withVideo) });
       } catch (err) {
-        setCallStatus(
-          currentLang === "bg"
-            ? "Няма достъп до микрофон/камера."
-            : "Microphone/camera access denied."
-        );
+        setCallStatus(currentLang === "bg" ? "Няма достъп до микрофон/камера." : "Microphone/camera access denied.");
         return;
       }
 
@@ -2558,19 +2240,10 @@
       callChannel.send({
         type: "broadcast",
         event: "call_signal",
-        payload: {
-          type: "answer",
-          from: myNick,
-          to: from,
-          sdp: answer
-        }
+        payload: { type: "answer", from: myNick, to: from, sdp: answer }
       });
 
-      setCallStatus(
-        currentLang === "bg"
-          ? `В разговор с ${from}`
-          : `On call with ${from}`
-      );
+      setCallStatus(currentLang === "bg" ? `В разговор с ${from}` : `On call with ${from}`);
       pendingRemoteOffer = null;
     }
 
@@ -2579,11 +2252,7 @@
         callChannel.send({
           type: "broadcast",
           event: "call_signal",
-          payload: {
-            type: "reject",
-            from: getCurrentChatNick(),
-            to: pendingRemoteOffer.from
-          }
+          payload: { type: "reject", from: getCurrentChatNick(), to: pendingRemoteOffer.from }
         });
       }
       pendingRemoteOffer = null;
@@ -2593,18 +2262,14 @@
     function toggleCallMic() {
       if (!localStream) return;
       micMuted = !micMuted;
-      localStream.getAudioTracks().forEach((track) => {
-        track.enabled = !micMuted;
-      });
+      localStream.getAudioTracks().forEach((track) => { track.enabled = !micMuted; });
       updateCallMediaButtons();
     }
 
     function toggleCallCam() {
       if (!localStream) return;
       camDisabled = !camDisabled;
-      localStream.getVideoTracks().forEach((track) => {
-        track.enabled = !camDisabled;
-      });
+      localStream.getVideoTracks().forEach((track) => { track.enabled = !camDisabled; });
       updateCallMediaButtons();
     }
 
@@ -2621,25 +2286,15 @@
         callChannel.send({
           type: "broadcast",
           event: "call_signal",
-          payload: {
-            type: "hangup",
-            from: getCurrentChatNick(),
-            to: activePeerNick
-          }
+          payload: { type: "hangup", from: getCurrentChatNick(), to: activePeerNick }
         });
       }
       endCallCleanup(currentLang === "bg" ? "Разговорът приключи." : "Call ended.");
     }
 
     function endCallCleanup(msgText) {
-      if (rtcPeer) {
-        rtcPeer.close();
-        rtcPeer = null;
-      }
-      if (localStream) {
-        localStream.getTracks().forEach((track) => track.stop());
-        localStream = null;
-      }
+      if (rtcPeer) { rtcPeer.close(); rtcPeer = null; }
+      if (localStream) { localStream.getTracks().forEach((track) => track.stop()); localStream = null; }
       const localEl = document.getElementById("localMedia");
       const remoteEl = document.getElementById("remoteMedia");
       if (localEl) localEl.srcObject = null;
@@ -2664,14 +2319,8 @@
       return {
         id: rawItem.id,
         correct: newCorrect,
-        bg: {
-          q: rawItem.bg.q,
-          opts: order.map((idx) => rawItem.bg.opts[idx])
-        },
-        en: {
-          q: rawItem.en.q,
-          opts: order.map((idx) => rawItem.en.opts[idx])
-        }
+        bg: { q: rawItem.bg.q, opts: order.map((idx) => rawItem.bg.opts[idx]) },
+        en: { q: rawItem.en.q, opts: order.map((idx) => rawItem.en.opts[idx]) }
       };
     }
 
@@ -2698,13 +2347,11 @@
         if (!Array.isArray(parsed)) return [];
         return parsed.map((item, idx) => {
           const reviewed = Boolean(item.manualReview);
-          const ownerNick = item.ownerNick || item.nick || "";
-          const ownerEmail = item.ownerEmail || item.email || "";
           return {
             ...item,
             id: item.id || `${item.date || "app"}-${idx}`,
-            ownerNick,
-            ownerEmail,
+            ownerNick: item.ownerNick || item.nick || "",
+            ownerEmail: item.ownerEmail || item.email || "",
             note: typeof item.note === "string" ? item.note : "",
             answers: item.answers && typeof item.answers === "object" ? item.answers : {},
             questions: Array.isArray(item.questions) ? item.questions : [],
@@ -2714,15 +2361,11 @@
             isoDate: item.isoDate || toIsoDate(item.timestamp || item.date || Date.now())
           };
         });
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
     function saveAppHistory(items) {
-      try {
-        localStorage.setItem(APP_HISTORY_KEY, JSON.stringify(items));
-      } catch (e) {}
+      try { localStorage.setItem(APP_HISTORY_KEY, JSON.stringify(items)); } catch (e) {}
     }
 
     function getStatusLabel(statusKey) {
@@ -2732,33 +2375,22 @@
       return t.statusPending;
     }
 
-    // Само Owner ролята може да променя статуса на кандидатурите
     function updateApplicationStatus(appId, newStatus) {
       if (!canReviewApplications()) return;
       const all = loadAppHistory();
-      const updated = all.map((entry) =>
-        entry.id === appId
-          ? { ...entry, status: newStatus, manualReview: true }
-          : entry
-      );
+      const updated = all.map((entry) => entry.id === appId ? { ...entry, status: newStatus, manualReview: true } : entry);
       saveAppHistory(updated);
       renderMyApplications();
     }
 
-    // Само Owner ролята може да записва бележка към кандидатура
     function saveApplicationNote(appId, noteText) {
       if (!canReviewApplications()) return;
       const all = loadAppHistory();
-      const updated = all.map((entry) =>
-        entry.id === appId
-          ? { ...entry, reviewNote: noteText.trim(), manualReview: true }
-          : entry
-      );
+      const updated = all.map((entry) => entry.id === appId ? { ...entry, reviewNote: noteText.trim(), manualReview: true } : entry);
       saveAppHistory(updated);
       renderMyApplications();
     }
 
-    // Само Owner ролята може да трие кандидатури
     function deleteApplicationEntry(appId) {
       if (!canReviewApplications()) return;
       const all = loadAppHistory();
@@ -2785,10 +2417,7 @@
       if (Object.keys(ansMap).length === 0) {
         const empty = document.createElement("div");
         empty.style.color = "#9aa7bd";
-        empty.textContent =
-          currentLang === "bg"
-            ? "Няма запазени отговори за този запис."
-            : "No saved answers for this entry.";
+        empty.textContent = currentLang === "bg" ? "Няма запазени отговори за този запис." : "No saved answers for this entry.";
         wrap.appendChild(empty);
         return wrap;
       }
@@ -2819,9 +2448,7 @@
         const pickedText =
           pickedIdx !== null && qData.opts[pickedIdx]
             ? (prefixes[pickedIdx] || "") + qData.opts[pickedIdx]
-            : currentLang === "bg"
-              ? "Без отговор"
-              : "No answer";
+            : currentLang === "bg" ? "Без отговор" : "No answer";
         pickedLine.style.color = isCorrect ? "#4ade80" : "#f87171";
         pickedLine.textContent =
           (currentLang === "bg" ? "Избран отговор: " : "Selected answer: ") +
@@ -2858,22 +2485,17 @@
       const canReview = canReviewApplications();
       const sess = loadSession();
 
-      if (subEl) {
-        subEl.textContent = canReview ? t.myAppsOwnerSubtitle : t.myAppsSubtitle;
-      }
+      if (subEl) subEl.textContent = canReview ? t.myAppsOwnerSubtitle : t.myAppsSubtitle;
 
       document.getElementById("ownerMinScoreWrap")?.classList.toggle("visible", canReview);
       document.getElementById("ownerSortWrap")?.classList.toggle("visible", canReview);
 
-      // Само Owner ролята вижда кандидатурите на всички потребители; обикновените потребители виждат само своите
       const baseList = canReview
         ? all
         : all.filter((entry) => {
             if (!sess) return false;
-            const byEmail = sess.email && entry.ownerEmail &&
-              String(entry.ownerEmail).toLowerCase() === String(sess.email).toLowerCase();
-            const byNick = sess.nick && entry.ownerNick &&
-              String(entry.ownerNick).toLowerCase() === String(sess.nick).toLowerCase();
+            const byEmail = sess.email && entry.ownerEmail && String(entry.ownerEmail).toLowerCase() === String(sess.email).toLowerCase();
+            const byNick = sess.nick && entry.ownerNick && String(entry.ownerNick).toLowerCase() === String(sess.nick).toLowerCase();
             return Boolean(byEmail || byNick);
           });
 
@@ -2893,7 +2515,7 @@
 
       const ordered = filtered.slice();
       if (sortMode === "oldest") {
-        // Keep chronological insertion order
+        // chronological
       } else if (sortMode === "scoreDesc") {
         ordered.sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
       } else if (sortMode === "scoreAsc") {
@@ -2947,7 +2569,6 @@
 
         const st = entry.status || "pending";
 
-        // Само Owner ролята може да променя статуса на Одобрена / Чакаща / Отказана и да трие
         if (canReview) {
           const select = document.createElement("select");
           select.className = "review-select";
@@ -2965,10 +2586,7 @@
             select.appendChild(optionEl);
           });
 
-          select.addEventListener("change", () => {
-            updateApplicationStatus(entry.id, select.value);
-          });
-
+          select.addEventListener("change", () => updateApplicationStatus(entry.id, select.value));
           controls.appendChild(select);
         }
 
@@ -2982,9 +2600,7 @@
           delBtn.type = "button";
           delBtn.className = "btn-danger-sm";
           delBtn.textContent = t.deleteAppBtn;
-          delBtn.addEventListener("click", () => {
-            deleteApplicationEntry(entry.id);
-          });
+          delBtn.addEventListener("click", () => deleteApplicationEntry(entry.id));
           controls.appendChild(delBtn);
         }
 
@@ -2992,7 +2608,6 @@
         top.appendChild(controls);
         row.appendChild(top);
 
-        // Само Owner ролята вижда пълните данни, написаното от кандидата и детайлните отговори на всеки въпрос
         if (canReview) {
           const applicantBox = document.createElement("div");
           applicantBox.className = "applicant-written-box";
@@ -3000,8 +2615,7 @@
           const emailLine = document.createElement("div");
           emailLine.style.color = "#9aa7bd";
           emailLine.style.marginBottom = "4px";
-          emailLine.textContent =
-            (currentLang === "bg" ? "Имейл: " : "Email: ") + (entry.email || "—");
+          emailLine.textContent = (currentLang === "bg" ? "Имейл: " : "Email: ") + (entry.email || "—");
 
           const noteLine = document.createElement("div");
           noteLine.style.color = "#f3f6fb";
@@ -3010,9 +2624,7 @@
             (currentLang === "bg" ? "Написано от кандидата: " : "Written by applicant: ") +
             (entry.note && entry.note.trim()
               ? entry.note.trim()
-              : currentLang === "bg"
-                ? "Няма допълнителна бележка."
-                : "No additional note.");
+              : currentLang === "bg" ? "Няма допълнителна бележка." : "No additional note.");
 
           applicantBox.appendChild(emailLine);
           applicantBox.appendChild(noteLine);
@@ -3027,8 +2639,7 @@
           toggleAnswersBtn.style.padding = "6px 12px";
           toggleAnswersBtn.style.fontSize = "0.82rem";
           toggleAnswersBtn.style.alignSelf = "flex-start";
-          toggleAnswersBtn.textContent =
-            currentLang === "bg" ? "Виж отговорите" : "View Answers";
+          toggleAnswersBtn.textContent = currentLang === "bg" ? "Виж отговорите" : "View Answers";
 
           toggleAnswersBtn.addEventListener("click", () => {
             const nextHidden = !answersHolder.hidden;
@@ -3038,12 +2649,8 @@
             }
             answersHolder.hidden = nextHidden;
             toggleAnswersBtn.textContent = !nextHidden
-              ? currentLang === "bg"
-                ? "Скрий отговорите"
-                : "Hide Answers"
-              : currentLang === "bg"
-                ? "Виж отговорите"
-                : "View Answers";
+              ? (currentLang === "bg" ? "Скрий отговорите" : "Hide Answers")
+              : (currentLang === "bg" ? "Виж отговорите" : "View Answers");
           });
 
           row.appendChild(toggleAnswersBtn);
@@ -3063,9 +2670,7 @@
           saveBtn.style.padding = "7px 14px";
           saveBtn.style.fontSize = "0.84rem";
           saveBtn.textContent = t.saveNoteBtn;
-          saveBtn.addEventListener("click", () => {
-            saveApplicationNote(entry.id, noteInput.value);
-          });
+          saveBtn.addEventListener("click", () => saveApplicationNote(entry.id, noteInput.value));
 
           noteBox.appendChild(noteInput);
           noteBox.appendChild(saveBtn);
@@ -3074,8 +2679,7 @@
           const publicNote = document.createElement("div");
           publicNote.style.fontSize = "0.85rem";
           publicNote.style.color = "#fde047";
-          publicNote.textContent =
-            (currentLang === "bg" ? "Бележка от екипа: " : "Staff note: ") + entry.reviewNote;
+          publicNote.textContent = (currentLang === "bg" ? "Бележка от екипа: " : "Staff note: ") + entry.reviewNote;
           row.appendChild(publicNote);
         }
 
@@ -3097,15 +2701,9 @@
 
       const isLoggedIn = Boolean(sess && sess.nick);
 
-      if (navAuthBtn) {
-        navAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
-      }
-      if (heroAuthBtn) {
-        heroAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
-      }
-      if (authFormsWrap) {
-        authFormsWrap.style.display = isLoggedIn ? "none" : "block";
-      }
+      if (navAuthBtn) navAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
+      if (heroAuthBtn) heroAuthBtn.style.display = isLoggedIn ? "none" : "inline-flex";
+      if (authFormsWrap) authFormsWrap.style.display = isLoggedIn ? "none" : "block";
 
       if (isLoggedIn) {
         chip.textContent = "👤 " + I18N[currentLang].chipLogged + sess.nick;
@@ -3113,26 +2711,18 @@
           sessionBox.hidden = false;
           sessionDetails.textContent = I18N[currentLang].sessionDetailsPrefix + `${sess.nick} (${sess.email})`;
         }
-        if (nickInput) {
-          nickInput.value = sess.nick;
-          nickInput.readOnly = true;
-        }
-        if (driverNameInput && !driverNameInput.value) {
-          driverNameInput.value = sess.nick;
-        }
-        if (driverEmailInput && !driverEmailInput.value && sess.email) {
-          driverEmailInput.value = sess.email;
-        }
+        if (nickInput) { nickInput.value = sess.nick; nickInput.readOnly = true; }
+        if (driverNameInput && !driverNameInput.value) driverNameInput.value = sess.nick;
+        if (driverEmailInput && !driverEmailInput.value && sess.email) driverEmailInput.value = sess.email;
       } else {
         chip.textContent = "🔐 " + I18N[currentLang].chipGuest;
         if (sessionBox) sessionBox.hidden = true;
-        if (nickInput) {
-          nickInput.readOnly = false;
-        }
+        if (nickInput) nickInput.readOnly = false;
       }
 
       initCallSignaling();
       updateClearButtonVisibility();
+      refreshUserRestrictionBanner();
       renderChatFeed();
       renderMyApplications();
       renderDiscordSidebar();
@@ -3157,10 +2747,7 @@
 
     function completeAuthAndContinue(nick, email, passHash, successText) {
       saveSession({ nick, email, passHash });
-      try {
-        localStorage.setItem(CHAT_NICK_KEY, nick);
-      } catch (e) {}
-
+      try { localStorage.setItem(CHAT_NICK_KEY, nick); } catch (e) {}
       applySessionToUI();
 
       if (pendingApplyAfterAuth) {
@@ -3168,9 +2755,7 @@
         openPage("apply");
         setTimeout(() => {
           const banner = document.getElementById("applyTopBanner");
-          if (banner) {
-            banner.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+          if (banner) banner.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 60);
         return;
       }
@@ -3187,52 +2772,17 @@
       const pass = document.getElementById("regPassword").value;
       const pass2 = document.getElementById("regPassword2").value;
 
-      if (!isSupabaseConfigured()) {
-        setAuthFeedback(t.errDbNotConfigured, "err");
-        return;
-      }
-
-      if (!nick || !email || !pass) {
-        setAuthFeedback(t.errInvalidRegEmail, "err");
-        return;
-      }
-
-      if (!validateRealRegistrationEmail(email)) {
-        setAuthFeedback(t.errInvalidRegEmail, "err");
-        return;
-      }
-
-      if (email !== email2) {
-        setAuthFeedback(t.errEmailMismatch, "err");
-        return;
-      }
-
-      if (pass.length < 6) {
-        setAuthFeedback(t.errPassMismatch, "err");
-        return;
-      }
-
-      if (pass !== pass2) {
-        setAuthFeedback(t.errPassMismatch, "err");
-        return;
-      }
+      if (!isSupabaseConfigured()) { setAuthFeedback(t.errDbNotConfigured, "err"); return; }
+      if (!nick || !email || !pass || !validateRealRegistrationEmail(email)) { setAuthFeedback(t.errInvalidRegEmail, "err"); return; }
+      if (email !== email2) { setAuthFeedback(t.errEmailMismatch, "err"); return; }
+      if (pass.length < 6 || pass !== pass2) { setAuthFeedback(t.errPassMismatch, "err"); return; }
 
       try {
-        const existingNick = await sbRequest(
-          `vtc_users?select=id&nick=ilike.${encodeURIComponent(nick)}`
-        );
-        if (Array.isArray(existingNick) && existingNick.length > 0) {
-          setAuthFeedback(t.errNickTaken, "err");
-          return;
-        }
+        const existingNick = await sbRequest(`vtc_users?select=id&nick=ilike.${encodeURIComponent(nick)}`);
+        if (Array.isArray(existingNick) && existingNick.length > 0) { setAuthFeedback(t.errNickTaken, "err"); return; }
 
-        const existingEmail = await sbRequest(
-          `vtc_users?select=id&email=eq.${encodeURIComponent(email)}`
-        );
-        if (Array.isArray(existingEmail) && existingEmail.length > 0) {
-          setAuthFeedback(t.errEmailTaken, "err");
-          return;
-        }
+        const existingEmail = await sbRequest(`vtc_users?select=id&email=eq.${encodeURIComponent(email)}`);
+        if (Array.isArray(existingEmail) && existingEmail.length > 0) { setAuthFeedback(t.errEmailTaken, "err"); return; }
 
         const passHash = hashSecret(pass);
         await sbRequest("vtc_users", {
@@ -3255,34 +2805,22 @@
       const pass = document.getElementById("loginPassword").value;
       const targetHash = hashSecret(pass);
 
-      if (
-        idVal.toLowerCase() === OWNER_REVIEW_EMAIL.toLowerCase() &&
-        targetHash === OWNER_REVIEW_PASS_HASH
-      ) {
+      if (idVal.toLowerCase() === OWNER_REVIEW_EMAIL.toLowerCase() && targetHash === OWNER_REVIEW_PASS_HASH) {
         document.getElementById("loginForm").reset();
         completeAuthAndContinue(CHAT_OWNER_NICK, OWNER_REVIEW_EMAIL, targetHash, t.loginSuccess);
         return;
       }
 
-      if (!isSupabaseConfigured()) {
-        setAuthFeedback(t.errDbNotConfigured, "err");
-        return;
-      }
+      if (!isSupabaseConfigured()) { setAuthFeedback(t.errDbNotConfigured, "err"); return; }
 
       try {
         const queryField = idVal.includes("@")
           ? `email=eq.${encodeURIComponent(idVal.toLowerCase())}`
           : `nick=ilike.${encodeURIComponent(idVal)}`;
 
-        const rows = await sbRequest(
-          `vtc_users?select=nick,email,pass_hash&${queryField}&limit=1`
-        );
-
+        const rows = await sbRequest(`vtc_users?select=nick,email,pass_hash&${queryField}&limit=1`);
         const found = Array.isArray(rows) ? rows[0] : null;
-        if (!found || found.pass_hash !== targetHash) {
-          setAuthFeedback(t.loginError, "err");
-          return;
-        }
+        if (!found || found.pass_hash !== targetHash) { setAuthFeedback(t.loginError, "err"); return; }
 
         document.getElementById("loginForm").reset();
         completeAuthAndContinue(found.nick, found.email, targetHash, t.loginSuccess);
@@ -3305,19 +2843,16 @@
         const raw = localStorage.getItem(CHAT_STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
+      } catch (e) { return []; }
     }
 
     function saveChatMessages(msgs) {
-      try {
-        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(msgs));
-      } catch (e) {}
+      try { localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(msgs)); } catch (e) {}
     }
 
     function renderChatFeed() {
       updateClearButtonVisibility();
+      refreshUserRestrictionBanner();
       const feed = document.getElementById("chatFeed");
       if (!feed) return;
       const msgs = loadChatMessages();
@@ -3335,8 +2870,8 @@
 
       msgs.forEach((m) => {
         const item = document.createElement("div");
-        const isSelf = activeNick && m.nick.toLowerCase() === activeNick;
-        item.className = "chat-msg" + (isSelf ? " self" : "");
+        const isSelf = !m.isSystem && activeNick && m.nick.toLowerCase() === activeNick;
+        item.className = "chat-msg" + (m.isSystem ? " mod-sys" : (isSelf ? " self" : ""));
 
         const meta = document.createElement("div");
         meta.className = "chat-meta";
@@ -3366,14 +2901,19 @@
 
     function handleChatSend(event) {
       event.preventDefault();
+      const nick = getCurrentChatNick();
+      const modState = getUserModerationState(nick);
+      refreshUserRestrictionBanner();
+
+      if (modState.status !== "none") {
+        return;
+      }
+
       const input = document.getElementById("chatInput");
       const text = (input.value || "").trim();
       if (!text) return;
 
-      const nick = getCurrentChatNick();
-      try {
-        localStorage.setItem(CHAT_NICK_KEY, nick);
-      } catch (e) {}
+      try { localStorage.setItem(CHAT_NICK_KEY, nick); } catch (e) {}
 
       const msgs = loadChatMessages();
       msgs.push({
@@ -3415,11 +2955,7 @@
       saveCurrentAnswers();
       const allQs = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
       let score = 0;
-      allQs.forEach((q) => {
-        if (savedAnswers[q.id] === q.correct) {
-          score++;
-        }
-      });
+      allQs.forEach((q) => { if (savedAnswers[q.id] === q.correct) score++; });
       return { score, total: allQs.length };
     }
 
@@ -3453,12 +2989,8 @@
             radio.type = "radio";
             radio.name = item.id;
             radio.value = String(optIdx);
-            if (savedAnswers[item.id] === optIdx) {
-              radio.checked = true;
-            }
-            radio.addEventListener("change", () => {
-              savedAnswers[item.id] = optIdx;
-            });
+            if (savedAnswers[item.id] === optIdx) radio.checked = true;
+            radio.addEventListener("change", () => { savedAnswers[item.id] = optIdx; });
 
             const prefix = currentLang === "bg" ? lettersBg[optIdx] : lettersEn[optIdx];
             const span = document.createElement("span");
@@ -3484,16 +3016,12 @@
       });
       if (pageId === "chat") {
         initCallSignaling();
+        syncModerationsFromSupabase();
         renderChatFeed();
         renderDiscordSidebar();
       }
-      if (pageId === "my-apps") {
-        renderMyApplications();
-      }
-      if (pageId === "navi") {
-        initNaviRealtime();
-        renderTmpRealisticMap();
-      }
+      if (pageId === "my-apps") renderMyApplications();
+      if (pageId === "navi") { initNaviRealtime(); renderTmpRealisticMap(); }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3506,17 +3034,12 @@
 
     function goToApplication() {
       const sess = loadSession();
-      if (!sess || !sess.nick) {
-        promptAuthForApply();
-        return;
-      }
+      if (!sess || !sess.nick) { promptAuthForApply(); return; }
       pendingApplyAfterAuth = false;
       openPage("apply");
       setTimeout(() => {
         const banner = document.getElementById("applyTopBanner");
-        if (banner) {
-          banner.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (banner) banner.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 60);
     }
 
@@ -3525,10 +3048,7 @@
       saveCurrentAnswers();
 
       const sess = loadSession();
-      if (!sess || !sess.nick) {
-        promptAuthForApply();
-        return;
-      }
+      if (!sess || !sess.nick) { promptAuthForApply(); return; }
 
       const candidateName = document.getElementById("driverName").value.trim() || sess.nick;
       const candidateDiscord = document.getElementById("driverDiscord").value.trim();
@@ -3547,7 +3067,6 @@
         .replace("{total}", String(scoreObj.total))
         .replace("{threshold}", String(PASS_THRESHOLD));
       scoreEl.hidden = false;
-
       document.getElementById("appStatus").textContent = t.readyMsg;
 
       const now = new Date();
@@ -3574,15 +3093,11 @@
       renderMyApplications();
 
       savedAnswers = {};
-      document.querySelectorAll('input[type="radio"]').forEach((radio) => {
-        radio.checked = false;
-      });
+      document.querySelectorAll('input[type="radio"]').forEach((radio) => { radio.checked = false; });
       document.getElementById("driverDiscord").value = "";
       document.getElementById("driverNote").value = "";
       document.getElementById("driverName").value = sess.nick || "";
-      if (sess.email) {
-        document.getElementById("driverEmail").value = sess.email;
-      }
+      if (sess.email) document.getElementById("driverEmail").value = sess.email;
 
       generateNewTestSet();
       renderQuestions();
@@ -3750,8 +3265,9 @@
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       } catch (e) {}
       return [
-        { name: "Шофьор TransSliven", color: "#22c55e" },
-        { name: "Конвой Лидер", color: "#f97316" }
+        { name: "Модератор", color: "#38bdf8", isMod: true },
+        { name: "Шофьор TransSliven", color: "#22c55e", isMod: false },
+        { name: "Конвой Лидер", color: "#f97316", isMod: false }
       ];
     }
 
@@ -3763,9 +3279,7 @@
       try {
         const raw = localStorage.getItem(MEMBER_ROLES_KEY);
         return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
+      } catch (e) { return {}; }
     }
 
     function saveMemberRoles(map) {
@@ -3793,7 +3307,7 @@
       registeredUsersCache.forEach((n) => names.add(n));
       const sess = loadSession();
       if (sess?.nick) names.add(sess.nick);
-      loadChatMessages().forEach((m) => { if (m.nick) names.add(m.nick); });
+      loadChatMessages().forEach((m) => { if (!m.isSystem && m.nick) names.add(m.nick); });
       loadAppHistory().forEach((a) => { if (a.nick) names.add(a.nick); });
       return Array.from(names);
     }
@@ -3802,26 +3316,40 @@
       const listEl = document.getElementById("discordMembersList");
       const memberSel = document.getElementById("assignMemberSelect");
       const roleSel = document.getElementById("assignRoleSelect");
+      const modPanel = document.getElementById("moderatorActionPanel");
+      const modTargetSel = document.getElementById("modTargetSelect");
       if (!listEl) return;
 
       const roles = loadCustomRoles();
       const memberRoles = loadMemberRoles();
       const members = getActiveChatMembers();
+      const canMod = hasModeratorPermissions();
+
+      if (modPanel) modPanel.classList.toggle("active", canMod);
 
       const previousSelectedMember = memberSel ? memberSel.value : "";
+      const previousModTarget = modTargetSel ? modTargetSel.value : "";
 
       listEl.innerHTML = "";
       if (memberSel) memberSel.innerHTML = "";
+      if (modTargetSel) modTargetSel.innerHTML = "";
 
       members.forEach((nick) => {
         if (nick.toLowerCase() === CHAT_OWNER_NICK.toLowerCase()) return;
 
+        const modState = getUserModerationState(nick);
+
         const row = document.createElement("div");
         row.className = "member-row";
 
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = nick;
-        row.appendChild(nameSpan);
+        const nameWrap = document.createElement("span");
+        let suffix = "";
+        if (modState.status === "kicked") suffix = " [ИЗГОНЕН]";
+        else if (modState.status === "muted_perm") suffix = " [MUTE]";
+        else if (modState.status === "muted_temp") suffix = ` [MUTE ${modState.remainingMin}m]`;
+        nameWrap.textContent = nick + suffix;
+        if (modState.status !== "none") nameWrap.style.color = "#f87171";
+        row.appendChild(nameWrap);
 
         const assigned = memberRoles[nick];
         if (assigned) {
@@ -3840,11 +3368,25 @@
           opt.textContent = nick;
           memberSel.appendChild(opt);
         }
+
+        if (modTargetSel) {
+          const mOpt = document.createElement("option");
+          mOpt.value = nick;
+          mOpt.textContent = nick;
+          modTargetSel.appendChild(mOpt);
+        }
       });
 
       if (memberSel && previousSelectedMember) {
-        const exists = Array.from(memberSel.options).some((o) => o.value === previousSelectedMember);
-        if (exists) memberSel.value = previousSelectedMember;
+        if (Array.from(memberSel.options).some((o) => o.value === previousSelectedMember)) {
+          memberSel.value = previousSelectedMember;
+        }
+      }
+
+      if (modTargetSel && previousModTarget) {
+        if (Array.from(modTargetSel.options).some((o) => o.value === previousModTarget)) {
+          modTargetSel.value = previousModTarget;
+        }
       }
 
       if (roleSel) {
@@ -3852,7 +3394,7 @@
         roles.forEach((r, idx) => {
           const opt = document.createElement("option");
           opt.value = String(idx);
-          opt.textContent = r.name;
+          opt.textContent = r.name + (r.isMod ? " (MOD)" : "");
           roleSel.appendChild(opt);
         });
       }
@@ -3861,13 +3403,16 @@
     function createCustomRole() {
       const nameInput = document.getElementById("newRoleName");
       const colorInput = document.getElementById("newRoleColor");
+      const isModCheck = document.getElementById("newRoleIsMod");
       const roleName = (nameInput?.value || "").trim();
       if (!roleName) return;
 
+      const isMod = Boolean(isModCheck?.checked) || /модератор|moderator|mod/i.test(roleName);
       const roles = loadCustomRoles();
-      roles.push({ name: roleName, color: colorInput?.value || "#22c55e" });
+      roles.push({ name: roleName, color: colorInput?.value || "#22c55e", isMod });
       saveCustomRoles(roles);
       nameInput.value = "";
+      if (isModCheck) isModCheck.checked = false;
       renderDiscordSidebar();
     }
 
@@ -3881,71 +3426,46 @@
       map[member] = roles[roleIdx];
       saveMemberRoles(map);
       renderDiscordSidebar();
+      renderChatFeed();
     }
 
     /* =========================================================
        ИСТИНСКА ETS2 ПЪТНА МРЕЖА + PATHFINDING ПО ПЪТИЩАТА
        ========================================================= */
     const ETS2_NODES = [
-      { id: 0, x: 0.12, y: 0.24, highway: true },
-      { id: 1, x: 0.22, y: 0.22, highway: true },
-      { id: 2, x: 0.34, y: 0.24, highway: true },
-      { id: 3, x: 0.46, y: 0.22, highway: true },
+      { id: 0, x: 0.12, y: 0.24, highway: true }, { id: 1, x: 0.22, y: 0.22, highway: true },
+      { id: 2, x: 0.34, y: 0.24, highway: true }, { id: 3, x: 0.46, y: 0.22, highway: true },
       { id: 4, x: 0.58, y: 0.25, highway: true },
-
-      { id: 5, x: 0.15, y: 0.36, highway: true },
-      { id: 6, x: 0.27, y: 0.35, highway: false },
-      { id: 7, x: 0.39, y: 0.36, highway: true },
-      { id: 8, x: 0.51, y: 0.38, highway: false },
+      { id: 5, x: 0.15, y: 0.36, highway: true }, { id: 6, x: 0.27, y: 0.35, highway: false },
+      { id: 7, x: 0.39, y: 0.36, highway: true }, { id: 8, x: 0.51, y: 0.38, highway: false },
       { id: 9, x: 0.63, y: 0.36, highway: true },
-
-      { id: 10, x: 0.19, y: 0.50, highway: false },
-      { id: 11, x: 0.31, y: 0.49, highway: true },
-      { id: 12, x: 0.43, y: 0.50, highway: false },
-      { id: 13, x: 0.55, y: 0.51, highway: true },
+      { id: 10, x: 0.19, y: 0.50, highway: false }, { id: 11, x: 0.31, y: 0.49, highway: true },
+      { id: 12, x: 0.43, y: 0.50, highway: false }, { id: 13, x: 0.55, y: 0.51, highway: true },
       { id: 14, x: 0.67, y: 0.48, highway: false },
-
-      { id: 15, x: 0.24, y: 0.64, highway: false },
-      { id: 16, x: 0.36, y: 0.63, highway: true },
-      { id: 17, x: 0.48, y: 0.64, highway: true },
-      { id: 18, x: 0.60, y: 0.63, highway: true },
+      { id: 15, x: 0.24, y: 0.64, highway: false }, { id: 16, x: 0.36, y: 0.63, highway: true },
+      { id: 17, x: 0.48, y: 0.64, highway: true }, { id: 18, x: 0.60, y: 0.63, highway: true },
       { id: 19, x: 0.72, y: 0.60, highway: true },
-
-      { id: 20, x: 0.42, y: 0.76, highway: false },
-      { id: 21, x: 0.54, y: 0.75, highway: true },
-      { id: 22, x: 0.66, y: 0.74, highway: true },
-      { id: 23, x: 0.76, y: 0.71, highway: true },
+      { id: 20, x: 0.42, y: 0.76, highway: false }, { id: 21, x: 0.54, y: 0.75, highway: true },
+      { id: 22, x: 0.66, y: 0.74, highway: true }, { id: 23, x: 0.76, y: 0.71, highway: true },
       { id: 24, x: 0.84, y: 0.68, highway: false },
-
-      { id: 25, x: 0.76, y: 0.76, highway: false },
-      { id: 26, x: 0.81, y: 0.74, highway: false },
-      { id: 27, x: 0.85, y: 0.76, highway: false },
-      { id: 28, x: 0.78, y: 0.81, highway: false },
+      { id: 25, x: 0.76, y: 0.76, highway: false }, { id: 26, x: 0.81, y: 0.74, highway: false },
+      { id: 27, x: 0.85, y: 0.76, highway: false }, { id: 28, x: 0.78, y: 0.81, highway: false },
       { id: 29, x: 0.83, y: 0.81, highway: false }
     ];
 
     const ETS2_EDGES = [
-      [0, 1], [1, 2], [2, 3], [3, 4],
-      [5, 6], [6, 7], [7, 8], [8, 9],
-      [10, 11], [11, 12], [12, 13], [13, 14],
-      [15, 16], [16, 17], [17, 18], [18, 19],
+      [0, 1], [1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [7, 8], [8, 9],
+      [10, 11], [11, 12], [12, 13], [13, 14], [15, 16], [16, 17], [17, 18], [18, 19],
       [20, 21], [21, 22], [22, 23], [23, 24],
-
-      [0, 5], [1, 6], [2, 7], [3, 8], [4, 9],
-      [5, 10], [6, 11], [7, 12], [8, 13], [9, 14],
-      [10, 15], [11, 16], [12, 17], [13, 18], [14, 19],
-      [16, 20], [17, 21], [18, 22], [19, 23],
-
-      [19, 25], [23, 26], [24, 27],
-      [25, 26], [26, 27], [25, 28], [26, 29], [28, 29]
+      [0, 5], [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [6, 11], [7, 12], [8, 13], [9, 14],
+      [10, 15], [11, 16], [12, 17], [13, 18], [14, 19], [16, 20], [17, 21], [18, 22], [19, 23],
+      [19, 25], [23, 26], [24, 27], [25, 26], [26, 27], [25, 28], [26, 29], [28, 29]
     ];
 
     function buildAdjacency() {
       const adj = Array.from({ length: ETS2_NODES.length }, () => []);
       ETS2_EDGES.forEach(([a, b]) => {
-        const dx = ETS2_NODES[a].x - ETS2_NODES[b].x;
-        const dy = ETS2_NODES[a].y - ETS2_NODES[b].y;
-        const dist = Math.hypot(dx, dy);
+        const dist = Math.hypot(ETS2_NODES[a].x - ETS2_NODES[b].x, ETS2_NODES[a].y - ETS2_NODES[b].y);
         adj[a].push({ to: b, cost: dist });
         adj[b].push({ to: a, cost: dist });
       });
@@ -3955,14 +3475,10 @@
     const ETS2_ADJ = buildAdjacency();
 
     function findNearestNodeIndex(nx, ny) {
-      let bestIdx = 0;
-      let bestDist = Infinity;
+      let bestIdx = 0, bestDist = Infinity;
       for (let i = 0; i < ETS2_NODES.length; i++) {
         const d = Math.hypot(ETS2_NODES[i].x - nx, ETS2_NODES[i].y - ny);
-        if (d < bestDist) {
-          bestDist = d;
-          bestIdx = i;
-        }
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
       }
       return bestIdx;
     }
@@ -3970,32 +3486,20 @@
     function findRoadPath(startX, startY, targetX, targetY) {
       const startIdx = findNearestNodeIndex(startX, startY);
       const goalIdx = findNearestNodeIndex(targetX, targetY);
-
       const n = ETS2_NODES.length;
-      const dist = Array(n).fill(Infinity);
-      const prev = Array(n).fill(-1);
-      const visited = Array(n).fill(false);
-
+      const dist = Array(n).fill(Infinity), prev = Array(n).fill(-1), visited = Array(n).fill(false);
       dist[startIdx] = 0;
 
       for (let step = 0; step < n; step++) {
-        let u = -1;
-        let best = Infinity;
+        let u = -1, best = Infinity;
         for (let i = 0; i < n; i++) {
-          if (!visited[i] && dist[i] < best) {
-            best = dist[i];
-            u = i;
-          }
+          if (!visited[i] && dist[i] < best) { best = dist[i]; u = i; }
         }
         if (u === -1 || u === goalIdx) break;
         visited[u] = true;
-
         for (const edge of ETS2_ADJ[u]) {
           const v = edge.to;
-          if (!visited[v] && dist[u] + edge.cost < dist[v]) {
-            dist[v] = dist[u] + edge.cost;
-            prev[v] = u;
-          }
+          if (!visited[v] && dist[u] + edge.cost < dist[v]) { dist[v] = dist[u] + edge.cost; prev[v] = u; }
         }
       }
 
@@ -4012,39 +3516,19 @@
       nodeChain.forEach((idx) => {
         const nd = ETS2_NODES[idx];
         const last = pts[pts.length - 1];
-        if (Math.hypot(last.x - nd.x, last.y - nd.y) > 0.008) {
-          pts.push({ x: nd.x, y: nd.y });
-        }
+        if (Math.hypot(last.x - nd.x, last.y - nd.y) > 0.008) pts.push({ x: nd.x, y: nd.y });
       });
       const tail = pts[pts.length - 1];
-      if (Math.hypot(tail.x - targetX, tail.y - targetY) > 0.004) {
-        pts.push({ x: targetX, y: targetY });
-      }
+      if (Math.hypot(tail.x - targetX, tail.y - targetY) > 0.004) pts.push({ x: targetX, y: targetY });
       return pts;
     }
 
-    let selectedEts2Pin = null;
-    let activeEts2Route = null;
-    let naviSignalChannel = null;
-    let voiceMode = "gergana";
-    let lastSpokenPhrase = "";
-    let lastSpokenAt = 0;
-    let deviceRealGpsEnabled = true;
-    let geoWatchId = null;
-    let realCoords = null;
-    let currentHeadingDeg = 0;
-    let mapZoom = 1.0;
-    let mapPanX = 0;
-    let mapPanY = 0;
+    let selectedEts2Pin = null, activeEts2Route = null, naviSignalChannel = null;
+    let voiceMode = "gergana", lastSpokenPhrase = "", lastSpokenAt = 0;
+    let deviceRealGpsEnabled = true, geoWatchId = null, realCoords = null, currentHeadingDeg = 0;
+    let mapZoom = 1.0, mapPanX = 0, mapPanY = 0;
 
-    let heroTruck = {
-      x: ETS2_NODES[26].x,
-      y: ETS2_NODES[26].y,
-      speedKmh: 84,
-      turnText: "Кликни върху картата",
-      turnArrow: "📍"
-    };
-
+    let heroTruck = { x: ETS2_NODES[26].x, y: ETS2_NODES[26].y, speedKmh: 84, turnText: "Кликни върху картата", turnArrow: "📍" };
     let livePlayers = [
       { nick: "TransSliven_BG", company: "TransSliven", nodeIdx: 7, nextIdx: 8, t: 0.3, speed: 0.0022 },
       { nick: "Driver_01", company: "Other", nodeIdx: 10, nextIdx: 11, t: 0.2, speed: 0.0025 },
@@ -4055,54 +3539,33 @@
 
     function adjustMapZoom(delta) {
       mapZoom = Math.min(2.4, Math.max(0.85, Number((mapZoom + delta).toFixed(2))));
-      if (mapZoom <= 1.0) {
-        mapPanX = 0;
-        mapPanY = 0;
-      }
+      if (mapZoom <= 1.0) { mapPanX = 0; mapPanY = 0; }
     }
 
-    function resetMapZoom() {
-      mapZoom = 1.0;
-      mapPanX = 0;
-      mapPanY = 0;
-    }
+    function resetMapZoom() { mapZoom = 1.0; mapPanX = 0; mapPanY = 0; }
 
     function screenToWorldNorm(clientX, clientY, canvas) {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return null;
-      const sx = clientX - rect.left;
-      const sy = clientY - rect.top;
-      const cx = rect.width * 0.5;
-      const cy = rect.height * 0.5;
+      const sx = clientX - rect.left, sy = clientY - rect.top;
+      const cx = rect.width * 0.5, cy = rect.height * 0.5;
       const wx = (sx - cx) / mapZoom + cx - mapPanX;
       const wy = (sy - cy) / mapZoom + cy - mapPanY;
-      return {
-        x: Math.min(0.96, Math.max(0.04, wx / rect.width)),
-        y: Math.min(0.92, Math.max(0.08, wy / rect.height))
-      };
+      return { x: Math.min(0.96, Math.max(0.04, wx / rect.width)), y: Math.min(0.92, Math.max(0.08, wy / rect.height)) };
     }
 
     function pickBestVoice(mode) {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      if (voices.length === 0) return null;
-
+      if (!voices.length) return null;
       if (mode === "en") {
-        return (
-          voices.find((v) => /en-/i.test(v.lang) && /(female|zira|samantha|victoria|google)/i.test(v.name)) ||
-          voices.find((v) => /en-/i.test(v.lang)) ||
-          null
-        );
+        return voices.find((v) => /en-/i.test(v.lang) && /(female|zira|samantha|victoria|google)/i.test(v.name)) ||
+               voices.find((v) => /en-/i.test(v.lang)) || null;
       }
-
       if (mode === "gergana") {
-        return (
-          voices.find((v) => /bg/i.test(v.lang) && /(gergana|female|woman|kalina)/i.test(v.name)) ||
-          voices.find((v) => /bg/i.test(v.lang)) ||
-          null
-        );
+        return voices.find((v) => /bg/i.test(v.lang) && /(gergana|female|woman|kalina)/i.test(v.name)) ||
+               voices.find((v) => /bg/i.test(v.lang)) || null;
       }
-
       return voices.find((v) => /bg/i.test(v.lang)) || null;
     }
 
@@ -4110,29 +3573,16 @@
       if (voiceMode === "off" || !("speechSynthesis" in window)) return;
       const phrase = voiceMode === "en" ? enPhrase : bgPhrase;
       if (!phrase) return;
-
       const now = Date.now();
       if (!force && phrase === lastSpokenPhrase && now - lastSpokenAt < 9000) return;
       lastSpokenPhrase = phrase;
       lastSpokenAt = now;
-
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(phrase);
-        if (voiceMode === "en") {
-          utter.lang = "en-US";
-          utter.rate = 1.0;
-          utter.pitch = 1.05;
-        } else if (voiceMode === "gergana") {
-          utter.lang = "bg-BG";
-          utter.rate = 0.98;
-          utter.pitch = 1.15;
-        } else {
-          utter.lang = "bg-BG";
-          utter.rate = 1.0;
-          utter.pitch = 1.0;
-        }
-
+        utter.lang = voiceMode === "en" ? "en-US" : "bg-BG";
+        utter.rate = voiceMode === "gergana" ? 0.98 : 1.0;
+        utter.pitch = voiceMode === "gergana" ? 1.15 : (voiceMode === "en" ? 1.05 : 1.0);
         const chosen = pickBestVoice(voiceMode);
         if (chosen) utter.voice = chosen;
         window.speechSynthesis.speak(utter);
@@ -4141,31 +3591,14 @@
 
     function handleVoiceModeChange(newMode) {
       voiceMode = newMode || "gergana";
-      if (voiceMode === "gergana") {
-        speakNavigationPhrase(
-          "Здравей, аз съм Гергана. Навигацията на български е активна.",
-          "Hello, I am Gergana. Navigation is active.",
-          true
-        );
-      } else if (voiceMode === "bg") {
-        speakNavigationPhrase(
-          "Гласовата навигация на български е включена.",
-          "Bulgarian voice navigation enabled.",
-          true
-        );
-      } else if (voiceMode === "en") {
-        speakNavigationPhrase(
-          "English voice navigation enabled.",
-          "English voice navigation is now active.",
-          true
-        );
-      }
+      if (voiceMode === "gergana") speakNavigationPhrase("Здравей, аз съм Гергана. Навигацията на български е активна.", "Hello, I am Gergana. Navigation is active.", true);
+      else if (voiceMode === "bg") speakNavigationPhrase("Гласовата навигация на български е включена.", "Bulgarian voice navigation enabled.", true);
+      else if (voiceMode === "en") speakNavigationPhrase("English voice navigation enabled.", "English voice navigation is now active.", true);
     }
 
     function startDeviceGeolocationWatch() {
       if (!("geolocation" in navigator)) return;
       if (geoWatchId !== null) navigator.geolocation.clearWatch(geoWatchId);
-
       geoWatchId = navigator.geolocation.watchPosition(
         (pos) => {
           if (!deviceRealGpsEnabled) return;
@@ -4173,16 +3606,10 @@
             lat: pos.coords.latitude,
             lon: pos.coords.longitude,
             heading: typeof pos.coords.heading === "number" && !Number.isNaN(pos.coords.heading) ? pos.coords.heading : null,
-            speedKmh: typeof pos.coords.speed === "number" && !Number.isNaN(pos.coords.speed)
-              ? Math.round(pos.coords.speed * 3.6)
-              : null
+            speedKmh: typeof pos.coords.speed === "number" && !Number.isNaN(pos.coords.speed) ? Math.round(pos.coords.speed * 3.6) : null
           };
-          if (realCoords.heading !== null) {
-            currentHeadingDeg = realCoords.heading;
-          }
-          if (realCoords.speedKmh !== null && realCoords.speedKmh > 0) {
-            heroTruck.speedKmh = realCoords.speedKmh;
-          }
+          if (realCoords.heading !== null) currentHeadingDeg = realCoords.heading;
+          if (realCoords.speedKmh !== null && realCoords.speedKmh > 0) heroTruck.speedKmh = realCoords.speedKmh;
         },
         () => {},
         { enableHighAccuracy: true, maximumAge: 1000, timeout: 5000 }
@@ -4192,191 +3619,100 @@
     function toggleDeviceRealGps() {
       deviceRealGpsEnabled = !deviceRealGpsEnabled;
       const btn = document.getElementById("deviceGpsBtn");
-      if (btn) {
-        btn.textContent = deviceRealGpsEnabled ? "📡 GPS: АВТО" : "🎮 СИМУЛАЦИЯ";
-      }
-      if (deviceRealGpsEnabled) {
-        startDeviceGeolocationWatch();
-      }
+      if (btn) btn.textContent = deviceRealGpsEnabled ? "📡 GPS: АВТО" : "🎮 СИМУЛАЦИЯ";
+      if (deviceRealGpsEnabled) startDeviceGeolocationWatch();
     }
 
     function initNaviRealtime() {
       startDeviceGeolocationWatch();
-
       const canvas = document.getElementById("tmpMapCanvas");
       if (canvas && !canvas.dataset.clickBound) {
         canvas.dataset.clickBound = "1";
-
-        canvas.addEventListener("wheel", (evt) => {
-          evt.preventDefault();
-          adjustMapZoom(evt.deltaY < 0 ? 0.18 : -0.18);
-        }, { passive: false });
-
+        canvas.addEventListener("wheel", (evt) => { evt.preventDefault(); adjustMapZoom(evt.deltaY < 0 ? 0.18 : -0.18); }, { passive: false });
         canvas.addEventListener("click", (evt) => {
           const worldPt = screenToWorldNorm(evt.clientX, evt.clientY, canvas);
           if (!worldPt) return;
-          const nx = worldPt.x;
-          const ny = worldPt.y;
           const selSide = document.getElementById("arrivalSideSelect")?.value || "auto";
-          const side = selSide === "left" || selSide === "right"
-            ? selSide
-            : (nx >= heroTruck.x ? "right" : "left");
-
-          selectedEts2Pin = {
-            x: nx,
-            y: ny,
-            side
-          };
-
-          const pill = document.getElementById("ets2SyncPill");
-          if (pill) {
-            pill.textContent = `📌 Маркирано (${(nx * 100).toFixed(1)}%, ${(ny * 100).toFixed(1)}%)`;
-          }
+          const side = selSide === "left" || selSide === "right" ? selSide : (worldPt.x >= heroTruck.x ? "right" : "left");
+          selectedEts2Pin = { x: worldPt.x, y: worldPt.y, side };
+          document.getElementById("ets2SyncPill").textContent = `📌 Маркирано (${(worldPt.x * 100).toFixed(1)}%, ${(worldPt.y * 100).toFixed(1)}%)`;
           document.getElementById("wazeTurnArrow").textContent = "📌";
           document.getElementById("wazeTurnInstruction").textContent = "Точката е маркирана";
           document.getElementById("wazeTurnSub").textContent = "Натисни СТАРТ за път по ETS2 пътищата";
           document.getElementById("naviRouteInfo").innerHTML =
-            `📌 Маркирана точка: <strong>X ${(nx * 100).toFixed(1)}, Y ${(ny * 100).toFixed(1)}</strong> (${side === "left" ? "отляво" : "отдясно"}). Натисни <strong>СТАРТ</strong>.`;
+            `📌 Маркирана точка: <strong>X ${(worldPt.x * 100).toFixed(1)}, Y ${(worldPt.y * 100).toFixed(1)}</strong> (${side === "left" ? "отляво" : "отдясно"}). Натисни <strong>СТАРТ</strong>.`;
         });
       }
 
       if (window.supabase && isSupabaseConfigured() && !naviSignalChannel) {
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        naviSignalChannel = sb.channel("transsliven-live-gps", {
-          config: { broadcast: { self: false } }
-        });
-        naviSignalChannel
-          .on("broadcast", { event: "ets2_pin_start" }, ({ payload }) => {
-            if (payload && typeof payload.targetX === "number" && typeof payload.targetY === "number") {
-              selectedEts2Pin = { x: payload.targetX, y: payload.targetY, side: payload.side || "right" };
-              const pathPts = findRoadPath(heroTruck.x, heroTruck.y, payload.targetX, payload.targetY);
-              activeEts2Route = {
-                pathPts,
-                segIndex: 0,
-                segT: 0,
-                targetX: payload.targetX,
-                targetY: payload.targetY,
-                side: payload.side || "right"
-              };
-              updateNaviStatusBox();
-              forwardPinToEts2(activeEts2Route);
-            }
-          })
-          .subscribe();
+        naviSignalChannel = sb.channel("transsliven-live-gps", { config: { broadcast: { self: false } } });
+        naviSignalChannel.on("broadcast", { event: "ets2_pin_start" }, ({ payload }) => {
+          if (payload && typeof payload.targetX === "number" && typeof payload.targetY === "number") {
+            selectedEts2Pin = { x: payload.targetX, y: payload.targetY, side: payload.side || "right" };
+            const pathPts = findRoadPath(heroTruck.x, heroTruck.y, payload.targetX, payload.targetY);
+            activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: payload.targetX, targetY: payload.targetY, side: payload.side || "right" };
+            updateNaviStatusBox();
+            forwardPinToEts2(activeEts2Route);
+          }
+        }).subscribe();
       }
     }
 
     async function forwardPinToEts2(routeObj) {
-      const payload = {
-        marker: "ETS2_WAYPOINT",
-        x: routeObj.targetX,
-        y: routeObj.targetY,
-        side: routeObj.side,
-        path: routeObj.pathPts || [],
-        timestamp: Date.now()
-      };
       try {
         await fetch("http://localhost:25555/api/ets2/set-waypoint", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ marker: "ETS2_WAYPOINT", x: routeObj.targetX, y: routeObj.targetY, side: routeObj.side, path: routeObj.pathPts || [], timestamp: Date.now() })
         });
       } catch (e) {}
     }
 
     function startPhoneNavigation() {
       if (!selectedEts2Pin) {
-        document.getElementById("naviRouteInfo").innerHTML =
-          "⚠️ Първо натисни върху картата където искаш да отидеш, след което натисни <strong>СТАРТ</strong>.";
-        speakNavigationPhrase(
-          "Моля, натисни върху картата къде искаш да отидеш и след това натисни старт.",
-          "Please click on the map where you want to go, then press start.",
-          true
-        );
+        document.getElementById("naviRouteInfo").innerHTML = "⚠️ Първо натисни върху картата където искаш да отидеш, след което натисни <strong>СТАРТ</strong>.";
+        speakNavigationPhrase("Моля, натисни върху картата къде искаш да отидеш и след това натисни старт.", "Please click on the map where you want to go, then press start.", true);
         return;
       }
-
       const selSide = document.getElementById("arrivalSideSelect")?.value || "auto";
-      const side = selSide === "left" || selSide === "right"
-        ? selSide
-        : (selectedEts2Pin.x >= heroTruck.x ? "right" : "left");
-
+      const side = selSide === "left" || selSide === "right" ? selSide : (selectedEts2Pin.x >= heroTruck.x ? "right" : "left");
       selectedEts2Pin.side = side;
       const pathPts = findRoadPath(heroTruck.x, heroTruck.y, selectedEts2Pin.x, selectedEts2Pin.y);
-
-      activeEts2Route = {
-        pathPts,
-        segIndex: 0,
-        segT: 0,
-        targetX: selectedEts2Pin.x,
-        targetY: selectedEts2Pin.y,
-        side
-      };
-
-      const pill = document.getElementById("ets2SyncPill");
-      if (pill) {
-        pill.textContent = "🟢 Маркирано в ETS2 & тук";
-      }
-
-      if (naviSignalChannel) {
-        naviSignalChannel.send({
-          type: "broadcast",
-          event: "ets2_pin_start",
-          payload: activeEts2Route
-        });
-      }
-
+      activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: selectedEts2Pin.x, targetY: selectedEts2Pin.y, side };
+      document.getElementById("ets2SyncPill").textContent = "🟢 Маркирано в ETS2 & тук";
+      if (naviSignalChannel) naviSignalChannel.send({ type: "broadcast", event: "ets2_pin_start", payload: activeEts2Route });
       forwardPinToEts2(activeEts2Route);
       updateNaviStatusBox();
-      speakNavigationPhrase(
-        "Маркирано е в Евро Трък Симулатор 2 и тук. Следвам пътя до целта.",
-        "Marked in Euro Truck Simulator 2 and here. Following the road to your destination.",
-        true
-      );
+      speakNavigationPhrase("Маркирано е в Евро Трък Симулатор 2 и тук. Следвам пътя до целта.", "Marked in Euro Truck Simulator 2 and here. Following the road to your destination.", true);
     }
 
     function clearPhoneNavigation() {
-      selectedEts2Pin = null;
-      activeEts2Route = null;
-      heroTruck.turnArrow = "📍";
-      heroTruck.turnText = "Кликни върху картата";
-      const pill = document.getElementById("ets2SyncPill");
-      if (pill) {
-        pill.textContent = "📍 ETS2 Маркер готов";
-      }
+      selectedEts2Pin = null; activeEts2Route = null;
+      heroTruck.turnArrow = "📍"; heroTruck.turnText = "Кликни върху картата";
+      document.getElementById("ets2SyncPill").textContent = "📍 ETS2 Маркер готов";
       document.getElementById("wazeTurnArrow").textContent = "📍";
       document.getElementById("wazeTurnInstruction").textContent = "Кликни върху картата";
       document.getElementById("wazeTurnSub").textContent = "После натисни СТАРТ за път по ETS2 мрежата";
-      document.getElementById("naviRouteInfo").innerHTML =
-        "Кликни върху пътищата или сектора на картата за да маркираш цел, след което натисни <strong>СТАРТ</strong>.";
+      document.getElementById("naviRouteInfo").innerHTML = "Кликни върху пътищата или сектора на картата за да маркираш цел, след което натисни <strong>СТАРТ</strong>.";
     }
 
     function updateNaviStatusBox() {
       const box = document.getElementById("naviRouteInfo");
-      if (!box) return;
       const target = activeEts2Route || selectedEts2Pin;
-      if (!target) return;
+      if (!box || !target) return;
       const tx = target.targetX !== undefined ? target.targetX : target.x;
       const ty = target.targetY !== undefined ? target.targetY : target.y;
       const sideBg = target.side === "left" ? "Отляво" : "Отдясно";
       const coordText = realCoords && deviceRealGpsEnabled
         ? `GPS: ${realCoords.lat.toFixed(4)}, ${realCoords.lon.toFixed(4)}`
         : `Маркер: X ${(tx * 100).toFixed(1)}, Y ${(ty * 100).toFixed(1)}`;
-
-      box.innerHTML = `
-        <div style="color:#4ade80; font-weight:800; margin-bottom:3px;">✅ ETS2 Маркер активен</div>
-        <div><strong>Страна:</strong> ${sideBg} • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div>
-        <div style="color:#9aa7bd; font-size:0.75rem; margin-top:2px;">${coordText}</div>
-      `;
+      box.innerHTML = `<div style="color:#4ade80; font-weight:800; margin-bottom:3px;">✅ ETS2 Маркер активен</div><div><strong>Страна:</strong> ${sideBg} • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div><div style="color:#9aa7bd; font-size:0.75rem; margin-top:2px;">${coordText}</div>`;
     }
 
     function computeTurnAngleDeg(a, b, c) {
-      const v1x = b.x - a.x;
-      const v1y = b.y - a.y;
-      const v2x = c.x - b.x;
-      const v2y = c.y - b.y;
-      const ang1 = Math.atan2(v1y, v1x);
-      const ang2 = Math.atan2(v2y, v2x);
+      const ang1 = Math.atan2(b.y - a.y, b.x - a.x);
+      const ang2 = Math.atan2(c.y - b.y, c.x - b.x);
       let diff = ((ang2 - ang1) * 180) / Math.PI;
       while (diff > 180) diff -= 360;
       while (diff < -180) diff += 360;
@@ -4384,109 +3720,59 @@
     }
 
     function updateWazeTurnGuidance() {
-      if (!activeEts2Route || !Array.isArray(activeEts2Route.pathPts)) return;
+      if (!activeEts2Route || !Array.isArray(activeEts2Route.pathPts) || activeEts2Route.pathPts.length < 2) return;
       const pts = activeEts2Route.pathPts;
-      if (pts.length < 2) return;
-
       const side = activeEts2Route.side === "left" ? "left" : "right";
-      const sideBgPhrase = side === "left"
-        ? "Местоположението ви е отляво."
-        : "Местоположението ви е отдясно.";
-      const sideEnPhrase = side === "left"
-        ? "Your destination is on the left."
-        : "Your destination is on the right.";
-
+      const sideBgPhrase = side === "left" ? "Местоположението ви е отляво." : "Местоположението ви е отдясно.";
+      const sideEnPhrase = side === "left" ? "Your destination is on the left." : "Your destination is on the right.";
       const idx = activeEts2Route.segIndex;
+
       if (idx >= pts.length - 1) {
-        heroTruck.x = pts[pts.length - 1].x;
-        heroTruck.y = pts[pts.length - 1].y;
-        heroTruck.speedKmh = 0;
+        heroTruck.x = pts[pts.length - 1].x; heroTruck.y = pts[pts.length - 1].y; heroTruck.speedKmh = 0;
         heroTruck.turnArrow = "🏁";
-        heroTruck.turnText = voiceMode === "en"
-          ? `Arrived (${side === "left" ? "left" : "right"})`
-          : `Пристигна (${side === "left" ? "отляво" : "отдясно"})`;
-        speakNavigationPhrase(
-          `Пристигнахте в маркираната локация. ${sideBgPhrase}`,
-          `You have arrived at the marked location. ${sideEnPhrase}`
-        );
+        heroTruck.turnText = voiceMode === "en" ? `Arrived (${side})` : `Пристигна (${side === "left" ? "отляво" : "отдясно"})`;
+        speakNavigationPhrase(`Пристигнахте в маркираната локация. ${sideBgPhrase}`, `You have arrived at the marked location. ${sideEnPhrase}`);
         updateNaviStatusBox();
         return;
       }
 
-      const pA = pts[idx];
-      const pB = pts[idx + 1];
+      const pA = pts[idx], pB = pts[idx + 1];
       const segLen = Math.max(0.005, Math.hypot(pB.x - pA.x, pB.y - pA.y));
-      const stepDelta = 0.0024 / segLen;
-      activeEts2Route.segT += stepDelta;
-
-      if (activeEts2Route.segT >= 1) {
-        activeEts2Route.segT = 0;
-        activeEts2Route.segIndex += 1;
-      }
+      activeEts2Route.segT += 0.0024 / segLen;
+      if (activeEts2Route.segT >= 1) { activeEts2Route.segT = 0; activeEts2Route.segIndex += 1; }
 
       const curIdx = Math.min(activeEts2Route.segIndex, pts.length - 2);
-      const curA = pts[curIdx];
-      const curB = pts[curIdx + 1];
-      const curT = Math.min(1, activeEts2Route.segT);
-
+      const curA = pts[curIdx], curB = pts[curIdx + 1], curT = Math.min(1, activeEts2Route.segT);
       heroTruck.x = curA.x + (curB.x - curA.x) * curT;
       heroTruck.y = curA.y + (curB.y - curA.y) * curT;
-
-      const segAngleRad = Math.atan2(curB.y - curA.y, curB.x - curA.x);
-      currentHeadingDeg = Math.round(((segAngleRad * 180) / Math.PI + 360) % 360);
+      currentHeadingDeg = Math.round(((Math.atan2(curB.y - curA.y, curB.x - curA.x) * 180) / Math.PI + 360) % 360);
 
       let remDist = Math.hypot(curB.x - heroTruck.x, curB.y - heroTruck.y);
-      for (let k = curIdx + 1; k < pts.length - 1; k++) {
-        remDist += Math.hypot(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y);
-      }
+      for (let k = curIdx + 1; k < pts.length - 1; k++) remDist += Math.hypot(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y);
       const remainingMeters = Math.max(25, Math.round(remDist * 14000));
-      const spokenDistBg = remainingMeters > 1000
-        ? `${(remainingMeters / 1000).toFixed(1)} километра`
-        : `${Math.round(remainingMeters / 25) * 25} метра`;
-      const spokenDistEn = remainingMeters > 1000
-        ? `${(remainingMeters / 1000).toFixed(1)} kilometers`
-        : `${Math.round(remainingMeters / 25) * 25} meters`;
-
-      const nextTurnAngle = curIdx + 2 < pts.length
-        ? computeTurnAngleDeg(curA, curB, pts[curIdx + 2])
-        : 0;
+      const spokenDistBg = remainingMeters > 1000 ? `${(remainingMeters / 1000).toFixed(1)} километра` : `${Math.round(remainingMeters / 25) * 25} метра`;
+      const spokenDistEn = remainingMeters > 1000 ? `${(remainingMeters / 1000).toFixed(1)} kilometers` : `${Math.round(remainingMeters / 25) * 25} meters`;
+      const nextTurnAngle = curIdx + 2 < pts.length ? computeTurnAngleDeg(curA, curB, pts[curIdx + 2]) : 0;
 
       if (nextTurnAngle > 24) {
         heroTruck.turnArrow = "↪";
-        heroTruck.turnText = voiceMode === "en"
-          ? `In ${spokenDistEn}, turn right`
-          : `След ${spokenDistBg} завий надясно`;
+        heroTruck.turnText = voiceMode === "en" ? `In ${spokenDistEn}, turn right` : `След ${spokenDistBg} завий надясно`;
         heroTruck.speedKmh = 62;
-        speakNavigationPhrase(
-          `След ${spokenDistBg}, завий надясно.`,
-          `In ${spokenDistEn}, turn right.`
-        );
+        speakNavigationPhrase(`След ${spokenDistBg}, завий надясно.`, `In ${spokenDistEn}, turn right.`);
       } else if (nextTurnAngle < -24) {
         heroTruck.turnArrow = "↩";
-        heroTruck.turnText = voiceMode === "en"
-          ? `In ${spokenDistEn}, turn left`
-          : `След ${spokenDistBg} завий наляво`;
+        heroTruck.turnText = voiceMode === "en" ? `In ${spokenDistEn}, turn left` : `След ${spokenDistBg} завий наляво`;
         heroTruck.speedKmh = 60;
-        speakNavigationPhrase(
-          `След ${spokenDistBg}, завий наляво.`,
-          `In ${spokenDistEn}, turn left.`
-        );
+        speakNavigationPhrase(`След ${spokenDistBg}, завий наляво.`, `In ${spokenDistEn}, turn left.`);
       } else {
         heroTruck.turnArrow = "⬆";
-        heroTruck.turnText = voiceMode === "en"
-          ? `Continue straight (${spokenDistEn})`
-          : `Продължи направо (${spokenDistBg})`;
-        heroTruck.speedKmh = realCoords && deviceRealGpsEnabled && realCoords.speedKmh !== null
-          ? realCoords.speedKmh
-          : 86;
+        heroTruck.turnText = voiceMode === "en" ? `Continue straight (${spokenDistEn})` : `Продължи направо (${spokenDistBg})`;
+        heroTruck.speedKmh = realCoords && deviceRealGpsEnabled && realCoords.speedKmh !== null ? realCoords.speedKmh : 86;
       }
 
-      const arrowEl = document.getElementById("wazeTurnArrow");
-      const instrEl = document.getElementById("wazeTurnInstruction");
-      const subEl = document.getElementById("wazeTurnSub");
-      if (arrowEl) arrowEl.textContent = heroTruck.turnArrow;
-      if (instrEl) instrEl.textContent = heroTruck.turnText;
-      if (subEl) subEl.textContent = `Посока: ${currentHeadingDeg}° • Скорост: ${heroTruck.speedKmh} км/ч`;
+      document.getElementById("wazeTurnArrow").textContent = heroTruck.turnArrow;
+      document.getElementById("wazeTurnInstruction").textContent = heroTruck.turnText;
+      document.getElementById("wazeTurnSub").textContent = `Посока: ${currentHeadingDeg}° • Скорост: ${heroTruck.speedKmh} км/ч`;
       updateNaviStatusBox();
     }
 
@@ -4494,138 +3780,76 @@
       const canvas = document.getElementById("tmpMapCanvas");
       if (!canvas) return;
       const rect = canvas.parentElement.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        canvas.width = rect.width;
-        canvas.height = rect.height;
-      }
+      if (rect.width > 0 && rect.height > 0) { canvas.width = rect.width; canvas.height = rect.height; }
 
       const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-
+      const w = canvas.width, h = canvas.height;
       const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 30, w * 0.5, h * 0.5, w * 0.75);
-      bgGrad.addColorStop(0, "#162436");
-      bgGrad.addColorStop(0.6, "#0d1622");
-      bgGrad.addColorStop(1, "#070b12");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
+      bgGrad.addColorStop(0, "#162436"); bgGrad.addColorStop(0.6, "#0d1622"); bgGrad.addColorStop(1, "#070b12");
+      ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
 
       ctx.save();
       ctx.translate(w * 0.5 + mapPanX, h * 0.5 + mapPanY);
       ctx.scale(mapZoom, mapZoom);
       ctx.translate(-w * 0.5, -h * 0.5);
 
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
-      ctx.lineWidth = 1;
-      for (let gx = 0; gx < w; gx += 48) {
-        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-      }
-      for (let gy = 0; gy < h; gy += 48) {
-        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-      }
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)"; ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 0; gy < h; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
 
-      ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
-      ctx.setLineDash([5, 5]);
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(w * 0.745, h * 0.695, w * 0.125, h * 0.14);
-      ctx.setLineDash([]);
-      ctx.font = "700 10px system-ui, sans-serif";
-      ctx.fillStyle = "#fde047";
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.35)"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
+      ctx.strokeRect(w * 0.745, h * 0.695, w * 0.125, h * 0.14); ctx.setLineDash([]);
+      ctx.font = "700 10px system-ui, sans-serif"; ctx.fillStyle = "#fde047";
       ctx.fillText("СЕКТОР ГРУДО", w * 0.75, h * 0.686);
 
       ETS2_EDGES.forEach(([a, b]) => {
-        const na = ETS2_NODES[a];
-        const nb = ETS2_NODES[b];
+        const na = ETS2_NODES[a], nb = ETS2_NODES[b];
         const isHighway = na.highway && nb.highway;
-
         ctx.strokeStyle = isHighway ? "rgba(251, 146, 60, 0.42)" : "rgba(148, 163, 184, 0.25)";
         ctx.lineWidth = isHighway ? 5 : 3;
-        ctx.beginPath();
-        ctx.moveTo(na.x * w, na.y * h);
-        ctx.lineTo(nb.x * w, nb.y * h);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(na.x * w, na.y * h); ctx.lineTo(nb.x * w, nb.y * h); ctx.stroke();
       });
 
       ETS2_NODES.forEach((nd) => {
         ctx.fillStyle = nd.highway ? "#fb923c" : "#64748b";
-        ctx.beginPath();
-        ctx.arc(nd.x * w, nd.y * h, nd.highway ? 3 : 2.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(nd.x * w, nd.y * h, nd.highway ? 3 : 2.2, 0, Math.PI * 2); ctx.fill();
       });
 
       if (activeEts2Route && Array.isArray(activeEts2Route.pathPts) && activeEts2Route.pathPts.length > 1) {
         updateWazeTurnGuidance();
         const pts = activeEts2Route.pathPts;
-
-        ctx.strokeStyle = "#22c55e";
-        ctx.lineWidth = 6.5;
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-        ctx.shadowColor = "#22c55e";
-        ctx.shadowBlur = 14;
+        ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 6.5; ctx.lineJoin = "round"; ctx.lineCap = "round";
+        ctx.shadowColor = "#22c55e"; ctx.shadowBlur = 14;
         ctx.beginPath();
-        pts.forEach((pt, idx) => {
-          if (idx === 0) ctx.moveTo(pt.x * w, pt.y * h);
-          else ctx.lineTo(pt.x * w, pt.y * h);
-        });
-        ctx.stroke();
-        ctx.shadowBlur = 0;
+        pts.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(pt.x * w, pt.y * h); else ctx.lineTo(pt.x * w, pt.y * h); });
+        ctx.stroke(); ctx.shadowBlur = 0;
       }
 
       if (selectedEts2Pin) {
-        const mx = selectedEts2Pin.x * w;
-        const my = selectedEts2Pin.y * h;
-
-        ctx.strokeStyle = "rgba(250, 204, 21, 0.7)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(mx, my, 15, 0, Math.PI * 2);
-        ctx.stroke();
-
+        const mx = selectedEts2Pin.x * w, my = selectedEts2Pin.y * h;
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.7)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(mx, my, 15, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = "#ef4444";
-        ctx.beginPath();
-        ctx.arc(mx, my - 7, 7, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(mx - 5, my - 2);
-        ctx.lineTo(mx + 5, my - 2);
-        ctx.lineTo(mx, my + 7);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.font = "800 11px system-ui, sans-serif";
-        ctx.fillStyle = "#fef08a";
+        ctx.beginPath(); ctx.arc(mx, my - 7, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(mx - 5, my - 2); ctx.lineTo(mx + 5, my - 2); ctx.lineTo(mx, my + 7); ctx.closePath(); ctx.fill();
+        ctx.font = "800 11px system-ui, sans-serif"; ctx.fillStyle = "#fef08a";
         ctx.fillText("ETS2 ЦЕЛ", mx + 12, my + 2);
       }
 
-      const hx = heroTruck.x * w;
-      const hy = heroTruck.y * h;
-      const hr = 10;
+      const hx = heroTruck.x * w, hy = heroTruck.y * h, hr = 10;
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(hx, hy, hr, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(hx - hr, hy - hr, hr * 2, (hr * 2) / 3);
-      ctx.fillStyle = "#16a34a";
-      ctx.fillRect(hx - hr, hy - hr + (hr * 2) / 3, hr * 2, (hr * 2) / 3);
-      ctx.fillStyle = "#dc2626";
-      ctx.fillRect(hx - hr, hy - hr + ((hr * 2) * 2) / 3, hr * 2, (hr * 2) / 3);
+      ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(hx - hr, hy - hr, hr * 2, (hr * 2) / 3);
+      ctx.fillStyle = "#16a34a"; ctx.fillRect(hx - hr, hy - hr + (hr * 2) / 3, hr * 2, (hr * 2) / 3);
+      ctx.fillStyle = "#dc2626"; ctx.fillRect(hx - hr, hy - hr + ((hr * 2) * 2) / 3, hr * 2, (hr * 2) / 3);
       ctx.restore();
-
-      ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(hx, hy, hr, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.font = "800 11px system-ui, sans-serif";
-      ctx.fillStyle = "#fef08a";
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.stroke();
+      ctx.font = "800 11px system-ui, sans-serif"; ctx.fillStyle = "#fef08a";
       ctx.fillText(`ТИ (${heroTruck.speedKmh} км/ч)`, hx + 13, hy + 4);
 
       livePlayers.forEach((p) => {
-        const na = ETS2_NODES[p.nodeIdx];
-        const nb = ETS2_NODES[p.nextIdx] || na;
+        const na = ETS2_NODES[p.nodeIdx], nb = ETS2_NODES[p.nextIdx] || na;
         const segLen = Math.max(0.01, Math.hypot(nb.x - na.x, nb.y - na.y));
         p.t += p.speed / segLen;
         if (p.t >= 1) {
@@ -4635,50 +3859,25 @@
           p.nodeIdx = p.nextIdx;
           const candidates = neighbors.filter((e) => e.to !== prevNode);
           const pickPool = candidates.length > 0 ? candidates : neighbors;
-          if (pickPool.length > 0) {
-            const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
-            p.nextIdx = chosen.to;
-          }
+          if (pickPool.length > 0) p.nextIdx = pickPool[Math.floor(Math.random() * pickPool.length)].to;
         }
-
-        const px = (na.x + (nb.x - na.x) * p.t) * w;
-        const py = (na.y + (nb.y - na.y) * p.t) * h;
+        const px = (na.x + (nb.x - na.x) * p.t) * w, py = (na.y + (nb.y - na.y) * p.t) * h;
 
         if (p.company === "TransSliven") {
           const r = 8;
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(px, py, r, 0, Math.PI * 2);
-          ctx.clip();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(px - r, py - r, r * 2, (r * 2) / 3);
-          ctx.fillStyle = "#16a34a";
-          ctx.fillRect(px - r, py - r + (r * 2) / 3, r * 2, (r * 2) / 3);
-          ctx.fillStyle = "#dc2626";
-          ctx.fillRect(px - r, py - r + ((r * 2) * 2) / 3, r * 2, (r * 2) / 3);
+          ctx.save(); ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.clip();
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(px - r, py - r, r * 2, (r * 2) / 3);
+          ctx.fillStyle = "#16a34a"; ctx.fillRect(px - r, py - r + (r * 2) / 3, r * 2, (r * 2) / 3);
+          ctx.fillStyle = "#dc2626"; ctx.fillRect(px - r, py - r + ((r * 2) * 2) / 3, r * 2, (r * 2) / 3);
           ctx.restore();
-
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.arc(px, py, r, 0, Math.PI * 2);
-          ctx.stroke();
-
-          ctx.font = "700 11px system-ui, sans-serif";
-          ctx.fillStyle = "#86efac";
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.stroke();
+          ctx.font = "700 11px system-ui, sans-serif"; ctx.fillStyle = "#86efac";
           ctx.fillText(p.nick, px + 11, py + 4);
         } else {
-          ctx.fillStyle = "#38bdf8";
-          ctx.shadowColor = "#38bdf8";
-          ctx.shadowBlur = 8;
-          ctx.beginPath();
-          ctx.arc(px, py, 5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-
-          ctx.font = "500 10px system-ui, sans-serif";
-          ctx.fillStyle = "#7dd3fc";
+          ctx.fillStyle = "#38bdf8"; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+          ctx.font = "500 10px system-ui, sans-serif"; ctx.fillStyle = "#7dd3fc";
           ctx.fillText(p.nick, px + 8, py + 3);
         }
       });
@@ -4689,17 +3888,21 @@
 
     try {
       const savedNick = localStorage.getItem(CHAT_NICK_KEY);
-      if (savedNick) {
-        document.getElementById("chatNick").value = savedNick;
-      }
+      if (savedNick) document.getElementById("chatNick").value = savedNick;
     } catch (e) {}
 
     document.getElementById("chatNick").addEventListener("input", () => {
       initCallSignaling();
+      refreshUserRestrictionBanner();
       renderChatFeed();
     });
 
+    setInterval(() => {
+      refreshUserRestrictionBanner();
+    }, 15000);
+
     refreshRegisteredUsersFromSupabase();
+    syncModerationsFromSupabase();
     initNaviRealtime();
     renderDiscordSidebar();
     renderTmpRealisticMap();
