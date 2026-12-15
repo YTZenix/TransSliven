@@ -804,7 +804,7 @@
     .mod-status-msg { font-size: 0.78rem; color: #86efac; min-height: 16px; }
 
     /* =========================================================
-       TRANSSLIVEN GPS ВЪТРЕ В "НАВИГАЦИЯ"
+       TRANSSLIVEN GPS — ТВОЯТА КАРТА, РЕАЛНО МАРКИРАНЕ И КМ
        ========================================================= */
     .ts-gps-grid {
       display: grid;
@@ -896,28 +896,42 @@
       z-index: 2;
     }
 
-    #tsGpsMap { width: 100%; height: 100%; }
+    #tsGpsMap {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        #080d15;
+      background-size: 48px 48px;
+    }
 
     .ts-truck-pin {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #f97316;
+      background: #22c55e;
       border: 3px solid #ffffff;
-      box-shadow: 0 0 12px rgba(249, 115, 22, 0.95);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.95);
     }
 
     .ts-dest-pin {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #ef4444;
       border: 3px solid #facc15;
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.95);
+      animation: tsPinPulse 1.3s infinite ease-in-out;
+    }
+
+    @keyframes tsPinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .snowflake, .bulb, .ticker-track { animation: none !important; }
+      .snowflake, .bulb, .ticker-track, .ts-dest-pin { animation: none !important; }
     }
   </style>
 </head>
@@ -1252,27 +1266,17 @@
             <div class="ts-turn-banner">
               <div class="ts-turn-arrow" id="tsTurnArrow">📍</div>
               <div>
-                <div style="font-weight: 900; font-size: 0.9rem;" id="tsTurnMain">Избери цел на картата</div>
-                <div style="font-size: 0.74rem; opacity: 0.92;" id="tsTurnSub">Кликни върху картата или потърси град</div>
+                <div style="font-weight: 900; font-size: 0.9rem;" id="tsTurnMain">Маркирай цел на твоята карта</div>
+                <div style="font-size: 0.74rem; opacity: 0.92;" id="tsTurnSub">Кликни точка/град на картата или избери от списъка</div>
               </div>
             </div>
 
             <div>
-              <label class="field-label" for="tsSearchInput" style="font-size:0.78rem;">Търсене на град / адрес / хъб</label>
+              <label class="field-label" for="tsHubSelect" style="font-size:0.78rem;">Бърз избор на град / хъб от картата</label>
               <div class="ts-row-inline">
-                <input type="text" id="tsSearchInput" placeholder="Напр. Сливен, Бургас, София..." onkeydown="if(event.key==='Enter'){event.preventDefault();tsSearchDestination();}" />
-                <button type="button" class="btn-blue" style="padding:8px 12px; font-size:0.82rem;" onclick="tsSearchDestination()">Търси</button>
-              </div>
-            </div>
-
-            <div>
-              <label class="field-label" for="tsEts2UrlInput" style="font-size:0.78rem;">ETS2 Telemetry адрес (по избор)</label>
-              <div class="ts-row-inline">
-                <input type="text" id="tsEts2UrlInput" value="http://localhost:25555/api/ets2/telemetry" />
-                <button type="button" class="btn-blue" id="tsEts2ToggleBtn" style="padding:8px 12px; font-size:0.82rem;" onclick="tsToggleEts2Link()">ETS2</button>
-              </div>
-              <div id="tsEts2StatusText" style="font-size:0.73rem; color:var(--muted); margin-top:4px;">
-                Работи в картов GPS режим (може да се върже и към ETS2).
+                <select id="tsHubSelect" onchange="tsSelectHubFromDropdown(this.value)">
+                  <option value="">— Избери град / хъб или кликни на картата —</option>
+                </select>
               </div>
             </div>
 
@@ -1282,7 +1286,7 @@
             </div>
 
             <div id="tsRouteSummaryBox" style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.8rem; color:var(--text);">
-              Кликни върху картата за да зададеш маркер (цел) и натисни <strong>СТАРТ</strong>.
+              Кликни където искаш на <strong>твоята карта</strong> (или избери град/хъб), за да се маркира цел, и натисни <strong>СТАРТ</strong> — километрите ще се сменят в реално време.
             </div>
           </aside>
 
@@ -2953,54 +2957,154 @@
     }
 
     /* =========================================================
-       TRANSSLIVEN GPS ЛОГИКА ВЪТРЕ В "НАВИГАЦИЯ"
+       ТВОЯТА КАРТА + РЕАЛНО МАРКИРАНЕ + РЕАЛНА СМЯНА НА КМ
        ========================================================= */
+    const TS_MAP_NODES = [
+      { id: "hamburg", name: "Hamburg Hub", x: 18, y: 86 },
+      { id: "berlin", name: "Berlin Ring", x: 36, y: 86 },
+      { id: "warszawa", name: "Warszawa Hub", x: 60, y: 82 },
+      { id: "leipzig", name: "Leipzig Hub", x: 38, y: 70 },
+      { id: "katowice", name: "Katowice A1", x: 62, y: 70 },
+      { id: "koln", name: "Koln Hub", x: 20, y: 56 },
+      { id: "frankfurt", name: "Frankfurt A3", x: 34, y: 58 },
+      { id: "prague", name: "Prague Hub", x: 54, y: 52 },
+      { id: "stuttgart", name: "Stuttgart Hub", x: 36, y: 40 },
+      { id: "munich", name: "Munich Hub", x: 48, y: 38 },
+      { id: "vienna", name: "Vienna Hub", x: 68, y: 44 },
+      { id: "zurich", name: "Zurich Hub", x: 52, y: 24 },
+      { id: "maribor", name: "Maribor Hub", x: 76, y: 32 },
+      { id: "grudo_n", name: "Сектор Грудо Север", x: 74, y: 22 },
+      { id: "grudo_w", name: "Сектор Грудо Запад", x: 71, y: 14 },
+      { id: "grudo_e", name: "Сектор Грудо Изток", x: 80, y: 15 },
+      { id: "grudo_depot", name: "Grudo Depot", x: 76, y: 10 }
+    ];
+
+    // [fromId, toId, km, isHighway]
+    const TS_MAP_EDGES = [
+      ["hamburg", "berlin", 290, true],
+      ["berlin", "warszawa", 570, true],
+      ["hamburg", "koln", 425, false],
+      ["berlin", "leipzig", 190, true],
+      ["warszawa", "katowice", 295, false],
+      ["koln", "frankfurt", 190, false],
+      ["frankfurt", "stuttgart", 205, true],
+      ["leipzig", "prague", 265, false],
+      ["katowice", "prague", 525, false],
+      ["stuttgart", "munich", 230, true],
+      ["munich", "vienna", 435, true],
+      ["munich", "zurich", 315, false],
+      ["prague", "vienna", 335, true],
+      ["vienna", "maribor", 265, true],
+      ["zurich", "maribor", 660, true],
+      ["maribor", "grudo_n", 48, true],
+      ["grudo_n", "grudo_w", 32, false],
+      ["grudo_n", "grudo_e", 36, false],
+      ["grudo_w", "grudo_depot", 28, false],
+      ["grudo_e", "grudo_depot", 30, false]
+    ];
+
     let tsMap = null;
-    let tsTruckLatLng = null;
-    let tsDestLatLng = null;
+    let tsTruckPos = { x: 76, y: 10 }; // стартира от Grudo Depot
+    let tsDestPos = null;
     let tsDestLabel = "";
-    let tsRouteCoords = [];
-    let tsRouteStepIndex = 0;
-    let tsRouteTimer = null;
-    let tsEts2Timer = null;
-    let tsEts2Active = false;
+    let tsRouteWaypoints = []; // списък от точки { x, y, segKm }
+    let tsTotalRouteKm = 0;
+    let tsRemainingKm = 0;
+    let tsDriveTimer = null;
     let tsTruckMarker = null;
     let tsDestMarker = null;
-    let tsRouteLine = null;
+    let tsRoutePolyline = null;
 
-    function tsSpeakBg(text) {
-      if (!("speechSynthesis" in window) || !text) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "bg-BG";
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+    function tsPopulateHubSelect() {
+      const sel = document.getElementById("tsHubSelect");
+      if (!sel || sel.options.length > 1) return;
+      TS_MAP_NODES.forEach((n) => {
+        const opt = document.createElement("option");
+        opt.value = n.id;
+        opt.textContent = n.name;
+        sel.appendChild(opt);
+      });
     }
 
     function initTransSlivenGpsMap() {
+      tsPopulateHubSelect();
       const mapEl = document.getElementById("tsGpsMap");
       if (!mapEl || !window.L) return;
 
       if (!tsMap) {
-        tsTruckLatLng = L.latLng(42.685, 26.329);
-        tsMap = L.map("tsGpsMap", { zoomControl: true }).setView(tsTruckLatLng, 8);
+        tsMap = L.map("tsGpsMap", {
+          crs: L.CRS.Simple,
+          minZoom: -1,
+          maxZoom: 3,
+          zoomSnap: 0.25
+        });
 
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19,
-          attribution: "&copy; OpenStreetMap | TransSliven GPS"
+        const bounds = [[0, 0], [100, 100]];
+        tsMap.setView([tsTruckPos.y, tsTruckPos.x], 1.2);
+        tsMap.setMaxBounds([[-25, -25], [125, 125]]);
+
+        // Рисуваме пътната мрежа от твоята карта
+        TS_MAP_EDGES.forEach(([aId, bId, _km, isHighway]) => {
+          const a = TS_MAP_NODES.find((n) => n.id === aId);
+          const b = TS_MAP_NODES.find((n) => n.id === bId);
+          if (!a || !b) return;
+          L.polyline([[a.y, a.x], [b.y, b.x]], {
+            color: isHighway ? "#d97706" : "#475569",
+            weight: isHighway ? 5 : 3,
+            opacity: isHighway ? 0.92 : 0.72
+          }).addTo(tsMap);
+        });
+
+        // Пунктирана рамка за Сектор Грудо
+        L.rectangle([[6, 68], [26, 84]], {
+          color: "#eab308",
+          weight: 1.5,
+          dashArray: "5 5",
+          fillOpacity: 0.03
         }).addTo(tsMap);
 
+        // Възли / градове / хъбове
+        TS_MAP_NODES.forEach((node) => {
+          const circle = L.circleMarker([node.y, node.x], {
+            radius: 5.5,
+            color: "#0f172a",
+            weight: 1.5,
+            fillColor: "#facc15",
+            fillOpacity: 1
+          }).addTo(tsMap);
+
+          circle.bindTooltip(node.name, { permanent: true, direction: "right", offset: [6, 0] });
+          circle.on("click", (ev) => {
+            L.DomEvent.stopPropagation(ev);
+            tsMarkTarget({ x: node.x, y: node.y }, node.name);
+            const sel = document.getElementById("tsHubSelect");
+            if (sel) sel.value = node.id;
+          });
+        });
+
+        // Маркер на камиона
         const truckIcon = L.divIcon({ className: "ts-truck-pin", iconSize: [18, 18] });
-        tsTruckMarker = L.marker(tsTruckLatLng, { icon: truckIcon })
+        tsTruckMarker = L.marker([tsTruckPos.y, tsTruckPos.x], { icon: truckIcon })
           .addTo(tsMap)
           .bindPopup("TransSliven GPS — Камион");
 
-        tsRouteLine = L.polyline([], { color: "#22c55e", weight: 5 }).addTo(tsMap);
+        // Активен зелен GPS маршрут
+        tsRoutePolyline = L.polyline([], {
+          color: "#22c55e",
+          weight: 5,
+          opacity: 0.95
+        }).addTo(tsMap);
 
+        // Клик навсякъде на твоята карта маркира реална цел
         tsMap.on("click", (e) => {
-          tsSetDestination(e.latlng, `${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`);
+          const clickX = Math.max(2, Math.min(98, e.latlng.lng));
+          const clickY = Math.max(2, Math.min(98, e.latlng.lat));
+          const sel = document.getElementById("tsHubSelect");
+          if (sel) sel.value = "";
+          tsMarkTarget({ x: clickX, y: clickY }, `Точка (${clickX.toFixed(0)}, ${clickY.toFixed(0)})`);
         });
+
+        void bounds;
       }
 
       setTimeout(() => {
@@ -3008,165 +3112,227 @@
       }, 120);
     }
 
-    function tsSetDestination(latlng, label) {
-      initTransSlivenGpsMap();
-      tsDestLatLng = latlng;
-      tsDestLabel = label || `${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)}`;
-
-      const destIcon = L.divIcon({ className: "ts-dest-pin", iconSize: [16, 16] });
-      if (!tsDestMarker) {
-        tsDestMarker = L.marker(tsDestLatLng, { icon: destIcon }).addTo(tsMap);
-      } else {
-        tsDestMarker.setLatLng(tsDestLatLng);
-      }
-      tsDestMarker.bindPopup(`Цел: ${tsDestLabel}`).openPopup();
-
-      document.getElementById("tsTurnMain").textContent = `Цел: ${tsDestLabel}`;
-      document.getElementById("tsTurnSub").textContent = "Натисни СТАРТ за изчисляване на маршрута";
-      document.getElementById("tsRouteSummaryBox").innerHTML =
-        `📌 Маркирана цел: <strong>${tsDestLabel}</strong>. Натисни <strong>СТАРТ</strong>.`;
+    function tsSelectHubFromDropdown(nodeId) {
+      if (!nodeId) return;
+      const node = TS_MAP_NODES.find((n) => n.id === nodeId);
+      if (!node) return;
+      tsMarkTarget({ x: node.x, y: node.y }, node.name);
     }
 
-    async function tsSearchDestination() {
-      const q = (document.getElementById("tsSearchInput")?.value || "").trim();
-      if (!q) return;
-      initTransSlivenGpsMap();
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          const latlng = L.latLng(parseFloat(data[0].lat), parseFloat(data[0].lon));
-          tsMap.setView(latlng, 11);
-          tsSetDestination(latlng, data[0].display_name.split(",")[0]);
+    function tsFindNearestNode(pt) {
+      let best = TS_MAP_NODES[0];
+      let bestDist = Infinity;
+      TS_MAP_NODES.forEach((n) => {
+        const d = Math.hypot(n.x - pt.x, n.y - pt.y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = n;
         }
-      } catch (e) {
-        document.getElementById("tsRouteSummaryBox").textContent = "Грешка при търсене на локация.";
-      }
+      });
+      return best;
     }
 
-    async function tsStartRoute() {
+    function tsComputeShortestPath(startPt, endPt) {
+      const startNode = tsFindNearestNode(startPt);
+      const endNode = tsFindNearestNode(endPt);
+
+      const adj = {};
+      TS_MAP_NODES.forEach((n) => { adj[n.id] = []; });
+      TS_MAP_EDGES.forEach(([a, b, km]) => {
+        adj[a].push({ to: b, km: Number(km) || 80 });
+        adj[b].push({ to: a, km: Number(km) || 80 });
+      });
+
+      const dist = {};
+      const prev = {};
+      const unvisited = new Set(TS_MAP_NODES.map((n) => n.id));
+      TS_MAP_NODES.forEach((n) => { dist[n.id] = Infinity; });
+      dist[startNode.id] = 0;
+
+      while (unvisited.size > 0) {
+        let curr = null;
+        unvisited.forEach((id) => {
+          if (curr === null || dist[id] < dist[curr]) curr = id;
+        });
+        if (curr === null || dist[curr] === Infinity) break;
+        unvisited.delete(curr);
+        if (curr === endNode.id) break;
+
+        adj[curr].forEach((edge) => {
+          if (!unvisited.has(edge.to)) return;
+          const alt = dist[curr] + edge.km;
+          if (alt < dist[edge.to]) {
+            dist[edge.to] = alt;
+            prev[edge.to] = curr;
+          }
+        });
+      }
+
+      const nodePath = [];
+      let trace = endNode.id;
+      while (trace) {
+        nodePath.unshift(trace);
+        if (trace === startNode.id) break;
+        trace = prev[trace];
+      }
+
+      const points = [{ x: startPt.x, y: startPt.y }];
+      nodePath.forEach((id) => {
+        const n = TS_MAP_NODES.find((item) => item.id === id);
+        if (n) points.push({ x: n.x, y: n.y });
+      });
+      points.push({ x: endPt.x, y: endPt.y });
+
+      let totalKm = 0;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const unitKm = Math.max(12, Math.round(Math.hypot(p2.x - p1.x, p2.y - p1.y) * 9.5));
+        totalKm += unitKm;
+      }
+
+      return { points, totalKm };
+    }
+
+    function tsMarkTarget(pt, label) {
       initTransSlivenGpsMap();
-      if (!tsDestLatLng) {
+      if (tsDriveTimer) {
+        clearInterval(tsDriveTimer);
+        tsDriveTimer = null;
+      }
+
+      tsDestPos = { x: pt.x, y: pt.y };
+      tsDestLabel = label;
+
+      const destIcon = L.divIcon({ className: "ts-dest-pin", iconSize: [18, 18] });
+      if (!tsDestMarker) {
+        tsDestMarker = L.marker([tsDestPos.y, tsDestPos.x], { icon: destIcon }).addTo(tsMap);
+      } else {
+        tsDestMarker.setLatLng([tsDestPos.y, tsDestPos.x]);
+      }
+      tsDestMarker.bindPopup(`Маркирана цел: ${tsDestLabel}`).openPopup();
+
+      const computed = tsComputeShortestPath(tsTruckPos, tsDestPos);
+      tsRouteWaypoints = computed.points;
+      tsTotalRouteKm = computed.totalKm;
+      tsRemainingKm = computed.totalKm;
+
+      if (tsRoutePolyline) {
+        tsRoutePolyline.setLatLngs(tsRouteWaypoints.map((p) => [p.y, p.x]));
+      }
+
+      document.getElementById("tsDistReadout").textContent = `${tsRemainingKm.toFixed(1)} км`;
+      document.getElementById("tsTurnArrow").textContent = "📌";
+      document.getElementById("tsTurnMain").textContent = `Маркирана цел: ${tsDestLabel}`;
+      document.getElementById("tsTurnSub").textContent = `Маршрут: ${tsTotalRouteKm.toFixed(1)} км — натисни СТАРТ`;
+      document.getElementById("tsGpsModeBadge").textContent = "ЦЕЛ МАРКИРАНА";
+      document.getElementById("tsRouteSummaryBox").innerHTML =
+        `📌 Цел: <strong>${tsDestLabel}</strong> • Дължина на маршрута: <strong>${tsTotalRouteKm.toFixed(1)} км</strong>. Натисни <strong>СТАРТ</strong> за движение и реална промяна на километрите.`;
+    }
+
+    function tsStartRoute() {
+      initTransSlivenGpsMap();
+      if (!tsDestPos || tsRouteWaypoints.length < 2) {
         document.getElementById("tsRouteSummaryBox").innerHTML =
-          "⚠️ Първо кликни върху картата или потърси град, след което натисни <strong>СТАРТ</strong>.";
+          "⚠️ Първо маркирай цел на картата (кликни точка или избери град/хъб), след което натисни <strong>СТАРТ</strong>.";
         return;
       }
 
-      if (tsRouteTimer) {
-        clearInterval(tsRouteTimer);
-        tsRouteTimer = null;
+      if (tsDriveTimer) {
+        clearInterval(tsDriveTimer);
+        tsDriveTimer = null;
       }
 
-      try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${tsTruckLatLng.lng},${tsTruckLatLng.lat};${tsDestLatLng.lng},${tsDestLatLng.lat}?overview=full&geometries=geojson`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.routes && data.routes[0] && data.routes[0].geometry) {
-          tsRouteCoords = data.routes[0].geometry.coordinates.map(([lng, lat]) => L.latLng(lat, lng));
-          const totalKm = (data.routes[0].distance / 1000).toFixed(1);
-          const totalMin = Math.max(1, Math.round(data.routes[0].duration / 60));
-          tsRouteLine.setLatLngs(tsRouteCoords);
-          tsMap.fitBounds(tsRouteLine.getBounds(), { padding: [30, 30] });
-          document.getElementById("tsDistReadout").textContent = `${totalKm} км`;
-          document.getElementById("tsRouteSummaryBox").innerHTML =
-            `✅ Маршрут до <strong>${tsDestLabel}</strong> • <strong>${totalKm} км</strong> (~${totalMin} мин)`;
-          tsSpeakBg(`Маршрутът до ${tsDestLabel} е зададен. Разстояние ${totalKm} километра.`);
-        } else {
-          tsRouteCoords = [tsTruckLatLng, tsDestLatLng];
-          tsRouteLine.setLatLngs(tsRouteCoords);
-        }
-      } catch (e) {
-        tsRouteCoords = [tsTruckLatLng, tsDestLatLng];
-        tsRouteLine.setLatLngs(tsRouteCoords);
-      }
+      let segIndex = 0;
+      let segProgress = 0; // от 0 до 1 по текущия сегмент
+      const stepDelta = 0.08; // плавно придвижване по сегмента
 
-      tsRouteStepIndex = 0;
-      document.getElementById("tsGpsModeBadge").textContent = "НАВИГАЦИЯ АКТИВНА";
+      document.getElementById("tsGpsModeBadge").textContent = "В ДВИЖЕНИЕ";
 
-      tsRouteTimer = setInterval(() => {
-        if (tsEts2Active) return;
-        if (tsRouteStepIndex >= tsRouteCoords.length - 1) {
-          clearInterval(tsRouteTimer);
-          tsRouteTimer = null;
+      tsDriveTimer = setInterval(() => {
+        if (segIndex >= tsRouteWaypoints.length - 1) {
+          clearInterval(tsDriveTimer);
+          tsDriveTimer = null;
+          tsTruckPos = { x: tsDestPos.x, y: tsDestPos.y };
+          tsTruckMarker.setLatLng([tsTruckPos.y, tsTruckPos.x]);
+          tsRemainingKm = 0;
           document.getElementById("tsSpeedReadout").textContent = "0 км/ч";
           document.getElementById("tsDistReadout").textContent = "0.0 км";
           document.getElementById("tsTurnArrow").textContent = "🏁";
-          document.getElementById("tsTurnMain").textContent = "Пристигнахте в целта";
-          document.getElementById("tsTurnSub").textContent = tsDestLabel;
-          tsSpeakBg(`Пристигнахте в ${tsDestLabel}.`);
+          document.getElementById("tsTurnMain").textContent = `Пристигнахте: ${tsDestLabel}`;
+          document.getElementById("tsTurnSub").textContent = "Остават 0.0 км";
+          document.getElementById("tsGpsModeBadge").textContent = "ПРИСТИГНАЛ";
+          document.getElementById("tsRouteSummaryBox").innerHTML =
+            `🏁 Пристигнахте в <strong>${tsDestLabel}</strong> (${tsTotalRouteKm.toFixed(1)} км изминати).`;
           return;
         }
 
-        const prev = tsRouteCoords[tsRouteStepIndex];
-        tsRouteStepIndex += 1;
-        const next = tsRouteCoords[tsRouteStepIndex];
-        tsTruckLatLng = next;
-        tsTruckMarker.setLatLng(tsTruckLatLng);
+        const pA = tsRouteWaypoints[segIndex];
+        const pB = tsRouteWaypoints[segIndex + 1];
 
-        const dLat = next.lat - prev.lat;
-        const dLng = next.lng - prev.lng;
-        const brg = Math.round(((Math.atan2(dLng, dLat) * 180) / Math.PI + 360) % 360);
-        const remMeters = tsTruckLatLng.distanceTo(tsDestLatLng);
+        segProgress += stepDelta;
+        if (segProgress >= 1) {
+          segProgress = 0;
+          segIndex += 1;
+        }
 
-        document.getElementById("tsSpeedReadout").textContent = "85 км/ч";
-        document.getElementById("tsHeadingReadout").textContent = `${String(brg).padStart(3, "0")}°`;
-        document.getElementById("tsDistReadout").textContent = `${(remMeters / 1000).toFixed(1)} км`;
+        const currA = tsRouteWaypoints[Math.min(segIndex, tsRouteWaypoints.length - 2)];
+        const currB = tsRouteWaypoints[Math.min(segIndex + 1, tsRouteWaypoints.length - 1)];
+
+        const curX = currA.x + (currB.x - currA.x) * segProgress;
+        const curY = currA.y + (currB.y - currA.y) * segProgress;
+        tsTruckPos = { x: curX, y: curY };
+        tsTruckMarker.setLatLng([curY, curX]);
+
+        // Оставащо разстояние от текущата позиция до края на маршрута
+        let remUnits = Math.hypot(currB.x - curX, currB.y - curY);
+        for (let k = Math.min(segIndex + 1, tsRouteWaypoints.length - 1); k < tsRouteWaypoints.length - 1; k++) {
+          remUnits += Math.hypot(
+            tsRouteWaypoints[k + 1].x - tsRouteWaypoints[k].x,
+            tsRouteWaypoints[k + 1].y - tsRouteWaypoints[k].y
+          );
+        }
+
+        const totalUnits = tsRouteWaypoints.reduce((acc, pt, idx) => {
+          if (idx === tsRouteWaypoints.length - 1) return acc;
+          return acc + Math.hypot(tsRouteWaypoints[idx + 1].x - pt.x, tsRouteWaypoints[idx + 1].y - pt.y);
+        }, 0) || 1;
+
+        tsRemainingKm = Math.max(0, (remUnits / totalUnits) * tsTotalRouteKm);
+
+        const angleDeg = Math.round(((Math.atan2(currB.x - currA.x, currB.y - currA.y) * 180) / Math.PI + 360) % 360);
+        const speedKmh = 84;
+
+        document.getElementById("tsSpeedReadout").textContent = `${speedKmh} км/ч`;
+        document.getElementById("tsHeadingReadout").textContent = `${String(angleDeg).padStart(3, "0")}°`;
+        document.getElementById("tsDistReadout").textContent = `${tsRemainingKm.toFixed(1)} км`;
         document.getElementById("tsTurnArrow").textContent = "⬆";
-        document.getElementById("tsTurnMain").textContent = `Следвай маршрута към ${tsDestLabel}`;
-        document.getElementById("tsTurnSub").textContent = `Остават ${(remMeters / 1000).toFixed(1)} км`;
-      }, 450);
+        document.getElementById("tsTurnMain").textContent = `Към ${tsDestLabel}`;
+        document.getElementById("tsTurnSub").textContent = `Остават ${tsRemainingKm.toFixed(1)} км от ${tsTotalRouteKm.toFixed(1)} км`;
+        document.getElementById("tsRouteSummaryBox").innerHTML =
+          `🚚 Движение към <strong>${tsDestLabel}</strong> • Остават <strong>${tsRemainingKm.toFixed(1)} км</strong> (общо ${tsTotalRouteKm.toFixed(1)} км)`;
+      }, 220);
     }
 
     function tsClearRoute() {
-      if (tsRouteTimer) { clearInterval(tsRouteTimer); tsRouteTimer = null; }
-      tsDestLatLng = null;
+      if (tsDriveTimer) { clearInterval(tsDriveTimer); tsDriveTimer = null; }
+      tsDestPos = null;
       tsDestLabel = "";
-      tsRouteCoords = [];
-      tsRouteStepIndex = 0;
-      if (tsRouteLine) tsRouteLine.setLatLngs([]);
+      tsRouteWaypoints = [];
+      tsTotalRouteKm = 0;
+      tsRemainingKm = 0;
+      if (tsRoutePolyline) tsRoutePolyline.setLatLngs([]);
       if (tsDestMarker && tsMap) { tsMap.removeLayer(tsDestMarker); tsDestMarker = null; }
+      const sel = document.getElementById("tsHubSelect");
+      if (sel) sel.value = "";
       document.getElementById("tsSpeedReadout").textContent = "0 км/ч";
       document.getElementById("tsDistReadout").textContent = "—";
       document.getElementById("tsTurnArrow").textContent = "📍";
-      document.getElementById("tsTurnMain").textContent = "Избери цел на картата";
-      document.getElementById("tsTurnSub").textContent = "Кликни върху картата или потърси град";
+      document.getElementById("tsTurnMain").textContent = "Маркирай цел на твоята карта";
+      document.getElementById("tsTurnSub").textContent = "Кликни точка/град на картата или избери от списъка";
       document.getElementById("tsGpsModeBadge").textContent = "GPS ГОТОВ";
       document.getElementById("tsRouteSummaryBox").innerHTML =
-        "Кликни върху картата за да зададеш маркер (цел) и натисни <strong>СТАРТ</strong>.";
-    }
-
-    function tsToggleEts2Link() {
-      const btn = document.getElementById("tsEts2ToggleBtn");
-      const status = document.getElementById("tsEts2StatusText");
-      const url = (document.getElementById("tsEts2UrlInput")?.value || "").trim();
-
-      if (tsEts2Active) {
-        tsEts2Active = false;
-        if (tsEts2Timer) { clearInterval(tsEts2Timer); tsEts2Timer = null; }
-        btn.textContent = "ETS2";
-        status.textContent = "ETS2 връзката е изключена.";
-        return;
-      }
-
-      tsEts2Active = true;
-      btn.textContent = "Спри";
-      status.textContent = `Свързване с ${url}...`;
-
-      tsEts2Timer = setInterval(async () => {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP");
-          const data = await res.json();
-          const tr = data.truck || data;
-          const spd = typeof tr.speed === "number" ? Math.abs(Math.round(tr.speed)) : 0;
-          const hdg = typeof tr.heading === "number" ? Math.round(((tr.heading * 360) % 360 + 360) % 360) : 0;
-          document.getElementById("tsSpeedReadout").textContent = `${spd} км/ч`;
-          document.getElementById("tsHeadingReadout").textContent = `${String(hdg).padStart(3, "0")}°`;
-          status.textContent = `ETS2 телеметрия активна • ${spd} км/ч`;
-        } catch (e) {
-          status.textContent = "Няма връзка към локалния ETS2 сървър (провери дали работи).";
-        }
-      }, 700);
+        "Кликни където искаш на <strong>твоята карта</strong> (или избери град/хъб), за да се маркира цел, и натисни <strong>СТАРТ</strong>.";
     }
 
     function openPage(pageId) {
