@@ -980,7 +980,6 @@
       resize: vertical;
     }
 
-    /* DISCORD ЛЕНТА ВДЯСНО */
     .chat-layout-wrap {
       display: flex;
       gap: 14px;
@@ -1070,10 +1069,9 @@
       cursor: pointer;
     }
 
-    /* WAZE-STYLE НАВИГАЦИЯ (ТЕЛЕФОН + КОМПЮТЪР + БЪЛГАРСКИ ГЛАС) */
     .nav-app-grid {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: 350px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -1095,7 +1093,7 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .waze-turn-banner {
@@ -1123,25 +1121,26 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #090e16;
-      height: 550px;
+      height: 600px;
     }
 
     #tmpMapCanvas {
       width: 100%;
       height: 100%;
       display: block;
+      cursor: crosshair;
     }
 
     .map-legend {
       position: absolute;
       bottom: 12px;
       left: 12px;
-      background: rgba(11, 15, 23, 0.88);
+      background: rgba(11, 15, 23, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 8px 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -1167,6 +1166,15 @@
       box-shadow: 0 0 8px #38bdf8;
     }
 
+    .dot-garage {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      background: #facc15;
+      box-shadow: 0 0 8px #facc15;
+    }
+
     .sync-status-pill {
       font-size: 0.8rem;
       padding: 6px 10px;
@@ -1175,6 +1183,16 @@
       border: 1px solid rgba(34, 197, 94, 0.4);
       color: #86efac;
       font-weight: 600;
+    }
+
+    .custom-spot-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1246,7 +1264,6 @@
   </header>
 
   <main class="page-shell">
-    <!-- СТРАНИЦА 1: НАЧАЛО / HOME -->
     <section class="page-view active" id="page-home">
       <div class="card hero-card">
         <div class="xmas-ribbon" id="xmasRibbon"></div>
@@ -1274,7 +1291,6 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 2: ПРАВИЛА / RULES -->
     <section class="page-view" id="page-rules">
       <div class="card">
         <h1 id="rulesTitle"></h1>
@@ -1283,7 +1299,6 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 3: КАНДИДАТСТВАНЕ / APPLY -->
     <section class="page-view" id="page-apply">
       <div class="top-apply-banner" id="applyTopBanner">
         <div class="eyebrow" id="applyEyebrow"></div>
@@ -1334,7 +1349,6 @@
       </form>
     </section>
 
-    <!-- СТРАНИЦА 4: МОИТЕ КАНДИДАТУРИ -->
     <section class="page-view" id="page-my-apps">
       <div class="card">
         <h1 id="myAppsTitle"></h1>
@@ -1381,7 +1395,6 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ЗВЪНЕНЕ + DISCORD ЛЕНТА) -->
     <section class="page-view" id="page-chat">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -1443,7 +1456,6 @@
             </form>
           </div>
 
-          <!-- ПРИБИРАЩА СЕ ДЯСНА ЛЕНТА ТИП DISCORD -->
           <aside class="discord-sidebar" id="discordSidebar">
             <div>
               <div class="sidebar-section-title">
@@ -1483,18 +1495,22 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 6: WAZE-STYLE НАВИГАЦИЯ НА БЪЛГАРСКИ (ТЕЛЕФОН + КОМПЮТЪР + REAL-TIME) -->
     <section class="page-view" id="page-navi">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
-            <h1 style="margin-bottom:4px;">🧭 TransSliven Waze GPS — На живо на български</h1>
-            <p style="margin-bottom:0;">Работи на <strong>телефон и компютър</strong>, следи координати и завои в реално време и говори на български.</p>
+            <h1 style="margin-bottom:4px;">🧭 TransSliven Waze GPS — Цялата карта, Грудо & Гаражи</h1>
+            <p style="margin-bottom:0;">Навигация в реално време с <strong>Гергана (BG) / English</strong>, страна на пристигане (<strong>отляво / отдясно</strong>) и пълна карта за <strong>Грудо</strong> и всички ETS2 градове.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button type="button" class="btn-muted" id="voiceToggleBtn" style="padding:7px 12px; font-size:0.82rem;" onclick="toggleBulgarianVoice()">🔊 Глас BG: ВКЛ</button>
+            <select id="voiceModeSelect" onchange="handleVoiceModeChange(this.value)" style="width:auto; padding:7px 11px; font-size:0.82rem; font-weight:700;">
+              <option value="gergana">🎙️ Глас: Гергана (BG Waze)</option>
+              <option value="bg">🔊 Глас: Български (BG)</option>
+              <option value="en">🇬🇧 Voice: English (EN)</option>
+              <option value="off">🔇 Глас: Изкл.</option>
+            </select>
             <button type="button" class="btn-muted" id="deviceGpsBtn" style="padding:7px 12px; font-size:0.82rem;" onclick="toggleDeviceRealGps()">📡 Реален GPS: АВТО</button>
-            <span class="sync-status-pill">🟢 Real-Time Координати</span>
+            <span class="sync-status-pill" id="ets2CityCountPill">🟢 Цялата карта</span>
           </div>
         </div>
 
@@ -1503,19 +1519,28 @@
             <div class="waze-turn-banner" id="wazeTurnBanner">
               <div class="waze-turn-arrow" id="wazeTurnArrow">⬆</div>
               <div>
-                <div style="font-weight:900; font-size:0.98rem;" id="wazeTurnInstruction">Избери дестинация и натисни СТАРТ</div>
-                <div style="font-size:0.78rem; opacity:0.9;" id="wazeTurnSub">Готов за гласови подсказки на български</div>
+                <div style="font-weight:900; font-size:0.98rem;" id="wazeTurnInstruction">Избери начален град и локация/гараж</div>
+                <div style="font-size:0.78rem; opacity:0.9;" id="wazeTurnSub">Готов за гласови подсказки на български и английски</div>
               </div>
             </div>
 
             <div>
-              <label class="field-label" for="naviFromCity">Начален град</label>
-              <input type="text" id="naviFromCity" list="tmpCitiesList" value="Сливен" />
+              <label class="field-label" for="naviFromCity">Начален град / точка</label>
+              <input type="text" id="naviFromCity" list="tmpCitiesList" value="" placeholder="Напиши или избери начална точка..." />
             </div>
 
             <div>
-              <label class="field-label" for="naviToCity">Къде искаш да отидеш?</label>
-              <input type="text" id="naviToCity" list="tmpCitiesList" placeholder="Например: Бургас, София, Duisburg..." />
+              <label class="field-label" for="naviToCity">Дестинация (град, гараж или локация в Грудо)</label>
+              <input type="text" id="naviToCity" list="tmpCitiesList" placeholder="Например: Грудо - Гараж ТрансСливен..." />
+            </div>
+
+            <div>
+              <label class="field-label" for="arrivalSideSelect">От коя страна се пада локацията при пристигане?</label>
+              <select id="arrivalSideSelect">
+                <option value="auto">Автоматично (спрямо маршрута)</option>
+                <option value="right">Отдясно</option>
+                <option value="left">Отляво</option>
+              </select>
             </div>
 
             <datalist id="tmpCitiesList"></datalist>
@@ -1523,24 +1548,37 @@
             <button type="button" class="btn-orange" style="justify-content:center; font-size:1.02rem;" onclick="startPhoneNavigation()">▶ СТАРТ</button>
             <button type="button" class="btn-muted" style="justify-content:center;" onclick="clearPhoneNavigation()">Изчисти</button>
 
-            <div id="naviRouteInfo" style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.85rem; color:var(--text);">
-              Напиши дестинация и натисни <strong>СТАРТ</strong>. Картата ще показва координатите, скоростта и завоите в реално време.
+            <div class="custom-spot-box">
+              <div style="font-size:0.78rem; font-weight:800; color:#fde047;">🏗 СЪЗДАЙ ГАРАЖ / ЛОКАЦИЯ (ИЛИ КЛИКНИ НА КАРТАТА)</div>
+              <input type="text" id="customSpotName" placeholder="Име (напр. Грудо - Нов Гараж)" style="padding:7px 10px; font-size:0.84rem;" />
+              <div style="display:flex; gap:6px;">
+                <select id="customSpotSide" style="padding:7px 9px; font-size:0.82rem;">
+                  <option value="right">Локацията е отдясно</option>
+                  <option value="left">Локацията е отляво</option>
+                </select>
+                <button type="button" class="btn-blue" style="padding:7px 12px; font-size:0.82rem; white-space:nowrap;" onclick="addCustomMapSpot()">+ Добави</button>
+              </div>
+              <div id="clickMapHint" style="font-size:0.74rem; color:#9aa7bd;">Кликни върху картата, за да зададеш координатите на новия гараж/точка.</div>
+            </div>
+
+            <div id="naviRouteInfo" style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.84rem; color:var(--text);">
+              Избери начален град и гараж/локация (в Грудо или навсякъде по картата) и натисни <strong>СТАРТ</strong>.
             </div>
           </div>
 
           <div class="map-canvas-wrap">
             <canvas id="tmpMapCanvas"></canvas>
             <div class="map-legend">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-bg-flag"></span> Твоят камион (TransSliven)</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-bg-flag"></span> Твоят камион</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-garage"></span> Гаражи & локации (Грудо / ETS2)</span>
               <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-other-player"></span> Други играчи</span>
-              <span style="color:#4ade80; font-weight:700;">━━ Активен маршрут & завои</span>
+              <span style="color:#4ade80; font-weight:700;">━━ Маршрут</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- СТРАНИЦА 7: ВХОД И РЕГИСТРАЦИЯ -->
     <section class="page-view" id="page-auth">
       <div class="card">
         <h1 id="authPageTitle"></h1>
@@ -1602,7 +1640,6 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 8: КОНТАКТИ / CONTACT -->
     <section class="page-view" id="page-contact">
       <div class="card">
         <h1 id="contactTitle"></h1>
@@ -3664,11 +3701,9 @@
       applySessionToUI();
     }
 
-    /* =========================================================
-       DISCORD-STYLE ДЯСНА ЛЕНТА (РЕГИСТРИРАНИ ПОТРЕБИТЕЛИ + РОЛИ)
-       ========================================================= */
     const ROLES_STORAGE_KEY = "transsliven_custom_roles_v1";
     const MEMBER_ROLES_KEY = "transsliven_member_roles_v1";
+    const CUSTOM_SPOTS_STORAGE_KEY = "transsliven_custom_map_spots_v1";
     let registeredUsersCache = [];
 
     function loadCustomRoles() {
@@ -3812,49 +3847,147 @@
     }
 
     /* =========================================================
-       WAZE-STYLE REAL-TIME НАВИГАЦИЯ С БЪЛГАРСКИ ГЛАС И ЗАВОИ
+       ЦЯЛАТА КАРТА + ГРУДО (ГАРАЖИ/ЛОКАЦИИ) + ОТЛЯВО/ОТДЯСНО ГЛАС
        ========================================================= */
-    const TMP_CITIES = [
-      { name: "Сливен", x: 0.76, y: 0.68 },
-      { name: "Бургас", x: 0.84, y: 0.69 },
-      { name: "София", x: 0.66, y: 0.67 },
-      { name: "Пловдив", x: 0.71, y: 0.70 },
-      { name: "Варна", x: 0.83, y: 0.62 },
-      { name: "Русе", x: 0.75, y: 0.59 },
-      { name: "Белград", x: 0.58, y: 0.58 },
-      { name: "Букурещ", x: 0.74, y: 0.55 },
-      { name: "Виена", x: 0.49, y: 0.44 },
-      { name: "Прага", x: 0.44, y: 0.36 },
-      { name: "Берлин", x: 0.42, y: 0.25 },
-      { name: "Duisburg", x: 0.26, y: 0.29 },
-      { name: "Calais", x: 0.14, y: 0.31 },
-      { name: "Париж", x: 0.18, y: 0.41 },
-      { name: "Милано", x: 0.34, y: 0.53 },
-      { name: "Мюнхен", x: 0.39, y: 0.43 }
+    const DEFAULT_GARAGES_AND_SPOTS = [
+      // Локации и гаражи в Грудо
+      { name: "Грудо - Център", x: 0.79, y: 0.73, side: "right", isGarage: true },
+      { name: "Грудо - Гараж TransSliven", x: 0.81, y: 0.75, side: "right", isGarage: true },
+      { name: "Грудо - Логистична база", x: 0.77, y: 0.75, side: "left", isGarage: true },
+      { name: "Грудо - Автогара", x: 0.80, y: 0.72, side: "left", isGarage: true },
+      { name: "Грудо - Индустриален гараж", x: 0.82, y: 0.74, side: "right", isGarage: true },
+      // Български и ETS2 градове
+      { name: "Сливен", x: 0.76, y: 0.68, side: "right", isGarage: false },
+      { name: "Бургас", x: 0.84, y: 0.69, side: "right", isGarage: false },
+      { name: "София", x: 0.66, y: 0.67, side: "left", isGarage: false },
+      { name: "Пловдив", x: 0.71, y: 0.70, side: "right", isGarage: false },
+      { name: "Варна", x: 0.83, y: 0.62, side: "left", isGarage: false },
+      { name: "Русе", x: 0.75, y: 0.59, side: "right", isGarage: false },
+      { name: "Aberdeen", x: 0.10, y: 0.16, side: "left", isGarage: false },
+      { name: "Amsterdam", x: 0.23, y: 0.26, side: "right", isGarage: false },
+      { name: "Berlin", x: 0.42, y: 0.25, side: "right", isGarage: false },
+      { name: "Bern", x: 0.31, y: 0.46, side: "left", isGarage: false },
+      { name: "Bratislava", x: 0.53, y: 0.45, side: "right", isGarage: false },
+      { name: "Bremen", x: 0.33, y: 0.24, side: "left", isGarage: false },
+      { name: "Brno", x: 0.49, y: 0.40, side: "right", isGarage: false },
+      { name: "Brussels", x: 0.21, y: 0.31, side: "left", isGarage: false },
+      { name: "Calais", x: 0.14, y: 0.31, side: "right", isGarage: false },
+      { name: "Cambridge", x: 0.14, y: 0.26, side: "left", isGarage: false },
+      { name: "Cardiff", x: 0.08, y: 0.29, side: "left", isGarage: false },
+      { name: "Dortmund", x: 0.28, y: 0.28, side: "right", isGarage: false },
+      { name: "Dover", x: 0.13, y: 0.29, side: "left", isGarage: false },
+      { name: "Dresden", x: 0.44, y: 0.31, side: "right", isGarage: false },
+      { name: "Duisburg", x: 0.26, y: 0.29, side: "left", isGarage: false },
+      { name: "Edinburgh", x: 0.11, y: 0.20, side: "left", isGarage: false },
+      { name: "Erfurt", x: 0.37, y: 0.32, side: "right", isGarage: false },
+      { name: "Felixstowe", x: 0.16, y: 0.27, side: "right", isGarage: false },
+      { name: "Frankfurt am Main", x: 0.31, y: 0.35, side: "right", isGarage: false },
+      { name: "Geneva", x: 0.28, y: 0.48, side: "left", isGarage: false },
+      { name: "Glasgow", x: 0.09, y: 0.20, side: "left", isGarage: false },
+      { name: "Grimsby", x: 0.13, y: 0.23, side: "right", isGarage: false },
+      { name: "Hamburg", x: 0.36, y: 0.21, side: "right", isGarage: false },
+      { name: "Hannover", x: 0.34, y: 0.27, side: "left", isGarage: false },
+      { name: "Kassel", x: 0.33, y: 0.31, side: "right", isGarage: false },
+      { name: "Kiel", x: 0.36, y: 0.18, side: "left", isGarage: false },
+      { name: "Leipzig", x: 0.40, y: 0.30, side: "right", isGarage: false },
+      { name: "Liege", x: 0.23, y: 0.32, side: "left", isGarage: false },
+      { name: "Liverpool", x: 0.09, y: 0.24, side: "left", isGarage: false },
+      { name: "London", x: 0.11, y: 0.27, side: "right", isGarage: false },
+      { name: "Luxembourg", x: 0.25, y: 0.37, side: "left", isGarage: false },
+      { name: "Magdeburg", x: 0.39, y: 0.27, side: "right", isGarage: false },
+      { name: "Manchester", x: 0.10, y: 0.24, side: "right", isGarage: false },
+      { name: "Mannheim", x: 0.30, y: 0.37, side: "left", isGarage: false },
+      { name: "Munich", x: 0.39, y: 0.43, side: "right", isGarage: false },
+      { name: "Newcastle upon Tyne", x: 0.12, y: 0.21, side: "left", isGarage: false },
+      { name: "Nuremberg", x: 0.38, y: 0.37, side: "right", isGarage: false },
+      { name: "Osnabruck", x: 0.30, y: 0.27, side: "left", isGarage: false },
+      { name: "Paris", x: 0.18, y: 0.41, side: "right", isGarage: false },
+      { name: "Plymouth", x: 0.07, y: 0.32, side: "left", isGarage: false },
+      { name: "Prague", x: 0.44, y: 0.36, side: "right", isGarage: false },
+      { name: "Reims", x: 0.21, y: 0.39, side: "left", isGarage: false },
+      { name: "Rostock", x: 0.41, y: 0.19, side: "right", isGarage: false },
+      { name: "Rotterdam", x: 0.22, y: 0.28, side: "left", isGarage: false },
+      { name: "Salzburg", x: 0.43, y: 0.45, side: "right", isGarage: false },
+      { name: "Sheffield", x: 0.12, y: 0.24, side: "right", isGarage: false },
+      { name: "Southampton", x: 0.10, y: 0.30, side: "left", isGarage: false },
+      { name: "Stuttgart", x: 0.32, y: 0.40, side: "right", isGarage: false },
+      { name: "Turin", x: 0.30, y: 0.52, side: "left", isGarage: false },
+      { name: "Venice", x: 0.39, y: 0.51, side: "right", isGarage: false },
+      { name: "Verona", x: 0.36, y: 0.50, side: "left", isGarage: false },
+      { name: "Vienna", x: 0.49, y: 0.44, side: "right", isGarage: false },
+      { name: "Zurich", x: 0.33, y: 0.45, side: "left", isGarage: false },
+      { name: "Budapest", x: 0.56, y: 0.47, side: "right", isGarage: false },
+      { name: "Warsaw", x: 0.55, y: 0.27, side: "right", isGarage: false },
+      { name: "Krakow", x: 0.54, y: 0.36, side: "left", isGarage: false },
+      { name: "Gdansk", x: 0.51, y: 0.19, side: "right", isGarage: false },
+      { name: "Oslo", x: 0.43, y: 0.13, side: "left", isGarage: false },
+      { name: "Stockholm", x: 0.54, y: 0.14, side: "right", isGarage: false },
+      { name: "Gothenburg", x: 0.45, y: 0.16, side: "left", isGarage: false },
+      { name: "Lyon", x: 0.23, y: 0.49, side: "right", isGarage: false },
+      { name: "Marseille", x: 0.24, y: 0.57, side: "left", isGarage: false },
+      { name: "Milan", x: 0.34, y: 0.53, side: "right", isGarage: false },
+      { name: "Rome", x: 0.38, y: 0.62, side: "right", isGarage: false },
+      { name: "Bucharest", x: 0.74, y: 0.55, side: "right", isGarage: false },
+      { name: "Belgrade", x: 0.58, y: 0.58, side: "left", isGarage: false },
+      { name: "Zagreb", x: 0.50, y: 0.52, side: "right", isGarage: false },
+      { name: "Madrid", x: 0.11, y: 0.66, side: "left", isGarage: false },
+      { name: "Barcelona", x: 0.19, y: 0.64, side: "right", isGarage: false },
+      { name: "Lisbon", x: 0.05, y: 0.69, side: "left", isGarage: false },
+      { name: "Helsinki", x: 0.64, y: 0.13, side: "right", isGarage: false },
+      { name: "Riga", x: 0.61, y: 0.20, side: "left", isGarage: false },
+      { name: "Tallinn", x: 0.62, y: 0.16, side: "right", isGarage: false }
     ];
 
+    function loadCustomMapSpots() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_SPOTS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomMapSpots(spots) {
+      try {
+        localStorage.setItem(CUSTOM_SPOTS_STORAGE_KEY, JSON.stringify(spots));
+      } catch (e) {}
+    }
+
+    function getAllMapLocations() {
+      return [...DEFAULT_GARAGES_AND_SPOTS, ...loadCustomMapSpots()];
+    }
+
+    let TMP_CITIES = getAllMapLocations();
+    let pendingClickedCoords = null;
+
     const TMP_ROADS = [
+      ["Бургас", "Грудо - Център"], ["Грудо - Център", "Грудо - Гараж TransSliven"],
+      ["Грудо - Център", "Грудо - Логистична база"], ["Грудо - Център", "Грудо - Автогара"],
+      ["Грудо - Център", "Грудо - Индустриален гараж"],
       ["Бургас", "Сливен"], ["Сливен", "Пловдив"], ["Пловдив", "София"],
-      ["Сливен", "Варна"], ["Варна", "Русе"], ["Русе", "Букурещ"],
-      ["София", "Белград"], ["Белград", "Виена"], ["Виена", "Прага"],
-      ["Прага", "Берлин"], ["Берлин", "Duisburg"], ["Duisburg", "Calais"],
-      ["Calais", "Париж"], ["Париж", "Милано"], ["Милано", "Мюнхен"],
-      ["Мюнхен", "Виена"], ["Мюнхен", "Прага"]
+      ["Сливен", "Варна"], ["Варна", "Русе"], ["Русе", "Bucharest"],
+      ["София", "Belgrade"], ["Belgrade", "Vienna"], ["Vienna", "Prague"],
+      ["Prague", "Berlin"], ["Berlin", "Duisburg"], ["Duisburg", "Calais"],
+      ["Calais", "Paris"], ["Paris", "Milan"], ["Milan", "Munich"],
+      ["Munich", "Vienna"], ["Munich", "Prague"], ["Madrid", "Barcelona"],
+      ["London", "Dover"], ["Dover", "Calais"], ["Stockholm", "Gothenburg"],
+      ["Gothenburg", "Oslo"]
     ];
 
     let activeGpsRoute = null;
     let naviSignalChannel = null;
-    let voiceBgEnabled = true;
-    let deviceRealGpsEnabled = true;
+    let voiceMode = "gergana";
     let lastSpokenPhrase = "";
     let lastSpokenAt = 0;
+    let deviceRealGpsEnabled = true;
     let geoWatchId = null;
     let realCoords = null;
     let currentHeadingDeg = 0;
 
     let heroTruck = {
-      x: 0.76,
-      y: 0.68,
+      x: 0.79,
+      y: 0.73,
       progress: 0,
       speedKmh: 84,
       turnText: "Продължи направо",
@@ -3870,34 +4003,122 @@
       { nick: "NordicExpress", company: "Other", x: 0.43, y: 0.31, vx: 0.0002, vy: 0.00045 }
     ];
 
-    function speakBulgarianNavigation(phrase) {
-      if (!voiceBgEnabled || !phrase || !("speechSynthesis" in window)) return;
+    function syncDatalistWithCities() {
+      TMP_CITIES = getAllMapLocations();
+      const pill = document.getElementById("ets2CityCountPill");
+      if (pill) {
+        pill.textContent = `🟢 Цялата карта (${TMP_CITIES.length})`;
+      }
+      const dl = document.getElementById("tmpCitiesList");
+      if (!dl) return;
+      dl.innerHTML = "";
+      TMP_CITIES.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.name;
+        dl.appendChild(opt);
+      });
+    }
+
+    function addCustomMapSpot() {
+      const nameInput = document.getElementById("customSpotName");
+      const sideSel = document.getElementById("customSpotSide");
+      const name = (nameInput?.value || "").trim();
+      if (!name) return;
+
+      const x = pendingClickedCoords ? pendingClickedCoords.x : 0.80;
+      const y = pendingClickedCoords ? pendingClickedCoords.y : 0.74;
+      const side = sideSel?.value === "left" ? "left" : "right";
+
+      const spots = loadCustomMapSpots();
+      spots.push({ name, x, y, side, isGarage: true });
+      saveCustomMapSpots(spots);
+
+      pendingClickedCoords = null;
+      nameInput.value = "";
+      document.getElementById("clickMapHint").textContent =
+        `✅ Добавен: ${name} (${side === "right" ? "отдясно" : "отляво"})`;
+      document.getElementById("naviToCity").value = name;
+      document.getElementById("arrivalSideSelect").value = side;
+      syncDatalistWithCities();
+    }
+
+    function pickBestVoice(mode) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length === 0) return null;
+
+      if (mode === "en") {
+        return (
+          voices.find((v) => /en-/i.test(v.lang) && /(female|zira|samantha|victoria|google)/i.test(v.name)) ||
+          voices.find((v) => /en-/i.test(v.lang)) ||
+          null
+        );
+      }
+
+      if (mode === "gergana") {
+        return (
+          voices.find((v) => /bg/i.test(v.lang) && /(gergana|female|woman|kalina)/i.test(v.name)) ||
+          voices.find((v) => /bg/i.test(v.lang)) ||
+          null
+        );
+      }
+
+      return voices.find((v) => /bg/i.test(v.lang)) || null;
+    }
+
+    function speakNavigationPhrase(bgPhrase, enPhrase, force = false) {
+      if (voiceMode === "off" || !("speechSynthesis" in window)) return;
+      const phrase = voiceMode === "en" ? enPhrase : bgPhrase;
+      if (!phrase) return;
+
       const now = Date.now();
-      if (phrase === lastSpokenPhrase && now - lastSpokenAt < 9000) return;
+      if (!force && phrase === lastSpokenPhrase && now - lastSpokenAt < 9000) return;
       lastSpokenPhrase = phrase;
       lastSpokenAt = now;
 
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(phrase);
-        utter.lang = "bg-BG";
-        utter.rate = 1.02;
-        utter.pitch = 1.0;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const bgVoice = voices.find((v) => String(v.lang || "").toLowerCase().startsWith("bg"));
-        if (bgVoice) utter.voice = bgVoice;
+        if (voiceMode === "en") {
+          utter.lang = "en-US";
+          utter.rate = 1.0;
+          utter.pitch = 1.05;
+        } else if (voiceMode === "gergana") {
+          utter.lang = "bg-BG";
+          utter.rate = 0.98;
+          utter.pitch = 1.15;
+        } else {
+          utter.lang = "bg-BG";
+          utter.rate = 1.0;
+          utter.pitch = 1.0;
+        }
+
+        const chosen = pickBestVoice(voiceMode);
+        if (chosen) utter.voice = chosen;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
 
-    function toggleBulgarianVoice() {
-      voiceBgEnabled = !voiceBgEnabled;
-      const btn = document.getElementById("voiceToggleBtn");
-      if (btn) {
-        btn.textContent = voiceBgEnabled ? "🔊 Глас BG: ВКЛ" : "🔇 Глас BG: ИЗКЛ";
-      }
-      if (voiceBgEnabled) {
-        speakBulgarianNavigation("Гласовата навигация на български е включена.");
+    function handleVoiceModeChange(newMode) {
+      voiceMode = newMode || "gergana";
+      if (voiceMode === "gergana") {
+        speakNavigationPhrase(
+          "Здравей, аз съм Гергана. Навигацията на български е активна.",
+          "Hello, I am Gergana. Navigation is active.",
+          true
+        );
+      } else if (voiceMode === "bg") {
+        speakNavigationPhrase(
+          "Гласовата навигация на български е включена.",
+          "Bulgarian voice navigation enabled.",
+          true
+        );
+      } else if (voiceMode === "en") {
+        speakNavigationPhrase(
+          "English voice navigation enabled.",
+          "English voice navigation is now active.",
+          true
+        );
       }
     }
 
@@ -3940,16 +4161,24 @@
     }
 
     function initNaviCitiesAndRealtime() {
-      const dl = document.getElementById("tmpCitiesList");
-      if (dl && dl.children.length === 0) {
-        TMP_CITIES.forEach((c) => {
-          const opt = document.createElement("option");
-          opt.value = c.name;
-          dl.appendChild(opt);
+      syncDatalistWithCities();
+      startDeviceGeolocationWatch();
+
+      const canvas = document.getElementById("tmpMapCanvas");
+      if (canvas && !canvas.dataset.clickBound) {
+        canvas.dataset.clickBound = "1";
+        canvas.addEventListener("click", (evt) => {
+          const rect = canvas.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = Math.min(0.95, Math.max(0.05, (evt.clientX - rect.left) / rect.width));
+          const ny = Math.min(0.92, Math.max(0.08, (evt.clientY - rect.top) / rect.height));
+          pendingClickedCoords = { x: nx, y: ny };
+          const hint = document.getElementById("clickMapHint");
+          if (hint) {
+            hint.textContent = `📍 Избрана точка: X ${(nx * 100).toFixed(1)}, Y ${(ny * 100).toFixed(1)} — натисни „+ Добави“.`;
+          }
         });
       }
-
-      startDeviceGeolocationWatch();
 
       if (window.supabase && isSupabaseConfigured() && !naviSignalChannel) {
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -3964,7 +4193,11 @@
               heroTruck.x = payload.from.x;
               heroTruck.y = payload.from.y;
               updateNaviStatusBox();
-              speakBulgarianNavigation(`Зададен маршрут от ${payload.from.name} до ${payload.to.name}.`);
+              speakNavigationPhrase(
+                `Зададен маршрут от ${payload.from.name} до ${payload.to.name}.`,
+                `Route set from ${payload.from.name} to ${payload.to.name}.`,
+                true
+              );
               forwardRouteToLocalGameBridge(payload);
             }
           })
@@ -3984,25 +4217,44 @@
 
     function findCityByName(name) {
       const clean = (name || "").trim().toLowerCase();
+      if (!clean) return null;
       return TMP_CITIES.find((c) => c.name.toLowerCase() === clean) || null;
     }
 
+    function resolveArrivalSide(fromCity, toCity) {
+      const selected = document.getElementById("arrivalSideSelect")?.value || "auto";
+      if (selected === "left" || selected === "right") return selected;
+      if (toCity && (toCity.side === "left" || toCity.side === "right")) return toCity.side;
+      if (fromCity && toCity) {
+        return toCity.x >= fromCity.x ? "right" : "left";
+      }
+      return "right";
+    }
+
     function startPhoneNavigation() {
-      const fromName = document.getElementById("naviFromCity")?.value || "Сливен";
+      syncDatalistWithCities();
+      const fromName = document.getElementById("naviFromCity")?.value || "";
       const toName = document.getElementById("naviToCity")?.value || "";
-      const fromCity = findCityByName(fromName) || TMP_CITIES[0];
+      const fromCity = findCityByName(fromName);
       const toCity = findCityByName(toName);
 
-      if (!toCity) {
+      if (!fromCity || !toCity) {
         document.getElementById("naviRouteInfo").innerHTML =
-          "⚠️ Избери валиден град от списъка (напр. <strong>Бургас</strong>, <strong>София</strong>, <strong>Duisburg</strong>, <strong>Calais</strong>).";
-        speakBulgarianNavigation("Моля, избери валиден град за дестинация.");
+          "⚠️ Избери валиден <strong>начален град</strong> и <strong>дестинация / гараж</strong> от списъка.";
+        speakNavigationPhrase(
+          "Моля, избери начален град и дестинация.",
+          "Please select both a starting city and a destination.",
+          true
+        );
         return;
       }
+
+      const side = resolveArrivalSide(fromCity, toCity);
 
       activeGpsRoute = {
         from: fromCity,
         to: toCity,
+        side,
         startedAt: new Date().toLocaleTimeString()
       };
 
@@ -4020,7 +4272,11 @@
 
       forwardRouteToLocalGameBridge(activeGpsRoute);
       updateNaviStatusBox();
-      speakBulgarianNavigation(`Навигацията стартира от ${fromCity.name} към ${toCity.name}. Следвай указанията.`);
+      speakNavigationPhrase(
+        `Навигацията стартира от ${fromCity.name} към ${toCity.name}.`,
+        `Navigation started from ${fromCity.name} to ${toCity.name}.`,
+        true
+      );
     }
 
     function clearPhoneNavigation() {
@@ -4029,7 +4285,7 @@
       heroTruck.turnText = "Продължи направо";
       heroTruck.turnArrow = "⬆";
       document.getElementById("wazeTurnInstruction").textContent = "Маршрутът е изчистен";
-      document.getElementById("wazeTurnSub").textContent = "Избери нов град и натисни СТАРТ";
+      document.getElementById("wazeTurnSub").textContent = "Избери начален град и гараж/локация, после СТАРТ";
       document.getElementById("wazeTurnArrow").textContent = "⬆";
       document.getElementById("naviRouteInfo").innerHTML = "Маршрутът е изчистен.";
     }
@@ -4039,7 +4295,8 @@
       if (!box || !activeGpsRoute) return;
       const dx = (activeGpsRoute.to.x - activeGpsRoute.from.x) * 2800;
       const dy = (activeGpsRoute.to.y - activeGpsRoute.from.y) * 2200;
-      const km = Math.max(45, Math.round(Math.hypot(dx, dy)));
+      const km = Math.max(2, Math.round(Math.hypot(dx, dy)));
+      const sideBg = activeGpsRoute.side === "left" ? "Отляво" : "Отдясно";
       const coordText = realCoords && deviceRealGpsEnabled
         ? `GPS: ${realCoords.lat.toFixed(4)}, ${realCoords.lon.toFixed(4)}`
         : `Координати: X ${(heroTruck.x * 100).toFixed(1)}, Y ${(heroTruck.y * 100).toFixed(1)}`;
@@ -4047,7 +4304,7 @@
       box.innerHTML = `
         <div style="color:#4ade80; font-weight:800; margin-bottom:4px;">✅ Активен маршрут към ${activeGpsRoute.to.name}</div>
         <div><strong>От:</strong> ${activeGpsRoute.from.name} → <strong>До:</strong> ${activeGpsRoute.to.name}</div>
-        <div><strong>Разстояние:</strong> ~${km} км • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div>
+        <div><strong>Страна на пристигане:</strong> ${sideBg} • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч (~${km} км)</div>
         <div style="color:#9aa7bd; font-size:0.78rem; margin-top:3px;">${coordText}</div>
       `;
     }
@@ -4055,15 +4312,15 @@
     function updateWazeTurnGuidance() {
       if (!activeGpsRoute) return;
 
-      heroTruck.progress = Math.min(1, heroTruck.progress + 0.00055);
+      heroTruck.progress = Math.min(1, heroTruck.progress + 0.00075);
       const t = heroTruck.progress;
 
       const p0x = activeGpsRoute.from.x;
       const p0y = activeGpsRoute.from.y;
       const p2x = activeGpsRoute.to.x;
       const p2y = activeGpsRoute.to.y;
-      const midX = (p0x + p2x) * 0.5 + 0.05 * Math.sin(t * Math.PI * 2);
-      const midY = (p0y + p2y) * 0.5 + 0.05 * Math.cos(t * Math.PI * 2);
+      const midX = (p0x + p2x) * 0.5 + 0.04 * Math.sin(t * Math.PI * 2);
+      const midY = (p0y + p2y) * 0.5 + 0.04 * Math.cos(t * Math.PI * 2);
 
       const inv = 1 - t;
       const nx = inv * inv * p0x + 2 * inv * t * midX + t * t * p2x;
@@ -4075,33 +4332,64 @@
       currentHeadingDeg = Math.round(((angleRad * 180) / Math.PI + 360) % 360);
 
       const curvature = Math.sin(t * Math.PI * 3);
-      const remainingMeters = Math.max(50, Math.round((1 - t) * 14000));
-      const spokenDist = remainingMeters > 1000
+      const remainingMeters = Math.max(20, Math.round((1 - t) * 12000));
+      const spokenDistBg = remainingMeters > 1000
         ? `${(remainingMeters / 1000).toFixed(1)} километра`
-        : `${Math.round(remainingMeters / 50) * 50} метра`;
+        : `${Math.round(remainingMeters / 20) * 20} метра`;
+      const spokenDistEn = remainingMeters > 1000
+        ? `${(remainingMeters / 1000).toFixed(1)} kilometers`
+        : `${Math.round(remainingMeters / 20) * 20} meters`;
+
+      const side = activeGpsRoute.side === "left" ? "left" : "right";
+      const sideBgPhrase = side === "left"
+        ? "Местоположението ви е отляво."
+        : "Местоположението ви е отдясно.";
+      const sideEnPhrase = side === "left"
+        ? "Your destination is on the left."
+        : "Your destination is on the right.";
 
       if (t >= 0.995) {
         heroTruck.turnArrow = "🏁";
-        heroTruck.turnText = `Пристигна в ${activeGpsRoute.to.name}`;
-        speakBulgarianNavigation(`Пристигнахте в дестинацията ${activeGpsRoute.to.name}.`);
+        heroTruck.turnText = voiceMode === "en"
+          ? `Arrived (${side === "left" ? "left" : "right"})`
+          : `Пристигна (${side === "left" ? "отляво" : "отдясно"})`;
+        speakNavigationPhrase(
+          `Пристигнахте в дестинацията ${activeGpsRoute.to.name}. ${sideBgPhrase}`,
+          `You have arrived at ${activeGpsRoute.to.name}. ${sideEnPhrase}`
+        );
       } else if (curvature > 0.45) {
         heroTruck.turnArrow = "↪";
-        heroTruck.turnText = `След ${spokenDist} завий надясно`;
-        heroTruck.speedKmh = 62;
-        speakBulgarianNavigation(`След ${spokenDist} завий надясно.`);
+        heroTruck.turnText = voiceMode === "en"
+          ? `In ${spokenDistEn}, turn right`
+          : `След ${spokenDistBg} завий надясно`;
+        heroTruck.speedKmh = 58;
+        speakNavigationPhrase(
+          `След ${spokenDistBg}, завий надясно.`,
+          `In ${spokenDistEn}, turn right.`
+        );
       } else if (curvature < -0.45) {
         heroTruck.turnArrow = "↩";
-        heroTruck.turnText = `След ${spokenDist} завий наляво`;
-        heroTruck.speedKmh = 60;
-        speakBulgarianNavigation(`След ${spokenDist} завий наляво.`);
+        heroTruck.turnText = voiceMode === "en"
+          ? `In ${spokenDistEn}, turn left`
+          : `След ${spokenDistBg} завий наляво`;
+        heroTruck.speedKmh = 56;
+        speakNavigationPhrase(
+          `След ${spokenDistBg}, завий наляво.`,
+          `In ${spokenDistEn}, turn left.`
+        );
       } else {
         heroTruck.turnArrow = "⬆";
-        heroTruck.turnText = `Продължи направо (${spokenDist})`;
+        heroTruck.turnText = voiceMode === "en"
+          ? `Continue straight (${spokenDistEn})`
+          : `Продължи направо (${spokenDistBg})`;
         heroTruck.speedKmh = realCoords && deviceRealGpsEnabled && realCoords.speedKmh !== null
           ? realCoords.speedKmh
-          : 85;
+          : 78;
         if (t < 0.04) {
-          speakBulgarianNavigation(`Продължи направо към ${activeGpsRoute.to.name}.`);
+          speakNavigationPhrase(
+            `Продължи направо към ${activeGpsRoute.to.name}.`,
+            `Continue straight towards ${activeGpsRoute.to.name}.`
+          );
         }
       }
 
@@ -4146,19 +4434,22 @@
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
       }
 
+      // Зона на Грудо (подчертан сектор долу вдясно на картата)
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(w * 0.75, h * 0.70, w * 0.10, h * 0.08);
+      ctx.setLineDash([]);
+      ctx.font = "700 10px system-ui, sans-serif";
+      ctx.fillStyle = "#fde047";
+      ctx.fillText("СЕКТОР ГРУДО", w * 0.752, h * 0.695);
+
       TMP_ROADS.forEach(([aName, bName]) => {
         const a = findCityByName(aName);
         const b = findCityByName(bName);
         if (!a || !b) return;
-        ctx.strokeStyle = "rgba(251, 146, 60, 0.35)";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(a.x * w, a.y * h);
-        ctx.lineTo(b.x * w, b.y * h);
-        ctx.stroke();
-
-        ctx.strokeStyle = "rgba(254, 240, 138, 0.25)";
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "rgba(251, 146, 60, 0.32)";
+        ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.moveTo(a.x * w, a.y * h);
         ctx.lineTo(b.x * w, b.y * h);
@@ -4171,8 +4462,8 @@
         const p0y = activeGpsRoute.from.y * h;
         const p2x = activeGpsRoute.to.x * w;
         const p2y = activeGpsRoute.to.y * h;
-        const midX = ((activeGpsRoute.from.x + activeGpsRoute.to.x) * 0.5 + 0.05) * w;
-        const midY = ((activeGpsRoute.from.y + activeGpsRoute.to.y) * 0.5 + 0.05) * h;
+        const midX = ((activeGpsRoute.from.x + activeGpsRoute.to.x) * 0.5 + 0.04) * w;
+        const midY = ((activeGpsRoute.from.y + activeGpsRoute.to.y) * 0.5 + 0.04) * h;
 
         ctx.strokeStyle = "#22c55e";
         ctx.lineWidth = 7;
@@ -4188,17 +4479,33 @@
       TMP_CITIES.forEach((city) => {
         const cx = city.x * w;
         const cy = city.y * h;
-        ctx.fillStyle = "#e2e8f0";
-        ctx.beginPath();
-        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.font = "600 11px system-ui, sans-serif";
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillText(city.name, cx + 7, cy + 4);
+        if (city.isGarage) {
+          ctx.fillStyle = "#facc15";
+          ctx.fillRect(cx - 4, cy - 4, 8, 8);
+          ctx.font = "700 10px system-ui, sans-serif";
+          ctx.fillStyle = "#fef08a";
+          ctx.fillText(city.name, cx + 6, cy + 3);
+        } else {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = "500 9.5px system-ui, sans-serif";
+          ctx.fillStyle = "rgba(203, 213, 225, 0.78)";
+          ctx.fillText(city.name, cx + 5, cy + 3);
+        }
       });
 
-      // Позиция на активния камион (с българския трибагреник)
+      if (pendingClickedCoords) {
+        const px = pendingClickedCoords.x * w;
+        const py = pendingClickedCoords.y * h;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(px, py, 8, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       const hx = heroTruck.x * w;
       const hy = heroTruck.y * h;
       const hr = 10;
