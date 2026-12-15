@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TransSliven VTC</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -801,49 +803,75 @@
     .mod-actions-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .mod-status-msg { font-size: 0.78rem; color: #86efac; min-height: 16px; }
 
-    .nav-app-grid { display: grid; grid-template-columns: 315px 1fr; gap: 16px; align-items: start; }
+    /* =========================================================
+       TRANSSLIVEN GPS ВЪТРЕ В "НАВИГАЦИЯ"
+       ========================================================= */
+    .ts-gps-grid {
+      display: grid;
+      grid-template-columns: 335px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
 
-    @media (max-width: 860px) {
-      .nav-app-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .ts-gps-grid { grid-template-columns: 1fr; }
       .discord-sidebar { width: 100%; }
     }
 
-    .phone-nav-panel {
+    .ts-gps-panel {
       background: #0d131f;
-      border: 2px solid rgba(250, 204, 21, 0.35);
-      border-radius: 20px;
-      padding: 13px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 11px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
     }
 
-    .ets2-bridge-box {
-      background: rgba(37, 99, 235, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 12px;
-      padding: 9px 10px;
+    .ts-gps-header {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
     }
 
-    .ets2-telemetry-strip {
+    .ts-gps-brand {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #fef08a;
+    }
+
+    .ts-gps-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .ts-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: rgba(9, 13, 20, 0.75);
+      gap: 7px;
+    }
+
+    .ts-stat-card {
+      background: var(--panel-2);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 7px 8px;
+      padding: 7px 6px;
       text-align: center;
     }
 
-    .ets2-stat-val { font-size: 0.88rem; font-weight: 800; color: #fef08a; }
-    .ets2-stat-lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+    .ts-stat-val { font-size: 0.88rem; font-weight: 800; color: #ffffff; }
+    .ts-stat-lbl { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; }
 
-    .waze-turn-banner {
+    .ts-turn-banner {
       background: linear-gradient(135deg, #16a34a, #15803d);
       color: #ffffff;
       border-radius: 12px;
@@ -851,103 +879,41 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
     }
 
-    .waze-turn-arrow { font-size: 1.55rem; font-weight: 900; line-height: 1; min-width: 28px; text-align: center; }
+    .ts-turn-arrow { font-size: 1.45rem; font-weight: 900; min-width: 26px; text-align: center; }
 
-    .map-canvas-wrap {
+    .ts-row-inline { display: flex; gap: 6px; align-items: center; }
+
+    .ts-map-frame {
       position: relative;
+      height: 600px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #080d15;
-      height: 630px;
+      z-index: 2;
     }
 
-    #tmpMapCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    #tsGpsMap { width: 100%; height: 100%; }
 
-    .map-zoom-controls {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 4;
-    }
-
-    .map-zoom-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: rgba(11, 15, 23, 0.9);
-      color: #f3f6fb;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .map-zoom-btn:hover { border-color: #facc15; color: #fef08a; }
-
-    .map-legend {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      z-index: 4;
-    }
-
-    .dot-bg-flag {
-      width: 14px;
-      height: 14px;
+    .ts-truck-pin {
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0% 33%, #16a34a 33% 66%, #dc2626 66% 100%);
-      border: 1.5px solid #fff;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      background: #f97316;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.95);
     }
 
-    .dot-other-player {
-      width: 11px;
-      height: 11px;
+    .ts-dest-pin {
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      display: inline-block;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
-
-    .dot-ets2-pin {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      display: inline-block;
       background: #ef4444;
-      border: 2px solid #facc15;
-      box-shadow: 0 0 8px #ef4444;
-    }
-
-    .sync-status-pill {
-      font-size: 0.8rem;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #86efac;
-      font-weight: 600;
+      border: 3px solid #facc15;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1261,87 +1227,67 @@
 
     <section class="page-view" id="page-navi">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div>
-            <h1 style="margin-bottom:4px;">🗺️ Навигация</h1>
-            <p style="margin-bottom:0;">GPS карта с магистрали, градове/хъбове, <strong>ETS 2 Telemetry</strong> връзка (<code>http://localhost:25555</code>) и реален глас.</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <select id="voiceModeSelect" onchange="handleVoiceModeChange(this.value)" style="width:auto; padding:6px 10px; font-size:0.8rem; font-weight:700;">
-              <option value="bg">🎙️ Глас (BG)</option>
-              <option value="en">🇬🇧 Voice (EN)</option>
-              <option value="off">🔇 Изкл.</option>
-            </select>
-            <button type="button" class="btn-muted" id="deviceGpsBtn" style="padding:6px 10px; font-size:0.8rem;" onclick="toggleDeviceRealGps()">📡 GPS: АВТО</button>
-            <span class="sync-status-pill" id="ets2SyncPill">📍 GPS готов</span>
-          </div>
-        </div>
-
-        <div class="nav-app-grid">
-          <div class="phone-nav-panel">
-            <div class="ets2-bridge-box">
-              <label class="field-label" for="ets2TelemetryUrl" style="font-size:0.76rem; margin-bottom:0;">ETS 2 Telemetry / GPS адрес</label>
-              <div style="display:flex; gap:6px;">
-                <input type="text" id="ets2TelemetryUrl" value="http://localhost:25555" style="padding:7px 9px; font-size:0.82rem;" />
-                <button type="button" class="btn-blue" id="ets2ConnectBtn" style="padding:7px 11px; font-size:0.8rem; white-space:nowrap;" onclick="toggleEts2TelemetryLink()">Свържи</button>
-              </div>
-              <div id="ets2BridgeStatus" style="font-size:0.74rem; color:#93c5fd;">Несвързано с играта (ръчен/картов режим)</div>
+        <div class="ts-gps-grid">
+          <aside class="ts-gps-panel">
+            <div class="ts-gps-header">
+              <span class="ts-gps-brand">🚚 TransSliven GPS</span>
+              <span class="ts-gps-badge" id="tsGpsModeBadge">GPS ГОТОВ</span>
             </div>
 
-            <div class="ets2-telemetry-strip">
-              <div>
-                <div class="ets2-stat-val" id="hudSpeedVal">84 км/ч</div>
-                <div class="ets2-stat-lbl">Скорост</div>
+            <div class="ts-stats-grid">
+              <div class="ts-stat-card">
+                <div class="ts-stat-val" id="tsSpeedReadout">0 км/ч</div>
+                <div class="ts-stat-lbl">Скорост</div>
               </div>
-              <div>
-                <div class="ets2-stat-val" id="hudHeadingVal">090° E</div>
-                <div class="ets2-stat-lbl">Посока</div>
+              <div class="ts-stat-card">
+                <div class="ts-stat-val" id="tsHeadingReadout">000°</div>
+                <div class="ts-stat-lbl">Посока</div>
               </div>
-              <div>
-                <div class="ets2-stat-val" id="hudCoordsVal">0, 0</div>
-                <div class="ets2-stat-lbl">ETS2 X/Z</div>
+              <div class="ts-stat-card">
+                <div class="ts-stat-val" id="tsDistReadout">—</div>
+                <div class="ts-stat-lbl">Остава</div>
               </div>
             </div>
 
-            <div class="waze-turn-banner" id="wazeTurnBanner">
-              <div class="waze-turn-arrow" id="wazeTurnArrow">📍</div>
+            <div class="ts-turn-banner">
+              <div class="ts-turn-arrow" id="tsTurnArrow">📍</div>
               <div>
-                <div style="font-weight:900; font-size:0.92rem;" id="wazeTurnInstruction">Кликни върху картата</div>
-                <div style="font-size:0.75rem; opacity:0.9;" id="wazeTurnSub">Избери град, път или точка и натисни СТАРТ</div>
+                <div style="font-weight: 900; font-size: 0.9rem;" id="tsTurnMain">Избери цел на картата</div>
+                <div style="font-size: 0.74rem; opacity: 0.92;" id="tsTurnSub">Кликни върху картата или потърси град</div>
               </div>
             </div>
 
             <div>
-              <label class="field-label" for="arrivalSideSelect">Страна при пристигане</label>
-              <select id="arrivalSideSelect" style="padding:7px 9px; font-size:0.84rem;">
-                <option value="auto">Автоматично</option>
-                <option value="right">Отдясно</option>
-                <option value="left">Отляво</option>
-              </select>
+              <label class="field-label" for="tsSearchInput" style="font-size:0.78rem;">Търсене на град / адрес / хъб</label>
+              <div class="ts-row-inline">
+                <input type="text" id="tsSearchInput" placeholder="Напр. Сливен, Бургас, София..." onkeydown="if(event.key==='Enter'){event.preventDefault();tsSearchDestination();}" />
+                <button type="button" class="btn-blue" style="padding:8px 12px; font-size:0.82rem;" onclick="tsSearchDestination()">Търси</button>
+              </div>
             </div>
 
-            <button type="button" class="btn-orange" style="justify-content:center; padding:10px 16px; font-size:0.98rem;" onclick="startPhoneNavigation()">▶ СТАРТ</button>
-            <button type="button" class="btn-muted" style="justify-content:center; padding:8px 14px; font-size:0.88rem;" onclick="clearPhoneNavigation()">Изчисти</button>
+            <div>
+              <label class="field-label" for="tsEts2UrlInput" style="font-size:0.78rem;">ETS2 Telemetry адрес (по избор)</label>
+              <div class="ts-row-inline">
+                <input type="text" id="tsEts2UrlInput" value="http://localhost:25555/api/ets2/telemetry" />
+                <button type="button" class="btn-blue" id="tsEts2ToggleBtn" style="padding:8px 12px; font-size:0.82rem;" onclick="tsToggleEts2Link()">ETS2</button>
+              </div>
+              <div id="tsEts2StatusText" style="font-size:0.73rem; color:var(--muted); margin-top:4px;">
+                Работи в картов GPS режим (може да се върже и към ETS2).
+              </div>
+            </div>
 
-            <div id="naviRouteInfo" style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:0.8rem; color:var(--text);">
-              Кликни върху магистрала, град или сектор на картата за да маркираш цел, след което натисни <strong>СТАРТ</strong>.
+            <div class="ts-row-inline">
+              <button type="button" class="btn-orange" style="flex:1; justify-content:center; padding:10px 14px;" onclick="tsStartRoute()">▶ СТАРТ</button>
+              <button type="button" class="btn-muted" style="padding:10px 14px;" onclick="tsClearRoute()">Изчисти</button>
             </div>
-          </div>
 
-          <div class="map-canvas-wrap">
-            <div class="map-zoom-controls">
-              <button type="button" class="map-zoom-btn" onclick="adjustMapZoom(0.2)" title="Приближи">+</button>
-              <button type="button" class="map-zoom-btn" onclick="adjustMapZoom(-0.2)" title="Отдалечи">−</button>
-              <button type="button" class="map-zoom-btn" onclick="resetMapZoom()" title="Нулирай мащаб">↺</button>
+            <div id="tsRouteSummaryBox" style="background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.8rem; color:var(--text);">
+              Кликни върху картата за да зададеш маркер (цел) и натисни <strong>СТАРТ</strong>.
             </div>
-            <canvas id="tmpMapCanvas"></canvas>
-            <div class="map-legend">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-bg-flag"></span> Твоят камион</span>
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-ets2-pin"></span> Маркер (цел)</span>
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-other-player"></span> Други играчи</span>
-              <span style="color:#f59e0b; font-weight:700;">━━ Магистрала</span>
-              <span style="color:#4ade80; font-weight:700;">━━ GPS Маршрут</span>
-            </div>
+          </aside>
+
+          <div class="ts-map-frame">
+            <div id="tsGpsMap"></div>
           </div>
         </div>
       </div>
@@ -3006,6 +2952,223 @@
       });
     }
 
+    /* =========================================================
+       TRANSSLIVEN GPS ЛОГИКА ВЪТРЕ В "НАВИГАЦИЯ"
+       ========================================================= */
+    let tsMap = null;
+    let tsTruckLatLng = null;
+    let tsDestLatLng = null;
+    let tsDestLabel = "";
+    let tsRouteCoords = [];
+    let tsRouteStepIndex = 0;
+    let tsRouteTimer = null;
+    let tsEts2Timer = null;
+    let tsEts2Active = false;
+    let tsTruckMarker = null;
+    let tsDestMarker = null;
+    let tsRouteLine = null;
+
+    function tsSpeakBg(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "bg-BG";
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function initTransSlivenGpsMap() {
+      const mapEl = document.getElementById("tsGpsMap");
+      if (!mapEl || !window.L) return;
+
+      if (!tsMap) {
+        tsTruckLatLng = L.latLng(42.685, 26.329);
+        tsMap = L.map("tsGpsMap", { zoomControl: true }).setView(tsTruckLatLng, 8);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap | TransSliven GPS"
+        }).addTo(tsMap);
+
+        const truckIcon = L.divIcon({ className: "ts-truck-pin", iconSize: [18, 18] });
+        tsTruckMarker = L.marker(tsTruckLatLng, { icon: truckIcon })
+          .addTo(tsMap)
+          .bindPopup("TransSliven GPS — Камион");
+
+        tsRouteLine = L.polyline([], { color: "#22c55e", weight: 5 }).addTo(tsMap);
+
+        tsMap.on("click", (e) => {
+          tsSetDestination(e.latlng, `${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`);
+        });
+      }
+
+      setTimeout(() => {
+        if (tsMap) tsMap.invalidateSize();
+      }, 120);
+    }
+
+    function tsSetDestination(latlng, label) {
+      initTransSlivenGpsMap();
+      tsDestLatLng = latlng;
+      tsDestLabel = label || `${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)}`;
+
+      const destIcon = L.divIcon({ className: "ts-dest-pin", iconSize: [16, 16] });
+      if (!tsDestMarker) {
+        tsDestMarker = L.marker(tsDestLatLng, { icon: destIcon }).addTo(tsMap);
+      } else {
+        tsDestMarker.setLatLng(tsDestLatLng);
+      }
+      tsDestMarker.bindPopup(`Цел: ${tsDestLabel}`).openPopup();
+
+      document.getElementById("tsTurnMain").textContent = `Цел: ${tsDestLabel}`;
+      document.getElementById("tsTurnSub").textContent = "Натисни СТАРТ за изчисляване на маршрута";
+      document.getElementById("tsRouteSummaryBox").innerHTML =
+        `📌 Маркирана цел: <strong>${tsDestLabel}</strong>. Натисни <strong>СТАРТ</strong>.`;
+    }
+
+    async function tsSearchDestination() {
+      const q = (document.getElementById("tsSearchInput")?.value || "").trim();
+      if (!q) return;
+      initTransSlivenGpsMap();
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const latlng = L.latLng(parseFloat(data[0].lat), parseFloat(data[0].lon));
+          tsMap.setView(latlng, 11);
+          tsSetDestination(latlng, data[0].display_name.split(",")[0]);
+        }
+      } catch (e) {
+        document.getElementById("tsRouteSummaryBox").textContent = "Грешка при търсене на локация.";
+      }
+    }
+
+    async function tsStartRoute() {
+      initTransSlivenGpsMap();
+      if (!tsDestLatLng) {
+        document.getElementById("tsRouteSummaryBox").innerHTML =
+          "⚠️ Първо кликни върху картата или потърси град, след което натисни <strong>СТАРТ</strong>.";
+        return;
+      }
+
+      if (tsRouteTimer) {
+        clearInterval(tsRouteTimer);
+        tsRouteTimer = null;
+      }
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${tsTruckLatLng.lng},${tsTruckLatLng.lat};${tsDestLatLng.lng},${tsDestLatLng.lat}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.routes && data.routes[0] && data.routes[0].geometry) {
+          tsRouteCoords = data.routes[0].geometry.coordinates.map(([lng, lat]) => L.latLng(lat, lng));
+          const totalKm = (data.routes[0].distance / 1000).toFixed(1);
+          const totalMin = Math.max(1, Math.round(data.routes[0].duration / 60));
+          tsRouteLine.setLatLngs(tsRouteCoords);
+          tsMap.fitBounds(tsRouteLine.getBounds(), { padding: [30, 30] });
+          document.getElementById("tsDistReadout").textContent = `${totalKm} км`;
+          document.getElementById("tsRouteSummaryBox").innerHTML =
+            `✅ Маршрут до <strong>${tsDestLabel}</strong> • <strong>${totalKm} км</strong> (~${totalMin} мин)`;
+          tsSpeakBg(`Маршрутът до ${tsDestLabel} е зададен. Разстояние ${totalKm} километра.`);
+        } else {
+          tsRouteCoords = [tsTruckLatLng, tsDestLatLng];
+          tsRouteLine.setLatLngs(tsRouteCoords);
+        }
+      } catch (e) {
+        tsRouteCoords = [tsTruckLatLng, tsDestLatLng];
+        tsRouteLine.setLatLngs(tsRouteCoords);
+      }
+
+      tsRouteStepIndex = 0;
+      document.getElementById("tsGpsModeBadge").textContent = "НАВИГАЦИЯ АКТИВНА";
+
+      tsRouteTimer = setInterval(() => {
+        if (tsEts2Active) return;
+        if (tsRouteStepIndex >= tsRouteCoords.length - 1) {
+          clearInterval(tsRouteTimer);
+          tsRouteTimer = null;
+          document.getElementById("tsSpeedReadout").textContent = "0 км/ч";
+          document.getElementById("tsDistReadout").textContent = "0.0 км";
+          document.getElementById("tsTurnArrow").textContent = "🏁";
+          document.getElementById("tsTurnMain").textContent = "Пристигнахте в целта";
+          document.getElementById("tsTurnSub").textContent = tsDestLabel;
+          tsSpeakBg(`Пристигнахте в ${tsDestLabel}.`);
+          return;
+        }
+
+        const prev = tsRouteCoords[tsRouteStepIndex];
+        tsRouteStepIndex += 1;
+        const next = tsRouteCoords[tsRouteStepIndex];
+        tsTruckLatLng = next;
+        tsTruckMarker.setLatLng(tsTruckLatLng);
+
+        const dLat = next.lat - prev.lat;
+        const dLng = next.lng - prev.lng;
+        const brg = Math.round(((Math.atan2(dLng, dLat) * 180) / Math.PI + 360) % 360);
+        const remMeters = tsTruckLatLng.distanceTo(tsDestLatLng);
+
+        document.getElementById("tsSpeedReadout").textContent = "85 км/ч";
+        document.getElementById("tsHeadingReadout").textContent = `${String(brg).padStart(3, "0")}°`;
+        document.getElementById("tsDistReadout").textContent = `${(remMeters / 1000).toFixed(1)} км`;
+        document.getElementById("tsTurnArrow").textContent = "⬆";
+        document.getElementById("tsTurnMain").textContent = `Следвай маршрута към ${tsDestLabel}`;
+        document.getElementById("tsTurnSub").textContent = `Остават ${(remMeters / 1000).toFixed(1)} км`;
+      }, 450);
+    }
+
+    function tsClearRoute() {
+      if (tsRouteTimer) { clearInterval(tsRouteTimer); tsRouteTimer = null; }
+      tsDestLatLng = null;
+      tsDestLabel = "";
+      tsRouteCoords = [];
+      tsRouteStepIndex = 0;
+      if (tsRouteLine) tsRouteLine.setLatLngs([]);
+      if (tsDestMarker && tsMap) { tsMap.removeLayer(tsDestMarker); tsDestMarker = null; }
+      document.getElementById("tsSpeedReadout").textContent = "0 км/ч";
+      document.getElementById("tsDistReadout").textContent = "—";
+      document.getElementById("tsTurnArrow").textContent = "📍";
+      document.getElementById("tsTurnMain").textContent = "Избери цел на картата";
+      document.getElementById("tsTurnSub").textContent = "Кликни върху картата или потърси град";
+      document.getElementById("tsGpsModeBadge").textContent = "GPS ГОТОВ";
+      document.getElementById("tsRouteSummaryBox").innerHTML =
+        "Кликни върху картата за да зададеш маркер (цел) и натисни <strong>СТАРТ</strong>.";
+    }
+
+    function tsToggleEts2Link() {
+      const btn = document.getElementById("tsEts2ToggleBtn");
+      const status = document.getElementById("tsEts2StatusText");
+      const url = (document.getElementById("tsEts2UrlInput")?.value || "").trim();
+
+      if (tsEts2Active) {
+        tsEts2Active = false;
+        if (tsEts2Timer) { clearInterval(tsEts2Timer); tsEts2Timer = null; }
+        btn.textContent = "ETS2";
+        status.textContent = "ETS2 връзката е изключена.";
+        return;
+      }
+
+      tsEts2Active = true;
+      btn.textContent = "Спри";
+      status.textContent = `Свързване с ${url}...`;
+
+      tsEts2Timer = setInterval(async () => {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP");
+          const data = await res.json();
+          const tr = data.truck || data;
+          const spd = typeof tr.speed === "number" ? Math.abs(Math.round(tr.speed)) : 0;
+          const hdg = typeof tr.heading === "number" ? Math.round(((tr.heading * 360) % 360 + 360) % 360) : 0;
+          document.getElementById("tsSpeedReadout").textContent = `${spd} км/ч`;
+          document.getElementById("tsHeadingReadout").textContent = `${String(hdg).padStart(3, "0")}°`;
+          status.textContent = `ETS2 телеметрия активна • ${spd} км/ч`;
+        } catch (e) {
+          status.textContent = "Няма връзка към локалния ETS2 сървър (провери дали работи).";
+        }
+      }, 700);
+    }
+
     function openPage(pageId) {
       document.querySelectorAll(".page-view").forEach((sec) => {
         sec.classList.toggle("active", sec.id === "page-" + pageId);
@@ -3020,7 +3183,7 @@
         renderDiscordSidebar();
       }
       if (pageId === "my-apps") renderMyApplications();
-      if (pageId === "navi") { initNaviRealtime(); renderTmpRealisticMap(); }
+      if (pageId === "navi") initTransSlivenGpsMap();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3429,597 +3592,6 @@
       renderChatFeed();
     }
 
-    /* =========================================================
-       ETS 2 GPS MAPA VUTRE V "НАВИГАЦИЯ"
-       ========================================================= */
-    const ETS2_NODES = [
-      { id: 0, label: "Hamburg Hub", x: 0.12, y: 0.22, highway: true, hub: true },
-      { id: 1, label: "Hannover A7", x: 0.23, y: 0.20, highway: true, hub: false },
-      { id: 2, label: "Berlin Ring", x: 0.35, y: 0.23, highway: true, hub: true },
-      { id: 3, label: "Poznan E30", x: 0.47, y: 0.21, highway: true, hub: false },
-      { id: 4, label: "Warszawa Hub", x: 0.59, y: 0.24, highway: true, hub: true },
-
-      { id: 5, label: "Dortmund A2", x: 0.15, y: 0.35, highway: true, hub: false },
-      { id: 6, label: "Kassel A7", x: 0.27, y: 0.34, highway: false, hub: false },
-      { id: 7, label: "Leipzig Hub", x: 0.39, y: 0.35, highway: true, hub: true },
-      { id: 8, label: "Wroclaw A4", x: 0.51, y: 0.37, highway: false, hub: false },
-      { id: 9, label: "Katowice A1", x: 0.63, y: 0.35, highway: true, hub: true },
-
-      { id: 10, label: "Koln Hub", x: 0.19, y: 0.49, highway: false, hub: true },
-      { id: 11, label: "Frankfurt A3", x: 0.31, y: 0.48, highway: true, hub: true },
-      { id: 12, label: "Nurnberg A9", x: 0.43, y: 0.49, highway: false, hub: false },
-      { id: 13, label: "Prague Hub", x: 0.55, y: 0.50, highway: true, hub: true },
-      { id: 14, label: "Brno D1", x: 0.67, y: 0.47, highway: false, hub: false },
-
-      { id: 15, label: "Mannheim A6", x: 0.24, y: 0.63, highway: false, hub: false },
-      { id: 16, label: "Stuttgart Hub", x: 0.36, y: 0.62, highway: true, hub: true },
-      { id: 17, label: "Munich Hub", x: 0.48, y: 0.63, highway: true, hub: true },
-      { id: 18, label: "Linz A1", x: 0.60, y: 0.62, highway: true, hub: false },
-      { id: 19, label: "Vienna Hub", x: 0.72, y: 0.59, highway: true, hub: true },
-
-      { id: 20, label: "Basel A5", x: 0.42, y: 0.75, highway: false, hub: false },
-      { id: 21, label: "Zurich Hub", x: 0.54, y: 0.74, highway: true, hub: true },
-      { id: 22, label: "Innsbruck A12", x: 0.66, y: 0.73, highway: true, hub: false },
-      { id: 23, label: "Graz A9", x: 0.76, y: 0.70, highway: true, hub: false },
-      { id: 24, label: "Maribor Hub", x: 0.84, y: 0.67, highway: false, hub: true },
-
-      { id: 25, label: "Grudo West", x: 0.76, y: 0.76, highway: false, hub: false },
-      { id: 26, label: "Grudo Depot", x: 0.81, y: 0.74, highway: false, hub: true },
-      { id: 27, label: "Grudo East", x: 0.85, y: 0.76, highway: false, hub: false },
-      { id: 28, label: "Grudo Yard", x: 0.78, y: 0.81, highway: false, hub: false },
-      { id: 29, label: "Grudo Port", x: 0.83, y: 0.81, highway: false, hub: false }
-    ];
-
-    const ETS2_EDGES = [
-      [0, 1], [1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [7, 8], [8, 9],
-      [10, 11], [11, 12], [12, 13], [13, 14], [15, 16], [16, 17], [17, 18], [18, 19],
-      [20, 21], [21, 22], [22, 23], [23, 24],
-      [0, 5], [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [6, 11], [7, 12], [8, 13], [9, 14],
-      [10, 15], [11, 16], [12, 17], [13, 18], [14, 19], [16, 20], [17, 21], [18, 22], [19, 23],
-      [19, 25], [23, 26], [24, 27], [25, 26], [26, 27], [25, 28], [26, 29], [28, 29]
-    ];
-
-    function buildAdjacency() {
-      const adj = Array.from({ length: ETS2_NODES.length }, () => []);
-      ETS2_EDGES.forEach(([a, b]) => {
-        const dist = Math.hypot(ETS2_NODES[a].x - ETS2_NODES[b].x, ETS2_NODES[a].y - ETS2_NODES[b].y);
-        adj[a].push({ to: b, cost: dist });
-        adj[b].push({ to: a, cost: dist });
-      });
-      return adj;
-    }
-
-    const ETS2_ADJ = buildAdjacency();
-
-    function findNearestNodeIndex(nx, ny) {
-      let bestIdx = 0, bestDist = Infinity;
-      for (let i = 0; i < ETS2_NODES.length; i++) {
-        const d = Math.hypot(ETS2_NODES[i].x - nx, ETS2_NODES[i].y - ny);
-        if (d < bestDist) { bestDist = d; bestIdx = i; }
-      }
-      return bestIdx;
-    }
-
-    function findRoadPath(startX, startY, targetX, targetY) {
-      const startIdx = findNearestNodeIndex(startX, startY);
-      const goalIdx = findNearestNodeIndex(targetX, targetY);
-      const n = ETS2_NODES.length;
-      const dist = Array(n).fill(Infinity), prev = Array(n).fill(-1), visited = Array(n).fill(false);
-      dist[startIdx] = 0;
-
-      for (let step = 0; step < n; step++) {
-        let u = -1, best = Infinity;
-        for (let i = 0; i < n; i++) {
-          if (!visited[i] && dist[i] < best) { best = dist[i]; u = i; }
-        }
-        if (u === -1 || u === goalIdx) break;
-        visited[u] = true;
-        for (const edge of ETS2_ADJ[u]) {
-          const v = edge.to;
-          if (!visited[v] && dist[u] + edge.cost < dist[v]) { dist[v] = dist[u] + edge.cost; prev[v] = u; }
-        }
-      }
-
-      const nodeChain = [];
-      let curr = goalIdx;
-      while (curr !== -1) {
-        nodeChain.push(curr);
-        if (curr === startIdx) break;
-        curr = prev[curr];
-      }
-      nodeChain.reverse();
-
-      const pts = [{ x: startX, y: startY }];
-      nodeChain.forEach((idx) => {
-        const nd = ETS2_NODES[idx];
-        const last = pts[pts.length - 1];
-        if (Math.hypot(last.x - nd.x, last.y - nd.y) > 0.008) pts.push({ x: nd.x, y: nd.y });
-      });
-      const tail = pts[pts.length - 1];
-      if (Math.hypot(tail.x - targetX, tail.y - targetY) > 0.004) pts.push({ x: targetX, y: targetY });
-      return pts;
-    }
-
-    let selectedEts2Pin = null, activeEts2Route = null, naviSignalChannel = null;
-    let voiceMode = "bg", lastSpokenPhrase = "", lastSpokenAt = 0;
-    let deviceRealGpsEnabled = true, geoWatchId = null, realCoords = null, currentHeadingDeg = 90;
-    let mapZoom = 1.0, mapPanX = 0, mapPanY = 0;
-
-    let ets2TelemetryConnected = false;
-    let ets2PollTimer = null;
-    let liveEts2GameCoords = null;
-
-    let heroTruck = { x: ETS2_NODES[26].x, y: ETS2_NODES[26].y, speedKmh: 84, turnText: "Кликни върху картата", turnArrow: "📍" };
-    let livePlayers = [
-      { nick: "TransSliven_BG", company: "TransSliven", nodeIdx: 7, nextIdx: 8, t: 0.3, speed: 0.0022 },
-      { nick: "Driver_01", company: "Other", nodeIdx: 10, nextIdx: 11, t: 0.2, speed: 0.0025 },
-      { nick: "EuroTrucker99", company: "Other", nodeIdx: 17, nextIdx: 18, t: 0.5, speed: 0.0026 },
-      { nick: "CargoMaster", company: "Other", nodeIdx: 12, nextIdx: 13, t: 0.4, speed: 0.0021 },
-      { nick: "NordicExpress", company: "Other", nodeIdx: 3, nextIdx: 4, t: 0.2, speed: 0.0028 }
-    ];
-
-    function headingToCardinal(deg) {
-      const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
-      const idx = Math.round(((deg % 360) + 360) % 360 / 45) % 8;
-      return `${String(Math.round(((deg % 360) + 360) % 360)).padStart(3, "0")}° ${dirs[idx]}`;
-    }
-
-    function updateEts2HudStrip() {
-      const spEl = document.getElementById("hudSpeedVal");
-      const hdEl = document.getElementById("hudHeadingVal");
-      const crEl = document.getElementById("hudCoordsVal");
-      if (spEl) spEl.textContent = `${heroTruck.speedKmh} км/ч`;
-      if (hdEl) hdEl.textContent = headingToCardinal(currentHeadingDeg);
-      if (crEl) {
-        if (ets2TelemetryConnected && liveEts2GameCoords) {
-          crEl.textContent = `${Math.round(liveEts2GameCoords.x)}, ${Math.round(liveEts2GameCoords.z)}`;
-        } else {
-          const simX = Math.round((heroTruck.x - 0.5) * 90000);
-          const simZ = Math.round((heroTruck.y - 0.5) * 90000);
-          crEl.textContent = `${simX}, ${simZ}`;
-        }
-      }
-    }
-
-    function normalizeTelemetryEndpoint(rawUrl) {
-      let clean = (rawUrl || "").trim();
-      if (!clean) return "";
-      if (!/^https?:\/\//i.test(clean)) clean = "http://" + clean;
-      clean = clean.replace(/\/+$/, "");
-      if (!/\/api\/ets2\/telemetry$/i.test(clean)) {
-        clean = clean + "/api/ets2/telemetry";
-      }
-      return clean;
-    }
-
-    async function pollEts2TelemetryOnce(endpoint) {
-      try {
-        const res = await fetch(endpoint, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP_" + res.status);
-        const data = await res.json();
-        const truck = data.truck || data;
-        const gameX = typeof truck.x === "number" ? truck.x : (typeof data.x === "number" ? data.x : null);
-        const gameZ = typeof truck.z === "number" ? truck.z : (typeof data.z === "number" ? data.z : null);
-        const speedVal = typeof truck.speed === "number" ? Math.abs(Math.round(truck.speed)) : (typeof data.speedKmh === "number" ? Math.round(data.speedKmh) : null);
-        const headingVal = typeof truck.heading === "number" ? truck.heading : (typeof data.heading === "number" ? data.heading : null);
-
-        if (gameX !== null && gameZ !== null) {
-          liveEts2GameCoords = { x: gameX, z: gameZ };
-          heroTruck.x = Math.min(0.92, Math.max(0.08, 0.5 + gameX / 90000));
-          heroTruck.y = Math.min(0.88, Math.max(0.12, 0.5 + gameZ / 90000));
-        }
-        if (speedVal !== null) heroTruck.speedKmh = speedVal;
-        if (headingVal !== null) currentHeadingDeg = Math.round(((headingVal * 360) % 360 + 360) % 360);
-
-        const stEl = document.getElementById("ets2BridgeStatus");
-        const pillEl = document.getElementById("ets2SyncPill");
-        if (stEl) {
-          stEl.style.color = "#4ade80";
-          stEl.textContent = liveEts2GameCoords
-            ? `Свързан с ETS 2 • X:${Math.round(liveEts2GameCoords.x)} Z:${Math.round(liveEts2GameCoords.z)} • ${heroTruck.speedKmh} км/ч`
-            : `Свързан с ETS 2 Telemetry • ${heroTruck.speedKmh} км/ч`;
-        }
-        if (pillEl) pillEl.textContent = "🟢 ETS2 LIVE";
-        updateEts2HudStrip();
-      } catch (e) {
-        const stEl = document.getElementById("ets2BridgeStatus");
-        const pillEl = document.getElementById("ets2SyncPill");
-        if (stEl) {
-          stEl.style.color = "#fca5a5";
-          stEl.textContent = "Няма отговор от ETS 2 telemetry (провери дали сървърът работи на адреса)";
-        }
-        if (pillEl) pillEl.textContent = "🟡 Чака ETS2";
-      }
-    }
-
-    function toggleEts2TelemetryLink() {
-      const btn = document.getElementById("ets2ConnectBtn");
-      const inputEl = document.getElementById("ets2TelemetryUrl");
-      const stEl = document.getElementById("ets2BridgeStatus");
-
-      if (ets2TelemetryConnected) {
-        ets2TelemetryConnected = false;
-        if (ets2PollTimer) { clearInterval(ets2PollTimer); ets2PollTimer = null; }
-        if (btn) btn.textContent = "Свържи";
-        if (stEl) { stEl.style.color = "#93c5fd"; stEl.textContent = "Връзката с ETS 2 telemetry е изключена."; }
-        return;
-      }
-
-      const endpoint = normalizeTelemetryEndpoint(inputEl?.value || "http://localhost:25555");
-      if (!endpoint) return;
-
-      ets2TelemetryConnected = true;
-      if (btn) btn.textContent = "Изключи";
-      pollEts2TelemetryOnce(endpoint);
-      ets2PollTimer = setInterval(() => {
-        if (ets2TelemetryConnected) pollEts2TelemetryOnce(endpoint);
-      }, 600);
-    }
-
-    function adjustMapZoom(delta) {
-      mapZoom = Math.min(2.4, Math.max(0.85, Number((mapZoom + delta).toFixed(2))));
-      if (mapZoom <= 1.0) { mapPanX = 0; mapPanY = 0; }
-    }
-
-    function resetMapZoom() { mapZoom = 1.0; mapPanX = 0; mapPanY = 0; }
-
-    function screenToWorldNorm(clientX, clientY, canvas) {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      const sx = clientX - rect.left, sy = clientY - rect.top;
-      const cx = rect.width * 0.5, cy = rect.height * 0.5;
-      const wx = (sx - cx) / mapZoom + cx - mapPanX;
-      const wy = (sy - cy) / mapZoom + cy - mapPanY;
-      return { x: Math.min(0.96, Math.max(0.04, wx / rect.width)), y: Math.min(0.92, Math.max(0.08, wy / rect.height)) };
-    }
-
-    function pickBestVoice(mode) {
-      if (!("speechSynthesis" in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-      if (mode === "en") return voices.find((v) => /en-/i.test(v.lang)) || null;
-      return voices.find((v) => /bg/i.test(v.lang)) || null;
-    }
-
-    function speakNavigationPhrase(bgPhrase, enPhrase, force = false) {
-      if (voiceMode === "off" || !("speechSynthesis" in window)) return;
-      const phrase = voiceMode === "en" ? enPhrase : bgPhrase;
-      if (!phrase) return;
-      const now = Date.now();
-      if (!force && phrase === lastSpokenPhrase && now - lastSpokenAt < 9000) return;
-      lastSpokenPhrase = phrase;
-      lastSpokenAt = now;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(phrase);
-        utter.lang = voiceMode === "en" ? "en-US" : "bg-BG";
-        utter.rate = 1.0;
-        utter.pitch = 1.0;
-        const chosen = pickBestVoice(voiceMode);
-        if (chosen) utter.voice = chosen;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }
-
-    function handleVoiceModeChange(newMode) {
-      voiceMode = newMode || "bg";
-      if (voiceMode === "bg") speakNavigationPhrase("Гласовата навигация на български е активна.", "Voice navigation is active.", true);
-      else if (voiceMode === "en") speakNavigationPhrase("English voice navigation enabled.", "English voice navigation is active.", true);
-    }
-
-    function startDeviceGeolocationWatch() {
-      if (!("geolocation" in navigator)) return;
-      if (geoWatchId !== null) navigator.geolocation.clearWatch(geoWatchId);
-      geoWatchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          if (!deviceRealGpsEnabled || ets2TelemetryConnected) return;
-          realCoords = {
-            lat: pos.coords.latitude,
-            lon: pos.coords.longitude,
-            heading: typeof pos.coords.heading === "number" && !Number.isNaN(pos.coords.heading) ? pos.coords.heading : null,
-            speedKmh: typeof pos.coords.speed === "number" && !Number.isNaN(pos.coords.speed) ? Math.round(pos.coords.speed * 3.6) : null
-          };
-          if (realCoords.heading !== null) currentHeadingDeg = realCoords.heading;
-          if (realCoords.speedKmh !== null && realCoords.speedKmh > 0) heroTruck.speedKmh = realCoords.speedKmh;
-        },
-        () => {},
-        { enableHighAccuracy: true, maximumAge: 1000, timeout: 5000 }
-      );
-    }
-
-    function toggleDeviceRealGps() {
-      deviceRealGpsEnabled = !deviceRealGpsEnabled;
-      const btn = document.getElementById("deviceGpsBtn");
-      if (btn) btn.textContent = deviceRealGpsEnabled ? "📡 GPS: АВТО" : "🎮 СИМУЛАЦИЯ";
-      if (deviceRealGpsEnabled) startDeviceGeolocationWatch();
-    }
-
-    function initNaviRealtime() {
-      startDeviceGeolocationWatch();
-      const canvas = document.getElementById("tmpMapCanvas");
-      if (canvas && !canvas.dataset.clickBound) {
-        canvas.dataset.clickBound = "1";
-        canvas.addEventListener("wheel", (evt) => { evt.preventDefault(); adjustMapZoom(evt.deltaY < 0 ? 0.18 : -0.18); }, { passive: false });
-        canvas.addEventListener("click", (evt) => {
-          const worldPt = screenToWorldNorm(evt.clientX, evt.clientY, canvas);
-          if (!worldPt) return;
-          const selSide = document.getElementById("arrivalSideSelect")?.value || "auto";
-          const side = selSide === "left" || selSide === "right" ? selSide : (worldPt.x >= heroTruck.x ? "right" : "left");
-
-          const nearestIdx = findNearestNodeIndex(worldPt.x, worldPt.y);
-          const nearestNode = ETS2_NODES[nearestIdx];
-          const snapToHub = nearestNode && Math.hypot(nearestNode.x - worldPt.x, nearestNode.y - worldPt.y) < 0.032;
-          const pinX = snapToHub ? nearestNode.x : worldPt.x;
-          const pinY = snapToHub ? nearestNode.y : worldPt.y;
-          const pinLabel = snapToHub ? nearestNode.label : `X ${(pinX * 100).toFixed(1)}, Y ${(pinY * 100).toFixed(1)}`;
-
-          selectedEts2Pin = { x: pinX, y: pinY, side, label: pinLabel };
-          document.getElementById("ets2SyncPill").textContent = `📌 ${pinLabel}`;
-          document.getElementById("wazeTurnArrow").textContent = "📌";
-          document.getElementById("wazeTurnInstruction").textContent = `Цел: ${pinLabel}`;
-          document.getElementById("wazeTurnSub").textContent = "Натисни СТАРТ за път по GPS мрежата";
-          document.getElementById("naviRouteInfo").innerHTML =
-            `📌 Маркирана цел: <strong>${pinLabel}</strong> (${side === "left" ? "отляво" : "отдясно"}). Натисни <strong>СТАРТ</strong>.`;
-        });
-      }
-
-      if (window.supabase && isSupabaseConfigured() && !naviSignalChannel) {
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        naviSignalChannel = sb.channel("transsliven-live-gps", { config: { broadcast: { self: false } } });
-        naviSignalChannel.on("broadcast", { event: "ets2_pin_start" }, ({ payload }) => {
-          if (payload && typeof payload.targetX === "number" && typeof payload.targetY === "number") {
-            selectedEts2Pin = { x: payload.targetX, y: payload.targetY, side: payload.side || "right", label: payload.label || "Цел" };
-            const pathPts = findRoadPath(heroTruck.x, heroTruck.y, payload.targetX, payload.targetY);
-            activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: payload.targetX, targetY: payload.targetY, side: payload.side || "right", label: payload.label || "Цел" };
-            updateNaviStatusBox();
-            forwardPinToEts2(activeEts2Route);
-          }
-        }).subscribe();
-      }
-    }
-
-    async function forwardPinToEts2(routeObj) {
-      const baseRaw = (document.getElementById("ets2TelemetryUrl")?.value || "http://localhost:25555").trim().replace(/\/+$/, "").replace(/\/api\/ets2\/telemetry$/i, "");
-      try {
-        await fetch(`${baseRaw}/api/ets2/set-waypoint`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ marker: "ETS2_WAYPOINT", x: routeObj.targetX, y: routeObj.targetY, side: routeObj.side, path: routeObj.pathPts || [], timestamp: Date.now() })
-        });
-      } catch (e) {}
-    }
-
-    function startPhoneNavigation() {
-      if (!selectedEts2Pin) {
-        document.getElementById("naviRouteInfo").innerHTML = "⚠️ Първо натисни върху картата където искаш да отидеш, след което натисни <strong>СТАРТ</strong>.";
-        speakNavigationPhrase("Моля, натисни върху картата къде искаш да отидеш и след това натисни старт.", "Please click on the map where you want to go, then press start.", true);
-        return;
-      }
-      const selSide = document.getElementById("arrivalSideSelect")?.value || "auto";
-      const side = selSide === "left" || selSide === "right" ? selSide : (selectedEts2Pin.x >= heroTruck.x ? "right" : "left");
-      selectedEts2Pin.side = side;
-      const pathPts = findRoadPath(heroTruck.x, heroTruck.y, selectedEts2Pin.x, selectedEts2Pin.y);
-      activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: selectedEts2Pin.x, targetY: selectedEts2Pin.y, side, label: selectedEts2Pin.label || "Цел" };
-      document.getElementById("ets2SyncPill").textContent = "🟢 GPS Маршрут активен";
-      if (naviSignalChannel) naviSignalChannel.send({ type: "broadcast", event: "ets2_pin_start", payload: activeEts2Route });
-      forwardPinToEts2(activeEts2Route);
-      updateNaviStatusBox();
-      speakNavigationPhrase(`Маршрутът до ${activeEts2Route.label} е зададен. Следвам магистралата.`, `Route to ${activeEts2Route.label} set. Following the road.`, true);
-    }
-
-    function clearPhoneNavigation() {
-      selectedEts2Pin = null; activeEts2Route = null;
-      heroTruck.turnArrow = "📍"; heroTruck.turnText = "Кликни върху картата";
-      document.getElementById("ets2SyncPill").textContent = ets2TelemetryConnected ? "🟢 ETS2 LIVE" : "📍 GPS готов";
-      document.getElementById("wazeTurnArrow").textContent = "📍";
-      document.getElementById("wazeTurnInstruction").textContent = "Кликни върху картата";
-      document.getElementById("wazeTurnSub").textContent = "Избери град, път или точка и натисни СТАРТ";
-      document.getElementById("naviRouteInfo").innerHTML = "Кликни върху магистрала, град или сектор на картата за да маркираш цел, след което натисни <strong>СТАРТ</strong>.";
-    }
-
-    function updateNaviStatusBox() {
-      const box = document.getElementById("naviRouteInfo");
-      const target = activeEts2Route || selectedEts2Pin;
-      if (!box || !target) return;
-      const sideBg = target.side === "left" ? "Отляво" : "Отдясно";
-      const destLabel = target.label || "Цел";
-      box.innerHTML = `<div style="color:#4ade80; font-weight:800; margin-bottom:3px;">✅ Навигация активна • ${destLabel}</div><div><strong>Страна:</strong> ${sideBg} • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div>`;
-    }
-
-    function computeTurnAngleDeg(a, b, c) {
-      const ang1 = Math.atan2(b.y - a.y, b.x - a.x);
-      const ang2 = Math.atan2(c.y - b.y, c.x - b.x);
-      let diff = ((ang2 - ang1) * 180) / Math.PI;
-      while (diff > 180) diff -= 360;
-      while (diff < -180) diff += 360;
-      return diff;
-    }
-
-    function updateWazeTurnGuidance() {
-      if (!activeEts2Route || !Array.isArray(activeEts2Route.pathPts) || activeEts2Route.pathPts.length < 2) return;
-      const pts = activeEts2Route.pathPts;
-      const side = activeEts2Route.side === "left" ? "left" : "right";
-      const sideBgPhrase = side === "left" ? "Местоположението ви е отляво." : "Местоположението ви е отдясно.";
-      const sideEnPhrase = side === "left" ? "Your destination is on the left." : "Your destination is on the right.";
-      const idx = activeEts2Route.segIndex;
-
-      if (idx >= pts.length - 1) {
-        if (!ets2TelemetryConnected) {
-          heroTruck.x = pts[pts.length - 1].x; heroTruck.y = pts[pts.length - 1].y; heroTruck.speedKmh = 0;
-        }
-        heroTruck.turnArrow = "🏁";
-        heroTruck.turnText = voiceMode === "en" ? `Arrived (${side})` : `Пристигна (${side === "left" ? "отляво" : "отдясно"})`;
-        speakNavigationPhrase(`Пристигнахте в маркираната локация. ${sideBgPhrase}`, `You have arrived at the marked location. ${sideEnPhrase}`);
-        updateNaviStatusBox();
-        updateEts2HudStrip();
-        return;
-      }
-
-      const pA = pts[idx], pB = pts[idx + 1];
-      const segLen = Math.max(0.005, Math.hypot(pB.x - pA.x, pB.y - pA.y));
-      if (!ets2TelemetryConnected) {
-        activeEts2Route.segT += 0.0024 / segLen;
-        if (activeEts2Route.segT >= 1) { activeEts2Route.segT = 0; activeEts2Route.segIndex += 1; }
-        const curIdx = Math.min(activeEts2Route.segIndex, pts.length - 2);
-        const curA = pts[curIdx], curB = pts[curIdx + 1], curT = Math.min(1, activeEts2Route.segT);
-        heroTruck.x = curA.x + (curB.x - curA.x) * curT;
-        heroTruck.y = curA.y + (curB.y - curA.y) * curT;
-        currentHeadingDeg = Math.round(((Math.atan2(curB.y - curA.y, curB.x - curA.x) * 180) / Math.PI + 360) % 360);
-      } else {
-        activeEts2Route.segIndex = findNearestNodeIndex(heroTruck.x, heroTruck.y);
-      }
-
-      const curIdx = Math.min(activeEts2Route.segIndex, pts.length - 2);
-      const curA = pts[curIdx], curB = pts[curIdx + 1];
-
-      let remDist = Math.hypot(curB.x - heroTruck.x, curB.y - heroTruck.y);
-      for (let k = curIdx + 1; k < pts.length - 1; k++) remDist += Math.hypot(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y);
-      const remainingMeters = Math.max(25, Math.round(remDist * 14000));
-      const spokenDistBg = remainingMeters > 1000 ? `${(remainingMeters / 1000).toFixed(1)} километра` : `${Math.round(remainingMeters / 25) * 25} метра`;
-      const spokenDistEn = remainingMeters > 1000 ? `${(remainingMeters / 1000).toFixed(1)} kilometers` : `${Math.round(remainingMeters / 25) * 25} meters`;
-      const nextTurnAngle = curIdx + 2 < pts.length ? computeTurnAngleDeg(curA, curB, pts[curIdx + 2]) : 0;
-
-      if (nextTurnAngle > 24) {
-        heroTruck.turnArrow = "↪";
-        heroTruck.turnText = voiceMode === "en" ? `In ${spokenDistEn}, turn right` : `След ${spokenDistBg} завий надясно`;
-        if (!ets2TelemetryConnected) heroTruck.speedKmh = 62;
-        speakNavigationPhrase(`След ${spokenDistBg}, завий надясно.`, `In ${spokenDistEn}, turn right.`);
-      } else if (nextTurnAngle < -24) {
-        heroTruck.turnArrow = "↩";
-        heroTruck.turnText = voiceMode === "en" ? `In ${spokenDistEn}, turn left` : `След ${spokenDistBg} завий наляво`;
-        if (!ets2TelemetryConnected) heroTruck.speedKmh = 60;
-        speakNavigationPhrase(`След ${spokenDistBg}, завий наляво.`, `In ${spokenDistEn}, turn left.`);
-      } else {
-        heroTruck.turnArrow = "⬆";
-        heroTruck.turnText = voiceMode === "en" ? `Continue straight (${spokenDistEn})` : `Продължи направо (${spokenDistBg})`;
-        if (!ets2TelemetryConnected) {
-          heroTruck.speedKmh = realCoords && deviceRealGpsEnabled && realCoords.speedKmh !== null ? realCoords.speedKmh : 86;
-        }
-      }
-
-      document.getElementById("wazeTurnArrow").textContent = heroTruck.turnArrow;
-      document.getElementById("wazeTurnInstruction").textContent = heroTruck.turnText;
-      document.getElementById("wazeTurnSub").textContent = `Посока: ${headingToCardinal(currentHeadingDeg)} • Скорост: ${heroTruck.speedKmh} км/ч`;
-      updateNaviStatusBox();
-      updateEts2HudStrip();
-    }
-
-    function renderTmpRealisticMap() {
-      const canvas = document.getElementById("tmpMapCanvas");
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) { canvas.width = rect.width; canvas.height = rect.height; }
-
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width, h = canvas.height;
-      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 30, w * 0.5, h * 0.5, w * 0.75);
-      bgGrad.addColorStop(0, "#152336"); bgGrad.addColorStop(0.6, "#0c1522"); bgGrad.addColorStop(1, "#070b12");
-      ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
-
-      ctx.save();
-      ctx.translate(w * 0.5 + mapPanX, h * 0.5 + mapPanY);
-      ctx.scale(mapZoom, mapZoom);
-      ctx.translate(-w * 0.5, -h * 0.5);
-
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)"; ctx.lineWidth = 1;
-      for (let gx = 0; gx < w; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
-      for (let gy = 0; gy < h; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
-
-      ctx.strokeStyle = "rgba(250, 204, 21, 0.35)"; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
-      ctx.strokeRect(w * 0.745, h * 0.695, w * 0.125, h * 0.14); ctx.setLineDash([]);
-      ctx.font = "700 10px system-ui, sans-serif"; ctx.fillStyle = "#fde047";
-      ctx.fillText("СЕКТОР ГРУДО", w * 0.75, h * 0.686);
-
-      ETS2_EDGES.forEach(([a, b]) => {
-        const na = ETS2_NODES[a], nb = ETS2_NODES[b];
-        const isHighway = na.highway && nb.highway;
-        ctx.strokeStyle = isHighway ? "rgba(245, 158, 11, 0.46)" : "rgba(148, 163, 184, 0.24)";
-        ctx.lineWidth = isHighway ? 5.5 : 3;
-        ctx.beginPath(); ctx.moveTo(na.x * w, na.y * h); ctx.lineTo(nb.x * w, nb.y * h); ctx.stroke();
-      });
-
-      ETS2_NODES.forEach((nd) => {
-        ctx.fillStyle = nd.hub ? "#facc15" : (nd.highway ? "#fb923c" : "#64748b");
-        ctx.beginPath(); ctx.arc(nd.x * w, nd.y * h, nd.hub ? 4.2 : 2.6, 0, Math.PI * 2); ctx.fill();
-        if (nd.hub) {
-          ctx.font = "700 10px system-ui, sans-serif";
-          ctx.fillStyle = "rgba(226, 232, 240, 0.78)";
-          ctx.fillText(nd.label, nd.x * w + 6, nd.y * h - 5);
-        }
-      });
-
-      if (activeEts2Route && Array.isArray(activeEts2Route.pathPts) && activeEts2Route.pathPts.length > 1) {
-        updateWazeTurnGuidance();
-        const pts = activeEts2Route.pathPts;
-        ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 6.5; ctx.lineJoin = "round"; ctx.lineCap = "round";
-        ctx.shadowColor = "#22c55e"; ctx.shadowBlur = 14;
-        ctx.beginPath();
-        pts.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(pt.x * w, pt.y * h); else ctx.lineTo(pt.x * w, pt.y * h); });
-        ctx.stroke(); ctx.shadowBlur = 0;
-      }
-
-      if (selectedEts2Pin) {
-        const mx = selectedEts2Pin.x * w, my = selectedEts2Pin.y * h;
-        ctx.strokeStyle = "rgba(250, 204, 21, 0.7)"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(mx, my, 15, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = "#ef4444";
-        ctx.beginPath(); ctx.arc(mx, my - 7, 7, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(mx - 5, my - 2); ctx.lineTo(mx + 5, my - 2); ctx.lineTo(mx, my + 7); ctx.closePath(); ctx.fill();
-        ctx.font = "800 11px system-ui, sans-serif"; ctx.fillStyle = "#fef08a";
-        ctx.fillText(selectedEts2Pin.label || "ЦЕЛ", mx + 12, my + 2);
-      }
-
-      const hx = heroTruck.x * w, hy = heroTruck.y * h, hr = 10;
-      ctx.save();
-      ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.clip();
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(hx - hr, hy - hr, hr * 2, (hr * 2) / 3);
-      ctx.fillStyle = "#16a34a"; ctx.fillRect(hx - hr, hy - hr + (hr * 2) / 3, hr * 2, (hr * 2) / 3);
-      ctx.fillStyle = "#dc2626"; ctx.fillRect(hx - hr, hy - hr + ((hr * 2) * 2) / 3, hr * 2, (hr * 2) / 3);
-      ctx.restore();
-      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.stroke();
-      ctx.font = "800 11px system-ui, sans-serif"; ctx.fillStyle = "#fef08a";
-      ctx.fillText(`ТИ (${heroTruck.speedKmh} км/ч)`, hx + 13, hy + 4);
-
-      livePlayers.forEach((p) => {
-        const na = ETS2_NODES[p.nodeIdx], nb = ETS2_NODES[p.nextIdx] || na;
-        const segLen = Math.max(0.01, Math.hypot(nb.x - na.x, nb.y - na.y));
-        p.t += p.speed / segLen;
-        if (p.t >= 1) {
-          p.t = 0;
-          const neighbors = ETS2_ADJ[p.nextIdx] || [];
-          const prevNode = p.nodeIdx;
-          p.nodeIdx = p.nextIdx;
-          const candidates = neighbors.filter((e) => e.to !== prevNode);
-          const pickPool = candidates.length > 0 ? candidates : neighbors;
-          if (pickPool.length > 0) p.nextIdx = pickPool[Math.floor(Math.random() * pickPool.length)].to;
-        }
-        const px = (na.x + (nb.x - na.x) * p.t) * w, py = (na.y + (nb.y - na.y) * p.t) * h;
-
-        if (p.company === "TransSliven") {
-          const r = 8;
-          ctx.save(); ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.clip();
-          ctx.fillStyle = "#ffffff"; ctx.fillRect(px - r, py - r, r * 2, (r * 2) / 3);
-          ctx.fillStyle = "#16a34a"; ctx.fillRect(px - r, py - r + (r * 2) / 3, r * 2, (r * 2) / 3);
-          ctx.fillStyle = "#dc2626"; ctx.fillRect(px - r, py - r + ((r * 2) * 2) / 3, r * 2, (r * 2) / 3);
-          ctx.restore();
-          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.stroke();
-          ctx.font = "700 11px system-ui, sans-serif"; ctx.fillStyle = "#86efac";
-          ctx.fillText(p.nick, px + 11, py + 4);
-        } else {
-          ctx.fillStyle = "#38bdf8"; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 8;
-          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-          ctx.font = "500 10px system-ui, sans-serif"; ctx.fillStyle = "#7dd3fc";
-          ctx.fillText(p.nick, px + 8, py + 3);
-        }
-      });
-
-      ctx.restore();
-      updateEts2HudStrip();
-      requestAnimationFrame(renderTmpRealisticMap);
-    }
-
     try {
       const savedNick = localStorage.getItem(CHAT_NICK_KEY);
       if (savedNick) document.getElementById("chatNick").value = savedNick;
@@ -4035,9 +3607,7 @@
 
     refreshRegisteredUsersFromSupabase();
     syncModerationsFromSupabase();
-    initNaviRealtime();
     renderDiscordSidebar();
-    renderTmpRealisticMap();
     generateNewTestSet();
     createSnowflakes();
     setLang("bg");
