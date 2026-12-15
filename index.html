@@ -686,14 +686,6 @@
       background: rgba(37, 99, 235, 0.16);
     }
 
-    .chat-msg.mod-sys {
-      align-self: center;
-      max-width: 95%;
-      border-left-color: #facc15;
-      background: rgba(250, 204, 21, 0.08);
-      font-size: 0.86rem;
-    }
-
     .chat-meta {
       display: flex;
       justify-content: space-between;
@@ -796,7 +788,6 @@
 
     .mod-panel-box {
       border-top: 1px solid rgba(239, 68, 68, 0.35);
-      padding-top: 10px;
       display: none;
       flex-direction: column;
       gap: 8px;
@@ -819,7 +810,7 @@
       min-height: 16px;
     }
 
-    .nav-app-grid { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
+    .nav-app-grid { display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
 
     @media (max-width: 860px) {
       .nav-app-grid { grid-template-columns: 1fr; }
@@ -835,6 +826,16 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+    }
+
+    .ets2-bridge-box {
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .waze-turn-banner {
@@ -1258,22 +1259,30 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
             <h1 style="margin-bottom:4px;">🧭 ETS2 Пътна Карта & Навигация</h1>
-            <p style="margin-bottom:0;">Кликни върху картата за да поставиш <strong>ETS2 маркер</strong> и натисни <strong>СТАРТ</strong> — камионът следва истинската пътна мрежа до точката ти с глас (Гергана BG / English) и страна отляво/отдясно.</p>
+            <p style="margin-bottom:0;">Свържи с <strong>ETS 2 Telemetry</strong> (напр. <code>http://localhost:25555</code>) за точни координати от играта или кликни върху картата за маршрут по пътя с реален глас.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <select id="voiceModeSelect" onchange="handleVoiceModeChange(this.value)" style="width:auto; padding:6px 10px; font-size:0.8rem; font-weight:700;">
-              <option value="gergana">🎙️ Гергана (BG)</option>
-              <option value="bg">🔊 Български (BG)</option>
-              <option value="en">🇬🇧 English (EN)</option>
+              <option value="bg">🎙️ Глас (BG)</option>
+              <option value="en">🇬🇧 Voice (EN)</option>
               <option value="off">🔇 Изкл.</option>
             </select>
             <button type="button" class="btn-muted" id="deviceGpsBtn" style="padding:6px 10px; font-size:0.8rem;" onclick="toggleDeviceRealGps()">📡 GPS: АВТО</button>
-            <span class="sync-status-pill" id="ets2SyncPill">📍 ETS2 Маркер готов</span>
+            <span class="sync-status-pill" id="ets2SyncPill">📍 ETS2 GPS готов</span>
           </div>
         </div>
 
         <div class="nav-app-grid">
           <div class="phone-nav-panel">
+            <div class="ets2-bridge-box">
+              <label class="field-label" for="ets2TelemetryUrl" style="font-size:0.76rem; margin-bottom:0;">ETS 2 Telemetry / GPS адрес</label>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="ets2TelemetryUrl" value="http://localhost:25555" style="padding:7px 9px; font-size:0.82rem;" />
+                <button type="button" class="btn-blue" id="ets2ConnectBtn" style="padding:7px 11px; font-size:0.8rem; white-space:nowrap;" onclick="toggleEts2TelemetryLink()">Свържи</button>
+              </div>
+              <div id="ets2BridgeStatus" style="font-size:0.74rem; color:#93c5fd;">Несвързано с играта (ръчен/картов режим)</div>
+            </div>
+
             <div class="waze-turn-banner" id="wazeTurnBanner">
               <div class="waze-turn-arrow" id="wazeTurnArrow">📍</div>
               <div>
@@ -1521,7 +1530,7 @@
     }
 
     /* =========================================================
-       РЕАЛНА МОДЕРАЦИЯ (MUTE / UNMUTE / KICK)
+       РЕАЛНА МОДЕРАЦИЯ (MUTE / UNMUTE / KICK) БЕЗ СИСТЕМЕН СПАМ В ЧАТА
        ========================================================= */
     function loadModerations() {
       try {
@@ -1623,17 +1632,17 @@
 
       if (state.status === "kicked") {
         banner.style.display = "block";
-        banner.textContent = "👢 Изгонен си от модератор от чата. Не можеш да изпращаш съобщения.";
+        banner.textContent = "Изгонен си от модератор от чата. Не можеш да изпращаш съобщения.";
         if (sendBtn) sendBtn.disabled = true;
         if (inputEl) inputEl.disabled = true;
       } else if (state.status === "muted_perm") {
         banner.style.display = "block";
-        banner.textContent = "🔇 Мутиран си постоянно от модератор. Не можеш да пишеш в чата.";
+        banner.textContent = "Мутиран си постоянно от модератор. Не можеш да пишеш в чата.";
         if (sendBtn) sendBtn.disabled = true;
         if (inputEl) inputEl.disabled = true;
       } else if (state.status === "muted_temp") {
         banner.style.display = "block";
-        banner.textContent = `🔇 Мутиран си от модератор. Оставащо време: ~${state.remainingMin} мин.`;
+        banner.textContent = `Мутиран си от модератор. Оставащо време: ~${state.remainingMin} мин.`;
         if (sendBtn) sendBtn.disabled = true;
         if (inputEl) inputEl.disabled = true;
       } else {
@@ -1660,38 +1669,29 @@
       const modNick = getCurrentChatNick();
       const durationVal = document.getElementById("modDurationSelect")?.value || "5";
 
-      let sysText = "";
+      let statusLabel = "";
       if (actionType === "mute") {
         if (durationVal === "perm") {
           await persistModerationRecord(targetNick, "muted", null, modNick);
-          sysText = `🔇 ${modNick} мутира ${targetNick} постоянно.`;
+          statusLabel = `${targetNick} е мутиран постоянно.`;
         } else {
           const mins = Math.max(1, Number(durationVal) || 5);
           const untilMs = Date.now() + mins * 60000;
           await persistModerationRecord(targetNick, "muted", untilMs, modNick);
-          sysText = `🔇 ${modNick} мутира ${targetNick} за ${mins} мин.`;
+          statusLabel = `${targetNick} е мутиран за ${mins} мин.`;
         }
       } else if (actionType === "unmute") {
         await persistModerationRecord(targetNick, "none", null, modNick);
-        sysText = `🔊 ${modNick} махна mute-а на ${targetNick}.`;
+        statusLabel = `Махнат mute на ${targetNick}.`;
       } else if (actionType === "kick") {
         await persistModerationRecord(targetNick, "kicked", null, modNick);
-        sysText = `👢 ${modNick} изгони ${targetNick} от чата.`;
+        statusLabel = `${targetNick} е изгонен от чата.`;
       } else if (actionType === "restore") {
         await persistModerationRecord(targetNick, "none", null, modNick);
-        sysText = `↩ ${modNick} върна ${targetNick} в чата.`;
+        statusLabel = `${targetNick} е върнат в чата.`;
       }
 
-      const msgs = loadChatMessages();
-      msgs.push({
-        nick: "🛡️ Система",
-        isSystem: true,
-        text: sysText,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      saveChatMessages(msgs);
-
-      if (statusEl) statusEl.textContent = sysText;
+      if (statusEl) statusEl.textContent = statusLabel;
       renderChatFeed();
       renderDiscordSidebar();
     }
@@ -2842,7 +2842,7 @@
       try {
         const raw = localStorage.getItem(CHAT_STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed) ? parsed.filter((m) => !m.isSystem) : [];
       } catch (e) { return []; }
     }
 
@@ -2870,8 +2870,8 @@
 
       msgs.forEach((m) => {
         const item = document.createElement("div");
-        const isSelf = !m.isSystem && activeNick && m.nick.toLowerCase() === activeNick;
-        item.className = "chat-msg" + (m.isSystem ? " mod-sys" : (isSelf ? " self" : ""));
+        const isSelf = activeNick && m.nick.toLowerCase() === activeNick;
+        item.className = "chat-msg" + (isSelf ? " self" : "");
 
         const meta = document.createElement("div");
         meta.className = "chat-meta";
@@ -3307,7 +3307,7 @@
       registeredUsersCache.forEach((n) => names.add(n));
       const sess = loadSession();
       if (sess?.nick) names.add(sess.nick);
-      loadChatMessages().forEach((m) => { if (!m.isSystem && m.nick) names.add(m.nick); });
+      loadChatMessages().forEach((m) => { if (m.nick) names.add(m.nick); });
       loadAppHistory().forEach((a) => { if (a.nick) names.add(a.nick); });
       return Array.from(names);
     }
@@ -3430,7 +3430,7 @@
     }
 
     /* =========================================================
-       ИСТИНСКА ETS2 ПЪТНА МРЕЖА + PATHFINDING ПО ПЪТИЩАТА
+       ETS2 TELEMETRY / GPS ВРЪЗКА + ПЪТНА МРЕЖА + РЕАЛЕН ГЛАС
        ========================================================= */
     const ETS2_NODES = [
       { id: 0, x: 0.12, y: 0.24, highway: true }, { id: 1, x: 0.22, y: 0.22, highway: true },
@@ -3524,9 +3524,13 @@
     }
 
     let selectedEts2Pin = null, activeEts2Route = null, naviSignalChannel = null;
-    let voiceMode = "gergana", lastSpokenPhrase = "", lastSpokenAt = 0;
+    let voiceMode = "bg", lastSpokenPhrase = "", lastSpokenAt = 0;
     let deviceRealGpsEnabled = true, geoWatchId = null, realCoords = null, currentHeadingDeg = 0;
     let mapZoom = 1.0, mapPanX = 0, mapPanY = 0;
+
+    let ets2TelemetryConnected = false;
+    let ets2PollTimer = null;
+    let liveEts2GameCoords = null;
 
     let heroTruck = { x: ETS2_NODES[26].x, y: ETS2_NODES[26].y, speedKmh: 84, turnText: "Кликни върху картата", turnArrow: "📍" };
     let livePlayers = [
@@ -3536,6 +3540,82 @@
       { nick: "CargoMaster", company: "Other", nodeIdx: 12, nextIdx: 13, t: 0.4, speed: 0.0021 },
       { nick: "NordicExpress", company: "Other", nodeIdx: 3, nextIdx: 4, t: 0.2, speed: 0.0028 }
     ];
+
+    function normalizeTelemetryEndpoint(rawUrl) {
+      let clean = (rawUrl || "").trim();
+      if (!clean) return "";
+      if (!/^https?:\/\//i.test(clean)) clean = "http://" + clean;
+      clean = clean.replace(/\/+$/, "");
+      if (!/\/api\/ets2\/telemetry$/i.test(clean)) {
+        clean = clean + "/api/ets2/telemetry";
+      }
+      return clean;
+    }
+
+    async function pollEts2TelemetryOnce(endpoint) {
+      try {
+        const res = await fetch(endpoint, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP_" + res.status);
+        const data = await res.json();
+        const truck = data.truck || data;
+        const gameX = typeof truck.x === "number" ? truck.x : (typeof data.x === "number" ? data.x : null);
+        const gameZ = typeof truck.z === "number" ? truck.z : (typeof data.z === "number" ? data.z : null);
+        const speedVal = typeof truck.speed === "number" ? Math.abs(Math.round(truck.speed)) : (typeof data.speedKmh === "number" ? Math.round(data.speedKmh) : null);
+        const headingVal = typeof truck.heading === "number" ? truck.heading : (typeof data.heading === "number" ? data.heading : null);
+
+        if (gameX !== null && gameZ !== null) {
+          liveEts2GameCoords = { x: gameX, z: gameZ };
+          const normX = Math.min(0.92, Math.max(0.08, 0.5 + gameX / 90000));
+          const normY = Math.min(0.88, Math.max(0.12, 0.5 + gameZ / 90000));
+          heroTruck.x = normX;
+          heroTruck.y = normY;
+        }
+        if (speedVal !== null) heroTruck.speedKmh = speedVal;
+        if (headingVal !== null) currentHeadingDeg = Math.round(((headingVal * 360) % 360 + 360) % 360);
+
+        const stEl = document.getElementById("ets2BridgeStatus");
+        const pillEl = document.getElementById("ets2SyncPill");
+        if (stEl) {
+          stEl.style.color = "#4ade80";
+          stEl.textContent = liveEts2GameCoords
+            ? `Свързан с ETS 2 • X:${Math.round(liveEts2GameCoords.x)} Z:${Math.round(liveEts2GameCoords.z)} • ${heroTruck.speedKmh} км/ч`
+            : `Свързан с ETS 2 Telemetry • ${heroTruck.speedKmh} км/ч`;
+        }
+        if (pillEl) pillEl.textContent = "🟢 ETS2 LIVE";
+      } catch (e) {
+        const stEl = document.getElementById("ets2BridgeStatus");
+        const pillEl = document.getElementById("ets2SyncPill");
+        if (stEl) {
+          stEl.style.color = "#fca5a5";
+          stEl.textContent = "Няма отговор от ETS 2 telemetry (провери дали сървърът работи на адреса)";
+        }
+        if (pillEl) pillEl.textContent = "🟡 Чака ETS2";
+      }
+    }
+
+    function toggleEts2TelemetryLink() {
+      const btn = document.getElementById("ets2ConnectBtn");
+      const inputEl = document.getElementById("ets2TelemetryUrl");
+      const stEl = document.getElementById("ets2BridgeStatus");
+
+      if (ets2TelemetryConnected) {
+        ets2TelemetryConnected = false;
+        if (ets2PollTimer) { clearInterval(ets2PollTimer); ets2PollTimer = null; }
+        if (btn) btn.textContent = "Свържи";
+        if (stEl) { stEl.style.color = "#93c5fd"; stEl.textContent = "Връзката с ETS 2 telemetry е изключена."; }
+        return;
+      }
+
+      const endpoint = normalizeTelemetryEndpoint(inputEl?.value || "http://localhost:25555");
+      if (!endpoint) return;
+
+      ets2TelemetryConnected = true;
+      if (btn) btn.textContent = "Изключи";
+      pollEts2TelemetryOnce(endpoint);
+      ets2PollTimer = setInterval(() => {
+        if (ets2TelemetryConnected) pollEts2TelemetryOnce(endpoint);
+      }, 600);
+    }
 
     function adjustMapZoom(delta) {
       mapZoom = Math.min(2.4, Math.max(0.85, Number((mapZoom + delta).toFixed(2))));
@@ -3559,12 +3639,7 @@
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
       if (mode === "en") {
-        return voices.find((v) => /en-/i.test(v.lang) && /(female|zira|samantha|victoria|google)/i.test(v.name)) ||
-               voices.find((v) => /en-/i.test(v.lang)) || null;
-      }
-      if (mode === "gergana") {
-        return voices.find((v) => /bg/i.test(v.lang) && /(gergana|female|woman|kalina)/i.test(v.name)) ||
-               voices.find((v) => /bg/i.test(v.lang)) || null;
+        return voices.find((v) => /en-/i.test(v.lang)) || null;
       }
       return voices.find((v) => /bg/i.test(v.lang)) || null;
     }
@@ -3581,8 +3656,8 @@
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(phrase);
         utter.lang = voiceMode === "en" ? "en-US" : "bg-BG";
-        utter.rate = voiceMode === "gergana" ? 0.98 : 1.0;
-        utter.pitch = voiceMode === "gergana" ? 1.15 : (voiceMode === "en" ? 1.05 : 1.0);
+        utter.rate = 1.0;
+        utter.pitch = 1.0;
         const chosen = pickBestVoice(voiceMode);
         if (chosen) utter.voice = chosen;
         window.speechSynthesis.speak(utter);
@@ -3590,10 +3665,9 @@
     }
 
     function handleVoiceModeChange(newMode) {
-      voiceMode = newMode || "gergana";
-      if (voiceMode === "gergana") speakNavigationPhrase("Здравей, аз съм Гергана. Навигацията на български е активна.", "Hello, I am Gergana. Navigation is active.", true);
-      else if (voiceMode === "bg") speakNavigationPhrase("Гласовата навигация на български е включена.", "Bulgarian voice navigation enabled.", true);
-      else if (voiceMode === "en") speakNavigationPhrase("English voice navigation enabled.", "English voice navigation is now active.", true);
+      voiceMode = newMode || "bg";
+      if (voiceMode === "bg") speakNavigationPhrase("Гласовата навигация на български е активна.", "Voice navigation is active.", true);
+      else if (voiceMode === "en") speakNavigationPhrase("English voice navigation enabled.", "English voice navigation is active.", true);
     }
 
     function startDeviceGeolocationWatch() {
@@ -3601,7 +3675,7 @@
       if (geoWatchId !== null) navigator.geolocation.clearWatch(geoWatchId);
       geoWatchId = navigator.geolocation.watchPosition(
         (pos) => {
-          if (!deviceRealGpsEnabled) return;
+          if (!deviceRealGpsEnabled || ets2TelemetryConnected) return;
           realCoords = {
             lat: pos.coords.latitude,
             lon: pos.coords.longitude,
@@ -3660,8 +3734,9 @@
     }
 
     async function forwardPinToEts2(routeObj) {
+      const baseRaw = (document.getElementById("ets2TelemetryUrl")?.value || "http://localhost:25555").trim().replace(/\/+$/, "").replace(/\/api\/ets2\/telemetry$/i, "");
       try {
-        await fetch("http://localhost:25555/api/ets2/set-waypoint", {
+        await fetch(`${baseRaw}/api/ets2/set-waypoint`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ marker: "ETS2_WAYPOINT", x: routeObj.targetX, y: routeObj.targetY, side: routeObj.side, path: routeObj.pathPts || [], timestamp: Date.now() })
@@ -3680,17 +3755,17 @@
       selectedEts2Pin.side = side;
       const pathPts = findRoadPath(heroTruck.x, heroTruck.y, selectedEts2Pin.x, selectedEts2Pin.y);
       activeEts2Route = { pathPts, segIndex: 0, segT: 0, targetX: selectedEts2Pin.x, targetY: selectedEts2Pin.y, side };
-      document.getElementById("ets2SyncPill").textContent = "🟢 Маркирано в ETS2 & тук";
+      document.getElementById("ets2SyncPill").textContent = "🟢 Маршрут активен";
       if (naviSignalChannel) naviSignalChannel.send({ type: "broadcast", event: "ets2_pin_start", payload: activeEts2Route });
       forwardPinToEts2(activeEts2Route);
       updateNaviStatusBox();
-      speakNavigationPhrase("Маркирано е в Евро Трък Симулатор 2 и тук. Следвам пътя до целта.", "Marked in Euro Truck Simulator 2 and here. Following the road to your destination.", true);
+      speakNavigationPhrase("Маршрутът е зададен. Следвам пътя до целта.", "Route started. Following the road to your destination.", true);
     }
 
     function clearPhoneNavigation() {
       selectedEts2Pin = null; activeEts2Route = null;
       heroTruck.turnArrow = "📍"; heroTruck.turnText = "Кликни върху картата";
-      document.getElementById("ets2SyncPill").textContent = "📍 ETS2 Маркер готов";
+      document.getElementById("ets2SyncPill").textContent = ets2TelemetryConnected ? "🟢 ETS2 LIVE" : "📍 ETS2 GPS готов";
       document.getElementById("wazeTurnArrow").textContent = "📍";
       document.getElementById("wazeTurnInstruction").textContent = "Кликни върху картата";
       document.getElementById("wazeTurnSub").textContent = "После натисни СТАРТ за път по ETS2 мрежата";
@@ -3704,10 +3779,12 @@
       const tx = target.targetX !== undefined ? target.targetX : target.x;
       const ty = target.targetY !== undefined ? target.targetY : target.y;
       const sideBg = target.side === "left" ? "Отляво" : "Отдясно";
-      const coordText = realCoords && deviceRealGpsEnabled
-        ? `GPS: ${realCoords.lat.toFixed(4)}, ${realCoords.lon.toFixed(4)}`
-        : `Маркер: X ${(tx * 100).toFixed(1)}, Y ${(ty * 100).toFixed(1)}`;
-      box.innerHTML = `<div style="color:#4ade80; font-weight:800; margin-bottom:3px;">✅ ETS2 Маркер активен</div><div><strong>Страна:</strong> ${sideBg} • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div><div style="color:#9aa7bd; font-size:0.75rem; margin-top:2px;">${coordText}</div>`;
+      const coordText = ets2TelemetryConnected && liveEts2GameCoords
+        ? `ETS 2 X: ${Math.round(liveEts2GameCoords.x)}, Z: ${Math.round(liveEts2GameCoords.z)}`
+        : (realCoords && deviceRealGpsEnabled
+          ? `GPS: ${realCoords.lat.toFixed(4)}, ${realCoords.lon.toFixed(4)}`
+          : `Маркер: X ${(tx * 100).toFixed(1)}, Y ${(ty * 100).toFixed(1)}`);
+      box.innerHTML = `<div style="color:#4ade80; font-weight:800; margin-bottom:3px;">✅ Навигация активна</div><div><strong>Страна:</strong> ${sideBg} • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div><div style="color:#9aa7bd; font-size:0.75rem; margin-top:2px;">${coordText}</div>`;
     }
 
     function computeTurnAngleDeg(a, b, c) {
@@ -3728,7 +3805,9 @@
       const idx = activeEts2Route.segIndex;
 
       if (idx >= pts.length - 1) {
-        heroTruck.x = pts[pts.length - 1].x; heroTruck.y = pts[pts.length - 1].y; heroTruck.speedKmh = 0;
+        if (!ets2TelemetryConnected) {
+          heroTruck.x = pts[pts.length - 1].x; heroTruck.y = pts[pts.length - 1].y; heroTruck.speedKmh = 0;
+        }
         heroTruck.turnArrow = "🏁";
         heroTruck.turnText = voiceMode === "en" ? `Arrived (${side})` : `Пристигна (${side === "left" ? "отляво" : "отдясно"})`;
         speakNavigationPhrase(`Пристигнахте в маркираната локация. ${sideBgPhrase}`, `You have arrived at the marked location. ${sideEnPhrase}`);
@@ -3738,14 +3817,20 @@
 
       const pA = pts[idx], pB = pts[idx + 1];
       const segLen = Math.max(0.005, Math.hypot(pB.x - pA.x, pB.y - pA.y));
-      activeEts2Route.segT += 0.0024 / segLen;
-      if (activeEts2Route.segT >= 1) { activeEts2Route.segT = 0; activeEts2Route.segIndex += 1; }
+      if (!ets2TelemetryConnected) {
+        activeEts2Route.segT += 0.0024 / segLen;
+        if (activeEts2Route.segT >= 1) { activeEts2Route.segT = 0; activeEts2Route.segIndex += 1; }
+        const curIdx = Math.min(activeEts2Route.segIndex, pts.length - 2);
+        const curA = pts[curIdx], curB = pts[curIdx + 1], curT = Math.min(1, activeEts2Route.segT);
+        heroTruck.x = curA.x + (curB.x - curA.x) * curT;
+        heroTruck.y = curA.y + (curB.y - curA.y) * curT;
+        currentHeadingDeg = Math.round(((Math.atan2(curB.y - curA.y, curB.x - curA.x) * 180) / Math.PI + 360) % 360);
+      } else {
+        activeEts2Route.segIndex = findNearestNodeIndex(heroTruck.x, heroTruck.y);
+      }
 
       const curIdx = Math.min(activeEts2Route.segIndex, pts.length - 2);
-      const curA = pts[curIdx], curB = pts[curIdx + 1], curT = Math.min(1, activeEts2Route.segT);
-      heroTruck.x = curA.x + (curB.x - curA.x) * curT;
-      heroTruck.y = curA.y + (curB.y - curA.y) * curT;
-      currentHeadingDeg = Math.round(((Math.atan2(curB.y - curA.y, curB.x - curA.x) * 180) / Math.PI + 360) % 360);
+      const curA = pts[curIdx], curB = pts[curIdx + 1];
 
       let remDist = Math.hypot(curB.x - heroTruck.x, curB.y - heroTruck.y);
       for (let k = curIdx + 1; k < pts.length - 1; k++) remDist += Math.hypot(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y);
@@ -3757,17 +3842,19 @@
       if (nextTurnAngle > 24) {
         heroTruck.turnArrow = "↪";
         heroTruck.turnText = voiceMode === "en" ? `In ${spokenDistEn}, turn right` : `След ${spokenDistBg} завий надясно`;
-        heroTruck.speedKmh = 62;
+        if (!ets2TelemetryConnected) heroTruck.speedKmh = 62;
         speakNavigationPhrase(`След ${spokenDistBg}, завий надясно.`, `In ${spokenDistEn}, turn right.`);
       } else if (nextTurnAngle < -24) {
         heroTruck.turnArrow = "↩";
         heroTruck.turnText = voiceMode === "en" ? `In ${spokenDistEn}, turn left` : `След ${spokenDistBg} завий наляво`;
-        heroTruck.speedKmh = 60;
+        if (!ets2TelemetryConnected) heroTruck.speedKmh = 60;
         speakNavigationPhrase(`След ${spokenDistBg}, завий наляво.`, `In ${spokenDistEn}, turn left.`);
       } else {
         heroTruck.turnArrow = "⬆";
         heroTruck.turnText = voiceMode === "en" ? `Continue straight (${spokenDistEn})` : `Продължи направо (${spokenDistBg})`;
-        heroTruck.speedKmh = realCoords && deviceRealGpsEnabled && realCoords.speedKmh !== null ? realCoords.speedKmh : 86;
+        if (!ets2TelemetryConnected) {
+          heroTruck.speedKmh = realCoords && deviceRealGpsEnabled && realCoords.speedKmh !== null ? realCoords.speedKmh : 86;
+        }
       }
 
       document.getElementById("wazeTurnArrow").textContent = heroTruck.turnArrow;
