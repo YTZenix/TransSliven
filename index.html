@@ -349,32 +349,6 @@
 
     .btn-danger-sm:hover { background: rgba(239, 68, 68, 0.28); }
 
-    .btn-warn-sm {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-warn-sm:hover { background: rgba(245, 158, 11, 0.3); }
-
-    .btn-ok-sm {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-ok-sm:hover { background: rgba(34, 197, 94, 0.3); }
-
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     ul.clean-list, ol.steps-list { margin: 0; padding-left: 20px; color: var(--text); }
     ul.clean-list li, ol.steps-list li { margin-bottom: 10px; }
@@ -702,109 +676,6 @@
     .chat-compose { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
     .chat-compose textarea { flex: 1 1 280px; min-height: 46px; max-height: 120px; resize: vertical; }
 
-    .mod-restriction-banner {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      display: none;
-    }
-
-    .chat-layout-wrap { display: flex; gap: 14px; align-items: stretch; }
-    .chat-main-col { flex: 1 1 auto; min-width: 0; }
-
-    .discord-sidebar {
-      width: 300px;
-      flex-shrink: 0;
-      background: #0d121d;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .discord-sidebar.collapsed { display: none; }
-
-    .sidebar-section-title {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .member-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      margin-bottom: 5px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .role-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      white-space: nowrap;
-    }
-
-    .role-badge.owner { color: #facc15; background: rgba(250, 204, 21, 0.14); }
-
-    .role-creator-box {
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .role-creator-row { display: flex; gap: 6px; }
-    .role-creator-row input[type="color"] {
-      width: 38px;
-      height: 36px;
-      padding: 2px;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      cursor: pointer;
-    }
-
-    .mod-panel-box {
-      border-top: 1px solid rgba(239, 68, 68, 0.35);
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: rgba(239, 68, 68, 0.05);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .mod-panel-box.active { display: flex; }
-
-    .mod-actions-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .mod-status-msg { font-size: 0.78rem; color: #86efac; min-height: 16px; }
-
-    @media (max-width: 900px) {
-      .discord-sidebar { width: 100%; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .snowflake, .bulb, .ticker-track { animation: none !important; }
     }
@@ -985,131 +856,56 @@
 
     <section class="page-view" id="page-chat">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h1 id="chatTitle" style="margin-bottom:4px;"></h1>
-            <p id="chatSubtitle" style="margin-bottom:10px;"></p>
-          </div>
-          <button type="button" class="btn-muted" onclick="toggleDiscordSidebar()">👥 Участници и роли</button>
-        </div>
+        <h1 id="chatTitle" style="margin-bottom:4px;"></h1>
+        <p id="chatSubtitle" style="margin-bottom:14px;"></p>
 
-        <div class="chat-layout-wrap">
-          <div class="chat-main-col">
-            <div class="chat-top-bar">
-              <div class="chat-nick-row">
-                <label class="field-label" for="chatNick" id="labelChatNick"></label>
-                <input type="text" id="chatNick" maxlength="32" />
-              </div>
-
-              <div class="call-dial-row">
-                <input type="text" id="callTargetNick" />
-                <button type="button" class="btn-call-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, false)"></button>
-                <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 0.88rem;" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, true)"></button>
-              </div>
-            </div>
-
-            <div class="incoming-call-banner" id="incomingCallBanner" hidden>
-              <span id="incomingCallText"></span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn-call-green" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
-                <button type="button" class="btn-call-red" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
-              </div>
-            </div>
-
-            <div class="messenger-call-panel" id="messengerCallPanel" hidden>
-              <div class="call-status-line" id="callStatusLine"></div>
-              <div class="call-media-grid">
-                <div class="call-media-box">
-                  <video id="localMedia" autoplay muted playsinline></video>
-                  <div class="call-media-label" id="localMediaLabel"></div>
-                </div>
-                <div class="call-media-box">
-                  <video id="remoteMedia" autoplay playsinline></video>
-                  <div class="call-media-label" id="remoteMediaLabel"></div>
-                </div>
-              </div>
-              <div class="call-controls-bar">
-                <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleMicBtn" onclick="toggleCallMic()"></button>
-                <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleCamBtn" onclick="toggleCallCam()"></button>
-                <button type="button" class="btn-call-red" id="hangupCallBtn" onclick="hangupMessengerCall()"></button>
-              </div>
-            </div>
-
-            <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
-
-            <div class="mod-restriction-banner" id="modRestrictionBanner"></div>
-
-            <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
-              <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
-              <button type="submit" class="btn-orange" id="chatSendBtn"></button>
-              <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
-            </form>
+        <div class="chat-top-bar">
+          <div class="chat-nick-row">
+            <label class="field-label" for="chatNick" id="labelChatNick"></label>
+            <input type="text" id="chatNick" maxlength="32" />
           </div>
 
-          <aside class="discord-sidebar" id="discordSidebar">
-            <div>
-              <div class="sidebar-section-title">
-                <span>👑 OWNER НА СЪРВЪРА</span>
-                <button type="button" class="btn-muted" style="padding:2px 8px; font-size:0.75rem;" onclick="toggleDiscordSidebar()">✕</button>
-              </div>
-              <div class="member-row">
-                <span>YTZenix</span>
-                <span class="role-badge owner">OWNER</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="sidebar-section-title">
-                <span>УЧАСТНИЦИ & РОЛИ</span>
-              </div>
-              <div id="discordMembersList"></div>
-            </div>
-
-            <div class="role-creator-box">
-              <div class="sidebar-section-title"><span>+ СЪЗДАЙ И ЗАДАЙ РОЛЯ</span></div>
-              <div class="role-creator-row">
-                <input type="text" id="newRoleName" placeholder="Име на роля (напр. Модератор)..." />
-                <input type="color" id="newRoleColor" value="#38bdf8" />
-              </div>
-              <label class="option-row" style="font-size:0.82rem; color:#f3f6fb;">
-                <input type="checkbox" id="newRoleIsMod" />
-                <span>Модераторски права (Mute / Kick)</span>
-              </label>
-              <button type="button" class="btn-orange" style="padding:8px 12px; font-size:0.84rem;" onclick="createCustomRole()">Създай роля</button>
-
-              <label class="field-label" for="assignMemberSelect" style="font-size:0.78rem; margin-bottom:2px;">Избери регистриран потребител</label>
-              <select id="assignMemberSelect" style="font-size:0.84rem; padding:7px;"></select>
-
-              <label class="field-label" for="assignRoleSelect" style="font-size:0.78rem; margin-bottom:2px;">Избери роля</label>
-              <select id="assignRoleSelect" style="font-size:0.84rem; padding:7px;"></select>
-              <button type="button" class="btn-blue" style="padding:8px 12px; font-size:0.84rem;" onclick="assignRoleToMember()">Задай роля</button>
-            </div>
-
-            <div class="mod-panel-box" id="moderatorActionPanel">
-              <div class="sidebar-section-title" style="color:#f87171;">
-                <span>🛡️ МОДЕРАТОРСКИ ПАНЕЛ</span>
-              </div>
-              <label class="field-label" for="modTargetSelect" style="font-size:0.78rem; margin-bottom:2px;">Потребител за действие</label>
-              <select id="modTargetSelect" style="font-size:0.84rem; padding:7px;"></select>
-
-              <label class="field-label" for="modDurationSelect" style="font-size:0.78rem; margin-bottom:2px;">Продължителност на Mute</label>
-              <select id="modDurationSelect" style="font-size:0.84rem; padding:7px;">
-                <option value="5">5 минути</option>
-                <option value="15">15 минути</option>
-                <option value="60">60 минути</option>
-                <option value="perm">Постоянно</option>
-              </select>
-
-              <div class="mod-actions-row">
-                <button type="button" class="btn-warn-sm" onclick="applyModAction('mute')">🔇 Mute</button>
-                <button type="button" class="btn-ok-sm" onclick="applyModAction('unmute')">🔊 Unmute</button>
-                <button type="button" class="btn-danger-sm" onclick="applyModAction('kick')">👢 Изгони</button>
-                <button type="button" class="btn-ok-sm" onclick="applyModAction('restore')">↩ Върни</button>
-              </div>
-              <div class="mod-status-msg" id="modActionStatus"></div>
-            </div>
-          </aside>
+          <div class="call-dial-row">
+            <input type="text" id="callTargetNick" />
+            <button type="button" class="btn-call-green" id="audioCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, false)"></button>
+            <button type="button" class="btn-blue" style="padding: 9px 14px; font-size: 0.88rem;" id="videoCallBtn" onclick="startMessengerCall(document.getElementById('callTargetNick').value, true)"></button>
+          </div>
         </div>
+
+        <div class="incoming-call-banner" id="incomingCallBanner" hidden>
+          <span id="incomingCallText"></span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-call-green" id="acceptCallBtn" onclick="acceptIncomingCall()"></button>
+            <button type="button" class="btn-call-red" id="rejectCallBtn" onclick="rejectIncomingCall()"></button>
+          </div>
+        </div>
+
+        <div class="messenger-call-panel" id="messengerCallPanel" hidden>
+          <div class="call-status-line" id="callStatusLine"></div>
+          <div class="call-media-grid">
+            <div class="call-media-box">
+              <video id="localMedia" autoplay muted playsinline></video>
+              <div class="call-media-label" id="localMediaLabel"></div>
+            </div>
+            <div class="call-media-box">
+              <video id="remoteMedia" autoplay playsinline></video>
+              <div class="call-media-label" id="remoteMediaLabel"></div>
+            </div>
+          </div>
+          <div class="call-controls-bar">
+            <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleMicBtn" onclick="toggleCallMic()"></button>
+            <button type="button" class="btn-muted" style="padding: 8px 13px; font-size: 0.85rem;" id="toggleCamBtn" onclick="toggleCallCam()"></button>
+            <button type="button" class="btn-call-red" id="hangupCallBtn" onclick="hangupMessengerCall()"></button>
+          </div>
+        </div>
+
+        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+
+        <form class="chat-compose" id="chatForm" onsubmit="handleChatSend(event)">
+          <textarea id="chatInput" rows="2" onkeydown="handleChatKey(event)"></textarea>
+          <button type="submit" class="btn-orange" id="chatSendBtn"></button>
+          <button type="button" class="btn-muted" onclick="clearChatMessages()" id="chatClearBtn"></button>
+        </form>
       </div>
     </section>
 
@@ -1202,7 +998,6 @@
     const CLEAR_CHAT_SECRET = "TRANSSLIVEN-CLEAR-2026";
     const SESSION_STORAGE_KEY = "transsliven_session_v1";
     const APP_HISTORY_KEY = "transsliven_app_history_v1";
-    const MOD_STATE_STORAGE_KEY = "transsliven_moderations_v1";
     const PASS_THRESHOLD = 11;
     const OWNER_REVIEW_EMAIL = "jivkokrasenovtotev@gmail.com";
 
@@ -1298,170 +1093,10 @@
       return activeNick === CHAT_OWNER_NICK.toLowerCase();
     }
 
-    function hasModeratorPermissions(nickOverride = null) {
-      if (isChatOwner()) return true;
-      const sess = loadSession();
-      const nick = (nickOverride || sess?.nick || document.getElementById("chatNick")?.value || "").trim();
-      if (!nick) return false;
-      const memberRoles = loadMemberRoles();
-      const role = memberRoles[nick];
-      if (!role) return false;
-      if (role.isMod) return true;
-      return /модератор|moderator|mod/i.test(String(role.name || ""));
-    }
-
     function updateClearButtonVisibility() {
       const clearBtn = document.getElementById("chatClearBtn");
       if (!clearBtn) return;
       clearBtn.style.display = isChatOwner() ? "inline-flex" : "none";
-    }
-
-    function loadModerations() {
-      try {
-        const raw = localStorage.getItem(MOD_STATE_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) { return {}; }
-    }
-
-    function saveModerations(map) {
-      try { localStorage.setItem(MOD_STATE_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
-    }
-
-    async function syncModerationsFromSupabase() {
-      if (!isSupabaseConfigured()) return;
-      try {
-        const rows = await sbRequest("vtc_moderations?select=target_nick,action,muted_until,moderator_nick");
-        if (!Array.isArray(rows)) return;
-        const map = loadModerations();
-        rows.forEach((r) => {
-          if (!r.target_nick) return;
-          map[r.target_nick] = {
-            action: r.action || "none",
-            mutedUntil: r.muted_until ? new Date(r.muted_until).getTime() : null,
-            by: r.moderator_nick || CHAT_OWNER_NICK
-          };
-        });
-        saveModerations(map);
-        renderChatFeed();
-        renderDiscordSidebar();
-      } catch (e) {}
-    }
-
-    async function persistModerationRecord(targetNick, action, mutedUntilMs, modNick) {
-      const map = loadModerations();
-      map[targetNick] = { action, mutedUntil: mutedUntilMs || null, by: modNick };
-      saveModerations(map);
-
-      if (isSupabaseConfigured()) {
-        try {
-          await sbRequest("vtc_moderations?on_conflict=target_nick", {
-            method: "POST",
-            headers: { Prefer: "resolution=merge-duplicates,return=representation" },
-            body: JSON.stringify([{
-              target_nick: targetNick,
-              action,
-              muted_until: mutedUntilMs ? new Date(mutedUntilMs).toISOString() : null,
-              moderator_nick: modNick,
-              updated_at: new Date().toISOString()
-            }])
-          });
-        } catch (e) {}
-      }
-    }
-
-    function getUserModerationState(nick) {
-      if (!nick) return { status: "none", remainingMin: 0 };
-      if (nick.toLowerCase() === CHAT_OWNER_NICK.toLowerCase()) return { status: "none", remainingMin: 0 };
-      const map = loadModerations();
-      const rec = map[nick];
-      if (!rec || rec.action === "none") return { status: "none", remainingMin: 0 };
-      if (rec.action === "kicked") return { status: "kicked", remainingMin: 0 };
-      if (rec.action === "muted") {
-        if (!rec.mutedUntil) return { status: "muted_perm", remainingMin: 0 };
-        const diffMs = rec.mutedUntil - Date.now();
-        if (diffMs <= 0) {
-          rec.action = "none";
-          rec.mutedUntil = null;
-          saveModerations(map);
-          return { status: "none", remainingMin: 0 };
-        }
-        return { status: "muted_temp", remainingMin: Math.max(1, Math.ceil(diffMs / 60000)) };
-      }
-      return { status: "none", remainingMin: 0 };
-    }
-
-    function refreshUserRestrictionBanner() {
-      const banner = document.getElementById("modRestrictionBanner");
-      const sendBtn = document.getElementById("chatSendBtn");
-      const inputEl = document.getElementById("chatInput");
-      if (!banner) return;
-
-      const nick = getCurrentChatNick();
-      const state = getUserModerationState(nick);
-
-      if (state.status === "kicked") {
-        banner.style.display = "block";
-        banner.textContent = "Изгонен си от модератор от чата. Не можеш да изпращаш съобщения.";
-        if (sendBtn) sendBtn.disabled = true;
-        if (inputEl) inputEl.disabled = true;
-      } else if (state.status === "muted_perm") {
-        banner.style.display = "block";
-        banner.textContent = "Мутиран си постоянно от модератор. Не можеш да пишеш в чата.";
-        if (sendBtn) sendBtn.disabled = true;
-        if (inputEl) inputEl.disabled = true;
-      } else if (state.status === "muted_temp") {
-        banner.style.display = "block";
-        banner.textContent = `Мутиран си от модератор. Оставащо време: ~${state.remainingMin} мин.`;
-        if (sendBtn) sendBtn.disabled = true;
-        if (inputEl) inputEl.disabled = true;
-      } else {
-        banner.style.display = "none";
-        banner.textContent = "";
-        if (sendBtn) sendBtn.disabled = false;
-        if (inputEl) inputEl.disabled = false;
-      }
-    }
-
-    async function applyModAction(actionType) {
-      const statusEl = document.getElementById("modActionStatus");
-      if (!hasModeratorPermissions()) {
-        if (statusEl) statusEl.textContent = "Нямаш модераторски права.";
-        return;
-      }
-
-      const targetNick = (document.getElementById("modTargetSelect")?.value || "").trim();
-      if (!targetNick || targetNick.toLowerCase() === CHAT_OWNER_NICK.toLowerCase()) {
-        if (statusEl) statusEl.textContent = "Избери валиден потребител.";
-        return;
-      }
-
-      const modNick = getCurrentChatNick();
-      const durationVal = document.getElementById("modDurationSelect")?.value || "5";
-
-      let statusLabel = "";
-      if (actionType === "mute") {
-        if (durationVal === "perm") {
-          await persistModerationRecord(targetNick, "muted", null, modNick);
-          statusLabel = `${targetNick} е мутиран постоянно.`;
-        } else {
-          const mins = Math.max(1, Number(durationVal) || 5);
-          await persistModerationRecord(targetNick, "muted", Date.now() + mins * 60000, modNick);
-          statusLabel = `${targetNick} е мутиран за ${mins} мин.`;
-        }
-      } else if (actionType === "unmute") {
-        await persistModerationRecord(targetNick, "none", null, modNick);
-        statusLabel = `Махнат mute на ${targetNick}.`;
-      } else if (actionType === "kick") {
-        await persistModerationRecord(targetNick, "kicked", null, modNick);
-        statusLabel = `${targetNick} е изгонен от чата.`;
-      } else if (actionType === "restore") {
-        await persistModerationRecord(targetNick, "none", null, modNick);
-        statusLabel = `${targetNick} е върнат в чата.`;
-      }
-
-      if (statusEl) statusEl.textContent = statusLabel;
-      renderChatFeed();
-      renderDiscordSidebar();
     }
 
     function createSnowflakes() {
@@ -2490,10 +2125,8 @@
 
       initCallSignaling();
       updateClearButtonVisibility();
-      refreshUserRestrictionBanner();
       renderChatFeed();
       renderMyApplications();
-      renderDiscordSidebar();
     }
 
     function switchAuthTab(mode) {
@@ -2620,7 +2253,6 @@
 
     function renderChatFeed() {
       updateClearButtonVisibility();
-      refreshUserRestrictionBanner();
       const feed = document.getElementById("chatFeed");
       if (!feed) return;
       const msgs = loadChatMessages();
@@ -2664,16 +2296,11 @@
       });
 
       feed.scrollTop = feed.scrollHeight;
-      renderDiscordSidebar();
     }
 
     function handleChatSend(event) {
       event.preventDefault();
       const nick = getCurrentChatNick();
-      const modState = getUserModerationState(nick);
-      refreshUserRestrictionBanner();
-      if (modState.status !== "none") return;
-
       const input = document.getElementById("chatInput");
       const text = (input.value || "").trim();
       if (!text) return;
@@ -2781,9 +2408,7 @@
       });
       if (pageId === "chat") {
         initCallSignaling();
-        syncModerationsFromSupabase();
         renderChatFeed();
-        renderDiscordSidebar();
       }
       if (pageId === "my-apps") renderMyApplications();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3018,181 +2643,6 @@
       applySessionToUI();
     }
 
-    const ROLES_STORAGE_KEY = "transsliven_custom_roles_v1";
-    const MEMBER_ROLES_KEY = "transsliven_member_roles_v1";
-    let registeredUsersCache = [];
-
-    function loadCustomRoles() {
-      try {
-        const raw = localStorage.getItem(ROLES_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch (e) {}
-      return [
-        { name: "Модератор", color: "#38bdf8", isMod: true },
-        { name: "Шофьор TransSliven", color: "#22c55e", isMod: false },
-        { name: "Конвой Лидер", color: "#f97316", isMod: false }
-      ];
-    }
-
-    function saveCustomRoles(roles) {
-      try { localStorage.setItem(ROLES_STORAGE_KEY, JSON.stringify(roles)); } catch (e) {}
-    }
-
-    function loadMemberRoles() {
-      try {
-        const raw = localStorage.getItem(MEMBER_ROLES_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) { return {}; }
-    }
-
-    function saveMemberRoles(map) {
-      try { localStorage.setItem(MEMBER_ROLES_KEY, JSON.stringify(map)); } catch (e) {}
-    }
-
-    function toggleDiscordSidebar() {
-      const sb = document.getElementById("discordSidebar");
-      if (sb) sb.classList.toggle("collapsed");
-    }
-
-    async function refreshRegisteredUsersFromSupabase() {
-      if (!isSupabaseConfigured()) return;
-      try {
-        const rows = await sbRequest("vtc_users?select=nick&order=id.desc&limit=200");
-        if (Array.isArray(rows)) {
-          registeredUsersCache = rows.map((r) => String(r.nick || "").trim()).filter(Boolean);
-          renderDiscordSidebar();
-        }
-      } catch (e) {}
-    }
-
-    function getActiveChatMembers() {
-      const names = new Set([CHAT_OWNER_NICK]);
-      registeredUsersCache.forEach((n) => names.add(n));
-      const sess = loadSession();
-      if (sess?.nick) names.add(sess.nick);
-      loadChatMessages().forEach((m) => { if (m.nick) names.add(m.nick); });
-      loadAppHistory().forEach((a) => { if (a.nick) names.add(a.nick); });
-      return Array.from(names);
-    }
-
-    function renderDiscordSidebar() {
-      const listEl = document.getElementById("discordMembersList");
-      const memberSel = document.getElementById("assignMemberSelect");
-      const roleSel = document.getElementById("assignRoleSelect");
-      const modPanel = document.getElementById("moderatorActionPanel");
-      const modTargetSel = document.getElementById("modTargetSelect");
-      if (!listEl) return;
-
-      const roles = loadCustomRoles();
-      const memberRoles = loadMemberRoles();
-      const members = getActiveChatMembers();
-      const canMod = hasModeratorPermissions();
-
-      if (modPanel) modPanel.classList.toggle("active", canMod);
-
-      const previousSelectedMember = memberSel ? memberSel.value : "";
-      const previousModTarget = modTargetSel ? modTargetSel.value : "";
-
-      listEl.innerHTML = "";
-      if (memberSel) memberSel.innerHTML = "";
-      if (modTargetSel) modTargetSel.innerHTML = "";
-
-      members.forEach((nick) => {
-        if (nick.toLowerCase() === CHAT_OWNER_NICK.toLowerCase()) return;
-
-        const modState = getUserModerationState(nick);
-
-        const row = document.createElement("div");
-        row.className = "member-row";
-
-        const nameWrap = document.createElement("span");
-        let suffix = "";
-        if (modState.status === "kicked") suffix = " [ИЗГОНЕН]";
-        else if (modState.status === "muted_perm") suffix = " [MUTE]";
-        else if (modState.status === "muted_temp") suffix = ` [MUTE ${modState.remainingMin}m]`;
-        nameWrap.textContent = nick + suffix;
-        if (modState.status !== "none") nameWrap.style.color = "#f87171";
-        row.appendChild(nameWrap);
-
-        const assigned = memberRoles[nick];
-        if (assigned) {
-          const badge = document.createElement("span");
-          badge.className = "role-badge";
-          badge.style.color = assigned.color || "#22c55e";
-          badge.textContent = assigned.name;
-          row.appendChild(badge);
-        }
-
-        listEl.appendChild(row);
-
-        if (memberSel) {
-          const opt = document.createElement("option");
-          opt.value = nick;
-          opt.textContent = nick;
-          memberSel.appendChild(opt);
-        }
-
-        if (modTargetSel) {
-          const mOpt = document.createElement("option");
-          mOpt.value = nick;
-          mOpt.textContent = nick;
-          modTargetSel.appendChild(mOpt);
-        }
-      });
-
-      if (memberSel && previousSelectedMember) {
-        if (Array.from(memberSel.options).some((o) => o.value === previousSelectedMember)) {
-          memberSel.value = previousSelectedMember;
-        }
-      }
-
-      if (modTargetSel && previousModTarget) {
-        if (Array.from(modTargetSel.options).some((o) => o.value === previousModTarget)) {
-          modTargetSel.value = previousModTarget;
-        }
-      }
-
-      if (roleSel) {
-        roleSel.innerHTML = "";
-        roles.forEach((r, idx) => {
-          const opt = document.createElement("option");
-          opt.value = String(idx);
-          opt.textContent = r.name + (r.isMod ? " (MOD)" : "");
-          roleSel.appendChild(opt);
-        });
-      }
-    }
-
-    function createCustomRole() {
-      const nameInput = document.getElementById("newRoleName");
-      const colorInput = document.getElementById("newRoleColor");
-      const isModCheck = document.getElementById("newRoleIsMod");
-      const roleName = (nameInput?.value || "").trim();
-      if (!roleName) return;
-
-      const isMod = Boolean(isModCheck?.checked) || /модератор|moderator|mod/i.test(roleName);
-      const roles = loadCustomRoles();
-      roles.push({ name: roleName, color: colorInput?.value || "#22c55e", isMod });
-      saveCustomRoles(roles);
-      nameInput.value = "";
-      if (isModCheck) isModCheck.checked = false;
-      renderDiscordSidebar();
-    }
-
-    function assignRoleToMember() {
-      const member = document.getElementById("assignMemberSelect")?.value;
-      const roleIdx = Number(document.getElementById("assignRoleSelect")?.value);
-      const roles = loadCustomRoles();
-      if (!member || !roles[roleIdx]) return;
-
-      const map = loadMemberRoles();
-      map[member] = roles[roleIdx];
-      saveMemberRoles(map);
-      renderDiscordSidebar();
-      renderChatFeed();
-    }
-
     try {
       const savedNick = localStorage.getItem(CHAT_NICK_KEY);
       if (savedNick) document.getElementById("chatNick").value = savedNick;
@@ -3200,15 +2650,9 @@
 
     document.getElementById("chatNick").addEventListener("input", () => {
       initCallSignaling();
-      refreshUserRestrictionBanner();
       renderChatFeed();
     });
 
-    setInterval(() => { refreshUserRestrictionBanner(); }, 15000);
-
-    refreshRegisteredUsersFromSupabase();
-    syncModerationsFromSupabase();
-    renderDiscordSidebar();
     generateNewTestSet();
     createSnowflakes();
     setLang("bg");
