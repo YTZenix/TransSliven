@@ -993,7 +993,7 @@
     }
 
     .discord-sidebar {
-      width: 270px;
+      width: 275px;
       flex-shrink: 0;
       background: #0d121d;
       border: 1px solid var(--line);
@@ -1070,10 +1070,10 @@
       cursor: pointer;
     }
 
-    /* TRUCKERSMP LIVE НАВИГАЦИЯ */
+    /* WAZE-STYLE НАВИГАЦИЯ (ТЕЛЕФОН + КОМПЮТЪР + БЪЛГАРСКИ ГЛАС) */
     .nav-app-grid {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 330px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -1095,7 +1095,26 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
+      gap: 11px;
+    }
+
+    .waze-turn-banner {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
       gap: 12px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
+    }
+
+    .waze-turn-arrow {
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1;
+      min-width: 34px;
+      text-align: center;
     }
 
     .map-canvas-wrap {
@@ -1104,7 +1123,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: #090e16;
-      height: 540px;
+      height: 550px;
     }
 
     #tmpMapCanvas {
@@ -1362,7 +1381,7 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ЗВУНЕНЕ + DISCORD ЛЕНТА) -->
+    <!-- СТРАНИЦА 5: ЧАТ (MESSENGER + ЗВЪНЕНЕ + DISCORD ЛЕНТА) -->
     <section class="page-view" id="page-chat">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -1452,7 +1471,10 @@
               </div>
               <button type="button" class="btn-orange" style="padding:8px 12px; font-size:0.84rem;" onclick="createCustomRole()">Създай роля</button>
 
+              <label class="field-label" for="assignMemberSelect" style="font-size:0.78rem; margin-bottom:2px;">Избери регистриран потребител</label>
               <select id="assignMemberSelect" style="font-size:0.84rem; padding:7px;"></select>
+
+              <label class="field-label" for="assignRoleSelect" style="font-size:0.78rem; margin-bottom:2px;">Избери роля</label>
               <select id="assignRoleSelect" style="font-size:0.84rem; padding:7px;"></select>
               <button type="button" class="btn-blue" style="padding:8px 12px; font-size:0.84rem;" onclick="assignRoleToMember()">Задай роля</button>
             </div>
@@ -1461,20 +1483,30 @@
       </div>
     </section>
 
-    <!-- СТРАНИЦА 6: НАВИГАЦИЯ (TRUCKERSMP LIVE + ТЕЛЕФОН) -->
+    <!-- СТРАНИЦА 6: WAZE-STYLE НАВИГАЦИЯ НА БЪЛГАРСКИ (ТЕЛЕФОН + КОМПЮТЪР + REAL-TIME) -->
     <section class="page-view" id="page-navi">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
-            <h1 style="margin-bottom:4px;">🧭 TransSliven GPS — TruckersMP Live Навигация</h1>
-            <p style="margin-bottom:0;">100% безплатно приложение за телефон и компютър. Отвори на телефона и дай <strong>„Добави към началния екран“</strong>.</p>
+            <h1 style="margin-bottom:4px;">🧭 TransSliven Waze GPS — На живо на български</h1>
+            <p style="margin-bottom:0;">Работи на <strong>телефон и компютър</strong>, следи координати и завои в реално време и говори на български.</p>
           </div>
-          <span class="sync-status-pill">🟢 Синхронизация Телефон ↔ Игра: Безплатно</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn-muted" id="voiceToggleBtn" style="padding:7px 12px; font-size:0.82rem;" onclick="toggleBulgarianVoice()">🔊 Глас BG: ВКЛ</button>
+            <button type="button" class="btn-muted" id="deviceGpsBtn" style="padding:7px 12px; font-size:0.82rem;" onclick="toggleDeviceRealGps()">📡 Реален GPS: АВТО</button>
+            <span class="sync-status-pill">🟢 Real-Time Координати</span>
+          </div>
         </div>
 
         <div class="nav-app-grid">
           <div class="phone-nav-panel">
-            <div style="font-weight:800; color:#fef08a; font-size:1.05rem;">📱 Телефонно управление</div>
+            <div class="waze-turn-banner" id="wazeTurnBanner">
+              <div class="waze-turn-arrow" id="wazeTurnArrow">⬆</div>
+              <div>
+                <div style="font-weight:900; font-size:0.98rem;" id="wazeTurnInstruction">Избери дестинация и натисни СТАРТ</div>
+                <div style="font-size:0.78rem; opacity:0.9;" id="wazeTurnSub">Готов за гласови подсказки на български</div>
+              </div>
+            </div>
 
             <div>
               <label class="field-label" for="naviFromCity">Начален град</label>
@@ -1483,7 +1515,7 @@
 
             <div>
               <label class="field-label" for="naviToCity">Къде искаш да отидеш?</label>
-              <input type="text" id="naviToCity" list="tmpCitiesList" placeholder="Град или дестинация..." />
+              <input type="text" id="naviToCity" list="tmpCitiesList" placeholder="Например: Бургас, София, Duisburg..." />
             </div>
 
             <datalist id="tmpCitiesList"></datalist>
@@ -1491,17 +1523,17 @@
             <button type="button" class="btn-orange" style="justify-content:center; font-size:1.02rem;" onclick="startPhoneNavigation()">▶ СТАРТ</button>
             <button type="button" class="btn-muted" style="justify-content:center;" onclick="clearPhoneNavigation()">Изчисти</button>
 
-            <div id="naviRouteInfo" style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.86rem; color:var(--text);">
-              Напиши къде искаш да отидеш и натисни <strong>СТАРТ</strong> от телефона.
+            <div id="naviRouteInfo" style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:0.85rem; color:var(--text);">
+              Напиши дестинация и натисни <strong>СТАРТ</strong>. Картата ще показва координатите, скоростта и завоите в реално време.
             </div>
           </div>
 
           <div class="map-canvas-wrap">
             <canvas id="tmpMapCanvas"></canvas>
             <div class="map-legend">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-bg-flag"></span> Твоята фирма (TransSliven)</span>
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-other-player"></span> Други играчи в TruckersMP</span>
-              <span style="color:#facc15; font-weight:700;">━━ Маршрут</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-bg-flag"></span> Твоят камион (TransSliven)</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span class="dot-other-player"></span> Други играчи</span>
+              <span style="color:#4ade80; font-weight:700;">━━ Активен маршрут & завои</span>
             </div>
           </div>
         </div>
@@ -3633,10 +3665,11 @@
     }
 
     /* =========================================================
-       DISCORD-STYLE ДЯСНА ЛЕНТА (УЧАСТНИЦИ, OWNER И РОЛИ)
+       DISCORD-STYLE ДЯСНА ЛЕНТА (РЕГИСТРИРАНИ ПОТРЕБИТЕЛИ + РОЛИ)
        ========================================================= */
     const ROLES_STORAGE_KEY = "transsliven_custom_roles_v1";
     const MEMBER_ROLES_KEY = "transsliven_member_roles_v1";
+    let registeredUsersCache = [];
 
     function loadCustomRoles() {
       try {
@@ -3672,8 +3705,20 @@
       if (sb) sb.classList.toggle("collapsed");
     }
 
+    async function refreshRegisteredUsersFromSupabase() {
+      if (!isSupabaseConfigured()) return;
+      try {
+        const rows = await sbRequest("vtc_users?select=nick&order=id.desc&limit=200");
+        if (Array.isArray(rows)) {
+          registeredUsersCache = rows.map((r) => String(r.nick || "").trim()).filter(Boolean);
+          renderDiscordSidebar();
+        }
+      } catch (e) {}
+    }
+
     function getActiveChatMembers() {
       const names = new Set([CHAT_OWNER_NICK]);
+      registeredUsersCache.forEach((n) => names.add(n));
       const sess = loadSession();
       if (sess?.nick) names.add(sess.nick);
       loadChatMessages().forEach((m) => { if (m.nick) names.add(m.nick); });
@@ -3690,6 +3735,8 @@
       const roles = loadCustomRoles();
       const memberRoles = loadMemberRoles();
       const members = getActiveChatMembers();
+
+      const previousSelectedMember = memberSel ? memberSel.value : "";
 
       listEl.innerHTML = "";
       if (memberSel) memberSel.innerHTML = "";
@@ -3722,6 +3769,11 @@
           memberSel.appendChild(opt);
         }
       });
+
+      if (memberSel && previousSelectedMember) {
+        const exists = Array.from(memberSel.options).some((o) => o.value === previousSelectedMember);
+        if (exists) memberSel.value = previousSelectedMember;
+      }
 
       if (roleSel) {
         roleSel.innerHTML = "";
@@ -3760,7 +3812,7 @@
     }
 
     /* =========================================================
-       TRUCKERSMP REALISTIC LIVE НАВИГАЦИЯ (ТЕЛЕФОН ↔ ИГРА)
+       WAZE-STYLE REAL-TIME НАВИГАЦИЯ С БЪЛГАРСКИ ГЛАС И ЗАВОИ
        ========================================================= */
     const TMP_CITIES = [
       { name: "Сливен", x: 0.76, y: 0.68 },
@@ -3792,15 +3844,100 @@
 
     let activeGpsRoute = null;
     let naviSignalChannel = null;
+    let voiceBgEnabled = true;
+    let deviceRealGpsEnabled = true;
+    let lastSpokenPhrase = "";
+    let lastSpokenAt = 0;
+    let geoWatchId = null;
+    let realCoords = null;
+    let currentHeadingDeg = 0;
+
+    let heroTruck = {
+      x: 0.76,
+      y: 0.68,
+      progress: 0,
+      speedKmh: 84,
+      turnText: "Продължи направо",
+      turnArrow: "⬆",
+      distMeters: 1200
+    };
 
     let livePlayers = [
-      { nick: "YTZenix", company: "TransSliven", x: 0.76, y: 0.68, vx: 0.0005, vy: -0.0002 },
-      { nick: "TransSliven_BG", company: "TransSliven", x: 0.71, y: 0.70, vx: -0.0004, vy: -0.0002 },
-      { nick: "Driver_01", company: "Other", x: 0.23, y: 0.30, vx: 0.0006, vy: 0.0001 },
-      { nick: "EuroTrucker99", company: "Other", x: 0.19, y: 0.30, vx: -0.0005, vy: 0.0001 },
-      { nick: "CargoMaster", company: "Other", x: 0.54, y: 0.52, vx: -0.0004, vy: -0.0004 },
-      { nick: "NordicExpress", company: "Other", x: 0.43, y: 0.31, vx: 0.0002, vy: 0.0005 }
+      { nick: "TransSliven_BG", company: "TransSliven", x: 0.71, y: 0.70, vx: -0.00035, vy: -0.00018 },
+      { nick: "Driver_01", company: "Other", x: 0.23, y: 0.30, vx: 0.0005, vy: 0.0001 },
+      { nick: "EuroTrucker99", company: "Other", x: 0.19, y: 0.30, vx: -0.00045, vy: 0.0001 },
+      { nick: "CargoMaster", company: "Other", x: 0.54, y: 0.52, vx: -0.00035, vy: -0.00035 },
+      { nick: "NordicExpress", company: "Other", x: 0.43, y: 0.31, vx: 0.0002, vy: 0.00045 }
     ];
+
+    function speakBulgarianNavigation(phrase) {
+      if (!voiceBgEnabled || !phrase || !("speechSynthesis" in window)) return;
+      const now = Date.now();
+      if (phrase === lastSpokenPhrase && now - lastSpokenAt < 9000) return;
+      lastSpokenPhrase = phrase;
+      lastSpokenAt = now;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = "bg-BG";
+        utter.rate = 1.02;
+        utter.pitch = 1.0;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const bgVoice = voices.find((v) => String(v.lang || "").toLowerCase().startsWith("bg"));
+        if (bgVoice) utter.voice = bgVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleBulgarianVoice() {
+      voiceBgEnabled = !voiceBgEnabled;
+      const btn = document.getElementById("voiceToggleBtn");
+      if (btn) {
+        btn.textContent = voiceBgEnabled ? "🔊 Глас BG: ВКЛ" : "🔇 Глас BG: ИЗКЛ";
+      }
+      if (voiceBgEnabled) {
+        speakBulgarianNavigation("Гласовата навигация на български е включена.");
+      }
+    }
+
+    function startDeviceGeolocationWatch() {
+      if (!("geolocation" in navigator)) return;
+      if (geoWatchId !== null) navigator.geolocation.clearWatch(geoWatchId);
+
+      geoWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          if (!deviceRealGpsEnabled) return;
+          realCoords = {
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            heading: typeof pos.coords.heading === "number" && !Number.isNaN(pos.coords.heading) ? pos.coords.heading : null,
+            speedKmh: typeof pos.coords.speed === "number" && !Number.isNaN(pos.coords.speed)
+              ? Math.round(pos.coords.speed * 3.6)
+              : null
+          };
+          if (realCoords.heading !== null) {
+            currentHeadingDeg = realCoords.heading;
+          }
+          if (realCoords.speedKmh !== null && realCoords.speedKmh > 0) {
+            heroTruck.speedKmh = realCoords.speedKmh;
+          }
+        },
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 1000, timeout: 5000 }
+      );
+    }
+
+    function toggleDeviceRealGps() {
+      deviceRealGpsEnabled = !deviceRealGpsEnabled;
+      const btn = document.getElementById("deviceGpsBtn");
+      if (btn) {
+        btn.textContent = deviceRealGpsEnabled ? "📡 Реален GPS: АВТО" : "🎮 Режим: СИМУЛАЦИЯ";
+      }
+      if (deviceRealGpsEnabled) {
+        startDeviceGeolocationWatch();
+      }
+    }
 
     function initNaviCitiesAndRealtime() {
       const dl = document.getElementById("tmpCitiesList");
@@ -3812,6 +3949,8 @@
         });
       }
 
+      startDeviceGeolocationWatch();
+
       if (window.supabase && isSupabaseConfigured() && !naviSignalChannel) {
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         naviSignalChannel = sb.channel("transsliven-live-gps", {
@@ -3821,7 +3960,11 @@
           .on("broadcast", { event: "gps_route" }, ({ payload }) => {
             if (payload && payload.from && payload.to) {
               activeGpsRoute = payload;
+              heroTruck.progress = 0;
+              heroTruck.x = payload.from.x;
+              heroTruck.y = payload.from.y;
               updateNaviStatusBox();
+              speakBulgarianNavigation(`Зададен маршрут от ${payload.from.name} до ${payload.to.name}.`);
               forwardRouteToLocalGameBridge(payload);
             }
           })
@@ -3852,7 +3995,8 @@
 
       if (!toCity) {
         document.getElementById("naviRouteInfo").innerHTML =
-          "⚠️ Избери валиден град от списъка (напр. <strong>София</strong>, <strong>Бургас</strong>, <strong>Duisburg</strong>, <strong>Calais</strong>).";
+          "⚠️ Избери валиден град от списъка (напр. <strong>Бургас</strong>, <strong>София</strong>, <strong>Duisburg</strong>, <strong>Calais</strong>).";
+        speakBulgarianNavigation("Моля, избери валиден град за дестинация.");
         return;
       }
 
@@ -3861,6 +4005,10 @@
         to: toCity,
         startedAt: new Date().toLocaleTimeString()
       };
+
+      heroTruck.progress = 0;
+      heroTruck.x = fromCity.x;
+      heroTruck.y = fromCity.y;
 
       if (naviSignalChannel) {
         naviSignalChannel.send({
@@ -3872,10 +4020,17 @@
 
       forwardRouteToLocalGameBridge(activeGpsRoute);
       updateNaviStatusBox();
+      speakBulgarianNavigation(`Навигацията стартира от ${fromCity.name} към ${toCity.name}. Следвай указанията.`);
     }
 
     function clearPhoneNavigation() {
       activeGpsRoute = null;
+      heroTruck.progress = 0;
+      heroTruck.turnText = "Продължи направо";
+      heroTruck.turnArrow = "⬆";
+      document.getElementById("wazeTurnInstruction").textContent = "Маршрутът е изчистен";
+      document.getElementById("wazeTurnSub").textContent = "Избери нов град и натисни СТАРТ";
+      document.getElementById("wazeTurnArrow").textContent = "⬆";
       document.getElementById("naviRouteInfo").innerHTML = "Маршрутът е изчистен.";
     }
 
@@ -3885,12 +4040,81 @@
       const dx = (activeGpsRoute.to.x - activeGpsRoute.from.x) * 2800;
       const dy = (activeGpsRoute.to.y - activeGpsRoute.from.y) * 2200;
       const km = Math.max(45, Math.round(Math.hypot(dx, dy)));
+      const coordText = realCoords && deviceRealGpsEnabled
+        ? `GPS: ${realCoords.lat.toFixed(4)}, ${realCoords.lon.toFixed(4)}`
+        : `Координати: X ${(heroTruck.x * 100).toFixed(1)}, Y ${(heroTruck.y * 100).toFixed(1)}`;
+
       box.innerHTML = `
-        <div style="color:#4ade80; font-weight:800; margin-bottom:4px;">✅ Маршрутът е маркиран в телефона и играта!</div>
-        <div><strong>От:</strong> ${activeGpsRoute.from.name}</div>
-        <div><strong>До:</strong> ${activeGpsRoute.to.name}</div>
-        <div><strong>Разстояние:</strong> ~${km} км • <strong>Цена:</strong> 0.00 лв. (Безплатно)</div>
+        <div style="color:#4ade80; font-weight:800; margin-bottom:4px;">✅ Активен маршрут към ${activeGpsRoute.to.name}</div>
+        <div><strong>От:</strong> ${activeGpsRoute.from.name} → <strong>До:</strong> ${activeGpsRoute.to.name}</div>
+        <div><strong>Разстояние:</strong> ~${km} км • <strong>Скорост:</strong> ${heroTruck.speedKmh} км/ч</div>
+        <div style="color:#9aa7bd; font-size:0.78rem; margin-top:3px;">${coordText}</div>
       `;
+    }
+
+    function updateWazeTurnGuidance() {
+      if (!activeGpsRoute) return;
+
+      heroTruck.progress = Math.min(1, heroTruck.progress + 0.00055);
+      const t = heroTruck.progress;
+
+      const p0x = activeGpsRoute.from.x;
+      const p0y = activeGpsRoute.from.y;
+      const p2x = activeGpsRoute.to.x;
+      const p2y = activeGpsRoute.to.y;
+      const midX = (p0x + p2x) * 0.5 + 0.05 * Math.sin(t * Math.PI * 2);
+      const midY = (p0y + p2y) * 0.5 + 0.05 * Math.cos(t * Math.PI * 2);
+
+      const inv = 1 - t;
+      const nx = inv * inv * p0x + 2 * inv * t * midX + t * t * p2x;
+      const ny = inv * inv * p0y + 2 * inv * t * midY + t * t * p2y;
+
+      const dxdt = 2 * inv * (midX - p0x) + 2 * t * (p2x - midX);
+      const dydt = 2 * inv * (midY - p0y) + 2 * t * (p2y - midY);
+      const angleRad = Math.atan2(dydt, dxdt);
+      currentHeadingDeg = Math.round(((angleRad * 180) / Math.PI + 360) % 360);
+
+      const curvature = Math.sin(t * Math.PI * 3);
+      const remainingMeters = Math.max(50, Math.round((1 - t) * 14000));
+      const spokenDist = remainingMeters > 1000
+        ? `${(remainingMeters / 1000).toFixed(1)} километра`
+        : `${Math.round(remainingMeters / 50) * 50} метра`;
+
+      if (t >= 0.995) {
+        heroTruck.turnArrow = "🏁";
+        heroTruck.turnText = `Пристигна в ${activeGpsRoute.to.name}`;
+        speakBulgarianNavigation(`Пристигнахте в дестинацията ${activeGpsRoute.to.name}.`);
+      } else if (curvature > 0.45) {
+        heroTruck.turnArrow = "↪";
+        heroTruck.turnText = `След ${spokenDist} завий надясно`;
+        heroTruck.speedKmh = 62;
+        speakBulgarianNavigation(`След ${spokenDist} завий надясно.`);
+      } else if (curvature < -0.45) {
+        heroTruck.turnArrow = "↩";
+        heroTruck.turnText = `След ${spokenDist} завий наляво`;
+        heroTruck.speedKmh = 60;
+        speakBulgarianNavigation(`След ${spokenDist} завий наляво.`);
+      } else {
+        heroTruck.turnArrow = "⬆";
+        heroTruck.turnText = `Продължи направо (${spokenDist})`;
+        heroTruck.speedKmh = realCoords && deviceRealGpsEnabled && realCoords.speedKmh !== null
+          ? realCoords.speedKmh
+          : 85;
+        if (t < 0.04) {
+          speakBulgarianNavigation(`Продължи направо към ${activeGpsRoute.to.name}.`);
+        }
+      }
+
+      heroTruck.x = nx;
+      heroTruck.y = ny;
+
+      const arrowEl = document.getElementById("wazeTurnArrow");
+      const instrEl = document.getElementById("wazeTurnInstruction");
+      const subEl = document.getElementById("wazeTurnSub");
+      if (arrowEl) arrowEl.textContent = heroTruck.turnArrow;
+      if (instrEl) instrEl.textContent = heroTruck.turnText;
+      if (subEl) subEl.textContent = `Посока: ${currentHeadingDeg}° • Скорост: ${heroTruck.speedKmh} км/ч`;
+      updateNaviStatusBox();
     }
 
     function renderTmpRealisticMap() {
@@ -3907,7 +4131,7 @@
       const h = canvas.height;
 
       const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 30, w * 0.5, h * 0.5, w * 0.75);
-      bgGrad.addColorStop(0, "#152232");
+      bgGrad.addColorStop(0, "#162436");
       bgGrad.addColorStop(0.6, "#0d1622");
       bgGrad.addColorStop(1, "#070b12");
       ctx.fillStyle = bgGrad;
@@ -3933,7 +4157,7 @@
         ctx.lineTo(b.x * w, b.y * h);
         ctx.stroke();
 
-        ctx.strokeStyle = "rgba(254, 240, 138, 0.28)";
+        ctx.strokeStyle = "rgba(254, 240, 138, 0.25)";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(a.x * w, a.y * h);
@@ -3942,13 +4166,21 @@
       });
 
       if (activeGpsRoute) {
-        ctx.strokeStyle = "#facc15";
-        ctx.lineWidth = 6;
-        ctx.shadowColor = "#facc15";
-        ctx.shadowBlur = 12;
+        updateWazeTurnGuidance();
+        const p0x = activeGpsRoute.from.x * w;
+        const p0y = activeGpsRoute.from.y * h;
+        const p2x = activeGpsRoute.to.x * w;
+        const p2y = activeGpsRoute.to.y * h;
+        const midX = ((activeGpsRoute.from.x + activeGpsRoute.to.x) * 0.5 + 0.05) * w;
+        const midY = ((activeGpsRoute.from.y + activeGpsRoute.to.y) * 0.5 + 0.05) * h;
+
+        ctx.strokeStyle = "#22c55e";
+        ctx.lineWidth = 7;
+        ctx.shadowColor = "#22c55e";
+        ctx.shadowBlur = 14;
         ctx.beginPath();
-        ctx.moveTo(activeGpsRoute.from.x * w, activeGpsRoute.from.y * h);
-        ctx.lineTo(activeGpsRoute.to.x * w, activeGpsRoute.to.y * h);
+        ctx.moveTo(p0x, p0y);
+        ctx.quadraticCurveTo(midX, midY, p2x, p2y);
         ctx.stroke();
         ctx.shadowBlur = 0;
       }
@@ -3965,6 +4197,32 @@
         ctx.fillStyle = "#cbd5e1";
         ctx.fillText(city.name, cx + 7, cy + 4);
       });
+
+      // Позиция на активния камион (с българския трибагреник)
+      const hx = heroTruck.x * w;
+      const hy = heroTruck.y * h;
+      const hr = 10;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(hx - hr, hy - hr, hr * 2, (hr * 2) / 3);
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(hx - hr, hy - hr + (hr * 2) / 3, hr * 2, (hr * 2) / 3);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(hx - hr, hy - hr + ((hr * 2) * 2) / 3, hr * 2, (hr * 2) / 3);
+      ctx.restore();
+
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.font = "800 11px system-ui, sans-serif";
+      ctx.fillStyle = "#fef08a";
+      ctx.fillText(`ТИ (${heroTruck.speedKmh} км/ч)`, hx + 13, hy + 4);
 
       livePlayers.forEach((p) => {
         p.x += p.vx;
@@ -4029,6 +4287,7 @@
       renderChatFeed();
     });
 
+    refreshRegisteredUsersFromSupabase();
     initNaviCitiesAndRealtime();
     renderDiscordSidebar();
     renderTmpRealisticMap();
