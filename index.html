@@ -303,6 +303,7 @@
     }
 
     .btn-orange:hover { background: var(--orange-hover); }
+    .btn-orange:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-blue {
       background: var(--blue);
@@ -462,6 +463,15 @@
       border: 1px solid rgba(250, 204, 21, 0.35);
       font-weight: 700;
       color: #fef08a;
+    }
+
+    .my-apps-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
     }
 
     .filters-grid {
@@ -810,7 +820,10 @@
 
     <section class="page-view" id="page-my-apps">
       <div class="card">
-        <h1 id="myAppsTitle"></h1>
+        <div class="my-apps-header">
+          <h1 id="myAppsTitle" style="margin-bottom: 0;"></h1>
+          <button type="button" class="btn-muted" style="padding: 8px 14px; font-size: 0.85rem;" id="refreshAppsBtn" onclick="syncAndRenderApplications()"></button>
+        </div>
         <p id="myAppsSubtitle"></p>
 
         <div class="filters-grid">
@@ -1334,9 +1347,11 @@
         sheet2Title: "Лист 2 — Техника, спирачки, безопасност и правила на VTC",
         sheet2Desc: "Избери най-точния отговор за всеки въпрос (различни въпроси и отговори при всеки тест).",
         labelNote: "Допълнителна информация (по желание)", submitAppBtn: "Предай кандидатурата",
+        submittingAppBtn: "Изпращане...",
         myAppsTitle: "Моите кандидатури",
+        refreshAppsBtn: "Обнови списъка",
         myAppsSubtitle: "Търси по ник и филтрирай кандидатурите по статус или дата.",
-        myAppsOwnerSubtitle: "OWNER ПРЕГЛЕД: Виждаш всички подадени кандидатури, отговорите им и можеш да сменяш статуса на Одобрена / Чакаща / Отказана.",
+        myAppsOwnerSubtitle: "OWNER ПРЕГЛЕД: Виждаш всички подадени кандидатури от базата данни, отговорите им и можеш да сменяш статуса на Одобрена / Чакаща / Отказана.",
         labelFilterNick: "Търсене по ник", filterNickPlaceholder: "Въведи никнейм...",
         labelFilterStatus: "Статус", optStatusAll: "Всички статуси", optStatusApproved: "Одобрена",
         optStatusPending: "Чакаща", optStatusRejected: "Отказана",
@@ -1347,6 +1362,7 @@
         checkedTag: "Ръчно прегледана", uncheckedTag: "Чака преглед",
         statusApproved: "Одобрена", statusPending: "Чакаща", statusRejected: "Отказана",
         myAppsEmpty: "Няма намерени кандидатури по избраните критерии.",
+        loadingAppsMsg: "Зареждане на кандидатурите...",
         scorePass: "Резултат: {score}/{total} верни — Покрива минималния праг ({threshold}/{total}).",
         scoreFail: "Резултат: {score}/{total} верни — Под минималния праг ({threshold}/{total}).",
         readyMsg: "Кандидатурата е предадена и записана за преглед. За помощ: " + SUPPORT_EMAIL,
@@ -1429,8 +1445,11 @@
         sheet2Title: "Sheet 2 — Mechanics, Braking, Safety & VTC Rules",
         sheet2Desc: "Select the best answer for each question (different questions and shuffled choices per test).",
         labelNote: "Additional Notes (optional)", submitAppBtn: "Submit Application",
-        myAppsTitle: "My Applications", myAppsSubtitle: "Search by nickname and filter applications by status or date.",
-        myAppsOwnerSubtitle: "OWNER REVIEW: View all submitted applications, their answers, and set status to Approved / Pending / Rejected.",
+        submittingAppBtn: "Submitting...",
+        myAppsTitle: "My Applications",
+        refreshAppsBtn: "Refresh List",
+        myAppsSubtitle: "Search by nickname and filter applications by status or date.",
+        myAppsOwnerSubtitle: "OWNER REVIEW: View all submitted applications from the database, their answers, and set status to Approved / Pending / Rejected.",
         labelFilterNick: "Search by nickname", filterNickPlaceholder: "Enter nickname...",
         labelFilterStatus: "Status", optStatusAll: "All statuses", optStatusApproved: "Approved",
         optStatusPending: "Pending", optStatusRejected: "Rejected",
@@ -1441,6 +1460,7 @@
         checkedTag: "Reviewed", uncheckedTag: "Awaiting review",
         statusApproved: "Approved", statusPending: "Pending", statusRejected: "Rejected",
         myAppsEmpty: "No applications match the selected filters.",
+        loadingAppsMsg: "Loading applications...",
         scorePass: "Score: {score}/{total} correct — Meets minimum threshold ({threshold}/{total}).",
         scoreFail: "Score: {score}/{total} correct — Below minimum threshold ({threshold}/{total}).",
         readyMsg: "Application submitted and saved for review. For help: " + SUPPORT_EMAIL,
@@ -1479,6 +1499,7 @@
     let savedAnswers = {};
     let pendingApplyAfterAuth = false;
     let activeTestSet = { sheet1: [], sheet2: [] };
+    let cachedApplications = [];
 
     let rtcPeer = null;
     let localStream = null;
@@ -1743,32 +1764,69 @@
       return `${y}-${m}-${day}`;
     }
 
-    function loadAppHistory() {
+    function normalizeAppEntry(item, idx = 0) {
+      const reviewed = Boolean(item.manual_review !== undefined ? item.manual_review : item.manualReview);
+      return {
+        id: item.id || `${item.date || item.date_label || "app"}-${idx}`,
+        date: item.date_label || item.date || "",
+        isoDate: item.iso_date || item.isoDate || toIsoDate(item.created_at || item.date || Date.now()),
+        ownerNick: item.owner_nick || item.ownerNick || item.nick || "",
+        ownerEmail: item.owner_email || item.ownerEmail || item.email || "",
+        nick: item.nick || "",
+        discord: item.discord || "",
+        email: item.email || "",
+        note: typeof item.note === "string" ? item.note : "",
+        score: Number(item.score || 0),
+        total: Number(item.total || 16),
+        status: reviewed ? (item.status || "pending") : (item.status || "pending"),
+        manualReview: reviewed,
+        reviewNote: typeof (item.review_note !== undefined ? item.review_note : item.reviewNote) === "string"
+          ? (item.review_note !== undefined ? item.review_note : item.reviewNote)
+          : "",
+        answers: item.answers && typeof item.answers === "object" ? item.answers : {},
+        questions: Array.isArray(item.questions) ? item.questions : []
+      };
+    }
+
+    function loadLocalAppHistory() {
       try {
         const raw = localStorage.getItem(APP_HISTORY_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         if (!Array.isArray(parsed)) return [];
-        return parsed.map((item, idx) => {
-          const reviewed = Boolean(item.manualReview);
-          return {
-            ...item,
-            id: item.id || `${item.date || "app"}-${idx}`,
-            ownerNick: item.ownerNick || item.nick || "",
-            ownerEmail: item.ownerEmail || item.email || "",
-            note: typeof item.note === "string" ? item.note : "",
-            answers: item.answers && typeof item.answers === "object" ? item.answers : {},
-            questions: Array.isArray(item.questions) ? item.questions : [],
-            status: reviewed ? (item.status || "pending") : "pending",
-            manualReview: reviewed,
-            reviewNote: typeof item.reviewNote === "string" ? item.reviewNote : "",
-            isoDate: item.isoDate || toIsoDate(item.timestamp || item.date || Date.now())
-          };
-        });
+        return parsed.map((item, idx) => normalizeAppEntry(item, idx));
       } catch (e) { return []; }
     }
 
-    function saveAppHistory(items) {
+    function saveLocalAppHistory(items) {
       try { localStorage.setItem(APP_HISTORY_KEY, JSON.stringify(items)); } catch (e) {}
+    }
+
+    async function fetchApplicationsFromSupabase() {
+      if (!isSupabaseConfigured()) {
+        cachedApplications = loadLocalAppHistory();
+        return cachedApplications;
+      }
+
+      try {
+        const rows = await sbRequest("vtc_applications?select=*&order=created_at.asc");
+        if (Array.isArray(rows)) {
+          cachedApplications = rows.map((row, idx) => normalizeAppEntry(row, idx));
+          saveLocalAppHistory(cachedApplications);
+          return cachedApplications;
+        }
+      } catch (err) {
+        cachedApplications = loadLocalAppHistory();
+      }
+      return cachedApplications;
+    }
+
+    async function syncAndRenderApplications() {
+      const listEl = document.getElementById("myAppsList");
+      if (listEl) {
+        listEl.innerHTML = `<p style="margin:0;color:#9aa7bd;">${I18N[currentLang].loadingAppsMsg}</p>`;
+      }
+      await fetchApplicationsFromSupabase();
+      renderMyApplications();
     }
 
     function getStatusLabel(statusKey) {
@@ -1778,28 +1836,59 @@
       return t.statusPending;
     }
 
-    function updateApplicationStatus(appId, newStatus) {
+    async function updateApplicationStatus(appId, newStatus) {
       if (!canReviewApplications()) return;
-      const all = loadAppHistory();
-      const updated = all.map((entry) => entry.id === appId ? { ...entry, status: newStatus, manualReview: true } : entry);
-      saveAppHistory(updated);
+
+      cachedApplications = cachedApplications.map((entry) =>
+        entry.id === appId ? { ...entry, status: newStatus, manualReview: true } : entry
+      );
+      saveLocalAppHistory(cachedApplications);
       renderMyApplications();
+
+      if (isSupabaseConfigured()) {
+        try {
+          await sbRequest(`vtc_applications?id=eq.${encodeURIComponent(appId)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: newStatus, manual_review: true })
+          });
+        } catch (err) {}
+      }
     }
 
-    function saveApplicationNote(appId, noteText) {
+    async function saveApplicationNote(appId, noteText) {
       if (!canReviewApplications()) return;
-      const all = loadAppHistory();
-      const updated = all.map((entry) => entry.id === appId ? { ...entry, reviewNote: noteText.trim(), manualReview: true } : entry);
-      saveAppHistory(updated);
+      const cleanNote = noteText.trim();
+
+      cachedApplications = cachedApplications.map((entry) =>
+        entry.id === appId ? { ...entry, reviewNote: cleanNote, manualReview: true } : entry
+      );
+      saveLocalAppHistory(cachedApplications);
       renderMyApplications();
+
+      if (isSupabaseConfigured()) {
+        try {
+          await sbRequest(`vtc_applications?id=eq.${encodeURIComponent(appId)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ review_note: cleanNote, manual_review: true })
+          });
+        } catch (err) {}
+      }
     }
 
-    function deleteApplicationEntry(appId) {
+    async function deleteApplicationEntry(appId) {
       if (!canReviewApplications()) return;
-      const all = loadAppHistory();
-      const updated = all.filter((entry) => entry.id !== appId);
-      saveAppHistory(updated);
+
+      cachedApplications = cachedApplications.filter((entry) => entry.id !== appId);
+      saveLocalAppHistory(cachedApplications);
       renderMyApplications();
+
+      if (isSupabaseConfigured()) {
+        try {
+          await sbRequest(`vtc_applications?id=eq.${encodeURIComponent(appId)}`, {
+            method: "DELETE"
+          });
+        } catch (err) {}
+      }
     }
 
     function renderApplicantAnswersList(entry) {
@@ -1884,7 +1973,7 @@
       if (!listEl) return;
 
       const t = I18N[currentLang];
-      const all = loadAppHistory();
+      const all = cachedApplications.length > 0 ? cachedApplications : loadLocalAppHistory();
       const canReview = canReviewApplications();
       const sess = loadSession();
 
@@ -2126,7 +2215,7 @@
       initCallSignaling();
       updateClearButtonVisibility();
       renderChatFeed();
-      renderMyApplications();
+      syncAndRenderApplications();
     }
 
     function switchAuthTab(mode) {
@@ -2410,7 +2499,9 @@
         initCallSignaling();
         renderChatFeed();
       }
-      if (pageId === "my-apps") renderMyApplications();
+      if (pageId === "my-apps") {
+        syncAndRenderApplications();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2432,12 +2523,19 @@
       }, 60);
     }
 
-    function handleApplicationSubmit(event) {
+    async function handleApplicationSubmit(event) {
       event.preventDefault();
       saveCurrentAnswers();
 
       const sess = loadSession();
       if (!sess || !sess.nick) { promptAuthForApply(); return; }
+
+      const submitBtn = document.getElementById("submitAppBtn");
+      const t = I18N[currentLang];
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.submittingAppBtn;
+      }
 
       const candidateName = document.getElementById("driverName").value.trim() || sess.nick;
       const candidateDiscord = document.getElementById("driverDiscord").value.trim();
@@ -2447,7 +2545,61 @@
       const testSnapshot = [...activeTestSet.sheet1, ...activeTestSet.sheet2];
 
       const scoreObj = calculateScore();
-      const t = I18N[currentLang];
+      const now = new Date();
+      const appId = `${now.getTime()}-${Math.random().toString(36).slice(2, 7)}`;
+      const dateStr = now.toLocaleString();
+      const isoDateStr = toIsoDate(now);
+
+      const newEntry = normalizeAppEntry({
+        id: appId,
+        date_label: dateStr,
+        iso_date: isoDateStr,
+        owner_nick: sess.nick,
+        owner_email: sess.email || candidateEmail,
+        nick: candidateName,
+        discord: candidateDiscord,
+        email: candidateEmail,
+        note: candidateNote,
+        answers: answersSnapshot,
+        questions: testSnapshot,
+        score: scoreObj.score,
+        total: scoreObj.total,
+        status: "pending",
+        manual_review: false,
+        review_note: ""
+      });
+
+      if (isSupabaseConfigured()) {
+        try {
+          await sbRequest("vtc_applications", {
+            method: "POST",
+            headers: { Prefer: "return=representation" },
+            body: JSON.stringify([{
+              id: newEntry.id,
+              date_label: newEntry.date,
+              iso_date: newEntry.isoDate,
+              owner_nick: newEntry.ownerNick,
+              owner_email: newEntry.ownerEmail,
+              nick: newEntry.nick,
+              discord: newEntry.discord,
+              email: newEntry.email,
+              note: newEntry.note,
+              score: newEntry.score,
+              total: newEntry.total,
+              status: "pending",
+              manual_review: false,
+              review_note: "",
+              answers: newEntry.answers,
+              questions: newEntry.questions
+            }])
+          });
+        } catch (err) {}
+      }
+
+      const localAll = loadLocalAppHistory();
+      localAll.push(newEntry);
+      saveLocalAppHistory(localAll);
+      cachedApplications = localAll;
 
       const scoreEl = document.getElementById("scoreBanner");
       const template = scoreObj.score >= PASS_THRESHOLD ? t.scorePass : t.scoreFail;
@@ -2458,29 +2610,6 @@
       scoreEl.hidden = false;
       document.getElementById("appStatus").textContent = t.readyMsg;
 
-      const now = new Date();
-      const history = loadAppHistory();
-      history.push({
-        id: `${now.getTime()}-${Math.random().toString(36).slice(2, 7)}`,
-        date: now.toLocaleString(),
-        isoDate: toIsoDate(now),
-        ownerNick: sess.nick,
-        ownerEmail: sess.email || candidateEmail,
-        nick: candidateName,
-        discord: candidateDiscord,
-        email: candidateEmail,
-        note: candidateNote,
-        answers: answersSnapshot,
-        questions: testSnapshot,
-        score: scoreObj.score,
-        total: scoreObj.total,
-        status: "pending",
-        manualReview: false,
-        reviewNote: ""
-      });
-      saveAppHistory(history);
-      renderMyApplications();
-
       savedAnswers = {};
       document.querySelectorAll('input[type="radio"]').forEach((radio) => { radio.checked = false; });
       document.getElementById("driverDiscord").value = "";
@@ -2488,8 +2617,14 @@
       document.getElementById("driverName").value = sess.nick || "";
       if (sess.email) document.getElementById("driverEmail").value = sess.email;
 
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t.submitAppBtn;
+      }
+
       generateNewTestSet();
       renderQuestions();
+      syncAndRenderApplications();
     }
 
     function renderTicker() {
@@ -2582,6 +2717,7 @@
       document.getElementById("submitAppBtn").textContent = t.submitAppBtn;
 
       document.getElementById("myAppsTitle").textContent = t.myAppsTitle;
+      document.getElementById("refreshAppsBtn").textContent = t.refreshAppsBtn;
       document.getElementById("myAppsSubtitle").textContent = canReviewApplications() ? t.myAppsOwnerSubtitle : t.myAppsSubtitle;
       document.getElementById("labelFilterNick").textContent = t.labelFilterNick;
       document.getElementById("filterNick").placeholder = t.filterNickPlaceholder;
